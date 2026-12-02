@@ -501,6 +501,30 @@ body[data-font] :is(h1,h2,h3,h4,p,button,a,input,textarea,select,small,strong,b,
 @media(max-width:760px){.zx-font-panel{width:230px}}
 
 
+
+/* === 顶栏账号下拉（2026-12-02）===
+   头像独立链接到个人中心；右侧下三角改为「账号与后台」下拉，
+   不再与头像重复跳同一页。图片与 profile 页统一用 profile-avatar。 */
+.z-top-user{display:flex;align-items:center;gap:.25em}
+.z-top-user .z-avatar{gap:0}
+.z-user-menu{position:relative;display:flex;align-items:center}
+.z-user-caret{display:inline-flex;align-items:center;justify-content:center;
+  width:1.55em;height:1.55em;padding:0;border:1px solid #a3d6d23d;border-radius:.4em;
+  background:#ffffff1a;color:inherit;cursor:pointer;line-height:1;transition:background .18s}
+.z-user-caret:hover{background:#ffffff2b}
+.z-user-caret .zx-caret{margin-left:0}
+.z-user-caret:focus-visible{outline:2px solid #ffffff4d;outline-offset:2px}
+.z-user-dropdown{position:absolute;right:0;top:calc(100% + .55em);z-index:60;
+  display:none;flex-direction:column;min-width:9.5em;padding:.45em;
+  background:#0a3441f5;border:1px solid #a3d6d22e;border-radius:.5em;
+  box-shadow:0 10px 26px #001c2a66;color:#e8f3f1}
+.z-user-menu:hover .z-user-dropdown,.z-user-menu:focus-within .z-user-dropdown{display:flex}
+.z-user-dropdown a,.z-user-dropdown button{display:block;width:100%;text-align:left;
+  padding:.45em .6em;color:#e8f3f1;font-size:1em;white-space:nowrap;
+  border:0;border-radius:.4em;background:none;cursor:pointer;font-family:inherit}
+.z-user-dropdown a:hover,.z-user-dropdown button:hover{background:#43899070}
+.z-user-dropdown hr{border:0;border-top:1px solid #a3d6d233;margin:.25em 0;width:100%}
+
 /* === 箭头统一样式（2026-12-02）===
    所有下拉/展开箭头改用 CSS 绘制，不再用 ⌄/▾ 字符直接拼在文字后，
    避免字形下沉、贴字、与文字大小不一致造成的错乱。
