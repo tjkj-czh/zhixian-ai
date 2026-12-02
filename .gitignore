@@ -1,0 +1,46 @@
+# 依赖
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# 构建产物
+dist/
+build/
+*.egg-info/
+.vite/
+
+# 运行日志与缓存
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 本地配置与密钥（.env.example 模板需要提交）
+.env
+!.env.example
+
+# 数据库与运行时生成的文件
+*.db
+*.sqlite
+*.sqlite3
+backend/instance/
+backend/static/audio/
+backend/storage/audio/
+
+# 测试与审计生成物
+test-results-*.json
+asset-quality-report.json
+
+# 临时文件与编辑器
+*.tmp
+*.bak
+*~
+*.swp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
