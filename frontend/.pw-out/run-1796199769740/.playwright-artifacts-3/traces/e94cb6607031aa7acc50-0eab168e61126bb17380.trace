@@ -1,0 +1,9 @@
+{"version":10,"type":"context-options","origin":"library","browserName":"chromium","playwrightVersion":"1.65.2","options":{"baseURL":"http://127.0.0.1:5180","viewport":{"width":1280,"height":720},"isMobile":false},"platform":"win32","wallTime":1796199887612,"monotonicTime":118554.709,"sdkLanguage":"javascript","testIdAttributeName":"data-testid","title":"voice-lab.spec.mjs:128 › 推荐参数完整交接并在创作页回显"}
+{"type":"before","callId":"zobh@49","startTime":118562.77,"class":"BrowserContext","method":"newPage","params":{}}
+{"type":"event","time":118946.51,"class":"BrowserContext","method":"page","params":{"pageId":"page@f86f623bf2caaa63720c0e3c71c6a413"}}
+{"type":"after","callId":"zobh@49","endTime":118946.607,"result":{"page":"<Page>"}}
+{"type":"screencast-frame","pageId":"page@f86f623bf2caaa63720c0e3c71c6a413","file":"screencast/page@f86f623bf2caaa63720c0e3c71c6a413-1796199888025.jpeg","width":1280,"height":720,"timestamp":118968.226,"frameSwapWallTime":1796199888005.094}
+{"type":"before","callId":"zobh@61","startTime":119194.662,"class":"Frame","method":"goto","params":{"url":"/voice-lab.html","waitUntil":"load"}}
+{"type":"frame-snapshot","snapshot":{"callId":"zobh@61","phase":"before","pageId":"page@f86f623bf2caaa63720c0e3c71c6a413","frameId":"frame@f73f144e5bc0877b1c6b8d29052571f7","frameUrl":"about:blank","html":["HTML",{},["HEAD",{},["BASE",{"href":"about:blank"}]],["BODY"]],"viewport":{"width":1280,"height":720},"timestamp":119197.371,"wallTime":1796199888254,"collectionTime":0.7000000476837158,"resourceOverrides":[],"isMainFrame":true}}
+{"type":"log","callId":"zobh@61","time":119198.615,"message":"navigating to \"http://127.0.0.1:5180/voice-lab.html\", waiting until \"load\""}
+{"type":"screencast-frame","pageId":"page@f86f623bf2caaa63720c0e3c71c6a413","file":"screencast/page@f86f623bf2caaa63720c0e3c71c6a413-1796199888284.jpeg","width":1280,"height":720,"timestamp":119226.543,"frameSwapWallTime":1796199888283.3518}

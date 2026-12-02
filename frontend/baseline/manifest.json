@@ -1,0 +1,122 @@
+{
+  "desktop-home": {
+    "sha256": "d7da26ab1b94109228cb91aaf0d5811b51be9948108132a735387006559df0f3",
+    "bytes": 1662285
+  },
+  "desktop-discover": {
+    "sha256": "bfc24ca575c5bd3b887566f0a1c6cdd85be048013c378cfdb7a20a9cf0ba37f2",
+    "bytes": 1746025
+  },
+  "desktop-explore": {
+    "sha256": "80275b1ac7068127d95ab0c6d0b7f8cf1d5591cb488e334b4707448ba2155c6c",
+    "bytes": 1426529
+  },
+  "desktop-landing": {
+    "sha256": "3dd760a847e4b97e85c57761d69d5d1eff2bebdc931d915cde18995a802c060a",
+    "bytes": 1370092
+  },
+  "desktop-home-compact": {
+    "sha256": "7788a2cbfe64273a78772a6fffe0ceb4e119c09ee09094e3cfa5249c8a7d60a2",
+    "bytes": 1656754
+  },
+  "desktop-library": {
+    "sha256": "69841e6c358af63134374556c4b9ce8f01ea9adccd79959af8acb8da75e8b5c4",
+    "bytes": 1428280
+  },
+  "desktop-playlist": {
+    "sha256": "19230215a133f5190b57d52f4f6d7fd5fd4387b752f6e88d99bf10f0b744f063",
+    "bytes": 84812
+  },
+  "desktop-player": {
+    "sha256": "dcde6863b143926c3ad5cb86aebad489e823458d84988c144effaa3c609e885c",
+    "bytes": 1410738
+  },
+  "desktop-player-night": {
+    "sha256": "e73392c0daa0245f83e2eb9d2b6c9cea9186f5bbaab54b2ad35491cc7037469f",
+    "bytes": 1221188
+  },
+  "desktop-search": {
+    "sha256": "013570ced3ab2e2a92e40fe2b41f9962c77064ed6f598c20040cb0bef0080aaa",
+    "bytes": 719809
+  },
+  "desktop-create": {
+    "sha256": "19230215a133f5190b57d52f4f6d7fd5fd4387b752f6e88d99bf10f0b744f063",
+    "bytes": 84812
+  },
+  "desktop-voice": {
+    "sha256": "19230215a133f5190b57d52f4f6d7fd5fd4387b752f6e88d99bf10f0b744f063",
+    "bytes": 84812
+  },
+  "desktop-profile": {
+    "sha256": "19230215a133f5190b57d52f4f6d7fd5fd4387b752f6e88d99bf10f0b744f063",
+    "bytes": 84812
+  },
+  "desktop-member": {
+    "sha256": "d7f7b6c08cef9077cec7077b06c23c28bf87dca10f8e28582831bef25e273b84",
+    "bytes": 1712297
+  },
+  "desktop-admin": {
+    "sha256": "19230215a133f5190b57d52f4f6d7fd5fd4387b752f6e88d99bf10f0b744f063",
+    "bytes": 84812
+  },
+  "mobile-home": {
+    "sha256": "9cbfed526c92f702faab1a32e375d1bc6aca03e9583f4044719282bf667766a0",
+    "bytes": 479725
+  },
+  "mobile-discover": {
+    "sha256": "461311592e5300eab3a9a436b8d3e495d2065f8c092a2a02556388be93d022d5",
+    "bytes": 513628
+  },
+  "mobile-explore": {
+    "sha256": "b20530854433093d1b350908dfcc1f82caf8fff736f28a9a460bb825a62ed0c1",
+    "bytes": 488491
+  },
+  "mobile-landing": {
+    "sha256": "539b5e07690e00deddc8144d5a20a01d6daf9b8aa8dd9b9ec481a90ad8583080",
+    "bytes": 394598
+  },
+  "mobile-home-compact": {
+    "sha256": "8bc08e061c227a910fdc54d1696ea7f94e917010afab5b5352813afc067932b9",
+    "bytes": 498649
+  },
+  "mobile-library": {
+    "sha256": "02054c7a05b811a5db3522bd370bb5c8602806b40f0c7144cb2a1d2093bc0d5f",
+    "bytes": 416789
+  },
+  "mobile-playlist": {
+    "sha256": "025479cb568fd75ef639e8e711c7a199b089e5385eba35effce6a7082ada06ec",
+    "bytes": 46257
+  },
+  "mobile-player": {
+    "sha256": "e1b38187e556238ea88f86e9b01218f09c0a2d7bfdd651ed50f6c1b43060a989",
+    "bytes": 388678
+  },
+  "mobile-player-night": {
+    "sha256": "2de2c87117f424c420694c1c2bf232232f365adc2ca99e0c897015c89dab14c5",
+    "bytes": 337255
+  },
+  "mobile-search": {
+    "sha256": "d88735e333ef066f94d8efa56ee81b8b04b9a2a72d4c9215d6faf1fc0766d6d9",
+    "bytes": 172097
+  },
+  "mobile-create": {
+    "sha256": "0b90e2c14f25d5f208b53344fd2d05b4f6d08871ddccf6b04f6d29df1d2b03ac",
+    "bytes": 46260
+  },
+  "mobile-voice": {
+    "sha256": "025479cb568fd75ef639e8e711c7a199b089e5385eba35effce6a7082ada06ec",
+    "bytes": 46257
+  },
+  "mobile-profile": {
+    "sha256": "025479cb568fd75ef639e8e711c7a199b089e5385eba35effce6a7082ada06ec",
+    "bytes": 46257
+  },
+  "mobile-member": {
+    "sha256": "5ae815b897768ed25c10f64b099134daba61fcdf0a6107a09030be30712a4f39",
+    "bytes": 429560
+  },
+  "mobile-admin": {
+    "sha256": "1a8e0a8a62fcf96865fafbd0dc5e2ac88b3787ab6782384dadd94aadf28abd7f",
+    "bytes": 46258
+  }
+}

@@ -1,0 +1,18 @@
+filename,f0_hz,label,source,seconds
+LDC93S1.wav,,真实朗读语音 16000Hz,speechbrain/speechbrain tests/samples/ASR (LibriSpeech),2.925
+spk1_snt1.wav,,真实朗读语音 16000Hz,speechbrain/speechbrain tests/samples/ASR (LibriSpeech),2.87
+spk1_snt2.wav,,真实朗读语音 16000Hz,speechbrain/speechbrain tests/samples/ASR (LibriSpeech),3.15
+spk1_snt3.wav,,真实朗读语音 16000Hz,speechbrain/speechbrain tests/samples/ASR (LibriSpeech),2.72
+spk1_snt4.wav,,真实朗读语音 16000Hz,speechbrain/speechbrain tests/samples/ASR (LibriSpeech),2.53
+spk1_snt5.wav,,真实朗读语音 16000Hz,speechbrain/speechbrain tests/samples/ASR (LibriSpeech),2.6
+spk1_snt6.wav,,真实朗读语音 16000Hz,speechbrain/speechbrain tests/samples/ASR (LibriSpeech),2.29
+spk2_snt1.wav,,真实朗读语音 16000Hz,speechbrain/speechbrain tests/samples/ASR (LibriSpeech),2.01
+spk2_snt2.wav,,真实朗读语音 16000Hz,speechbrain/speechbrain tests/samples/ASR (LibriSpeech),1.76
+spk2_snt3.wav,,真实朗读语音 16000Hz,speechbrain/speechbrain tests/samples/ASR (LibriSpeech),1.88
+spk2_snt4.wav,,真实朗读语音 16000Hz,speechbrain/speechbrain tests/samples/ASR (LibriSpeech),2.04
+spk2_snt5.wav,,真实朗读语音 16000Hz,speechbrain/speechbrain tests/samples/ASR (LibriSpeech),1.98
+spk2_snt6.wav,,真实朗读语音 16000Hz,speechbrain/speechbrain tests/samples/ASR (LibriSpeech),1.8
+real_join_A.wav,,3 段真实语音顺次拼接（spk1_snt1.wav+spk1_snt2.wav+spk1_snt3.wav）,同上，拼接构造,8.74
+real_join_B.wav,,3 段真实语音顺次拼接（spk1_snt4.wav+spk1_snt5.wav+spk1_snt6.wav）,同上，拼接构造,7.42
+real_join_C.wav,,3 段真实语音顺次拼接（spk2_snt1.wav+spk2_snt2.wav+spk2_snt3.wav）,同上，拼接构造,5.65
+real_join_D.wav,,3 段真实语音顺次拼接（spk2_snt4.wav+spk2_snt5.wav+spk2_snt6.wav）,同上，拼接构造,5.82

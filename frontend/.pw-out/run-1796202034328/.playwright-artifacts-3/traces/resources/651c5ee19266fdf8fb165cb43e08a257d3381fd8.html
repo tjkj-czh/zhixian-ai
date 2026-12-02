@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#064653">
+<meta name="description" content="知弦 AI 音乐创作平台 · 闻弦知意，为你成歌">
+<title>知弦 · AI 音乐创作平台</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=20261214">
+<link rel="stylesheet" href="/style.css?v=20261214">
+</head>
+<body>
+<!--
+  第三阶段「声音实验室」独立入口。
+
+  背景：另一并行任务将 index.html 切换为 Vue 3 + TS 重写（/src/main.ts），
+  并声明 public/ 下的静态原型不参与应用逻辑。第三阶段验收基准提交 efd57a6e
+  使用的是现有静态原型架构，且任务约束明确「不得重写整个项目」「遵循原定
+  前端技术架构」。为避免改动他人负责的入口，这里保留一份与基线完全一致
+  的静态入口：复用同一 style.css / 品牌 / 布局 / 字体，加载 voice-core.js、
+  voice-lab.js 与 app.js。
+
+  生产部署时可将本页作为 /voice-lab 路由入口，或由网关把 /voice-lab 回源
+  到本文件；后端接口与 index.html 完全相同（/api/v1/*）。
+-->
+<div id="app"></div>
+<dialog class="dialog" id="dialog"></dialog>
+<script src="/voice-core.js?v=20261230"></script>
+<script src="/voice-lab.js?v=20261230"></script>
+<script src="/app.js?v=20261223"></script>
+</body>
+</html>

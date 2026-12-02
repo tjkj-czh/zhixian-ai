@@ -2,124 +2,106 @@
 
 > 闻弦知意，为你成歌。
 
-前端按 `zhixian_v3_3_ui/` 原型 1:1 复刻（原型是唯一视觉基准），后端保留 V2.0 的 FastAPI + PostgreSQL 服务。
+视觉基准为 V3.3 原型（月白 / 青黛 / 玉石青色系、高山流水设计语言、本地字体库与播放器）。
+前端已迁移到正式 Vue 应用；`frontend/public/` 下的静态原型仅作设计参考与归档，不参与应用逻辑。
 
-## 版本说明
+## 技术架构
 
 | 层 | 实现 |
 |---|---|
-| 前端 | 直接使用 V3.3 原型：`index.html` / `admin.html` + `app.js` + `style.css` + `assets/` |
-| 构建 | Vite 仅作为开发服务器与静态打包工具，不再编译 Vue 源码 |
-| 后端 | FastAPI + Pydantic v2 + SQLAlchemy 2 + PostgreSQL + JWT（`http://127.0.0.1:5000`） |
+| 前端 | Vue 3 + TypeScript + Vite + Vue Router + Pinia + Axios；双入口 `index.html` / `admin.html` → `src/main.ts`；页面视图由 V3.3 派生引擎（`src/engine/prototype.js`，与 `public/app.js` 逐字同源）渲染 |
+| 样式 | `public/style.css` 由 `index.html` 以 `<link rel="stylesheet">` **原样引用，字节不变、不进入打包链**；`public/assets` 原样保留；`dist/style.css` 与源文件 SHA256 完全一致 |
+| 视觉验收 | `npm run capture` 采集基线 → `node scripts/diff.mjs baseline <new>` 逐页像素比对（桌面 1440×900 / 移动 390×844），差异必须为 0；`tests/architecture.spec.ts` 锁定样式哈希 |
+| 测试 | Vitest（路由权限 / 引擎一致性 / 样式哈希）、Playwright（端到端 + 权限拒绝） |
+| 后端 | FastAPI + Pydantic v2 + SQLAlchemy 2 + **PostgreSQL 唯一真源**（已移除 SQLite）+ Alembic |
+| 认证 | Access Token 15 分钟（仅内存）、Refresh Token 7 天（HttpOnly + SameSite Cookie）、服务端会话轮换与撤销 |
+| 权限 | 标准 RBAC：`sys_role` / `sys_menu` / `sys_role_menu` / `sys_user_role`，接口级 `require_permission` |
+| 日志 | `sys_login_log` 登录日志、`sys_oper_log` 操作日志（纯 ASGI 中间件落库，不破坏上传请求体） |
+| 会员 | `mem_level` / `mem_subscription` / `mem_order`，注册即开通免费版；订单确认为离线人工确认，**尚未接入支付网关** |
 | 编排 | `SongSpec / LyricsIR / ScoreIR / ChangeSet` 数据契约，不可变版本 + 可变项目 HEAD |
 | AI 接入 | 统一 LLM Gateway（路由 / 重试 / 熔断 / 降级），无 Key 自动用内置模板引擎 |
-| 音频 | numpy 波形合成 WAV 小样；声音分析为本地 DSP 近似算法 |
-
-前端当前为原型的纯静态交互（含 localStorage 演示数据），尚未接入后端接口；`/api` 代理已配置好，后续接接口时直接在同一份 `app.js` 里替换数据来源即可。
+| 音频 | 本地 DSP 音高分析与 WAV 合成；声音画像、音域测试、曲风推荐已接真实接口 |
 
 ## 启动
 
-### 一键启动
-
-1. 双击 `start-backend.cmd` → FastAPI `http://127.0.0.1:5000`（健康检查 `/api/health`，接口文档 `/docs`）
-2. 双击 `start-frontend.cmd` → 前端 `http://127.0.0.1:5180`
-
-前端端口 `5180` 开启 `strictPort`，端口冲突会直接报错，不会静默切换。
-
-### 手动启动
-
 ```bash
-# 后端
+# 后端（需 PostgreSQL，先配置 backend/.env）
 cd backend
-..\..\kft\miniconda\envs\ai-media\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 5000
+alembic -c alembic.ini upgrade head
+python -m uvicorn app.main:app --host 127.0.0.1 --port 5000
 
 # 前端
 cd frontend
-npm run dev
+npm ci
+npm run dev            # http://127.0.0.1:5180（strictPort）
 ```
 
-## 页面路由
+生产构建 `npm run build` 输出 `frontend/dist`，由后端挂载 SPA 并对历史路由回退 `index.html`；
+`admin.html` 为运营端独立入口。健康检查 `/api/health`、就绪探针 `/api/ready`。
 
-用户端 `http://127.0.0.1:5180/index.html#<page>`，管理端 `http://127.0.0.1:5180/admin.html#<page>`。
+## 环境与配置
 
-### 用户端
+三套环境由 `ENV` 切换：`development` / `test` / `production`，样例见 `backend/.env.example`。
+生产启动时强校验：`SECRET_KEY` 必须 ≥32 位随机串且非默认值、`DEBUG=false`、数据库口令非默认、
+CORS 来源为 https（或 `FORCE_HTTPS=true`）、Cookie Secure；任一不合法**拒绝启动**。
+测试固定使用独立 PostgreSQL 库（`ZX_TEST_PG_URL`，本地未设置时自动派生 `zhixian_test`），
+绝不触碰业务库。
 
-| page | 页面 | page | 页面 |
-|---|---|---|---|
-| `home` | 首页 | `compose` | AI 作曲 |
-| `voice` | 声音实验室 | `arrange` | 智能编曲 |
-| `test` | 音域测试 | `sing` | AI 演唱 |
-| `report` | 声音分析报告 | `studio` | 音乐工作站 |
-| `recommend` | 寻音 · 歌曲推荐 | `projects` | 我的作品 |
-| `create` | 子期 · AI 创作 | `discover` | 作品广场 |
-| `plan` | 创作方案 | `library` | 音乐库 |
-| `lyrics` | AI 作词 | `playlist` | 我的歌单 |
-| `player` | 音乐播放 | `search` | 搜索结果 |
-| `member` | 会员中心 | `profile` | 个人中心 |
-
-### 管理端
-
-`admin` 运营总览 · `users` 用户管理 · `models` 模型管理 · `agents` 智能体管理 · `tasks` 任务监控 · `gpu` GPU 资源 · `rights` 授权管理 · `billing` 财务与成本 · `sys` 系统设置
-
-## 配置
-
-数据库与 LLM 配置在 `backend/.env`：
-
-```env
-DATABASE_URL=postgresql+psycopg://postgres:<你的密码>@127.0.0.1:5432/zhixian
-LLM_API_KEY=
-LLM_BASE_URL=https://api.deepseek.com/v1
-LLM_MODEL=deepseek-chat
-```
-
-不配置 `LLM_API_KEY` 也能完整走通后端流程，歌词与子期回复会走内置模板；配置后自动切换为真实 LLM。
-
-## 复刻一致性验证
-
-用同一份 1440×900 无头浏览器渲染原型（源目录）与站点产物，逐像素对比：
-
-| 页面 | 差异像素 | 占比 |
-|---|---|---|
-| 首页 | 0 | 0.000% |
-| 音乐库 | 18 | 0.001% |
-| 播放页 | 4 | 0.000% |
-
-差异来自渐变动画与波形动画的帧差，结构与样式完全一致。
+## 数据库迁移
 
 ```bash
+cd backend
+alembic -c alembic.ini upgrade head
+```
+
+| 版本 | 内容 |
+|---|---|
+| 0001_baseline | 历史库幂等基线 |
+| 0002_auth_hardening | `auth_session`、全局用户名唯一索引；迁移前检测历史重复用户名，发现即中止，**不删除任何用户数据** |
+| 0003_voice_contract | 声音画像契约列、`storage_cleanup_task` |
+| 0004_rbac_membership | 角色 / 菜单 / 授权 / 登录日志 / 操作日志 / 会员 9 张表 + 种子 + 历史用户回填 |
+
+迁移幂等，可重复执行；种子用 `ON CONFLICT DO NOTHING`，不覆盖管理员已有配置。
+
+## 测试命令
+
+```bash
+# 前端
 cd frontend
-npm run build     # 产物在 frontend/dist/
+npm ci
+npm run typecheck          # vue-tsc
+npm test                   # Vitest：路由权限 + 组件
+npm run build              # Vue 生产构建
+npx playwright test        # 端到端 + 桌面/移动端截图（需 5000 后端与 5180 前端）
+# 本机浏览器 revision 与 Playwright 不一致时：
+# ZX_CHROMIUM_PATH=<已有 chrome-headless-shell.exe 路径> npx playwright test
+
+# 后端（全部真实 PostgreSQL）
+cd backend
+ZX_TEST_PG_URL=postgresql+psycopg://user:pass@127.0.0.1:5432/zhixian_test pytest -q
+alembic -c alembic.ini upgrade head
 ```
 
-## 已知边界
+CI 见 `.github/workflows/ci.yml`（前端构建、后端集成、Alembic、Playwright、依赖与敏感信息扫描）。
+阶段三声音验收流水线见 `.github/workflows/stage3-voice.yml`。
 
-- 前端已接入认证（注册 / 登录 / 会话恢复 / 退出 / 管理员守卫）与声音实验室（WAV 上传分析、音域测试、声音画像、曲风推荐），其余业务页面仍用演示数据，后续按阶段替换 `app.js` 中的数据源。
-- 声音上传仅接受 WAV（≤20MB、≥1 秒），网页录音会在浏览器内转成 WAV 再上传；画像仅用于创作适配，不做训练或声音克隆。
-- 音频成品是 numpy 合成的小样，用于验证词曲结构、播放和版本链路，不是专业音质成品。
-- 声音分析是信号特征近似，不是专业声学测量。
-- 管理后台的用户权限、支付、对象存储、任务恢复演练仍属于生产化待办。
-- `backend/legacy_flask/` 为历史版本归档，不参与当前构建；旧 Vue 前端（`frontend/src/`）已按统一入口要求清除。
+## 权限与数据隔离
 
-## 目录结构
+- 所有受保护接口统一走 `get_auth_context`：校验签名/过期/签发者/受众、服务端会话、账号启用状态、租户一致性。
+- 角色与权限实时从 `sys_user_role → sys_role_menu → sys_menu.perms` 解析，**不信任前端传入的 user_id / tenant_id / role**。
+- 账号停用、删除或会话撤销后旧 Token 立即失效；管理员停用账号会同时撤销其全部会话。
+- `/api/v1/auth/me` 返回服务端解析的 `roles / permissions / menus`，前端据此渲染菜单。
+- 作品、音频资源、声音画像与样本、智能体会话、配额、会员订单均按 `tenant_id + user_id` 过滤；
+  资源地址直连不能绕过鉴权。
+- 账号切换时播放器、声音画像、作品等业务缓存一并清空。
 
-```text
-zhixian-ai/
-├── zhixian_v3_3_ui/              # UI 原型（视觉基准，保持原样）
-├── design/                       # 架构文档、logo、页面设计图
-├── backend/
-│   ├── app/                      # FastAPI：api / core / domain / gateways / schemas / services
-│   ├── legacy_flask/             # 旧 Flask 代码归档
-│   ├── .env
-│   ├── requirements-v2.txt
-│   └── verify_v2.py / verify_pg.py
-├── frontend/
-│   ├── index.html                # 用户端入口
-│   ├── admin.html                # 管理端入口
-│   ├── public/
-│   │   ├── app.js                # 原型脚本（与 zhixian_v3_3_ui/app.js 一致）
-│   │   ├── style.css             # 原型样式（与 zhixian_v3_3_ui/style.css 一致）
-│   │   └── assets/               # 原型素材（webp / svg / png）
-│   └── dist/                     # 生产构建产物
-├── start-backend.cmd
-└── start-frontend.cmd
-```
+## 保留功能
+
+原有 14 项认证测试、15 项声音测试全部保留并通过；V3.3 页面、交互、播放器（仅实际播放后出现）、
+品牌素材与字体库无回归；声音实验室上传 / 录音 / 音域测试 / 画像 / 推荐 / 删除继续走真实后端。
+
+## 剩余风险
+
+- 会员订单尚未接入第三方支付网关，`/admin/members/orders/{id}/confirm` 为离线人工确认，接口已明确标注。
+- Playwright 视觉回归为「截图 + 布局/主题断言」，桌面与移动端截图作为 artifact 供人工复核，非像素基线锁定。
+- CI 执行记录需推送到 GitHub 后由 Actions 生成；本地已完成全部等价命令验证。

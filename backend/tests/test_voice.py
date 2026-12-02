@@ -8,7 +8,7 @@ import wave
 API = "/api/v1"
 
 
-def _wav(seconds=2.0, base=440.0, sr=22050, amp=0.35) -> bytes:
+def _wav(seconds=4.0, base=440.0, sr=22050, amp=0.35) -> bytes:
     """生成带轻微滑音的正弦波 WAV，用于触发基频检测。"""
     n = int(sr * seconds)
     frames = bytearray()

@@ -1,23 +1,65 @@
-"""知弦 AI 音乐创作平台 V2.0 —— FastAPI 应用入口。"""
+"""知弦 AI 音乐创作平台 —— FastAPI 应用入口。
+
+生产环境说明：
+- 配置在导入期即完成校验（默认密钥 / 默认库口令 / DEBUG / CORS 不合法直接拒绝启动）
+- 表结构由 Alembic 管理；仅 development/test 允许 create_all 兜底
+- 启动时幂等补齐 RBAC 角色/菜单、会员等级与历史用户回填
+- 若存在前端构建产物，自动挂载 SPA 并对历史路由回退 index.html
+"""
 from __future__ import annotations
+
+import time
+import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
+from starlette.requests import Request as StarletteRequest
 
+from .core import oper_log
 from .core.config import settings
-from .core.database import Base, engine
+from .core.database import Base, SessionLocal, engine
 from .core.errors import ApiError
 from .api import v1_router
-import uuid
+
+DIST_DIR = (Path(__file__).resolve().parents[2] / settings.FRONTEND_DIST).resolve()
+
+
+def _bootstrap_standard_data() -> None:
+    """幂等补齐标准权限体系与会员基础数据；失败直接暴露，不静默降级。"""
+    from .core.membership import ensure_free_subscription, ensure_member_seed
+    from .core.rbac import backfill_user_roles, ensure_rbac_seed
+    from .domain.models import User
+
+    db = SessionLocal()
+    try:
+        ensure_rbac_seed(db)
+        backfill_user_roles(db)
+        ensure_member_seed(db)
+        for user_id, tenant_id in db.query(User.id, User.tenant_id).all():
+            ensure_free_subscription(db, user_id, tenant_id)
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # 建表（生产用 Alembic；此处保证开箱即用）
-    Base.metadata.create_all(bind=engine)
+    if not settings.is_production:
+        # 开发/测试兜底；生产必须通过 `alembic upgrade head` 建表
+        Base.metadata.create_all(bind=engine)
+    _bootstrap_standard_data()
     yield
+    from .services.analysis_pool import shutdown as _shutdown_pool
+    _shutdown_pool()
 
 
 app = FastAPI(
@@ -25,15 +67,98 @@ app = FastAPI(
     version=settings.APP_VERSION,
     description="闻弦知意，为你成歌 —— 智能音乐创作平台 API",
     lifespan=lifespan,
+    docs_url="/api/docs" if not settings.is_production else None,
+    redoc_url=None,
+    openapi_url="/api/openapi.json" if not settings.is_production else None,
 )
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-Requested-With"],
+    expose_headers=["X-Token-Error"],
+    max_age=600,
 )
+
+if settings.TRUSTED_HOSTS:
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.TRUSTED_HOSTS)
+
+
+@app.middleware("http")
+async def enforce_request_size(request: Request, call_next):
+    """应用层请求体上限：与反向代理的 client_max_body_size 双重兜底。"""
+    raw = request.headers.get("content-length")
+    if raw:
+        try:
+            if int(raw) > settings.MAX_REQUEST_BYTES:
+                return JSONResponse(status_code=413, content={
+                    "error": {"code": "request_too_large",
+                              "message": f"请求体超过上限（{settings.MAX_REQUEST_BYTES // (1024 * 1024)}MB）",
+                              "retryable": False, "details": {}}})
+        except ValueError:
+            return JSONResponse(status_code=400, content={
+                "error": {"code": "invalid_content_length", "message": "Content-Length 不合法"}})
+    return await call_next(request)
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    if settings.SECURITY_HEADERS:
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault("Permissions-Policy", "microphone=(self), camera=()")
+        response.headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; "
+            "style-src 'self' 'unsafe-inline'; font-src 'self' data:; "
+            "script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'",
+        )
+        if settings.is_production or settings.FORCE_HTTPS:
+            response.headers.setdefault("Strict-Transport-Security",
+                                        "max-age=31536000; includeSubDomains")
+    return response
+
+
+class OperationLogMiddleware:
+    """纯 ASGI 中间件：不包装 receive，避免破坏 multipart / 流式上传请求体。"""
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or not oper_log.should_log(scope.get("path", "")):
+            await self.app(scope, receive, send)
+            return
+        t0 = time.perf_counter()
+        status = {"code": 500}
+
+        async def send_wrapper(message):
+            if message["type"] == "http.response.start":
+                status["code"] = message["status"]
+            await send(message)
+
+        try:
+            await self.app(scope, receive, send_wrapper)
+        except Exception:
+            await self._write(scope, 500, t0)
+            raise
+        await self._write(scope, status["code"], t0)
+
+    @staticmethod
+    async def _write(scope, status_code, t0):
+        duration_ms = int((time.perf_counter() - t0) * 1000)
+        request = StarletteRequest(scope)
+        await run_in_threadpool(
+            oper_log.write_log,
+            oper_log.build_entry(request, status_code, t0, duration_ms),
+        )
+
+
+app.add_middleware(OperationLogMiddleware)
+
 
 app.include_router(v1_router, prefix=settings.API_PREFIX)
 
@@ -48,12 +173,59 @@ async def handle_api_error(request: Request, exc: ApiError):
     )
 
 
+@app.exception_handler(Exception)
+async def handle_unexpected(request: Request, exc: Exception):
+    # 不向客户端泄露堆栈与配置；trace_id 供服务端日志关联
+    trace_id = uuid.uuid4().hex
+    if settings.DEBUG:
+        import traceback
+        traceback.print_exc()
+    return JSONResponse(status_code=500, content={
+        "error": {"code": "internal_error", "message": "服务暂时不可用，请稍后重试",
+                  "trace_id": trace_id, "retryable": True, "details": {}},
+    })
+
+
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "app": settings.APP_NAME, "version": settings.APP_VERSION}
+    return {"status": "ok", "app": settings.APP_NAME, "version": settings.APP_VERSION,
+            "env": settings.ENV}
+
+
+@app.get("/api/ready")
+def ready():
+    """就绪探针：验证数据库可用。"""
+    from sqlalchemy import text
+    db = SessionLocal()
+    try:
+        db.execute(text("SELECT 1"))
+    finally:
+        db.close()
+    return {"status": "ready"}
+
+
+# ===== 生产 SPA：静态资源 + 前端路由回退 =====
+if DIST_DIR.is_dir():
+    assets_dir = DIST_DIR / "assets"
+    if assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="spa-assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def spa_fallback(full_path: str):
+        if full_path.startswith("api/"):
+            return JSONResponse(status_code=404, content={"detail": "Not Found"})
+        candidate = (DIST_DIR / full_path).resolve()
+        if full_path and candidate.is_file() and str(candidate).startswith(str(DIST_DIR)):
+            return FileResponse(candidate)
+        index = DIST_DIR / "index.html"
+        if index.exists():
+            return FileResponse(index, headers={"Cache-Control": "no-cache"})
+        return JSONResponse(status_code=404, content={"detail": "前端产物不存在"})
 
 
 @app.get("/")
 def root():
+    if (DIST_DIR / "index.html").exists():
+        return FileResponse(DIST_DIR / "index.html", headers={"Cache-Control": "no-cache"})
     return {"name": settings.APP_NAME, "slogan": "闻弦知意，为你成歌",
             "version": settings.APP_VERSION, "api": settings.API_PREFIX}

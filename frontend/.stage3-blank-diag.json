@@ -1,0 +1,82 @@
+{
+  "logs": [
+    "CONSOLE error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "CONSOLE error: Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "cases": [
+    {
+      "label": "A_未登录_#create_初始",
+      "url": "http://127.0.0.1:5180/#create",
+      "title": "请先登录 · 知弦",
+      "appLen": 609,
+      "appChildren": 1,
+      "appText": "请先登录 「子期 · AI 创作」需要登录后才能使用。 立即登录 返回首页",
+      "appHtmlHead": "<div class=\"z-app\"><section class=\"panel\" style=\"max-width:560px;margin:14vh auto;text-align:center\"><h2>请先登录</h2><p>「子期 · AI 创作」需要登录后才能使用。</p><div class=\"row\" style=\"justify-content:center;margin-top:1.2em;gap:.8em\"><button class=\"primary\" data-action=\"login\"><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-2a8 8 0 0 1 16 0v2\"></path></svg>立即登录</button><button class=\"z-outline\" data-action=\"go-home\"><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 10 12 3l9 7v10h-6v-6H9v6H3Z\"></path></svg>返回首页</button></div></secti",
+      "bodyText": "请先登录 「子期 · AI 创作」需要登录后才能使用。 立即登录 返回首页",
+      "dialogOpen": false,
+      "dialogHtmlHead": "",
+      "hasEngine": true,
+      "hasVoiceLab": false,
+      "zAppCount": 1,
+      "mainCount": 0,
+      "panelRect": {
+        "x": 0,
+        "y": 112,
+        "w": 190,
+        "h": 46,
+        "display": "block",
+        "visibility": "visible"
+      },
+      "zappDisplay": "grid",
+      "zappBg": "rgb(13, 70, 83)",
+      "mainInnerLen": -1
+    },
+    {
+      "label": "B_未登录_#home",
+      "url": "http://127.0.0.1:5180/#home",
+      "title": "首页 · 知弦",
+      "appLen": 13149,
+      "appChildren": 1,
+      "appText": "首页 AI创作 声音测评 音乐库 作品广场 创作工具 布局 登录 / 注册 首页 AI创作 声音测评 我的音乐 闻弦知意，为你成歌。 从你的声音出发，融合 AI 与音乐创作， 为你谱写独一无二的原创歌曲。 开始创作 → 观看介绍 声音测评 探索你的音域与音色 AI作词 从灵感到动人歌词 AI作曲 生成专属旋律与和弦 智能编曲 多风格专业配器 AI演唱 用你的声音或AI歌声演绎 音乐工作站 从创作到成品一体化 为你推荐 精选推荐 新歌上架 国风古韵 情感抒怀 治愈放松 换一批 03:42 春江花月夜 知弦AI · 古风 04:05 山居听雨 清风子 · 国风 03:28 远方的家 知弦AI · 思乡 04:18 长安雪 墨云客 · 古风 04:06 星河入梦 知弦AI · 治愈 精选推荐 查看更多 › 268.4万 国风雅韵 古风 | 诗意 | 意境 193.7万 山水吟唱 自然 | 风景 | 旅行 321.0万 情歌物语 爱情 | 陪伴 | 告白 148.6万 家国壮歌 战争 | 史诗 | 热血 217.3万 思乡记 乡愁 | 亲情 | 回忆 热门歌曲榜 周榜 月榜 总榜 1 知音未晚",
+      "appHtmlHead": "<div class=\"z-app z-home  no-player z-dark\" data-song=\"0\" data-route=\"home\"><header class=\"z-top\"><a class=\"z-brand\" href=\"#home\"><img src=\"assets/logo-gold.png\" alt=\"知弦\"></a><nav><a href=\"#home\" class=\"on\"><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 10 12 3l9 7v10h-6v-6H9v6H3Z\"></path></svg><span>首页</span></a><a href=\"#create\" class=\"\"><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3h3m12 1a3 3 0 1 1-3-3h3\"></path></svg><span>AI创作</span></a><a href=\"#voice\" class=\"\"><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"",
+      "bodyText": "首页 AI创作 声音测评 音乐库 作品广场 创作工具 布局 登录 / 注册 首页 AI创作 声音测评 我的音乐 闻弦知意，为你成歌。 从你的声音出发，融合 AI 与音乐创作， 为你谱写独一无二的原创歌曲。 开始创作 → 观看介绍 声音测评 探索你的音域与音色 AI作词 从灵感到动人歌词 AI作曲 生成专属旋律与和弦 智能编曲 多风格专业配器 AI演唱 用你的声音或AI歌声演绎 音乐工作站 从创作到成品一体化 为你推荐 精选推荐 新歌上架 国风古韵 情感抒怀 治愈放松 换一批 03:42 春江花月夜 知弦AI · 古风 04:05 山居听雨 清风子 · 国风 03:28 远方的家 知弦AI · 思乡 04:18 长安雪 墨云客 · 古风 04:06 星河入梦 知弦AI · 治愈 精选推荐 查看更多 › 268.4万 国风雅韵 古风 | 诗意 | 意境 193.7万 山水吟唱 自然 | 风景 | 旅行 321.0万 情歌物语 爱情 | 陪伴 | 告白 148.6万 家国壮歌 战争 | 史诗 | 热血 217.3万 思乡记 乡愁 | 亲情 | 回忆 热门歌曲榜 周榜 月榜 总榜 1 知音未晚",
+      "dialogOpen": false,
+      "dialogHtmlHead": "",
+      "hasEngine": true,
+      "hasVoiceLab": false,
+      "zAppCount": 1,
+      "mainCount": 1,
+      "panelRect": null,
+      "zappDisplay": "grid",
+      "zappBg": "rgb(13, 70, 83)",
+      "mainInnerLen": 10060
+    },
+    {
+      "label": "C_未登录_#voice",
+      "url": "http://127.0.0.1:5180/#voice",
+      "title": "请先登录 · 知弦",
+      "appLen": 604,
+      "appChildren": 1,
+      "appText": "请先登录 「声音实验室」需要登录后才能使用。 立即登录 返回首页",
+      "appHtmlHead": "<div class=\"z-app\"><section class=\"panel\" style=\"max-width:560px;margin:14vh auto;text-align:center\"><h2>请先登录</h2><p>「声音实验室」需要登录后才能使用。</p><div class=\"row\" style=\"justify-content:center;margin-top:1.2em;gap:.8em\"><button class=\"primary\" data-action=\"login\"><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-2a8 8 0 0 1 16 0v2\"></path></svg>立即登录</button><button class=\"z-outline\" data-action=\"go-home\"><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 10 12 3l9 7v10h-6v-6H9v6H3Z\"></path></svg>返回首页</button></div></section></",
+      "bodyText": "请先登录 「声音实验室」需要登录后才能使用。 立即登录 返回首页",
+      "dialogOpen": false,
+      "dialogHtmlHead": "",
+      "hasEngine": true,
+      "hasVoiceLab": false,
+      "zAppCount": 1,
+      "mainCount": 0,
+      "panelRect": {
+        "x": 0,
+        "y": 112,
+        "w": 190,
+        "h": 46,
+        "display": "block",
+        "visibility": "visible"
+      },
+      "zappDisplay": "grid",
+      "zappBg": "rgb(13, 70, 83)",
+      "mainInnerLen": -1
+    }
+  ]
+}

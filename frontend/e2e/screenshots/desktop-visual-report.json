@@ -1,0 +1,20 @@
+{
+  "project": "desktop",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "overflows": {
+    "/home": 0,
+    "/discover": 0,
+    "/login": 0,
+    "/403": 0
+  },
+  "pages": [
+    "/home",
+    "/discover",
+    "/login",
+    "/403"
+  ],
+  "generatedAt": "2026-12-02T08:41:10.199Z"
+}

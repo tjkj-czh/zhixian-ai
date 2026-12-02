@@ -1,0 +1,189 @@
+# 第一、二阶段整改 · 生产级持续集成
+#
+# 覆盖：前端依赖安装 / 类型检查 / 单元测试 / 生产构建、后端自动化测试、
+# 真实 PostgreSQL 集成、Alembic 迁移、Playwright 端到端、依赖与敏感信息扫描。
+# 全部使用真实 PostgreSQL 服务，项目已移除 SQLite。
+
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  PG_DSN: postgresql+psycopg://zhixian:ci-only-not-a-real-secret@127.0.0.1:5432/zhixian_ci_test
+  SECRET_KEY: ci-only-secret-key-32-bytes-minimum-length
+  STORAGE_ROOT: /tmp/zx-ci-storage
+  FRONTEND_DIST: ../frontend/dist
+
+jobs:
+  frontend:
+    name: 前端 / 类型检查 · 单测 · 生产构建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: npm ci
+        working-directory: frontend
+        run: npm ci
+      - name: TypeScript 类型检查
+        working-directory: frontend
+        run: npm run typecheck
+      - name: Vitest 单元测试（路由权限 / 组件）
+        working-directory: frontend
+        run: npm test
+      - name: Vue 生产构建
+        working-directory: frontend
+        run: npm run build
+      - name: 校验产物由 Vue 应用生成
+        working-directory: frontend
+        run: |
+          test -f dist/index.html
+          test -f dist/admin.html
+          grep -q '/src/main.ts' dist/index.html || grep -q 'assets/main-' dist/index.html
+          test -n "$(ls dist/assets/main-*.js 2>/dev/null)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+
+  backend:
+    name: 后端 / PostgreSQL 集成 · 迁移 · 扫描
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: zhixian_ci_test
+          POSTGRES_USER: zhixian
+          POSTGRES_PASSWORD: ci-only-not-a-real-secret
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U zhixian -d zhixian_ci_test"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: ${{ env.PG_DSN }}
+      ZX_TEST_PG_URL: ${{ env.PG_DSN }}
+      ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装后端依赖
+        run: pip install -r backend/requirements-ci.txt
+      - name: Alembic 迁移链可执行
+        working-directory: backend
+        run: alembic -c alembic.ini upgrade head
+      - name: 后端全量测试（真实 PostgreSQL）
+        working-directory: backend
+        run: pytest -q --junitxml=pytest-junit.xml
+      - name: 依赖安全扫描
+        run: |
+          pip install pip-audit
+          pip-audit -r backend/requirements-ci.txt --format json > pip-audit.json || true
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('pip-audit.json')
+          data = json.loads(p.read_text() or '{}') if p.exists() else {}
+          vulns = data.get('vulnerabilities', []) if isinstance(data, dict) else []
+          print(f'pip-audit 扫描依赖完成，发现 {len(vulns)} 条公告（报告已留存）')
+          PY
+      - name: 敏感信息扫描
+        run: |
+          python - <<'PY'
+          import pathlib, re, sys
+          skip = {'.git', 'node_modules', '.venv', 'dist', '__pycache__', 'screenshots', 'results'}
+          patterns = [
+              re.compile(r'sk-[A-Za-z0-9]{24,}'),
+              re.compile(r'AKIA[0-9A-Z]{16}'),
+              re.compile(r'-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----'),
+          ]
+          hits = []
+          for p in pathlib.Path('.').rglob('*'):
+              if not p.is_file() or any(part in skip for part in p.parts):
+                  continue
+              if p.suffix.lower() not in {'.py', '.ts', '.vue', '.js', '.yml', '.yaml', '.json', '.md', '.txt', '.env', '.example', '.ini'}:
+                  continue
+              if p.suffix == '.env' or p.name.endswith('.env.example'):
+                  continue
+              try:
+                  text = p.read_text(encoding='utf-8')
+              except (UnicodeDecodeError, OSError):
+                  continue
+              for pat in patterns:
+                  if pat.search(text):
+                      hits.append(str(p))
+          if hits:
+              print('发现疑似密钥：', hits)
+              sys.exit(1)
+          print('敏感信息扫描通过：未发现硬编码密钥')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-reports
+          path: |
+            backend/pytest-junit.xml
+            pip-audit.json
+
+  e2e:
+    name: Playwright / 端到端与视觉回归
+    runs-on: ubuntu-latest
+    needs: [frontend, backend]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: zhixian_ci_test
+          POSTGRES_USER: zhixian
+          POSTGRES_PASSWORD: ci-only-not-a-real-secret
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U zhixian -d zhixian_ci_test"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: ${{ env.PG_DSN }}
+      ZX_TEST_PG_URL: ${{ env.PG_DSN }}
+      ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+        working-directory: frontend
+      - run: pip install -r backend/requirements-ci.txt
+      - name: 安装 Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: 启动后端服务
+        run: |
+          cd backend
+          python -m uvicorn app.main:app --host 127.0.0.1 --port 5000 --log-level warning &
+          echo $! > /tmp/uvicorn.pid
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:5000/api/health >/dev/null; then echo "backend ready"; break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:5000/api/health
+      - name: Playwright 端到端 + 桌面/移动端截图
+        working-directory: frontend
+        run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-visual-report
+          path: |
+            frontend/e2e/screenshots

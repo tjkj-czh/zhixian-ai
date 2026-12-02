@@ -61,8 +61,8 @@ const ZX_API_BASE='/api/v1', ZX_TOKEN_KEY='zx-token', ZX_USER_KEY='zx-user';
 class ZxApiError extends Error{constructor(msg,status){super(msg);this.name='ZxApiError';this.status=status}}
 let zxUser=null;try{zxUser=JSON.parse(localStorage.getItem(ZX_USER_KEY)||'null')}catch{zxUser=null}
 const zxToken=()=>{try{return localStorage.getItem(ZX_TOKEN_KEY)||''}catch{return ''}};
-const zxSaveSession=(token,user)=>{try{localStorage.setItem(ZX_TOKEN_KEY,token);localStorage.setItem(ZX_USER_KEY,JSON.stringify(user))}catch{}zxUser=user};
-const zxClearSession=()=>{try{localStorage.removeItem(ZX_TOKEN_KEY);localStorage.removeItem(ZX_USER_KEY)}catch{}zxUser=null};
+const zxSaveSession=(token,user)=>{try{localStorage.setItem(ZX_TOKEN_KEY,token);localStorage.setItem(ZX_USER_KEY,JSON.stringify(user))}catch{}zxUser=user;if(window.ZXVoiceLab)ZXVoiceLab.onSessionChange(user)};
+const zxClearSession=()=>{try{localStorage.removeItem(ZX_TOKEN_KEY);localStorage.removeItem(ZX_USER_KEY)}catch{}zxUser=null;if(window.ZXVoiceLab)ZXVoiceLab.onSessionChange(null)};
 async function zxApi(path,opt={}){
   const headers={},tk=zxToken(),method=opt.method||'GET';
   if(tk)headers.Authorization='Bearer '+tk;
@@ -118,7 +118,7 @@ async function zxSubmitAuth(form){
     if(btn){btn.disabled=false;btn.textContent=label}
   }
 }
-function zxLogout(){zxClearSession();toast('已退出登录');if(location.hash.slice(1)!=='home'){location.hash='home'}else{render()}}
+function zxLogout(){if(window.ZXVoiceLab)ZXVoiceLab.dispose();zxClearSession();toast('已退出登录');if(location.hash.slice(1)!=='home'){location.hash='home'}else{render()}}
 async function zxBootstrapAuth(){
   if(!zxToken())return;
   try{
@@ -236,7 +236,7 @@ async function zxUploadVoice(file){
   if(!/\.wav$/i.test(nm)){zxVoiceErr='目前仅支持 WAV 格式。请先将音频转成 .wav（或直接用网页录音，系统会自动转换）';render();return}
   if(file.size>20*1024*1024){zxVoiceErr='文件超过 20MB 上限，请截取 30–60 秒片段后重试';render();return}
   let dur=0;
-  try{dur=await zxFileDuration(file)}catch{xzVoiceErr='浏览器无法解码该 WAV，请确认文件未损坏';render();return}
+  try{dur=await zxFileDuration(file)}catch{zxVoiceErr='浏览器无法解码该 WAV，请确认文件未损坏';render();return}
   if(dur&&dur<1){zxVoiceErr='音频太短（'+dur.toFixed(1)+' 秒），请上传至少 3 秒的清唱';render();return}
   zxVoiceProgress=1;zxVoiceBusy='正在上传并分析声音…';render();
   try{
@@ -629,6 +629,6 @@ document.addEventListener('focusout',()=>zxTipHide());
 window.addEventListener('scroll',()=>{zxTipHide();zxCloseAllSelects()},true);
 window.addEventListener('resize',()=>{zxTipHide();zxCloseAllSelects()});
 window.addEventListener('hashchange',()=>{$('#dialog').close();render();scrollTo(0,0)});render();zxFontBoot();zxBootstrapAuth();
-})();
+/*S3-BLOCK*/Object.defineProperty(window,'zxUser',{configurable:true,get:()=>zxUser});Object.assign(window,{zxApi,zxToken,zxGuardNeedLogin,zxClearSession,zxLogout,zxToWav,setAudio,render,toast,B,A,I,banner,field,panel,notice,esc,wave,v2wave,dialog,state});if(window.ZXVoiceLab){renderers.voice=()=>ZXVoiceLab.renderVoice();renderers.test=()=>ZXVoiceLab.renderTest();renderers.report=()=>ZXVoiceLab.renderReport();renderers.recommend=()=>ZXVoiceLab.renderRecommend();renderers.create=()=>ZXVoiceLab.renderCreate();renderers['create-chat']=()=>ZXVoiceLab.renderCreate();if(v2pages.create)v2pages.create=()=>ZXVoiceLab.renderCreate();document.addEventListener('click',(e)=>{const el=e.target&&e.target.closest&&e.target.closest('[data-action]');if(!el)return;const raw=el.dataset.action||'';if(raw.indexOf('lab-')!==0)return;const sub=raw.slice(4),si=sub.indexOf(':'),nm=si<0?sub:sub.slice(0,si),ag=si<0?'':sub.slice(si+1);e.stopImmediatePropagation();ZXVoiceLab.handleAction(nm,ag,'',el);},true);render();}})();
 
 function zxOnlineFonts(){if(document.getElementById('zx-online-fonts'))return;const l=document.createElement('link');l.id='zx-online-fonts';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap';l.onerror=()=>{l.remove();toast('在线字体暂不可用，已继续使用本机中文字体')};document.head.appendChild(l)}

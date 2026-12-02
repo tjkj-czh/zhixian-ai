@@ -1,0 +1,40 @@
+{"version":10,"type":"context-options","origin":"library","browserName":"","playwrightVersion":"1.65.2","options":{},"platform":"win32","wallTime":1796201839950,"monotonicTime":2967.174,"sdkLanguage":"javascript","title":"voice-lab.spec.mjs:103 › 音频时长标准由后端下发并在页面展示（前后端同源）"}
+{"type":"before","callId":"eyrg@151","startTime":2969.467,"class":"APIRequestContext","method":"fetch","params":{"url":"http://127.0.0.1:5000/api/v1/voice/config","method":"GET"}}
+{"type":"log","callId":"eyrg@151","time":2973.321,"message":"→ GET http://127.0.0.1:5000/api/v1/voice/config"}
+{"type":"log","callId":"eyrg@151","time":2973.34,"message":"  user-agent: Playwright/1.65.2 (x64; windows 10.0) node/22.22"}
+{"type":"log","callId":"eyrg@151","time":2973.346,"message":"  accept: */*"}
+{"type":"log","callId":"eyrg@151","time":2973.351,"message":"  accept-encoding: gzip,deflate,br"}
+{"type":"log","callId":"eyrg@151","time":2977.625,"message":"← 200 OK"}
+{"type":"log","callId":"eyrg@151","time":2977.656,"message":"  date: Wed, 02 Dec 2026 08:57:19 GMT"}
+{"type":"log","callId":"eyrg@151","time":2977.665,"message":"  server: uvicorn"}
+{"type":"log","callId":"eyrg@151","time":2977.67,"message":"  content-length: 330"}
+{"type":"log","callId":"eyrg@151","time":2977.673,"message":"  content-type: application/json"}
+{"type":"log","callId":"eyrg@151","time":2977.677,"message":"  vary: Origin"}
+{"type":"log","callId":"eyrg@151","time":2977.68,"message":"  x-content-type-options: nosniff"}
+{"type":"log","callId":"eyrg@151","time":2977.685,"message":"  x-frame-options: DENY"}
+{"type":"log","callId":"eyrg@151","time":2977.689,"message":"  referrer-policy: strict-origin-when-cross-origin"}
+{"type":"log","callId":"eyrg@151","time":2977.692,"message":"  permissions-policy: microphone=(self), camera=()"}
+{"type":"log","callId":"eyrg@151","time":2977.696,"message":"  content-security-policy: default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"}
+{"type":"after","callId":"eyrg@151","endTime":2979.489,"result":{"response":{"url":"http://127.0.0.1:5000/api/v1/voice/config","status":200,"statusText":"OK","headers":[{"name":"date","value":"Wed, 02 Dec 2026 08:57:19 GMT"},{"name":"server","value":"uvicorn"},{"name":"content-length","value":"330"},{"name":"content-type","value":"application/json"},{"name":"vary","value":"Origin"},{"name":"x-content-type-options","value":"nosniff"},{"name":"x-frame-options","value":"DENY"},{"name":"referrer-policy","value":"strict-origin-when-cross-origin"},{"name":"permissions-policy","value":"microphone=(self), camera=()"},{"name":"content-security-policy","value":"default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"}],"serverAddr":{"ipAddress":"127.0.0.1","port":5000},"timing":{"startTime":1796201839954,"domainLookupStart":-1,"domainLookupEnd":-1,"connectStart":0,"secureConnectionStart":-1,"connectEnd":4.088999999999942,"requestStart":4.088999999999942,"responseStart":6.201000000000022},"responseEndTiming":7.3840000000000146,"fetchUid":"00865de41bb8791200fe996109b5ac5e"}}}
+{"type":"before","callId":"eyrg@157","startTime":2982.616,"class":"APIRequestContext","method":"fetch","params":{"url":"http://127.0.0.1:5000/api/v1/auth/register","method":"POST","jsonData":"{\"username\":\"e2e_cfg_mx5w75ultvm7\",\"password\":\"E2e!pass123\"}"}}
+{"type":"log","callId":"eyrg@157","time":2983.468,"message":"→ POST http://127.0.0.1:5000/api/v1/auth/register"}
+{"type":"log","callId":"eyrg@157","time":2983.481,"message":"  user-agent: Playwright/1.65.2 (x64; windows 10.0) node/22.22"}
+{"type":"log","callId":"eyrg@157","time":2983.487,"message":"  accept: */*"}
+{"type":"log","callId":"eyrg@157","time":2983.49,"message":"  accept-encoding: gzip,deflate,br"}
+{"type":"log","callId":"eyrg@157","time":2983.495,"message":"  content-type: application/json"}
+{"type":"log","callId":"eyrg@157","time":2983.498,"message":"  content-length: 60"}
+{"type":"log","callId":"eyrg@157","time":3215.862,"message":"← 200 OK"}
+{"type":"log","callId":"eyrg@157","time":3215.886,"message":"  date: Wed, 02 Dec 2026 08:57:19 GMT"}
+{"type":"log","callId":"eyrg@157","time":3215.891,"message":"  server: uvicorn"}
+{"type":"log","callId":"eyrg@157","time":3215.896,"message":"  content-length: 706"}
+{"type":"log","callId":"eyrg@157","time":3215.9,"message":"  content-type: application/json"}
+{"type":"log","callId":"eyrg@157","time":3215.904,"message":"  set-cookie: zx_refresh=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MTczOTQ4Zjc1ZmU0MmIzOWM5NGYxODRmZmI1MDA0MyIsInNpZCI6ImVhZTkxZmUwODUwYTRhN2JiNDMxY2U5NjBjNzVmYzJhIiwidHlwIjoicmVmcmVzaCIsInJvbGUiOiJ1c2VyIiwidGlkIjoiM2NmMTM3N2RlZmIwNGYwNTg4ZTczN2E0Nzk5ZjU4NzAiLCJpc3MiOiJ6aGl4aWFuIiwiYXVkIjoiemhpeGlhbi13ZWIiLCJpYXQiOjE3OTYyMDE4NDAsIm5iZiI6MTc5NjIwMTg0MCwiZXhwIjoxNzk2ODA2NjQwLCJqdGkiOiJZUVp6WU0xNXpXTDZBaFNVajFiOXNRIn0.yjgE8l3qY7g8AZBjDuZTgPrvSNhEv66vNzyce4EKCe4; HttpOnly; Max-Age=604799; Path=/api/v1/auth; SameSite=lax"}
+{"type":"log","callId":"eyrg@157","time":3215.909,"message":"  cache-control: no-store"}
+{"type":"log","callId":"eyrg@157","time":3215.914,"message":"  pragma: no-cache"}
+{"type":"log","callId":"eyrg@157","time":3215.918,"message":"  vary: Origin"}
+{"type":"log","callId":"eyrg@157","time":3215.922,"message":"  x-content-type-options: nosniff"}
+{"type":"log","callId":"eyrg@157","time":3215.925,"message":"  x-frame-options: DENY"}
+{"type":"log","callId":"eyrg@157","time":3215.93,"message":"  referrer-policy: strict-origin-when-cross-origin"}
+{"type":"log","callId":"eyrg@157","time":3215.935,"message":"  permissions-policy: microphone=(self), camera=()"}
+{"type":"log","callId":"eyrg@157","time":3215.939,"message":"  content-security-policy: default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"}
+{"type":"after","callId":"eyrg@157","endTime":3216.547,"result":{"response":{"url":"http://127.0.0.1:5000/api/v1/auth/register","status":200,"statusText":"OK","headers":[{"name":"date","value":"Wed, 02 Dec 2026 08:57:19 GMT"},{"name":"server","value":"uvicorn"},{"name":"content-length","value":"706"},{"name":"content-type","value":"application/json"},{"name":"set-cookie","value":"zx_refresh=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MTczOTQ4Zjc1ZmU0MmIzOWM5NGYxODRmZmI1MDA0MyIsInNpZCI6ImVhZTkxZmUwODUwYTRhN2JiNDMxY2U5NjBjNzVmYzJhIiwidHlwIjoicmVmcmVzaCIsInJvbGUiOiJ1c2VyIiwidGlkIjoiM2NmMTM3N2RlZmIwNGYwNTg4ZTczN2E0Nzk5ZjU4NzAiLCJpc3MiOiJ6aGl4aWFuIiwiYXVkIjoiemhpeGlhbi13ZWIiLCJpYXQiOjE3OTYyMDE4NDAsIm5iZiI6MTc5NjIwMTg0MCwiZXhwIjoxNzk2ODA2NjQwLCJqdGkiOiJZUVp6WU0xNXpXTDZBaFNVajFiOXNRIn0.yjgE8l3qY7g8AZBjDuZTgPrvSNhEv66vNzyce4EKCe4; HttpOnly; Max-Age=604799; Path=/api/v1/auth; SameSite=lax"},{"name":"cache-control","value":"no-store"},{"name":"pragma","value":"no-cache"},{"name":"vary","value":"Origin"},{"name":"x-content-type-options","value":"nosniff"},{"name":"x-frame-options","value":"DENY"},{"name":"referrer-policy","value":"strict-origin-when-cross-origin"},{"name":"permissions-policy","value":"microphone=(self), camera=()"},{"name":"content-security-policy","value":"default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"}],"serverAddr":{"ipAddress":"127.0.0.1","port":5000},"timing":{"startTime":1796201839966,"domainLookupStart":-1,"domainLookupEnd":-1,"connectStart":-1,"secureConnectionStart":-1,"connectEnd":-1,"requestStart":0.6269999999999527,"responseStart":232.0909999999999},"responseEndTiming":233.18100000000004,"fetchUid":"8f9e3a583e6aa7e02d43ea2993363ab6"}}}

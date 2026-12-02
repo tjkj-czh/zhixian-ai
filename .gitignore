@@ -44,3 +44,22 @@ asset-quality-report.json
 Thumbs.db
 .idea/
 .vscode/
+
+# Playwright 运行产物（截图与视觉报告保留作为交付物）
+frontend/e2e/results/
+frontend/e2e/report/
+frontend/test-results/
+backend/.svc_storage/
+
+frontend/node_modules.bak/
+
+frontend/node_modules.bak/
+
+# 视觉对比临时产物（baseline 基线需保留）
+frontend/vue/
+frontend/vue2/
+frontend/diff/
+frontend/dist-snap/
+
+# 手写版前端回收站（待测试稳定后删除）
+frontend/.trash-handwritten/

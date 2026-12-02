@@ -135,7 +135,8 @@ def compose(db: Session, user_id: str, tenant_id: str, spec_data: dict,
 def revise(db: Session, user_id: str, tenant_id: str, project_id: str,
            instruction: str) -> dict:
     """局部修改：基于 HEAD 生成新版本（不改旧资产）。"""
-    project = db.query(MusicProject).filter_by(id=project_id, user_id=user_id).first()
+    project = db.query(MusicProject).filter_by(
+        id=project_id, user_id=user_id, tenant_id=tenant_id).first()
     if not project:
         raise ValueError("PROJECT_NOT_FOUND")
     head = db.query(MusicVersion).filter_by(id=project.head_version_id).first()
@@ -183,15 +184,21 @@ def revise(db: Session, user_id: str, tenant_id: str, project_id: str,
     return _project_payload(project, version, new_lyrics, engine, synth_info)
 
 
-def activate_version(db: Session, user_id: str, project_id: str, version_id: str) -> dict:
-    version = db.query(MusicVersion).join(MusicProject).filter(
+def activate_version(db: Session, user_id: str, project_id: str, version_id: str,
+                     tenant_id: str | None = None) -> dict:
+    q = db.query(MusicVersion).join(MusicProject).filter(
         MusicVersion.id == version_id,
         MusicVersion.project_id == project_id,
         MusicProject.user_id == user_id,
-    ).first()
+    )
+    if tenant_id:
+        q = q.filter(MusicProject.tenant_id == tenant_id)
+    version = q.first()
     if not version:
         raise ValueError("VERSION_NOT_FOUND")
-    project = db.query(MusicProject).get(project_id)
+    project = db.get(MusicProject, project_id)
+    if not project or project.user_id != user_id or (tenant_id and project.tenant_id != tenant_id):
+        raise ValueError("PROJECT_NOT_FOUND")
     project.head_version_id = version.id
     project.revision += 1
     db.commit()

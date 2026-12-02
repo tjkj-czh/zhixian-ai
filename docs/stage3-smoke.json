@@ -1,0 +1,158 @@
+{
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
+  "base": "http://127.0.0.1:5000",
+  "cases": [
+    {
+      "case": "前后端统一音频标准(3–60s/20MB)",
+      "ok": true,
+      "detail": "{'max_upload_mb': 20, 'min_seconds': 3.0, 'max_seconds': 60.0, 'max_profiles': 20, 'sample_rate_hz': 22050, 'thresholds': {'min_confidence': 0.6, 'min_duration_seconds': 0.25, 'deviation_tolerance_cents': 50.0, 'max_deviation_cents': 60.0}, 'engines': {'server_default': 'yin', 'available': ['autocorrelation', 'yin'], 'client': 'audio-worklet-yin-1.0.0'}}"
+    },
+    {
+      "case": "多租户注册隔离",
+      "ok": true,
+      "detail": "userA=1547f1feecaf4336a159948d6b00e167 userB=117152c631214f7a84cce2fe3365bb10"
+    },
+    {
+      "case": "有效人声上传成功",
+      "ok": true,
+      "detail": "200 {\"profile\":{\"id\":\"d3254ce672724d649c4f85c4c7691cc8\",\"name\":\"冒烟声色\",\"source\":\"upload\",\"measurement_source\":\"uploaded_audio\",\"profile_version\":\"2.0\",\"algorithm_version\":\"numpy-yin-1.0.0\",\"min_midi\":54.87,\"max_midi\":56.87,\"c"
+    },
+    {
+      "case": "画像含算法版本与测评来源",
+      "ok": true,
+      "detail": "algo=numpy-yin-1.0.0 src=uploaded_audio"
+    },
+    {
+      "case": "无硬编码假值(stability=0.8/confidence=0.75/brightness=0.5)",
+      "ok": true,
+      "detail": "stability=None brightness=0.085"
+    },
+    {
+      "case": "真实测量字段非空",
+      "ok": true,
+      "detail": "{\"min_midi\": 54.87, \"max_midi\": 56.87, \"voiced_ratio\": 1.0, \"brightness\": 0.085, \"analysis_reliability\": 0.9}"
+    },
+    {
+      "case": "不按音高推断性别/专业声部",
+      "ok": true,
+      "detail": "中低音区"
+    },
+    {
+      "case": "静音拒绝",
+      "ok": true,
+      "detail": "400 {\"detail\":\"音频接近静音，未检测到有效人声\"}"
+    },
+    {
+      "case": "白噪声拒绝",
+      "ok": true,
+      "detail": "400 {\"detail\":\"未检测到足够的有效人声（可能是静音、环境噪声或纯音乐），请上传清唱/哼唱\"}"
+    },
+    {
+      "case": "过短音频拒绝",
+      "ok": true,
+      "detail": "400 {\"detail\":\"音频太短（1.0 秒），至少需要 3 秒\"}"
+    },
+    {
+      "case": "损坏文件拒绝",
+      "ok": true,
+      "detail": "400 {\"detail\":\"文件不是 RIFF/WAVE 格式\"}"
+    },
+    {
+      "case": "非法采样率拒绝",
+      "ok": true,
+      "detail": "400 {\"detail\":\"采样率 4000Hz 不在支持范围（8000–96000Hz）\"}"
+    },
+    {
+      "case": "复调音乐拒绝",
+      "ok": true,
+      "detail": "400 {\"detail\":\"未检测到人声基频能量，可能是缺失基频的器乐/和弦或伴奏音乐，请上传单声部清唱\"}"
+    },
+    {
+      "case": "超大文件 413",
+      "ok": true,
+      "detail": "413"
+    },
+    {
+      "case": "重复提交保护 409",
+      "ok": true,
+      "detail": "409 {\"detail\":\"该音频刚刚已提交过，请勿重复上传\"}"
+    },
+    {
+      "case": "画像列表真实接口",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "case": "画像详情",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "case": "租户隔离：B 看不到 A 的画像",
+      "ok": true,
+      "detail": "B profiles 为空"
+    },
+    {
+      "case": "越权访问画像 404",
+      "ok": true,
+      "detail": "cross-tenant denied"
+    },
+    {
+      "case": "Inf/非法音高数组被拒",
+      "ok": true,
+      "detail": "400 {\"detail\":\"智能检测的 hits 必须包含 confidence 与 duration，不能只传音高\"}"
+    },
+    {
+      "case": "人工自评成功且标注来源",
+      "ok": true,
+      "detail": "200 src=manual_assessment"
+    },
+    {
+      "case": "人工自评不冒充声学检测",
+      "ok": true,
+      "detail": "{\"brightness\": null, \"voiced_ratio\": null, \"pitch_deviation\": null, \"timbre\": null, \"audio_quality\": {\"kind\": \"self_reported\", \"grade\": null}}"
+    },
+    {
+      "case": "智能检测标注 live_pitch_test",
+      "ok": true,
+      "detail": "200 src=live_pitch_test"
+    },
+    {
+      "case": "智能检测音准/稳定性实测",
+      "ok": true,
+      "detail": "stab=1.0 dev={'mean_cents': 8.0, 'segments': 6} acc=None"
+    },
+    {
+      "case": "推荐返回可解释依据",
+      "ok": true,
+      "detail": "200 ['题材「思乡」与该曲风的规则匹配度 0.95', '音域跨度较窄，旋律以级进为主更合适', '实测明亮度 0.09 偏低，适合温暖/暗色编制']"
+    },
+    {
+      "case": "规则分不冒充统计准确率",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "交接对象字段齐全",
+      "ok": true,
+      "detail": "{\"voice_profile_id\": \"d3254ce672724d649c4f85c4c7691cc8\", \"profile_version\": \"2.0\", \"measurement_source\": \"uploaded_audio\", \"topic\": \"思乡\", \"recommended_style\": \"民谣\", \"bpm\": 88, \"key\": \"G#\", \"mode\": \"minor\", \"min_midi\": 54.87, \"max_midi\": 56.87, \"comfortable_ran"
+    },
+    {
+      "case": "创作接口接收并回显交接参数",
+      "ok": true,
+      "detail": "200 {'voice_profile_id': 'd3254ce672724d649c4f85c4c7691cc8', 'profile_version': '2.0', 'topic': '思乡', 'style': '民谣', 'bpm': 88, 'key': 'G#', 'mode': 'minor', 'min_midi': 54.87, 'max_midi': 56.87, 'comfortable_range': {'min_m"
+    },
+    {
+      "case": "画像删除",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "case": "删除后文件清理状态可核查",
+      "ok": true,
+      "detail": "403"
+    }
+  ]
+}

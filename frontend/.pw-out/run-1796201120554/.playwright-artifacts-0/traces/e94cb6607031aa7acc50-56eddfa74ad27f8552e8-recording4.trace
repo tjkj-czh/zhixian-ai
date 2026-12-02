@@ -1,0 +1,40 @@
+{"version":10,"type":"context-options","origin":"library","browserName":"","playwrightVersion":"1.65.2","options":{},"platform":"win32","wallTime":1796201122961,"monotonicTime":3072.55,"sdkLanguage":"javascript","title":"voice-lab.spec.mjs:85 › 音频时长标准由后端下发并在页面展示（前后端同源）"}
+{"type":"before","callId":"ghji@151","startTime":3075.13,"class":"APIRequestContext","method":"fetch","params":{"url":"http://127.0.0.1:5000/api/v1/voice/config","method":"GET"}}
+{"type":"log","callId":"ghji@151","time":3078.995,"message":"→ GET http://127.0.0.1:5000/api/v1/voice/config"}
+{"type":"log","callId":"ghji@151","time":3079.023,"message":"  user-agent: Playwright/1.65.2 (x64; windows 10.0) node/22.22"}
+{"type":"log","callId":"ghji@151","time":3079.031,"message":"  accept: */*"}
+{"type":"log","callId":"ghji@151","time":3079.038,"message":"  accept-encoding: gzip,deflate,br"}
+{"type":"log","callId":"ghji@151","time":3083.701,"message":"← 200 OK"}
+{"type":"log","callId":"ghji@151","time":3083.736,"message":"  date: Wed, 02 Dec 2026 08:45:21 GMT"}
+{"type":"log","callId":"ghji@151","time":3083.748,"message":"  server: uvicorn"}
+{"type":"log","callId":"ghji@151","time":3083.754,"message":"  content-length: 330"}
+{"type":"log","callId":"ghji@151","time":3083.76,"message":"  content-type: application/json"}
+{"type":"log","callId":"ghji@151","time":3083.765,"message":"  vary: Origin"}
+{"type":"log","callId":"ghji@151","time":3083.77,"message":"  x-content-type-options: nosniff"}
+{"type":"log","callId":"ghji@151","time":3083.775,"message":"  x-frame-options: DENY"}
+{"type":"log","callId":"ghji@151","time":3083.78,"message":"  referrer-policy: strict-origin-when-cross-origin"}
+{"type":"log","callId":"ghji@151","time":3083.785,"message":"  permissions-policy: microphone=(self), camera=()"}
+{"type":"log","callId":"ghji@151","time":3083.79,"message":"  content-security-policy: default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"}
+{"type":"after","callId":"ghji@151","endTime":3085.705,"result":{"response":{"url":"http://127.0.0.1:5000/api/v1/voice/config","status":200,"statusText":"OK","headers":[{"name":"date","value":"Wed, 02 Dec 2026 08:45:21 GMT"},{"name":"server","value":"uvicorn"},{"name":"content-length","value":"330"},{"name":"content-type","value":"application/json"},{"name":"vary","value":"Origin"},{"name":"x-content-type-options","value":"nosniff"},{"name":"x-frame-options","value":"DENY"},{"name":"referrer-policy","value":"strict-origin-when-cross-origin"},{"name":"permissions-policy","value":"microphone=(self), camera=()"},{"name":"content-security-policy","value":"default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"}],"serverAddr":{"ipAddress":"127.0.0.1","port":5000},"timing":{"startTime":1796201122965,"domainLookupStart":-1,"domainLookupEnd":-1,"connectStart":0,"secureConnectionStart":-1,"connectEnd":4.307999999999993,"requestStart":4.307999999999993,"responseStart":6.3390000000003965},"responseEndTiming":7.7590000000000146,"fetchUid":"5eac53ae0428e75885e2e7af7713c463"}}}
+{"type":"before","callId":"ghji@157","startTime":3089.384,"class":"APIRequestContext","method":"fetch","params":{"url":"http://127.0.0.1:5000/api/v1/auth/register","method":"POST","jsonData":"{\"username\":\"e2e_cfg_mx5vrsm9g8ve\",\"password\":\"E2e!pass123\"}"}}
+{"type":"log","callId":"ghji@157","time":3090.567,"message":"→ POST http://127.0.0.1:5000/api/v1/auth/register"}
+{"type":"log","callId":"ghji@157","time":3090.585,"message":"  user-agent: Playwright/1.65.2 (x64; windows 10.0) node/22.22"}
+{"type":"log","callId":"ghji@157","time":3090.593,"message":"  accept: */*"}
+{"type":"log","callId":"ghji@157","time":3090.598,"message":"  accept-encoding: gzip,deflate,br"}
+{"type":"log","callId":"ghji@157","time":3090.604,"message":"  content-type: application/json"}
+{"type":"log","callId":"ghji@157","time":3090.609,"message":"  content-length: 60"}
+{"type":"log","callId":"ghji@157","time":3323.681,"message":"← 200 OK"}
+{"type":"log","callId":"ghji@157","time":3323.705,"message":"  date: Wed, 02 Dec 2026 08:45:21 GMT"}
+{"type":"log","callId":"ghji@157","time":3323.71,"message":"  server: uvicorn"}
+{"type":"log","callId":"ghji@157","time":3323.715,"message":"  content-length: 706"}
+{"type":"log","callId":"ghji@157","time":3323.719,"message":"  content-type: application/json"}
+{"type":"log","callId":"ghji@157","time":3323.723,"message":"  set-cookie: zx_refresh=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiNGU4NDE1NmNiNGY0MmNiYjE1YjM3MjdlYzA3NmNiYiIsInNpZCI6Ijg1N2ZmMTFhNmRlYTQxYzI5MDM0MzA3NTg5MzcwZmM1IiwidHlwIjoicmVmcmVzaCIsInJvbGUiOiJ1c2VyIiwidGlkIjoiMDkwZGUyN2E1MzI5NGU3NjlhNzEyMWVkNGE3ZWI2N2UiLCJpc3MiOiJ6aGl4aWFuIiwiYXVkIjoiemhpeGlhbi13ZWIiLCJpYXQiOjE3OTYyMDExMjMsIm5iZiI6MTc5NjIwMTEyMywiZXhwIjoxNzk2ODA1OTIzLCJqdGkiOiJqTGlWWmNhelpuaGJhcElNaGFBaDBnIn0.vDRfHoZNrk8gXWjpr78cxXn2agtNNntZK3gft_btm4E; HttpOnly; Max-Age=604799; Path=/api/v1/auth; SameSite=lax"}
+{"type":"log","callId":"ghji@157","time":3323.729,"message":"  cache-control: no-store"}
+{"type":"log","callId":"ghji@157","time":3323.733,"message":"  pragma: no-cache"}
+{"type":"log","callId":"ghji@157","time":3323.737,"message":"  vary: Origin"}
+{"type":"log","callId":"ghji@157","time":3323.741,"message":"  x-content-type-options: nosniff"}
+{"type":"log","callId":"ghji@157","time":3323.745,"message":"  x-frame-options: DENY"}
+{"type":"log","callId":"ghji@157","time":3323.75,"message":"  referrer-policy: strict-origin-when-cross-origin"}
+{"type":"log","callId":"ghji@157","time":3323.754,"message":"  permissions-policy: microphone=(self), camera=()"}
+{"type":"log","callId":"ghji@157","time":3323.759,"message":"  content-security-policy: default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"}
+{"type":"after","callId":"ghji@157","endTime":3324.564,"result":{"response":{"url":"http://127.0.0.1:5000/api/v1/auth/register","status":200,"statusText":"OK","headers":[{"name":"date","value":"Wed, 02 Dec 2026 08:45:21 GMT"},{"name":"server","value":"uvicorn"},{"name":"content-length","value":"706"},{"name":"content-type","value":"application/json"},{"name":"set-cookie","value":"zx_refresh=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiNGU4NDE1NmNiNGY0MmNiYjE1YjM3MjdlYzA3NmNiYiIsInNpZCI6Ijg1N2ZmMTFhNmRlYTQxYzI5MDM0MzA3NTg5MzcwZmM1IiwidHlwIjoicmVmcmVzaCIsInJvbGUiOiJ1c2VyIiwidGlkIjoiMDkwZGUyN2E1MzI5NGU3NjlhNzEyMWVkNGE3ZWI2N2UiLCJpc3MiOiJ6aGl4aWFuIiwiYXVkIjoiemhpeGlhbi13ZWIiLCJpYXQiOjE3OTYyMDExMjMsIm5iZiI6MTc5NjIwMTEyMywiZXhwIjoxNzk2ODA1OTIzLCJqdGkiOiJqTGlWWmNhelpuaGJhcElNaGFBaDBnIn0.vDRfHoZNrk8gXWjpr78cxXn2agtNNntZK3gft_btm4E; HttpOnly; Max-Age=604799; Path=/api/v1/auth; SameSite=lax"},{"name":"cache-control","value":"no-store"},{"name":"pragma","value":"no-cache"},{"name":"vary","value":"Origin"},{"name":"x-content-type-options","value":"nosniff"},{"name":"x-frame-options","value":"DENY"},{"name":"referrer-policy","value":"strict-origin-when-cross-origin"},{"name":"permissions-policy","value":"microphone=(self), camera=()"},{"name":"content-security-policy","value":"default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"}],"serverAddr":{"ipAddress":"127.0.0.1","port":5000},"timing":{"startTime":1796201122978,"domainLookupStart":-1,"domainLookupEnd":-1,"connectStart":-1,"secureConnectionStart":-1,"connectEnd":-1,"requestStart":0.8650000000002365,"responseStart":233.03300000000036},"responseEndTiming":234.18600000000015,"fetchUid":"103141926f25b35719c47cadee0e7539"}}}

@@ -1,6 +1,25 @@
-"""应用配置：环境变量驱动，密钥不硬编码。"""
+"""应用配置：环境变量驱动，密钥不硬编码。
+
+三套环境：development / test / production，数据库统一 PostgreSQL。
+- development：本地开发，允许默认密钥与 DEBUG
+- test：由测试夹具注入独立测试库与测试密钥
+- production：启动时强校验密钥强度、数据库口令、DEBUG、CORS，不合法直接拒绝启动
+"""
 from functools import lru_cache
+from typing import Literal
+
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# 已知弱密钥，生产环境一律拒绝
+WEAK_SECRETS = {
+    "zhixian-dev-secret-change-me-32bytes!!",
+    "change-this-in-production",
+    "change-this-jwt-in-production",
+    "secret",
+    "changeme",
+    "test-secret-key-for-pytest-only-32bytes",
+}
 
 
 class Settings(BaseSettings):
@@ -13,16 +32,33 @@ class Settings(BaseSettings):
 
     # 应用
     APP_NAME: str = "知弦 AI 音乐创作平台"
-    APP_VERSION: str = "2.0.0"
+    APP_VERSION: str = "2.1.0"
+    ENV: Literal["development", "test", "production"] = "development"
     DEBUG: bool = True
     API_PREFIX: str = "/api/v1"
 
-    # 安全
+    # 安全 / JWT
     SECRET_KEY: str = "zhixian-dev-secret-change-me-32bytes!!"
     JWT_ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7
+    JWT_ISSUER: str = "zhixian"
+    JWT_AUDIENCE: str = "zhixian-web"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
-    # 数据库（PostgreSQL 为真源；无密码时可用 SQLite 兜底便于离线开发）
+    # Refresh Token Cookie（HttpOnly + SameSite；生产强制 Secure）
+    REFRESH_COOKIE_NAME: str = "zx_refresh"
+    COOKIE_SECURE: bool | None = None  # None -> 按环境推导
+    COOKIE_SAMESITE: Literal["lax", "strict", "none"] = "lax"
+    COOKIE_DOMAIN: str | None = None
+
+    # 登录防护
+    LOGIN_MAX_ATTEMPTS: int = 5
+    LOGIN_WINDOW_SECONDS: int = 900
+    LOGIN_LOCK_SECONDS: int = 300
+    PASSWORD_MIN_LENGTH: int = 8
+    PASSWORD_MAX_LENGTH: int = 128
+
+    # 数据库：PostgreSQL 为唯一真源
     DATABASE_URL: str = "postgresql+psycopg://postgres:postgres@127.0.0.1:5432/zhixian"
     DB_ECHO: bool = False
 
@@ -37,13 +73,80 @@ class Settings(BaseSettings):
     LLM_TIMEOUT: int = 60
     LLM_MAX_RETRIES: int = 2
 
-    # 前端
-    CORS_ORIGINS: list[str] = ["http://127.0.0.1:5180", "http://localhost:5180",
-                               "http://127.0.0.1:5173", "http://localhost:5173"]
+    # 声音模块：上传/时长/分析资源全部可配置，前后端共用同一套标准
+    VOICE_MAX_PROFILES: int = 20
+    AUDIO_MAX_UPLOAD_MB: int = 20
+    AUDIO_MIN_SECONDS: float = 3.0
+    AUDIO_MAX_SECONDS: float = 60.0
+    AUDIO_MAX_DECODED_SAMPLES: int = 3_000_000
+    AUDIO_UPLOAD_CHUNK_BYTES: int = 1024 * 1024
+    AUDIO_ANALYSIS_WORKERS: int = 2
+    AUDIO_ANALYSIS_CONCURRENCY: int = 2
+    AUDIO_ANALYSIS_TIMEOUT_SECONDS: float = 25.0
+    UPLOAD_DEDUP_WINDOW_SECONDS: int = 600
+    RANGE_MIN_CONFIDENCE: float = 0.6
+    RANGE_MIN_DURATION: float = 0.25
+    RANGE_DEVIATION_TOLERANCE_CENTS: float = 50.0
+    RANGE_MAX_DEVIATION_CENTS: float = 60.0
+    MAX_REQUEST_BYTES: int = 21 * 1024 * 1024
+
+    # 前端 / CORS / 安全响应头
+    CORS_ORIGINS: list[str] = [
+        "http://127.0.0.1:5180", "http://localhost:5180",
+        "http://127.0.0.1:5173", "http://localhost:5173",
+    ]
+    TRUSTED_HOSTS: list[str] = ["127.0.0.1", "localhost", "testserver"]
+    FORCE_HTTPS: bool = False
+    SECURITY_HEADERS: bool = True
+    FRONTEND_DIST: str = "../frontend/dist"
 
     @property
-    def is_sqlite(self) -> bool:
-        return self.DATABASE_URL.startswith("sqlite")
+    def is_postgres(self) -> bool:
+        return self.DATABASE_URL.startswith("postgresql")
+
+    @property
+    def is_production(self) -> bool:
+        return self.ENV == "production"
+
+    @property
+    def cookie_secure(self) -> bool:
+        if self.COOKIE_SECURE is not None:
+            return self.COOKIE_SECURE
+        return self.is_production
+
+    @model_validator(mode="after")
+    def _validate(self) -> "Settings":
+        if not self.is_postgres:
+            raise ValueError(
+                "DATABASE_URL 必须指向 PostgreSQL（postgresql+psycopg://...），项目已移除 SQLite 支持"
+            )
+        if self.ACCESS_TOKEN_EXPIRE_MINUTES <= 0 or self.ACCESS_TOKEN_EXPIRE_MINUTES > 120:
+            raise ValueError("ACCESS_TOKEN_EXPIRE_MINUTES 必须在 1~120 分钟之间")
+        if self.REFRESH_TOKEN_EXPIRE_DAYS <= 0 or self.REFRESH_TOKEN_EXPIRE_DAYS > 30:
+            raise ValueError("REFRESH_TOKEN_EXPIRE_DAYS 必须在 1~30 天之间")
+
+        if not self.is_production:
+            return self
+
+        errors: list[str] = []
+        secret = (self.SECRET_KEY or "").strip()
+        if secret.lower() in WEAK_SECRETS or len(secret) < 32:
+            errors.append("SECRET_KEY 生产环境必须为 >=32 位的随机字符串，且不得使用默认值")
+        if self.DEBUG:
+            errors.append("生产环境禁止 DEBUG=true")
+        if "postgres:postgres@" in self.DATABASE_URL or ":postgres@" in self.DATABASE_URL:
+            errors.append("生产环境禁止使用默认数据库口令")
+        if "*" in self.CORS_ORIGINS:
+            errors.append("生产环境禁止 CORS 通配符")
+        if not all(o.startswith("https://") for o in self.CORS_ORIGINS) and not self.FORCE_HTTPS:
+            errors.append("生产环境 CORS 来源必须为 https，或显式设置 FORCE_HTTPS=true 由网关终止 TLS")
+        if self.COOKIE_SECURE is False:
+            errors.append("生产环境 Refresh Cookie 必须启用 Secure")
+        if self.COOKIE_SAMESITE == "none" and not self.cookie_secure:
+            errors.append("SameSite=None 必须同时启用 Secure")
+        if errors:
+            raise ValueError("生产配置校验失败：\n- " + "\n- ".join(errors))
+        return self
 
 
 @lru_cache()

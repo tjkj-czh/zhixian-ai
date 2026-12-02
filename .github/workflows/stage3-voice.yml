@@ -1,0 +1,163 @@
+# 第三阶段 · 声音实验室生产级验收流水线
+#
+# 三个任务各自独立使用真实 PostgreSQL（服务容器，库名 zhixian_ci），
+# 不复用开发库、不依赖 SQLite。所有指标由真实运行产出，报告作为 artifact 留存。
+
+name: stage3-voice-lab
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  PG_DSN: postgresql+psycopg://zhixian:ci-only-not-a-real-secret@127.0.0.1:5432/zhixian_ci
+  SECRET_KEY: ci-only-secret-key-32-bytes-minimum-length
+  STORAGE_ROOT: /tmp/zx-ci-storage
+  FRONTEND_DIST: ../frontend/dist
+
+jobs:
+  backend-pg:
+    name: 后端 / PostgreSQL 集成测试与算法评测
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: zhixian_ci
+          POSTGRES_USER: zhixian
+          POSTGRES_PASSWORD: ci-only-not-a-real-secret
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U zhixian -d zhixian_ci"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: ${{ env.PG_DSN }}
+      ZX_TEST_PG_URL: ${{ env.PG_DSN }}
+      ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装 CI 锁定依赖
+        run: pip install -r backend/requirements-ci.txt
+      - name: 校验 Alembic 迁移链可执行
+        working-directory: backend
+        run: alembic upgrade head
+      - name: 后端全量测试（15 项原有 + 契约/边界/PG 集成）
+        working-directory: backend
+        run: pytest -q --junitxml=pytest-junit.xml
+      - name: 真实基准音频评测（生成机器可读指标）
+        working-directory: backend
+        run: python scripts/benchmark_pitch.py --out ../docs/stage3-benchmark.json
+      - name: 端到端 HTTP 冒烟（对运行中服务）
+        working-directory: backend
+        run: |
+          python -m uvicorn app.main:app --host 127.0.0.1 --port 5000 --log-level warning &
+          echo $! > /tmp/uvicorn.pid
+          for i in $(seq 1 40); do
+            curl -fsS http://127.0.0.1:5000/api/health >/dev/null && break
+            sleep 1
+          done
+          python scripts/smoke_stage3.py http://127.0.0.1:5000
+          kill $(cat /tmp/uvicorn.pid) || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage3-backend-reports
+          path: |
+            backend/pytest-junit.xml
+            docs/stage3-benchmark.json
+
+  frontend:
+    name: 前端 / 单元测试与生产构建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 安装依赖
+        working-directory: frontend
+        run: npm ci
+      - name: 声音核心逻辑单元测试
+        working-directory: frontend
+        run: node --test tests/voice-core.test.mjs
+      - name: 生产构建
+        working-directory: frontend
+        run: npm run build
+      - name: 校验产物包含声音实验室模块
+        working-directory: frontend
+        run: |
+          test -f dist/voice-core.js
+          test -f dist/voice-lab.js
+          test -f dist/worklets/pitch-processor.js
+          test -f dist/voice-lab.html
+          grep -q 'voice-core.js' dist/voice-lab.html
+          grep -q 'voice-lab.js' dist/voice-lab.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage3-frontend-dist
+          path: frontend/dist
+
+  e2e:
+    name: 浏览器端到端（登录 / 上传 / 画像 / 交接 / 会话隔离）
+    runs-on: ubuntu-latest
+    needs: [frontend]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: zhixian_ci
+          POSTGRES_USER: zhixian
+          POSTGRES_PASSWORD: ci-only-not-a-real-secret
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U zhixian -d zhixian_ci"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: ${{ env.PG_DSN }}
+      ZX_TEST_PG_URL: ${{ env.PG_DSN }}
+      ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 后端依赖
+        run: pip install -r backend/requirements-ci.txt
+      - name: 前端依赖与构建产物
+        working-directory: frontend
+        run: |
+          npm ci
+          # 并行前端任务把 package.json 精简为仅 vite，@playwright/test 不再是声明依赖。
+          # 第三阶段 E2E 需要它，这里以 --no-save / --no-package-lock 临时安装，
+          # 不改动共享的 package.json 与 lock 文件。
+          npm install --no-save --no-package-lock @playwright/test@1.65.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage3-frontend-dist
+          path: frontend/dist
+      - name: 安装 Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: 建表（服务启动用）
+        working-directory: backend
+        run: alembic upgrade head
+      - name: Playwright 端到端
+        working-directory: frontend
+        env:
+          ZX_BACKEND_CMD: python -m uvicorn app.main:app --host 127.0.0.1 --port 5000 --log-level warning
+          ZX_BACKEND_CWD: ../backend
+          CI: 'true'
+        run: npx playwright test --config playwright.stage3.config.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage3-playwright-report
+          path: frontend/playwright-results
