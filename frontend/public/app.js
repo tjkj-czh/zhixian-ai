@@ -342,7 +342,7 @@ const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%
 function home(){return `<main class="home"><section class="hero"><div class="hero-copy"><img class="hero-logo" src="assets/logo.png?v=20261210" alt="知弦"><h1>闻弦知意，为你成歌。</h1><p>从你的声音出发，融合 AI 与音乐创作，<br>为你谱写独一无二的原创歌曲。</p><div class="hero-buttons">${B('开始创作　→','go:create','music','primary')}${B('观看介绍','intro','play')}</div></div></section><section class="features">${[['voice','mic','探索你的音域与音色'],['lyrics','pen','从灵感到动人歌词'],['compose','music','生成专属旋律与和弦'],['arrange','sliders','多风格专业配器'],['sing','mic','用你的声音或 AI 歌声演绎'],['studio','studio','从创作到成品一体化']].map(([p,i,d])=>`<a class="feature" href="#${p}">${I(i)}<h3>${p==='voice'?'声音测评':names[p]}</h3><p>${d}</p></a>`).join('')}</section><section class="steps"><h2 class="section-title">三步，创作一首属于你的歌</h2><div class="step-grid">${[['mic','认识你的声音','上传演唱或进行音域测试','智能分析你的音色与风格'],['pen','描述你的故事','选择题材或输入灵感线索','如爱情、山水、思乡、战争等'],['music','生成完整歌曲','AI 为你完成作词、作曲、编曲、演唱','并支持在线修改与精细调整']].map(([i,t,a,b],j)=>`<div><div class="step-icon">${I(i)}</div><h3>${j+1}　${t}</h3><p>${a}<br>${b}</p></div>`).join('')}</div></section><div class="footer">知弦 ZHIXIAN · 闻弦知意，为你成歌　 ·　${A('admin','运营管理后台')}</div></main>`}
 function voice(){
   const p=zxActiveVoice();
-  if(zxUser&&!zxVoicesLoaded&&!zxVoiceBusy)setTimeout(()=>zxLoadVoices(true),0);
+  if(zxUser&&!zxVoicesLoaded&&!zxVoiceBusy)setTimeout(()=>zxLoadVoices(),0);
   const opts=[
     ['test','wave','在线音域测试','跟随钢琴参考音，逐步探索你的舒适音区。','开始测试','go:test'],
     ['voice-upload','upload','上传声音样本','使用已有清唱或演唱录音，建立个人声音档案。','选择音频','voice-upload'],
@@ -360,7 +360,7 @@ function test(){
 }
 function report(){
   const p=zxActiveVoice();
-  if(zxUser&&!zxVoicesLoaded&&!zxVoiceBusy)setTimeout(()=>zxLoadVoices(true),0);
+  if(zxUser&&!zxVoicesLoaded&&!zxVoiceBusy)setTimeout(()=>zxLoadVoices(),0);
   if(!p)return banner('个人声音分析报告','发现声音优势 · 找到适合自己的音乐方向')+panel('还没有声音画像',`<p>先完成一次音域测试，或上传一段清唱，系统会生成真实的声音画像。</p><br>${B('开始音域测试','go:test','wave','primary')} ${B('上传声音样本','voice-upload','upload')}${zxVoiceBusyBlock()}`);
   const f=p.features||{};
   const lo=Number(p.min_midi),hi=Number(p.max_midi);
@@ -380,12 +380,12 @@ function report(){
     ['舒适音区',comfort],
   ].map(([a,b])=>`<div class="metric-card"><small>${a}</small><div class="metric">${b}</div></div>`).join('');
   const others=zxProfiles.filter(x=>x.id!==p.id);
-  const switcher=others.length?`<div class="row">${others.map(x=>B(x.name,'voice-pick:'+x.id,'check')).join('')}</div>`:'';
+  const switcher=others.length?`<div class="row">${others.map(x=>B(esc(x.name),'voice-pick:'+x.id,'check')).join('')}</div>`:'';
   return banner('个人声音分析报告','发现声音优势 · 找到适合自己的音乐方向')+notice('报告来自后端对当前声音画像的真实分析结果，仅用于创作适配。')+`<div class="grid2">${panel('声音画像 · '+esc(p.name),`<div class="grid3">${meta}</div><h3 style="margin-top:20px">音域分布</h3>${keys()}<small>当前有效音域 ${zxNoteName(lo)} – ${zxNoteName(hi)}，跨度 ${Math.round((hi-lo)*10)/10} 半音</small><h3 style="margin-top:20px">声音特征</h3><div class="grid3"><div class="metric-card"><small>样本帧数</small><div class="metric">${f.sample_count??'—'}</div></div><div class="metric-card"><small>分析时长</small><div class="metric">${f.duration?f.duration+'s':'—'}</div></div><div class="metric-card"><small>来源</small><div class="metric">${p.source==='test'?'音域测试':'录音上传'}</div></div></div>`)}${panel('演唱能力评估',bars+`<div class="notice">以上指标由音高检测计算，不是声乐评级，也不代表生理条件。</div>${B('查看适合演唱的歌曲','go:recommend','music','primary')} ${B('重新测试','go:test','wave')} ${B('上传新样本','voice-upload','upload')}`)}</div>${switcher}${zxVoiceBusyBlock()}`;
 }
 function recommend(){
   const p=zxActiveVoice();
-  if(zxUser&&!zxVoicesLoaded&&!zxVoiceBusy)setTimeout(()=>zxLoadVoices(true),0);
+  if(zxUser&&!zxVoicesLoaded&&!zxVoiceBusy)setTimeout(()=>zxLoadVoices(),0);
   if(!p)return banner('寻音 · 找到你的知音','结合音域、舒适音区、音乐偏好进行匹配。')+panel('还没有声音画像',`<p>推荐需要一份真实的声音画像作为依据。</p><br>${B('开始音域测试','go:test','wave','primary')} ${B('上传声音样本','voice-upload','upload')}${zxVoiceBusyBlock()}`);
   if(!zxRecoData){
     if(zxRecoProfile!==p.id&&!zxVoiceBusy)setTimeout(zxLoadReco,0);

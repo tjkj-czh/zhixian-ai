@@ -101,15 +101,18 @@ def delete_profile(profile_id: str, user_id: str = Depends(get_current_user_id),
     p = db.query(VoiceProfile).filter_by(id=profile_id, user_id=user_id).first()
     if not p:
         raise HTTPException(404, "画像不存在")
-    for sample in db.query(VoiceSample).filter_by(profile_id=profile_id, user_id=user_id).all():
-        if sample.storage_key:
-            try:
-                storage.delete(sample.storage_key)
-            except Exception:
-                pass
-        db.delete(sample)
+    samples = db.query(VoiceSample).filter_by(profile_id=profile_id, user_id=user_id).all()
+    keys = [s.storage_key for s in samples if s.storage_key]
+    # 必须先落地子表删除再删主表：PostgreSQL 的 FK 约束不会等待 SQLAlchemy 的排序
+    db.query(VoiceSample).filter_by(profile_id=profile_id, user_id=user_id).delete(synchronize_session=False)
+    db.flush()
     db.delete(p)
     db.commit()
+    for key in keys:
+        try:
+            storage.delete(key)
+        except Exception:
+            pass
     return {"deleted": profile_id}
 
 
