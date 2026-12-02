@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 
-// 前端入口为 V3.3 原型（纯静态：index.html / admin.html + public 下的 app.js、style.css、assets）。
-// 不再构建 Vue 源码，src/ 目录仅作历史版本保留，不参与打包。
+// 前端唯一正式入口：index.html / admin.html + public 下的 app.js、style.css、assets。
+// 旧 Vue 版本源码（src/）已按统一入口要求清除，不再保留、不参与打包。
 export default defineConfig({
   server: {
     host: '127.0.0.1',

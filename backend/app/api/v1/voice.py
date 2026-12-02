@@ -21,14 +21,23 @@ async def upload_voice(
     if not (audio.filename or "").lower().endswith((".wav", ".wave")):
         raise HTTPException(400, "目前支持 WAV 格式")
     data = await audio.read()
+    if not data:
+        raise HTTPException(400, "上传内容为空，请选择有效的 WAV 文件")
     if len(data) > 20 * 1024 * 1024:
-        raise HTTPException(413, "文件过大（上限 20MB）")
+        raise HTTPException(413, "文件过大（上限 20MB），建议截取 30–60 秒片段")
     try:
         features = analyze(data)
-    except Exception as exc:
-        raise HTTPException(400, f"音频分析失败：{exc}")
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    except Exception:
+        raise HTTPException(400, "音频无法解析，请确认是未损坏的 WAV 文件")
 
-    user = db.query(User).get(user_id)
+    user = db.get(User, user_id)
+    if not user:
+        raise HTTPException(401, "登录状态无效，请重新登录")
+    total = db.query(VoiceProfile).filter_by(user_id=user_id).count()
+    if total >= 20:
+        raise HTTPException(400, "声音画像已达 20 份上限，请先删除旧画像")
     storage_key = storage.save(data, "voice-samples", ".wav")
     profile = VoiceProfile(
         id=uid(), tenant_id=user.tenant_id, user_id=user_id, name=name[:120],
@@ -60,7 +69,7 @@ def range_test(
         features = analyze_range_test(hits, float(data.get("brightness", .5)))
     except Exception as exc:
         raise HTTPException(400, str(exc))
-    user = db.query(User).get(user_id)
+    user = db.get(User, user_id)
     profile = VoiceProfile(
         id=uid(), tenant_id=user.tenant_id, user_id=user_id,
         name=str(data.get("name", "音域测试"))[:120], profile_version="1.0", source="test",
@@ -85,6 +94,23 @@ def get_profile(profile_id: str, user_id: str = Depends(get_current_user_id), db
     if not p:
         raise HTTPException(404, "画像不存在")
     return {"profile": _payload(p)}
+
+
+@router.delete("/profiles/{profile_id}")
+def delete_profile(profile_id: str, user_id: str = Depends(get_current_user_id), db: Session = Depends(get_db)):
+    p = db.query(VoiceProfile).filter_by(id=profile_id, user_id=user_id).first()
+    if not p:
+        raise HTTPException(404, "画像不存在")
+    for sample in db.query(VoiceSample).filter_by(profile_id=profile_id, user_id=user_id).all():
+        if sample.storage_key:
+            try:
+                storage.delete(sample.storage_key)
+            except Exception:
+                pass
+        db.delete(sample)
+    db.delete(p)
+    db.commit()
+    return {"deleted": profile_id}
 
 
 @router.get("/profiles/{profile_id}/recommend")

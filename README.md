@@ -93,11 +93,11 @@ npm run build     # 产物在 frontend/dist/
 
 ## 已知边界
 
-- 前端为原型静态版本，业务交互使用演示数据；接后端需替换 `app.js` 中的数据源。
+- 前端已接入认证（注册 / 登录 / 会话恢复 / 退出 / 管理员守卫），其余业务页面仍用演示数据，后续按阶段替换 `app.js` 中的数据源。
 - 音频成品是 numpy 合成的小样，用于验证词曲结构、播放和版本链路，不是专业音质成品。
 - 声音分析是信号特征近似，不是专业声学测量。
 - 管理后台的用户权限、支付、对象存储、任务恢复演练仍属于生产化待办。
-- `backend/legacy_flask/` 与 `frontend/src/` 为历史版本归档，均不参与当前构建。
+- `backend/legacy_flask/` 为历史版本归档，不参与当前构建；旧 Vue 前端（`frontend/src/`）已按统一入口要求清除。
 
 ## 目录结构
 
@@ -118,7 +118,6 @@ zhixian-ai/
 │   │   ├── app.js                # 原型脚本（与 zhixian_v3_3_ui/app.js 一致）
 │   │   ├── style.css             # 原型样式（与 zhixian_v3_3_ui/style.css 一致）
 │   │   └── assets/               # 原型素材（webp / svg / png）
-│   ├── src/                      # V2 Vue 版本归档，不参与构建
 │   └── dist/                     # 生产构建产物
 ├── start-backend.cmd
 └── start-frontend.cmd

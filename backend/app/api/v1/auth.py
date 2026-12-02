@@ -1,6 +1,7 @@
 """认证 API v1：注册 / 登录 / 当前用户。"""
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ...core.database import get_db
@@ -42,7 +43,11 @@ def register(data: RegisterIn, db: Session = Depends(get_db)):
     db.add(user)
     db.flush()  # 先落 tenant + user，满足 quota_account 外键
     db.add(QuotaAccount(tenant_id=tenant.id, user_id=user.id, quota_type="tokens", balance=10000.0))
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(409, "用户名已存在")
     token = create_access_token(user.id)
     return {"token": token, "user": _user_payload(user)}
 
