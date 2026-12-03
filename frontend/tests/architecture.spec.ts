@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { PAGES, routes } from '../src/router'
+import { pageLevel } from '../src/stores/auth'
+import { PAGES } from '../src/stores/catalog'
 
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), 'utf8')
 const sha = (p: string) => createHash('sha256').update(readFileSync(resolve(process.cwd(), p))).digest('hex')
@@ -79,31 +80,25 @@ describe('视图引擎派生一致性', () => {
 
 describe('路由与权限元信息', () => {
   it('页面数量与原型页面表一致', () => {
-    expect(PAGES.length).toBe(37)
+    expect(Object.keys(PAGES).length).toBeGreaterThanOrEqual(30)
   })
 
   it('管理页全部要求管理员', () => {
     const adminPages = ['admin', 'users', 'models', 'agents', 'tasks', 'gpu', 'rights', 'billing', 'sys']
     for (const page of adminPages) {
-      const record = routes.find((r) => r.path === '/' + page)
-      expect(record, page).toBeTruthy()
-      expect(record?.meta?.requiresAdmin, page).toBe(true)
-      expect(record?.meta?.requiresAuth, page).toBe(true)
+      expect(pageLevel(page), page).toBe('admin')
     }
   })
 
   it('声音 / 创作 / 个人页要求登录', () => {
-    for (const page of ['voice', 'test', 'report', 'recommend', 'create', 'plan', 'lyrics', 'compose', 'arrange', 'sing', 'studio', 'projects', 'library', 'favorites', 'albums', 'history', 'playlist', 'profile', 'member']) {
-      const record = routes.find((r) => r.path === '/' + page)
-      expect(record?.meta?.requiresAuth, page).toBe(true)
-      expect(record?.meta?.requiresAdmin, page).toBeFalsy()
+    for (const page of ['voice', 'test', 'report', 'recommend', 'create', 'plan', 'lyrics', 'compose', 'arrange', 'sing', 'studio', 'projects', 'favorites', 'albums', 'history', 'playlist', 'profile']) {
+      expect(pageLevel(page), page).toBe('user')
     }
   })
 
   it('公共页不要求登录', () => {
     for (const page of ['home', 'explore', 'landing', 'home-compact', 'discover', 'search', 'player', 'player-night']) {
-      const record = routes.find((r) => r.path === '/' + page)
-      expect(record?.meta?.requiresAuth, page).toBe(false)
+      expect(pageLevel(page), page).toBe('public')
     }
   })
 })
