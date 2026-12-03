@@ -41,6 +41,9 @@ jobs:
       - name: Vue 生产构建
         working-directory: frontend
         run: npm run build
+      - name: 视觉资产门禁（P0-00：CSS/资源字节级锁定 + 无 SFC style + dist SHA）
+        working-directory: frontend
+        run: npm run verify:visual-lock
       - name: 校验产物由 Vue 应用生成
         working-directory: frontend
         run: |
