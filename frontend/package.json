@@ -10,6 +10,7 @@
     "test": "vitest run",
     "preview": "vite preview --port 5181 --strictPort",
     "capture": "node scripts/capture.mjs",
+    "verify:visual-lock": "node scripts/verify-visual-assets.mjs",
     "e2e": "playwright test"
   },
   "dependencies": {

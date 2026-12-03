@@ -1,0 +1,572 @@
+{
+  "description": "P0-00 视觉锁定基线：原有 CSS 与视觉资源字节级保护清单",
+  "baselineGitSha": "88738ea8017f3e968f12903a85ddf891ad2d5d89",
+  "generatedAt": "2026-12-03T03:54:38.538Z",
+  "cssFiles": [
+    {
+      "path": "frontend/public/style.css",
+      "bytes": 141150,
+      "sha256": "8bc09eb443e95a81b0e285c68f612e4f76e6cd4fc56e9e9bb3516a8fefaa035e"
+    },
+    {
+      "path": "frontend/public/login-modal.css",
+      "bytes": 5961,
+      "sha256": "3c48d0eaff437e598f79f41cdfe5aee87606630bf107481bae5337f3a87d6bc4"
+    }
+  ],
+  "visualAssets": [
+    {
+      "path": "frontend/public/assets/album-cover.webp",
+      "bytes": 468718,
+      "sha256": "cf82e96a1ad7708b7d9cd3c5776edd70a30cfb9ea8e886ded73fd1b53d237b67"
+    },
+    {
+      "path": "frontend/public/assets/album-light.webp",
+      "bytes": 309084,
+      "sha256": "301cc58b8558e85df7d1ef63b6d393a6c28a506579989cb93aa8b480a2268874"
+    },
+    {
+      "path": "frontend/public/assets/album0.webp",
+      "bytes": 260586,
+      "sha256": "20de3f5b9f86ea62b92570f0f23b1f3ac5134dca9a757fc5e6c7ca35469eadc0"
+    },
+    {
+      "path": "frontend/public/assets/album1.webp",
+      "bytes": 287580,
+      "sha256": "471eed8b442a31e1680c2db3797209539a38b16747081e2f12a752d6a529d45e"
+    },
+    {
+      "path": "frontend/public/assets/album2.webp",
+      "bytes": 257142,
+      "sha256": "a5e17e834d62aa008acfe72e9278713a445e6ead1d37419635ea71189f847999"
+    },
+    {
+      "path": "frontend/public/assets/album3.webp",
+      "bytes": 164300,
+      "sha256": "41dadc8bfa69ec0b705d61370ad3bf73bc5fd97ebd53a96e5605d8bf8ee9cb6c"
+    },
+    {
+      "path": "frontend/public/assets/album4.webp",
+      "bytes": 187308,
+      "sha256": "1d6f5928832125e8bb4099cf6611e5462fdd2c49bbcd675ac14d8619823a2603"
+    },
+    {
+      "path": "frontend/public/assets/album5.webp",
+      "bytes": 254414,
+      "sha256": "9f7ee8846084dbdc592785fee2f6a6489a9467739ac0e34de67793b24fc68a4d"
+    },
+    {
+      "path": "frontend/public/assets/cover0.webp",
+      "bytes": 284138,
+      "sha256": "dcd62e722f6e7659b16ad97be6b1f9e1dd8b17778cb6703d8a3948f73b588467"
+    },
+    {
+      "path": "frontend/public/assets/cover1.webp",
+      "bytes": 282246,
+      "sha256": "aa77a4cf381bd718bf03bdc327cb270798e8b15067f81ab9a734269c9e9ded96"
+    },
+    {
+      "path": "frontend/public/assets/cover2.webp",
+      "bytes": 285128,
+      "sha256": "248a9493d18d361da1df3c0b66a5a0dc9316864ab865b5d130aca27bf21686dc"
+    },
+    {
+      "path": "frontend/public/assets/cover3.webp",
+      "bytes": 24928,
+      "sha256": "20b5d4f91994be4b3a4a64207054c971a61629dc8fc53b92d58ac3ac5ed8dfe3"
+    },
+    {
+      "path": "frontend/public/assets/cover4.webp",
+      "bytes": 184836,
+      "sha256": "f499de4fb5955ad515a246366807c4cfae2f74e437d40839584722bc15421cb4"
+    },
+    {
+      "path": "frontend/public/assets/cover5.webp",
+      "bytes": 315502,
+      "sha256": "65ab33a086903b0077acca74eee6a5c7ca65ef3fcbc57062ec755364c034283c"
+    },
+    {
+      "path": "frontend/public/assets/dark-hero.webp",
+      "bytes": 1058350,
+      "sha256": "edeb08d1b00f936dc235965b1f8ecab0b4721e485ebaa9c3305ed590aa32bcb8"
+    },
+    {
+      "path": "frontend/public/assets/dark0.webp",
+      "bytes": 324480,
+      "sha256": "175727b37d527df2481489f4d47783d042aedafe42ee83e70c1418424115ff60"
+    },
+    {
+      "path": "frontend/public/assets/dark1.webp",
+      "bytes": 315874,
+      "sha256": "f945c6b8d2825a53fc29354c6f108e39c76ff38777285b334ae2491319398f2b"
+    },
+    {
+      "path": "frontend/public/assets/dark2.webp",
+      "bytes": 327856,
+      "sha256": "9704af44ef76405924235f2031f5d171fa5b908e5957d67f4c6ff551d450606f"
+    },
+    {
+      "path": "frontend/public/assets/dark3.webp",
+      "bytes": 54002,
+      "sha256": "f820e560b4e6447ff25f085a86b57e767e82eed172332ee04bbfe8d0ba73a50c"
+    },
+    {
+      "path": "frontend/public/assets/dark4.webp",
+      "bytes": 231788,
+      "sha256": "bab8d7783ac8524ff64f64da9524dd300aa56ae751826f29c5e9a2032a4b6c4c"
+    },
+    {
+      "path": "frontend/public/assets/dark5.webp",
+      "bytes": 273772,
+      "sha256": "d3f98338725492f345be218b8171edc323517a6bacd51535deaf7b7e856c18ae"
+    },
+    {
+      "path": "frontend/public/assets/dark6.webp",
+      "bytes": 292164,
+      "sha256": "79b332c790a0e46ed757abd0fb6b7bd42a81fc745d283e3ff041ab6118040874"
+    },
+    {
+      "path": "frontend/public/assets/dark7.webp",
+      "bytes": 24004,
+      "sha256": "e9b4885ee72a629e168f3ad2d5809a5c1d34d1af66e893faf18ec8e11f9157ff"
+    },
+    {
+      "path": "frontend/public/assets/dark8.webp",
+      "bytes": 219164,
+      "sha256": "71db5eacb2223492e395642a317c5b2e9326881d8bebe9b1ece7953ab9ef775a"
+    },
+    {
+      "path": "frontend/public/assets/dark9.webp",
+      "bytes": 306580,
+      "sha256": "778246d84ef5b1e7a468232cb39d32e6a38a85bae748b210130373d5ceb4705d"
+    },
+    {
+      "path": "frontend/public/assets/favicon-64.png",
+      "bytes": 6082,
+      "sha256": "159afd15485196757d1e5456a3817bd31ee1701059da463a03e36cd0ea609dcd"
+    },
+    {
+      "path": "frontend/public/assets/favicon.png",
+      "bytes": 52107,
+      "sha256": "a229de39f3d7f3062552f21454d4ef37c2187d115dd555539dd14ce19f87e384"
+    },
+    {
+      "path": "frontend/public/assets/fonts/huangyou.woff2",
+      "bytes": 1438976,
+      "sha256": "19eb3fff1f88a1b5e8dc298f5750b5db5cbf698adee9f92f594fe3af1444af3a"
+    },
+    {
+      "path": "frontend/public/assets/fonts/kuaile.woff2",
+      "bytes": 1163528,
+      "sha256": "915d9804e1cc6fae35764203e081c9e0b3c207200e754aaafa1a65ad4a82658c"
+    },
+    {
+      "path": "frontend/public/assets/fonts/longcang.woff2",
+      "bytes": 2440656,
+      "sha256": "d2c659d748922d189c71f7b7e3402ad6be3444a1166461c154f09772451a32cd"
+    },
+    {
+      "path": "frontend/public/assets/fonts/maocao.woff2",
+      "bytes": 1940712,
+      "sha256": "7c12d96a0bf3f8ed09d1319b94011ee58f7cd883f68810431b96aa6bc2d87d6f"
+    },
+    {
+      "path": "frontend/public/assets/fonts/mashan.woff2",
+      "bytes": 2696080,
+      "sha256": "eea54a5f12a651472e3615a837cc9ffe471c6e1a901a2cd6f1e94718c3739f05"
+    },
+    {
+      "path": "frontend/public/assets/fonts/sans-bold.woff2",
+      "bytes": 840288,
+      "sha256": "0211ee240eaac83f7e88724dd2b4e7c1765dc9ce05aad69ee128ee4d8cb734eb"
+    },
+    {
+      "path": "frontend/public/assets/fonts/sans.woff2",
+      "bytes": 820800,
+      "sha256": "bf1950375d206ac2d9bff3c3835c70b5435147fbfe64b76481e695a7af8f98f1"
+    },
+    {
+      "path": "frontend/public/assets/fonts/serif-bold.woff2",
+      "bytes": 1107420,
+      "sha256": "83f3fc71b43c2e1ece31de7522e29cb4d38f425c85e8b1b15a8d022d64b92e81"
+    },
+    {
+      "path": "frontend/public/assets/fonts/serif.woff2",
+      "bytes": 1070788,
+      "sha256": "4fc840bfa1a78cf4db1b57b80af367bb2b72ce4f660205628ba3aa47a2bc06d6"
+    },
+    {
+      "path": "frontend/public/assets/fonts/wenkai.woff2",
+      "bytes": 1565428,
+      "sha256": "20d015f5b117b2d24dac140fe929b1d83bc9a0447c6fadffc159c68a2ca7864e"
+    },
+    {
+      "path": "frontend/public/assets/fonts/xiaowei.woff2",
+      "bytes": 2179852,
+      "sha256": "3d5e8b397c68024a8a50b13b4ec90e35a9390ee390b930ce08cc16e3016a00f8"
+    },
+    {
+      "path": "frontend/public/assets/fonts/zhimang.woff2",
+      "bytes": 1913816,
+      "sha256": "0f4420dda88fcfad46780e836b0159ff6968f2535798082f04d8d9c9df75b65c"
+    },
+    {
+      "path": "frontend/public/assets/fretwork.svg",
+      "bytes": 394,
+      "sha256": "3ad737bf0bef99e51aaf56675894e3c0c0c1c4f3f569f5e9c9f08120acb7a968"
+    },
+    {
+      "path": "frontend/public/assets/hero-jade.webp",
+      "bytes": 1058350,
+      "sha256": "edeb08d1b00f936dc235965b1f8ecab0b4721e485ebaa9c3305ed590aa32bcb8"
+    },
+    {
+      "path": "frontend/public/assets/hero.webp",
+      "bytes": 1058350,
+      "sha256": "edeb08d1b00f936dc235965b1f8ecab0b4721e485ebaa9c3305ed590aa32bcb8"
+    },
+    {
+      "path": "frontend/public/assets/library-banner.webp",
+      "bytes": 704262,
+      "sha256": "96d39fd0ede3273808ede9a88333e5658b80065660c707047a39ddaf7e75bf2b"
+    },
+    {
+      "path": "frontend/public/assets/library-bottom.webp",
+      "bytes": 55898,
+      "sha256": "bde1a3b5ddca228ea34d4a54f0f1e79f69729ba5d4806c75d0a2f5a81ca1c1a9"
+    },
+    {
+      "path": "frontend/public/assets/library-side.webp",
+      "bytes": 196806,
+      "sha256": "ff211f1f22228af26bcb7f2b49fc02de337abb956843341152caf4407bea439f"
+    },
+    {
+      "path": "frontend/public/assets/light-hero.webp",
+      "bytes": 1058350,
+      "sha256": "edeb08d1b00f936dc235965b1f8ecab0b4721e485ebaa9c3305ed590aa32bcb8"
+    },
+    {
+      "path": "frontend/public/assets/light0.webp",
+      "bytes": 261212,
+      "sha256": "d05a938fccae82bf84864c7d9a0ba3f3e621230badd223c600a2eb3ba66df73d"
+    },
+    {
+      "path": "frontend/public/assets/light1.webp",
+      "bytes": 265968,
+      "sha256": "595034ab9214b3fd61053b05b922187f37eb1eff078ae18ef3e65734fe347f58"
+    },
+    {
+      "path": "frontend/public/assets/light2.webp",
+      "bytes": 191292,
+      "sha256": "d36617c5f8fe561c3ef283052d20428af332841442d1f2440556c841f61e1056"
+    },
+    {
+      "path": "frontend/public/assets/light3.webp",
+      "bytes": 25812,
+      "sha256": "68d2340c8fcb5b1b0577554daf1671162bebe5dfeae50d739dd2c391d2d44428"
+    },
+    {
+      "path": "frontend/public/assets/light4.webp",
+      "bytes": 259946,
+      "sha256": "d3cfd3509537cd653c692e25cd3273fe52c0c2c2d7674387b983fa1070e8fc48"
+    },
+    {
+      "path": "frontend/public/assets/light5.webp",
+      "bytes": 195498,
+      "sha256": "b232a5b6ecb2dec6108c0f642824135c6ff7be25ecfe3db1ae84f72a468e1b10"
+    },
+    {
+      "path": "frontend/public/assets/login-landscape.png",
+      "bytes": 2600215,
+      "sha256": "f2622f34a5a19603d95db7f52c4193a4ada8293fe3ba60e801c22515ce32315f"
+    },
+    {
+      "path": "frontend/public/assets/login-logo.png",
+      "bytes": 836261,
+      "sha256": "6286da16fe2da2c03dd29084f30e0c3116bd80461cce0af0bdc8e84e52f23a17"
+    },
+    {
+      "path": "frontend/public/assets/logo-gold.png",
+      "bytes": 364207,
+      "sha256": "5a4b9d1684f9c0fcfe98fb3cc2fcfb454e009a7995c798b643a71e51e9495d2c"
+    },
+    {
+      "path": "frontend/public/assets/logo-ink.png",
+      "bytes": 191470,
+      "sha256": "f1857b708bfe46d77e783cc003c2102184ab2d65bcef60e5b6b32e0db1386312"
+    },
+    {
+      "path": "frontend/public/assets/logo-white.png",
+      "bytes": 91998,
+      "sha256": "aef17d712a0c943ef91c968efe31560c948b16c107a736f00feebfc647209f4f"
+    },
+    {
+      "path": "frontend/public/assets/logo.png",
+      "bytes": 364207,
+      "sha256": "5a4b9d1684f9c0fcfe98fb3cc2fcfb454e009a7995c798b643a71e51e9495d2c"
+    },
+    {
+      "path": "frontend/public/assets/moon-blossom.webp",
+      "bytes": 704262,
+      "sha256": "96d39fd0ede3273808ede9a88333e5658b80065660c707047a39ddaf7e75bf2b"
+    },
+    {
+      "path": "frontend/public/assets/mountain-left.webp",
+      "bytes": 196806,
+      "sha256": "ff211f1f22228af26bcb7f2b49fc02de337abb956843341152caf4407bea439f"
+    },
+    {
+      "path": "frontend/public/assets/mountain-right.webp",
+      "bytes": 48344,
+      "sha256": "4cef021d56f00062e09618b558dff72ca23bd578cdd36a2f3f9b0cb8ade720e7"
+    },
+    {
+      "path": "frontend/public/assets/night-hero.webp",
+      "bytes": 704262,
+      "sha256": "96d39fd0ede3273808ede9a88333e5658b80065660c707047a39ddaf7e75bf2b"
+    },
+    {
+      "path": "frontend/public/assets/night-side.webp",
+      "bytes": 196806,
+      "sha256": "ff211f1f22228af26bcb7f2b49fc02de337abb956843341152caf4407bea439f"
+    },
+    {
+      "path": "frontend/public/assets/night-water.webp",
+      "bytes": 33218,
+      "sha256": "fc00c5c7e7793bd72f77db40563f21f94abd8289c9c79dfc7a10dc21969b3172"
+    },
+    {
+      "path": "frontend/public/assets/paper-shore.webp",
+      "bytes": 54240,
+      "sha256": "6d474d4e2ded5c244bd60db0917db11ac7457f811d39e3b8b22c75759509221e"
+    },
+    {
+      "path": "frontend/public/assets/pavilion-shore.webp",
+      "bytes": 196806,
+      "sha256": "ff211f1f22228af26bcb7f2b49fc02de337abb956843341152caf4407bea439f"
+    },
+    {
+      "path": "frontend/public/assets/player-falls.webp",
+      "bytes": 704262,
+      "sha256": "96d39fd0ede3273808ede9a88333e5658b80065660c707047a39ddaf7e75bf2b"
+    },
+    {
+      "path": "frontend/public/assets/player-side.webp",
+      "bytes": 196806,
+      "sha256": "ff211f1f22228af26bcb7f2b49fc02de337abb956843341152caf4407bea439f"
+    },
+    {
+      "path": "frontend/public/assets/playlist0.webp",
+      "bytes": 396986,
+      "sha256": "f45c1be1bed4c4b73b0e0b347d2bc921844c8fd9eba693e703dd60cba0129175"
+    },
+    {
+      "path": "frontend/public/assets/playlist1.webp",
+      "bytes": 356730,
+      "sha256": "7db67c4afc14fef04d9de2e8ef7c0fe25e4dce65bca9ca810b3899dc5cbbcc50"
+    },
+    {
+      "path": "frontend/public/assets/playlist2.webp",
+      "bytes": 33456,
+      "sha256": "45188ecff7736372ade72d35d01328ca3ca40ffa3efc2a3a678239f098f2f0f1"
+    },
+    {
+      "path": "frontend/public/assets/playlist3.webp",
+      "bytes": 21478,
+      "sha256": "03739c14a6b31f2de571220f6c1123170f3ca710f3d4cbce1565b3e58ba93fa5"
+    },
+    {
+      "path": "frontend/public/assets/playlist4.webp",
+      "bytes": 32234,
+      "sha256": "607918530547895c8def59d27c7719de91eca22319404692a591eb33ed75a4ee"
+    },
+    {
+      "path": "frontend/public/assets/profile-avatar.webp",
+      "bytes": 39676,
+      "sha256": "299f6825ffcad4873f54d5f90e281e4c1a1aa34be98f68f1ec93101d50c08521"
+    },
+    {
+      "path": "frontend/public/assets/profile-scene.webp",
+      "bytes": 445496,
+      "sha256": "959798383b1ad70386ec48a8ba0ef9616adae2443915c70037fc1c6aafaa6548"
+    },
+    {
+      "path": "frontend/public/assets/rank-shore.webp",
+      "bytes": 45228,
+      "sha256": "cedbdb6445b919ac21dbf7daccaf2658dc4436a84b9f98f4dc5e52abd41b854e"
+    },
+    {
+      "path": "frontend/public/assets/related0.webp",
+      "bytes": 380780,
+      "sha256": "651e44f36d3d818aaa4cf77ceaecfd6bb53a6d8bc05fc08549c2a6994d0bf59a"
+    },
+    {
+      "path": "frontend/public/assets/related1.webp",
+      "bytes": 308118,
+      "sha256": "d497dc7a2c8b361e99106e082d9b7b6adc2f13370262b0cc4b18c3b3d6d2f2e1"
+    },
+    {
+      "path": "frontend/public/assets/related2.webp",
+      "bytes": 280444,
+      "sha256": "ff128675e3fe2695e28a35239d562b5e9bb1cb6ea939f0e48ec520a1598a62b8"
+    },
+    {
+      "path": "frontend/public/assets/related3.webp",
+      "bytes": 374874,
+      "sha256": "4e375f4d2d3344bfd54e3c2c1cce30a0d479b9729c20e2f31de411f6d56a03ba"
+    },
+    {
+      "path": "frontend/public/assets/related4.webp",
+      "bytes": 53742,
+      "sha256": "dcd0eecdf2f2bd4a9b18325fad994c9f41415224ef0196e0148a3f2bfa8ec8cc"
+    },
+    {
+      "path": "frontend/public/assets/related5.webp",
+      "bytes": 376458,
+      "sha256": "562fc8cc3a750e28068439482a04188f872c03cbbf7ebe85e6dbc8736ffed3ef"
+    },
+    {
+      "path": "frontend/public/assets/related6.webp",
+      "bytes": 45624,
+      "sha256": "ab3de0c0c4a5825b520427c9fa246fc0f18b1b8190cdc7cda1b4c91542bb1b6b"
+    },
+    {
+      "path": "frontend/public/assets/related7.webp",
+      "bytes": 36554,
+      "sha256": "00e5f9943a46cfacfd4419f528b40fd59319c35da4def32e1ee3b7ff4174a2c0"
+    },
+    {
+      "path": "frontend/public/assets/ribbon-gold.svg",
+      "bytes": 1163,
+      "sha256": "dda0de65b4e58f1e216bb3d91fd3dbb02768d112a83628c3ce47b056d6f5499a"
+    },
+    {
+      "path": "frontend/public/assets/ribbon-ice.svg",
+      "bytes": 1163,
+      "sha256": "1c2fb94406a9d842fa6f78e264c26be07312b8d87abcbbf09d97f3ea7e555c3d"
+    },
+    {
+      "path": "frontend/public/assets/river-silk.webp",
+      "bytes": 32404,
+      "sha256": "10f7407cad268d9984580014f313a7ca0fc707aae9b647da7e510b3dea5bdf20"
+    },
+    {
+      "path": "frontend/public/assets/scene-home.webp",
+      "bytes": 208158,
+      "sha256": "56e5bf2550eed05a7065efd19ea528bd822bcb1b138c25a9c473ac9818960c4f"
+    },
+    {
+      "path": "frontend/public/assets/scene-library-full.webp",
+      "bytes": 308558,
+      "sha256": "2682d112003d783405aabda982168a18605cf32114d86fc3a12afd55e5c2c149"
+    },
+    {
+      "path": "frontend/public/assets/scene-library.webp",
+      "bytes": 208158,
+      "sha256": "57bb2c796152ab0a1dad635dc10a4f23a33621f519f0af7b660040d4cd3c29e9"
+    },
+    {
+      "path": "frontend/public/assets/scene-night.webp",
+      "bytes": 335412,
+      "sha256": "1f495a1c77ad2a6062bb6d9d1136112155ae644345cb78343e3ea33ea7087b52"
+    },
+    {
+      "path": "frontend/public/assets/scene-paper.webp",
+      "bytes": 235006,
+      "sha256": "49024d7e5cfc853f7a9e7157156c7504fee9c66370ed9fdaeb9b4568de1d25f1"
+    },
+    {
+      "path": "frontend/public/assets/scene-player.webp",
+      "bytes": 248128,
+      "sha256": "dc735c601cde2721ce334de19acfde1401cd13bcb7da6ce14d3bf077fad373eb"
+    },
+    {
+      "path": "frontend/public/assets/scene-workbench-hd.webp",
+      "bytes": 1058350,
+      "sha256": "edeb08d1b00f936dc235965b1f8ecab0b4721e485ebaa9c3305ed590aa32bcb8"
+    },
+    {
+      "path": "frontend/public/assets/side-scene.webp",
+      "bytes": 196806,
+      "sha256": "ff211f1f22228af26bcb7f2b49fc02de337abb956843341152caf4407bea439f"
+    },
+    {
+      "path": "frontend/public/assets/theme0.webp",
+      "bytes": 27798,
+      "sha256": "38ba153746137a70c8a41c745238f0dd8d5fed34b1a0300975521dd38397c6a3"
+    },
+    {
+      "path": "frontend/public/assets/theme1.webp",
+      "bytes": 339836,
+      "sha256": "84202b78e6288f378a024aab6651d0965a2b4ac93ee0d816c0cf7318e3066a2f"
+    },
+    {
+      "path": "frontend/public/assets/theme2.webp",
+      "bytes": 330130,
+      "sha256": "49dc1238b12c8072a0d190c43514f1a046b6cca14bfd5111b810e30aa1038a64"
+    },
+    {
+      "path": "frontend/public/assets/theme3.webp",
+      "bytes": 242090,
+      "sha256": "aea99693b21a97e3fe55e60dc674a471909394f936e4a38195b7c82bd0a01e08"
+    },
+    {
+      "path": "frontend/public/assets/theme4.webp",
+      "bytes": 330130,
+      "sha256": "49dc1238b12c8072a0d190c43514f1a046b6cca14bfd5111b810e30aa1038a64"
+    },
+    {
+      "path": "frontend/public/assets/theme5.webp",
+      "bytes": 343118,
+      "sha256": "2a09cb5835e7479cda335068c649015d5945554f8962d861da88e0ca28f91f59"
+    },
+    {
+      "path": "frontend/public/assets/vinyl-grooves.webp",
+      "bytes": 211864,
+      "sha256": "47aa7482b66776ed0b7908cf94475d0f2720899f67aa2ad822bd311f13c8ac5f"
+    },
+    {
+      "path": "frontend/public/assets/vinyl-label.webp",
+      "bytes": 471040,
+      "sha256": "14d9a18a3b8547ffc22e7f169d7884c1dbbc27ba8a1850732c5cf4534941bb4e"
+    },
+    {
+      "path": "frontend/public/assets/wash-ice.webp",
+      "bytes": 193654,
+      "sha256": "325ce2104da5beda251ca13f6f9eb78d6c5821e9c41d27182554ccbb1bbaac7f"
+    },
+    {
+      "path": "frontend/public/assets/wash-jade.webp",
+      "bytes": 145920,
+      "sha256": "57e3637ffa6c602cf36f4e658673d000efdd474de9e76e9e73bd3f96c1cd28e0"
+    },
+    {
+      "path": "frontend/public/assets/wash-night.webp",
+      "bytes": 169696,
+      "sha256": "e77f189991d8fd5eaf45408f1d7b725808ea2f5d1716bd5181aa2627667d1736"
+    },
+    {
+      "path": "frontend/public/assets/wash-paper.webp",
+      "bytes": 95640,
+      "sha256": "696b2ed6f10116a0a315849c999bc4247e1b4eea0191146ae00bdd180a97fd4a"
+    }
+  ],
+  "styleLoadOrder": [
+    {
+      "entry": "frontend/index.html",
+      "html": "<!DOCTYPE html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"UTF-8\">\r\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n<title>知弦 · AI 音乐创作平台</title>\r\n<link rel=\"icon\" type=\"image/png\" href=\"/assets/favicon.png?v=20261214\">\r\n<link rel=\"stylesheet\" href=\"/style.css?v=20261214\">\r\n<link rel=\"stylesheet\" href=\"/login-modal.css?v=20261215\">\r\n</head>\r\n<body>\r\n<!-- Vue 正式挂载根节点；页面视图由 RouterView → EngineLayout 提供 #app 容器 -->\r\n<div id=\"vue-root\"></div>\r\n<dialog class=\"dialog\" id=\"dialog\"></dialog>\r\n<script src=\"/login-modal.js?v=20261215\"></script>\r\n<script type=\"module\" src=\"/src/main.ts\"></script>\r\n</body>\r\n</html>\r\n",
+      "stylesheets": [
+        "/style.css?v=20261214",
+        "/login-modal.css?v=20261215"
+      ]
+    },
+    {
+      "entry": "frontend/admin.html",
+      "html": "<!DOCTYPE html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"UTF-8\">\r\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n<title>知弦 · 运营管理中心</title>\r\n<link rel=\"icon\" type=\"image/png\" href=\"/assets/favicon.png?v=20261214\">\r\n<link rel=\"stylesheet\" href=\"/style.css?v=20261214\">\r\n<link rel=\"stylesheet\" href=\"/login-modal.css?v=20261215\">\r\n</head>\r\n<body data-default-page=\"admin\">\r\n<!-- Vue 正式挂载根节点；页面视图由 RouterView → EngineLayout 提供 #app 容器 -->\r\n<div id=\"vue-root\"></div>\r\n<dialog class=\"dialog\" id=\"dialog\"></dialog>\r\n<script src=\"/login-modal.js?v=20261215\"></script>\r\n<script type=\"module\" src=\"/src/main.ts\"></script>\r\n</body>\r\n</html>\r\n",
+      "stylesheets": [
+        "/style.css?v=20261214",
+        "/login-modal.css?v=20261215"
+      ]
+    }
+  ]
+}
