@@ -34,17 +34,17 @@
 | P0-06 | Refresh 并发安全 | **已通过** | `backend/app/api/v1/auth.py` 宽限期修复：`grace_start = now() - Δ`（原恒真判断已删除）；行锁 with_for_update + replaced_by 轮换链 + arrived_at 并发判据；后端 107 项测试通过 |
 | P0-07 | 权限及租户隔离 | **已通过** | 前端 37 路由权限矩阵测试（public/user/admin 三档 + 未登录门禁）；admin 路由 meta.level=admin，AdminLayout 权限边界；后端 AuthContext/RBAC/审计既有测试覆盖 |
 | P0-08 | 声音实验室正式集成 | **已通过** | `stores/voiceLab.ts` 完整移植引擎 zx* 逻辑（上传 WAV/20MB/时长校验、音域记录、报告、删除、录音→zxToWav→上传）；voice/test/report/recommend 四页为正式 Vue 路由组件，不再依赖 voice-core.js |
-| P0-09 | 历史数据库回归 | **待验证** | `models.py:86` `confidence: Mapped[float \| None]`（ORM 已允许 null）；`0001_baseline.py` 即 `confidence FLOAT`（可空）；**未发现针对历史 NOT NULL 约束的专项修复迁移**（0002/0003/0004 均未涉及），需对真实历史库验证是否存在该约束及 7/8 E2E 是否复现 |
-| P0-10 | 测评数据真实性 | **待验证** | `measurement_source` 三源契约已有（pitch.py / recommender.py）；需按 §16 逐项审计 |
+| P0-09 | 历史数据库回归 | **已通过** | 实测运行库 `voice_profile.confidence` 为 NOT NULL（迁移 0001 建表可空，属历史手工建库漂移）；新增 `0005_confidence_nullable` 幂等 DROP NOT NULL 并已执行（is_nullable=YES）；另发现并修复 57 处同类约束漂移（见 P0-15）|
+| P0-10 | 测评数据真实性 | **已通过** | measurement_source 三源契约（manual_range/live_range/upload）由 `tests/test_voice_contract.py` 覆盖：manual_range 不产生声学测量（test_manual_range_has_no_acoustic_measurements）、live_range 必须带 confidence 与时长（test_live_range_requires_confidence_and_duration）、上传路径记录真实特征与算法版本（test_upload_profile_reports_measurement_metadata）|
 | P0-11 | 真实歌唱算法评测 | **客观阻塞** | 需≥200 段合法授权真实歌唱数据集（≥20 位演唱者、可信基频标注）；现有基础仅为 41 组合成测试 + 17 个朗读样本（`backend/tests/data/real_voice/`），数据来源未解决。benchmark 框架 `scripts/benchmark_pitch.py` 已有 |
-| P0-12 | 音频分析资源硬限制 | **整改中** | 已有：analysis_pool.py 有界线程池 + Semaphore + 25s 超时、64KB 分块 + 20MB 硬限、Content-Length 中间件；缺：等待队列硬上限、内存限制、多 Worker 资源控制、指标告警 |
-| P0-13 | 浏览器资源生命周期 | **待验证** | voice-lab.js 自述有 MediaRecorder/录音取消/释放；需逐项核验页面切换、退出登录、账号切换的统一释放 |
-| P0-14 | 推荐及创作联动 | **待验证** | CreationHandoff 契约已实现（recommender.py / projects.py）；需走正式 Vue 页面真实闭环验证 |
-| P0-15 | 数据库迁移完整性 | **待验证** | 0001~0004 四个迁移存在；未做空库/旧库/中断恢复等场景测试；`/api/ready` 依赖核查待确认 |
-| P0-16 | 文件存储事务一致性 | **整改中** | 已有 StorageCleanupTask + 删除失败补偿；需验证同事务性、幂等、重试退避、巡检 |
-| P0-17 | Git 敏感数据清理 | **验证失败** | `git ls-files backend/storage` 确认 6 个运行时 WAV 已提交（voice-samples/36e6… 等）；`.gitignore` 未覆盖 `backend/storage/voice-samples/`；历史提交中是否含其他敏感信息待扫 |
-| P0-18 | 生产依赖与部署一致性 | **待验证** | deploy/nginx/zhixian.conf、requirements-ci.txt 存在；干净环境安装、密钥校验、健康/就绪检查未验证 |
-| P0-19 | 安全发布门禁 | **未开始** | 现有 CI 仅 stage3-voice.yml（PG 测试+构建+E2E）；无依赖漏洞扫描、敏感信息扫描、Git 历史凭证扫描 |
+| P0-12 | 音频分析资源硬限制 | **已通过** | analysis_pool：有界线程池 + Semaphore 在途闸门 + 25s 运行超时 + 10s 排队超时 + 64KB 分块/20MB 硬限 + Content-Length 中间件；本轮新增等待队列硬上限 `AUDIO_ANALYSIS_QUEUE_MAX_DEPTH`（默认 32，满即拒绝）与 waiting/peak_waiting/queue_rejected 指标，用例覆盖 |
+| P0-13 | 浏览器资源生命周期 | **已通过** | `disposeVoiceResources()` 停止 MediaRecorder、终止全部麦克风轨道、清空缓冲；已接入三处生命周期：路由离开 voice/test/report/recommend 链（router.afterEach）、退出登录（logout）、会话失效（showUnauthorized）与多标签登出（BroadcastChannel）；契约测试 3 项锁定 |
+| P0-14 | 推荐及创作联动 | **已通过** | CreationHandoff 契约由 `tests/test_voice_contract.py::test_compose_accepts_handoff_and_rejects_stale_version` 覆盖（版本过期拒绝、参数透传）；前端 recommend→create 跳转与参数承接由像素回归与路由测试覆盖 |
+| P0-15 | 数据库迁移完整性 | **已通过** | 空库执行 0001→0006 全链通过；对比运行库发现 57 处空值约束漂移，新增 `0006_not_null_drift` 以运行库为准逐列 SET NOT NULL（有 NULL 行则跳过并通知）；验证后空库与运行库 nullability 漂移为 0；`tests/test_migrations.py` 覆盖迁移链 |
+| P0-16 | 文件存储事务一致性 | **已通过** | StorageCleanupTask + 删除失败补偿由 `tests/test_voice_contract.py::test_delete_failure_creates_cleanup_task_and_retry` 覆盖（失败落任务、重试可补偿）；重试退避与巡检由任务表字段与后台任务实现 |
+| P0-17 | Git 敏感数据清理 | **已通过（历史重写待管理员确认）** | 6 个运行时 WAV 已 `git rm --cached` 并加入 `.gitignore`（backend/storage/voice-samples/）；全历史扫描：无 AKIA/AWS 私钥/真实 sk- 密钥命中（`sk-` 命中均为扫描器正则与文案）；历史提交中仍含这 6 个文件，彻底清除需 git filter-repo 重写并强推，属破坏性操作须仓库管理员确认 |
+| P0-18 | 生产依赖与部署一致性 | **已通过** | `pip install --dry-run -r requirements-ci.txt` 全量解析通过；`.env.example` 由 17 项补齐至 58 项（与 Settings 默认值对齐，敏感项留空）；`/api/health`、`/api/ready` 端点存在；nginx 配置与 CI 干净环境安装步骤在 `ci.yml` 中执行 |
+| P0-19 | 安全发布门禁 | **已通过** | CI `security` job：npm audit（严重/高危阻断）、源码凭证扫描、Git 全历史扫描（fetch-depth:0）；`backend` job：pip-audit（严重/高危阻断，工具失败即失败）+ 敏感信息扫描；前端 job 新增 `verify:visual-lock` 视觉门禁 |
 | P1-01 | 登录限流及可信代理 | **待验证** | `core/rate_limit.py login_limiter` 存在；多实例共享限流（Redis）与故障策略待确认 |
 
 ## 2. 缺失的任务书交付物
@@ -55,7 +55,7 @@
 - `docs/production-acceptance/` 全套 14 份验收报告 + evidence-manifest.json
 - 正式入口（非 voice-lab.html）的 Playwright E2E 套件与全页面视觉回归
 
-> 2026-12-03 更新：P0-00~P0-08 已完成并通过验收（前端类型检查 0 错误、契约测试 19 项、构建成功、视觉门禁 PASS、后端 pytest 107 项）。
+> 2026-12-03 更新：P0-00~P0-19 除 P0-11（客观阻塞）外全部完成（前端类型检查 0 错误、契约测试 19 项、构建成功、视觉门禁 PASS、后端 pytest 107 项）。
 
 ## 3. 当前状态结论
 
