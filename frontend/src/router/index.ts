@@ -1,89 +1,157 @@
-import { createRouter, createMemoryHistory, type RouteRecordRaw } from 'vue-router'
+import { createRouter, type RouteRecordRaw, type RouterHistory } from 'vue-router'
+import type { Component } from 'vue'
+import UserLayout from '../layouts/UserLayout.vue'
 import EngineLayout from '../components/EngineLayout.vue'
-import { useAuthStore } from '../stores/auth'
+import HomeView from '../views/HomeView.vue'
+import ExploreView from '../views/ExploreView.vue'
+import LandingView from '../views/LandingView.vue'
+import CompactView from '../views/CompactView.vue'
+import DiscoverView from '../views/DiscoverView.vue'
+import SearchView from '../views/SearchView.vue'
+import ProfileView from '../views/ProfileView.vue'
+import LibraryView from '../views/LibraryView.vue'
+import PlaylistView from '../views/PlaylistView.vue'
+import PlayerView from '../views/PlayerView.vue'
+import GateView from '../views/GateView.vue'
+import { markRaw } from 'vue'
 
+/**
+ * 正式 Vue Router：真实导航 + 权限边界（P0-03）。
+ *
+ * URL 兼容：原站 hash 形如 `#home`（无斜杠），自定义 History 保证
+ * 读 `#home` / 写回 `#home`，用户书签与引擎页面链接保持原样。
+ */
+
+/* ===== 自定义 hash History（no-slash）===== */
+const ZX_ALIAS: Record<string, string> = {
+  community: 'discover', 'voice-lab': 'voice', ziqi: 'create',
+  works: 'projects', 'my-music': 'library', account: 'profile',
+}
+const KNOWN_PAGES = new Set([
+  'home', 'explore', 'landing', 'home-compact', 'discover', 'search', 'profile',
+  'library', 'favorites', 'albums', 'history', 'playlist', 'player', 'player-night',
+  'create', 'create-chat', 'voice', 'test', 'report', 'recommend', 'plan', 'lyrics',
+  'compose', 'arrange', 'sing', 'studio', 'projects', 'member',
+  'admin', 'users', 'models', 'agents', 'tasks', 'gpu', 'rights', 'billing', 'sys',
+])
+
+function normalizeHash(): string {
+  let h = location.hash.slice(1)
+  if (!h || h === '/') h = (document.body.dataset.defaultPage as string) || 'home'
+  h = ZX_ALIAS[h] || h
+  if (!KNOWN_PAGES.has(h)) h = 'home' // 无效路由兜底（P0-03）
+  return '/' + h
+}
+
+function createZxHashHistory(): RouterHistory {
+  let currentLocation = normalizeHash()
+  const listeners: Array<(to: string, from: string, info: any) => void> = []
+
+  const toHashPath = (to: unknown): string => {
+    const p = typeof to === 'string' ? to : String((to as { fullPath?: string })?.fullPath ?? to)
+    return p.startsWith('/') ? p.slice(1) : p
+  }
+
+  function onEvent() {
+    const to = normalizeHash()
+    if (to === currentLocation) return
+    const from = currentLocation
+    currentLocation = to
+    listeners.forEach((l) => l(to, from, { type: 3, direction: 'forward', delta: undefined }))
+  }
+  window.addEventListener('hashchange', onEvent)
+  window.addEventListener('popstate', onEvent)
+
+  return {
+    get base() { return '' },
+    get location() { return currentLocation },
+    get state() { return window.history.state },
+    listen(cb: (to: string, from: string, info: any) => void) {
+      listeners.push(cb)
+      return () => {
+        const i = listeners.indexOf(cb)
+        if (i > -1) listeners.splice(i, 1)
+      }
+    },
+    push(to: string | { fullPath?: string }) {
+      const h = toHashPath(to)
+      if (location.hash.slice(1) === h) return
+      location.hash = h
+      currentLocation = normalizeHash()
+    },
+    replace(to: string | { fullPath?: string }) {
+      const h = toHashPath(to)
+      const url = location.pathname + location.search + '#' + h
+      window.history.replaceState(window.history.state, '', url)
+      currentLocation = normalizeHash()
+    },
+    go(delta: number) {
+      window.history.go(delta)
+    },
+    destroy() {
+      window.removeEventListener('hashchange', onEvent)
+      window.removeEventListener('popstate', onEvent)
+    },
+    createHref(to: string | { fullPath?: string }) {
+      return '#' + toHashPath(to)
+    },
+  }
+}
+
+/* ===== 页面级权限（与原型 ZX_PAGE_LEVEL 一致）===== */
 type Level = 'public' | 'user' | 'admin'
+const VIEWS: Record<string, { view: Component; level: Level }> = {
+  home: { view: HomeView, level: 'public' },
+  explore: { view: ExploreView, level: 'public' },
+  landing: { view: LandingView, level: 'public' },
+  'home-compact': { view: CompactView, level: 'public' },
+  discover: { view: DiscoverView, level: 'public' },
+  search: { view: SearchView, level: 'public' },
+  player: { view: PlayerView, level: 'public' },
+  'player-night': { view: PlayerView, level: 'public' },
+  library: { view: LibraryView, level: 'public' },
+  favorites: { view: LibraryView, level: 'user' },
+  albums: { view: LibraryView, level: 'user' },
+  history: { view: LibraryView, level: 'user' },
+  playlist: { view: PlaylistView, level: 'user' },
+  profile: { view: ProfileView, level: 'user' },
+}
 
-/** 页面清单与原型 names / ZX_PAGE_LEVEL 完全一致；URL 仍是 #home 形式，不改变用户地址 */
-const PAGES: Array<[string, string, Level]> = [
-  ['home', '首页', 'public'],
-  ['explore', '音乐发现', 'public'],
-  ['landing', '品牌首页', 'public'],
-  ['home-compact', '精简首页', 'public'],
-  ['discover', '作品广场', 'public'],
-  ['search', '搜索结果', 'public'],
-  ['player', '音乐播放', 'public'],
-  ['player-night', '沉浸播放', 'public'],
-  ['voice', '声音实验室', 'user'],
-  ['test', '音域测试', 'user'],
-  ['report', '声音分析报告', 'user'],
-  ['recommend', '寻音 · 歌曲推荐', 'user'],
-  ['create', '子期 · AI 创作', 'user'],
-  ['create-chat', '与子期对话', 'user'],
-  ['plan', '创作方案', 'user'],
-  ['lyrics', 'AI 作词', 'user'],
-  ['compose', 'AI 作曲', 'user'],
-  ['arrange', '智能编曲', 'user'],
-  ['sing', 'AI 演唱', 'user'],
-  ['studio', '音乐工作站', 'user'],
-  ['projects', '我的作品', 'user'],
-  ['library', '音乐库', 'user'],
-  ['favorites', '我的收藏', 'user'],
-  ['albums', '我的专辑', 'user'],
-  ['history', '最近播放', 'user'],
-  ['playlist', '我的歌单', 'user'],
-  ['profile', '个人中心', 'user'],
-  ['member', '会员中心', 'user'],
-  ['admin', '运营总览', 'admin'],
-  ['users', '用户管理', 'admin'],
-  ['models', '模型管理', 'admin'],
-  ['agents', '智能体管理', 'admin'],
-  ['tasks', '任务监控', 'admin'],
-  ['gpu', 'GPU 资源', 'admin'],
-  ['rights', '授权管理', 'admin'],
-  ['billing', '财务与成本', 'admin'],
-  ['sys', '系统设置', 'admin'],
+/** 过渡期引擎渲染页面（声音实验室 / 创作链 / 管理后台 / 会员中心） */
+const ENGINE_PAGES = [
+  'create', 'create-chat', 'voice', 'test', 'report', 'recommend', 'plan',
+  'lyrics', 'compose', 'arrange', 'sing', 'studio', 'projects', 'member',
+  'admin', 'users', 'models', 'agents', 'tasks', 'gpu', 'rights', 'billing', 'sys',
 ]
 
 const routes: RouteRecordRaw[] = [
   { path: '/', redirect: '/home' },
-  ...PAGES.map<RouteRecordRaw>(([page, title, level]) => ({
-    path: '/' + page,
-    name: page,
-    // 真实页面组件：所有路由共用 EngineLayout，切换时实例复用，
-    // 由引擎在同一 #app 容器内按 hash 重绘，视觉与原型逐字一致。
+  {
+    path: '/',
+    component: UserLayout,
+    children: Object.entries(VIEWS).map(([name, { view, level }]) => ({
+      path: name,
+      name,
+      component: markRaw(view),
+      // 沉浸播放器复用 PlayerView，以 night 属性切换变体（与引擎 v2player(true) 一致）
+      props: name === 'player-night' ? { night: true } : undefined,
+      meta: { level, gatePage: name },
+    })),
+  },
+  // 过渡期：尚未迁移的页面由引擎渲染（P0-01 迁移完成后移除）
+  ...ENGINE_PAGES.map((name) => ({
+    path: '/' + name,
+    name,
     component: EngineLayout,
-    props: { page, title },
-    meta: {
-      page,
-      title,
-      requiresAuth: level !== 'public',
-      requiresAdmin: level === 'admin',
-    },
+    meta: { engine: true },
   })),
   { path: '/:pathMatch(.*)*', redirect: '/home' },
 ]
 
 const router = createRouter({
-  history: createMemoryHistory(),
+  history: createZxHashHistory(),
   routes,
+  scrollBehavior: () => ({ left: 0, top: 0 }),
 })
 
-/**
- * 权限守卫：Vue 层只做导航元信息同步，不阻断路由。
- *
- * 真实授权由后端统一认证依赖完成；前端展示层的页面门禁由派生引擎的
- * ZX_PAGE_LEVEL 与登录弹窗接管（视觉 1:1）。前端角色缓存不作为授权依据，
- * 因此这里不因 user.role 或登录态 return false，避免与引擎门禁产生双重拦截
- * 导致白屏或重复弹窗。accessState 仅记录到 meta 供组件展示使用。
- */
-router.beforeEach((to) => {
-  const auth = useAuthStore()
-  to.meta.accessState = to.meta.requiresAdmin
-    ? (auth.isAdmin ? 'allowed' : 'admin-required')
-    : (to.meta.requiresAuth && !auth.isLoggedIn ? 'login-required' : 'allowed')
-  return true
-})
-
-export { PAGES, routes }
 export default router

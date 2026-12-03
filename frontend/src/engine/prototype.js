@@ -511,7 +511,13 @@ Object.assign(names,{'home-compact':'精简首页','create-chat':'子期创作�
 function workbenchContent(){let nav=voiceRoutes.includes(page)?[['voice','声音实验室','mic'],['test','音域测试','wave'],['report','声音报告','chart'],['recommend','歌曲推荐','music']]:createRoutes.includes(page)||page==='studio'?[['create','创作工坊','music'],['create-chat','子期对话','spark'],['lyrics','AI作词','pen'],['compose','AI作曲','music'],['arrange','智能编曲','sliders'],['sing','AI演唱','mic'],['studio','音乐工作站','wave']]:[];return `<div class="zx-workbench ${voiceRoutes.includes(page)?'zx-voice-workbench':''}">${nav.length?`<nav class="zx-workbench-nav" aria-label="功能导航">${v2nav(nav,page)}</nav>`:''}<div class="zx-workbench-body">${renderers[page]()}</div></div>`}
 function v2render(){let workbench=!v2pages[page];let showBar=playerOpen&&!page.startsWith('player');let dark=!['explore','search','profile','landing','library','favorites','albums','history'].includes(page);let side=page==='explore'?'light':['library','favorites','albums','history'].includes(page)?'library':page.startsWith('player')?'player':'normal';return `<div class="z-app z-${page} ${workbench?'z-workbench-shell':''} ${showBar?'has-player':'no-player'} ${dark?'z-dark':'z-light'}" data-song="${song%6}">${v2header()}${v2sidebar(side)}<main class="z-main">${workbench?workbenchContent():v2pages[page]()}</main>${showBar?v2bar():''}</div>`}
 
-let zxAuthGatePrompted='';function render(){if(typeof zxTipHide==='function')zxTipHide();if(typeof zxCloseAllSelects==='function')zxCloseAllSelects();page=location.hash.slice(1)||(document.body.dataset.defaultPage||'home');if(ZX_ALIAS[page])page=ZX_ALIAS[page];if(!names[page])page='home';const isAdmin=adminPages.includes(page),lvl=zxLevel(page);
+let zxAuthGatePrompted='';function render(){
+/* 过渡期补丁（P0-01 迁移中）：正式 Vue 视图页面（布局层在 body 上标记
+   data-zx-vue-page）不再由引擎渲染；且 Vue 初始渲染为异步，引擎启动时
+   #app 可能尚未挂载 —— 两种情况都跳过并延迟重试一次。 */
+const __zxSkip=()=>document.body.dataset.zxVuePage||!document.getElementById('app');
+if(__zxSkip()){if(!render.__zxRetry){render.__zxRetry=true;setTimeout(()=>{render.__zxRetry=false;if(!__zxSkip())render()},32)}return}
+if(typeof zxTipHide==='function')zxTipHide();if(typeof zxCloseAllSelects==='function')zxCloseAllSelects();page=location.hash.slice(1)||(document.body.dataset.defaultPage||'home');if(ZX_ALIAS[page])page=ZX_ALIAS[page];if(!names[page])page='home';const isAdmin=adminPages.includes(page),lvl=zxLevel(page);
 if((lvl==='admin'&&(!zxUser||zxUser.role!=='admin'))||(lvl==='user'&&!zxUser)){
   const needAdmin=lvl==='admin',gt=needAdmin?'需要管理员权限':'请先登录';
   const gd=needAdmin?(zxUser?'当前账号不是管理员，无法访问运营后台。':'运营后台需要管理员账号登录。'):'「'+(names[page]||'该页面')+'」需要登录后才能使用。';

@@ -68,3 +68,8 @@ frontend/.trash-handwritten/
 
 # 旧启动器回收站（已合并为根目录 start.cmd，待测试稳定后删除）
 .trash-launchers/
+
+# 截图基线（本机留存，供像素级视觉回归对比）
+frontend/baseline-screens/
+frontend/vue-screens/
+frontend/diff/

@@ -4,13 +4,16 @@ import App from './App.vue'
 import router from './router'
 import { bootEngine } from './engine/prototype'
 import { useAuthStore } from './stores/auth'
+import { zxFontBoot } from './stores/ui'
 
 /**
- * 正式前端入口。
- * Vue 挂载到页面真实根节点 #vue-root，App.vue 经 RouterView 渲染正式
- * Layout；视图与交互仍由 V3.3 派生引擎写入 Layout 提供的 #app 容器，
- * 与 public/app.js 同一份代码、逐字一致，视觉零改动。
- * Vue 层负责路由导航、元信息、会话状态与真实 API。
+ * 正式前端入口（P0-01 迁移中）。
+ *
+ * 已迁移页面（home/explore/landing/home-compact/discover/search/profile/
+ * library/favorites/albums/history/playlist/player/player-night）由
+ * RouterView 渲染真实 Vue 组件，引擎不再参与。
+ * 其余页面（声音实验室、创作链、管理后台）过渡期仍由引擎渲染，
+ * 全部迁完后移除 bootEngine 与引擎文件（归档）。
  */
 const app = createApp(App)
 const pinia = createPinia()
@@ -20,47 +23,16 @@ const mountRoot = document.getElementById('vue-root')
 if (!mountRoot) throw new Error('缺少 Vue 挂载根节点 #vue-root')
 app.mount(mountRoot)
 
-/**
- * 引擎 render() 依赖 #app 容器存在。Vue 的 RouterView 首次渲染在微任务中完成，
- * 必须等 #app 真正进入文档后再启动引擎，否则首次进入首页会报
- * "Cannot set property 'innerHTML' of null" 并白屏。
- */
-function startEngineWhenHostReady(attempt = 0) {
-  if (document.getElementById('app')) {
-    bootEngine()
-    return
-  }
-  if (attempt >= 60) {
-    console.error('[zhixian] #app 容器迟迟未渲染，引擎未启动')
-    return
-  }
-  // 用宏任务轮询：微任务 nextTick 可能在 Vue 首次 DOM 插入前连续跑完
-  setTimeout(() => startEngineWhenHostReady(attempt + 1), 16)
-}
-setTimeout(() => startEngineWhenHostReady(), 0)
+// 声音实验室等待迁入期间，引擎仍负责其余页面的渲染与交互。
+// 必须等 Router 初始导航完成（视图真实挂载）后再启动引擎，否则引擎首渲染
+// 找不到 #app 容器会崩溃。
+router.isReady().then(() => {
+  setTimeout(() => bootEngine(), 0)
+}).catch(() => {})
 
-type Engine = {
-  getState?: () => { zxUser: unknown }
-  setUser?: (u: unknown) => void
-  render?: () => void
-}
-const engine = () => (window as unknown as { __ZX_ENGINE__?: Engine }).__ZX_ENGINE__
+// 字体偏好（非敏感用户偏好，允许持久化）
+zxFontBoot()
 
-/** hash 路由保持 #home 原样，Vue Router 用内存历史同步，仅用于 meta 与权限判定 */
-function syncRoute() {
-  const raw = (location.hash.slice(1) || document.body.dataset.defaultPage || 'home').replace(/^\//, '')
-  router.replace('/' + (raw || 'home')).catch(() => {})
-}
-window.addEventListener('hashchange', syncRoute)
-syncRoute()
-
-// Vue 层用 Axios 恢复真实会话，仅在状态不一致时同步给引擎，避免多余重绘
+// 会话恢复：Vue 层用真实后端恢复认证状态（与引擎共用同一会话存储，过渡期）
 const auth = useAuthStore(pinia)
-auth
-  .bootstrap()
-  .then(() => {
-    const current = engine()?.getState?.().zxUser ?? null
-    const next = auth.user ?? null
-    if (JSON.stringify(current) !== JSON.stringify(next)) engine()?.setUser?.(next)
-  })
-  .catch(() => {})
+auth.bootstrap().catch(() => {})
