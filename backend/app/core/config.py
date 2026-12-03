@@ -97,6 +97,9 @@ class Settings(BaseSettings):
     AUDIO_ANALYSIS_CONCURRENCY: int = 2
     AUDIO_ANALYSIS_TIMEOUT_SECONDS: float = 25.0
     AUDIO_ANALYSIS_QUEUE_TIMEOUT_SECONDS: float = 10.0
+    # 等待队列硬上限（P0-12）：排队中的请求超过该值直接拒绝，防止在途许可
+    # 长时间被占时内存与连接被无界排队拖垮。
+    AUDIO_ANALYSIS_QUEUE_MAX_DEPTH: int = 32
     UPLOAD_DEDUP_WINDOW_SECONDS: int = 600
     RANGE_MIN_CONFIDENCE: float = 0.6
     RANGE_MIN_DURATION: float = 0.25

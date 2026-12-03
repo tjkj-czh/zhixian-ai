@@ -42,6 +42,9 @@ class PoolStats:
     cancelled: int = 0
     in_flight: int = 0
     peak_in_flight: int = 0
+    waiting: int = 0
+    peak_waiting: int = 0
+    queue_rejected: int = 0
     total_run_seconds: float = 0.0
     _lock: Any = field(default_factory=threading.Lock, repr=False)
 
@@ -56,6 +59,10 @@ class PoolStats:
                 "cancelled": self.cancelled,
                 "in_flight": self.in_flight,
                 "peak_in_flight": self.peak_in_flight,
+                "waiting": self.waiting,
+                "peak_waiting": self.peak_waiting,
+                "queue_rejected": self.queue_rejected,
+                "queue_max_depth": max(0, settings.AUDIO_ANALYSIS_QUEUE_MAX_DEPTH),
                 "avg_run_seconds": round(avg, 4),
                 "max_concurrency": max(1, settings.AUDIO_ANALYSIS_CONCURRENCY),
             }
@@ -119,13 +126,28 @@ async def run_analysis(fn: Callable[..., Any], *args: Any,
     q_timeout = queue_timeout or settings.AUDIO_ANALYSIS_QUEUE_TIMEOUT_SECONDS
     sem = _semaphore()
 
-    # 1) 排队：获取许可（在途闸门）。超时即拒绝，避免无界排队。
+    # 1) 排队：先校验等待队列深度（硬上限，P0-12），再获取许可（在途闸门）。
+    #    超时或队列已满都直接拒绝，避免内存/连接被无界排队拖垮。
+    max_depth = max(0, settings.AUDIO_ANALYSIS_QUEUE_MAX_DEPTH)
+    with STATS._lock:
+        if STATS.waiting >= max_depth:
+            STATS.queue_rejected += 1
+            raise AnalysisBusy("分析任务排队已满，请稍后重试")
+        STATS.waiting += 1
+        STATS.peak_waiting = max(STATS.peak_waiting, STATS.waiting)
     try:
         await asyncio.wait_for(sem.acquire(), timeout=q_timeout)
     except asyncio.TimeoutError as exc:
         with STATS._lock:
+            STATS.waiting = max(0, STATS.waiting - 1)
             STATS.queue_timeouts += 1
         raise AnalysisBusy("分析任务排队超时，请稍后重试") from exc
+    except asyncio.CancelledError:
+        with STATS._lock:
+            STATS.waiting = max(0, STATS.waiting - 1)
+        raise
+    with STATS._lock:
+        STATS.waiting = max(0, STATS.waiting - 1)
 
     loop = asyncio.get_running_loop()
     started = time.monotonic()

@@ -102,3 +102,24 @@ def test_stats_snapshot_shape():
     for key in ("submitted", "completed", "queue_timeouts", "run_timeouts",
                 "in_flight", "peak_in_flight", "max_concurrency"):
         assert key in s
+
+
+def test_queue_depth_limit_rejects_when_full(monkeypatch):
+    """P0-12：等待队列达到硬上限时立即拒绝，且计入 queue_rejected。"""
+    import asyncio
+
+    from app.services import analysis_pool as pool
+
+    monkeypatch.setattr(pool.settings, "AUDIO_ANALYSIS_QUEUE_MAX_DEPTH", 0, raising=False)
+    before = pool.get_stats()["queue_rejected"]
+
+    async def _run():
+        return await pool.run_analysis(lambda: 1, timeout=5, queue_timeout=5)
+
+    try:
+        asyncio.run(_run())
+    except pool.AnalysisBusy as exc:
+        assert "排队已满" in str(exc)
+    else:  # pragma: no cover - 上限为 0 时必拒绝
+        raise AssertionError("队列上限为 0 时未拒绝请求")
+    assert pool.get_stats()["queue_rejected"] == before + 1
