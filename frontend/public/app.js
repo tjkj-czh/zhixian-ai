@@ -117,8 +117,9 @@ function zxAuthDialog(mode='login'){
         toast('欢迎回来，'+(d.user.display_name||d.user.username));
         render();
       },
-      onRegister:async({username,password})=>{
-        const d=await zxApi('/auth/register',{method:'POST',body:{username,password}});
+      onRegister:async({username,password,email})=>{
+        const body={username,password};if(email)body.email=email;
+        const d=await zxApi('/auth/register',{method:'POST',body});
         zxSaveSession(d.token,d.user);
         toast('注册成功，已自动登录');
         render();

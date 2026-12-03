@@ -17,11 +17,16 @@
 .zx-auth-body{position:relative;padding:24px 28px 25px;background:linear-gradient(180deg,#fcfbf4 0%,#f5f8f4 78%,#eff6f3 100%);}
 .zx-auth-body::before{content:'';position:absolute;inset:0;pointer-events:none;border:1px solid #c4a66e26;border-top:0;border-radius:0 0 21px 21px;}
 .zx-auth-field{display:block;margin:0 0 17px;}
+/* 作者样式的 display:block 会压过浏览器默认 [hidden]{display:none}，需显式覆盖 */
+.zx-auth-field[hidden]{display:none}
 .zx-auth-label{display:block;font-size:13px;font-weight:650;margin:0 0 8px;letter-spacing:.3px;color:#254e57}
 .zx-auth-control{display:flex;align-items:center;gap:10px;padding:0 13px;height:46px;background:#ffffffbc;border:1px solid #b9d5d5;border-radius:10px;transition:border-color .15s,box-shadow .15s;}
 .zx-auth-control:focus-within{border-color:#268e98;box-shadow:0 0 0 3px #278b941a;}
 .zx-auth-icon{width:19px;height:19px;flex:none;stroke:#52848a;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.zx-auth-control input{min-width:0;flex:1;height:100%;border:none;outline:none;background:transparent;color:#143e48;font:inherit;font-size:14px;}
+/* 用 :not 链抬高特异性，压过全局 style.css 的
+   input:not([type=range]):not([type=checkbox]):not([type=file])（0,3,1），
+   否则全局的 border/padding/background 会在内层 input 上再画一个框。 */
+.zx-auth .zx-auth-control input:not([type=range]):not([type=checkbox]):not([type=file]){min-width:0;flex:1;width:auto;height:100%;margin:0;padding:0;border:0;border-radius:0;outline:none;box-shadow:none;background:transparent;color:#143e48;font:inherit;font-size:14px;}
 .zx-auth-control input::placeholder{color:#8a9d9e}
 .zx-auth-eye{border:0;background:transparent;display:grid;place-items:center;padding:4px;cursor:pointer;color:#467b83;}
 .zx-auth-eye .zx-auth-icon{width:18px;height:18px}

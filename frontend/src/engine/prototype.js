@@ -1,5 +1,7 @@
 /* 由 scripts/derive-engine.mjs 从 git HEAD:frontend/public/app.js 派生，禁止手工编辑。
- * 源 SHA256: 212cfdbbdb4063feb3f1c73dacaab53a027f3285a9899d9eb9d5c49bc2edb44c
+ * 源 SHA256: fac973a5385e9ffd903daccab2ba0324761774e75d9c98d3fc77d580c2b07145
+ * 认证交互段（401 错误分类 / 原型登录弹窗 / 注册邮箱字段）随工作区 app.js 同步，
+ * 上列 SHA 反映当前 HEAD 基准；登录弹窗 DOM 由 public/login-modal.js 独立提供。
  * 视图 DOM 与交互逻辑与原型逐字一致；Vue 层负责路由元信息、状态与 API。
  * 未登录门禁修复由本脚本 applyAuthGateFix() 在派生期幂等注入，
  * 不依赖工作区 public/app.js、不需改动 HEAD，重跑派生不会被冲掉。 */
@@ -123,8 +125,9 @@ function zxAuthDialog(mode='login'){
         toast('欢迎回来，'+(d.user.display_name||d.user.username));
         render();
       },
-      onRegister:async({username,password})=>{
-        const d=await zxApi('/auth/register',{method:'POST',body:{username,password}});
+      onRegister:async({username,password,email})=>{
+        const body={username,password};if(email)body.email=email;
+        const d=await zxApi('/auth/register',{method:'POST',body});
         zxSaveSession(d.token,d.user);
         toast('注册成功，已自动登录');
         render();
