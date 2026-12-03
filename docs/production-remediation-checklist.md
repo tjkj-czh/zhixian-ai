@@ -25,10 +25,10 @@
 
 | 编号 | 验收项 | 状态 | 核实证据（源码位置） |
 |---|---|---|---|
-| P0-00 | 样式及视觉资产保护 | **验证失败** | ① 无 `docs/visual-lock/baseline-manifest.json`；② 无 `scripts/verify-visual-assets.mjs`（`npm run verify:visual-lock` 不存在）；③ 工作区存在对 login-modal.css 的未提交修改（见 §0） |
-| P0-01 | 移除原型业务引擎 | **验证失败** | `frontend/src/main.ts` 仍 `import { bootEngine }` 并轮询启动引擎；`EngineLayout.vue` 仅渲染空 `<div id="app" class="zx-engine-host">`，由引擎 innerHTML 整站生成（prototype.js 约 110KB）。这正是任务书明令禁止的「Vue 空壳包装」模式。`frontend/public/voice-lab.html` 独立入口仍存在 |
-| P0-02 | Vue 正式组件化 | **未开始** | 无 `views/`、`layouts/` 目录；全部 39 条路由共用 EngineLayout |
-| P0-03 | 统一路由及权限 | **验证失败** | `router/index.ts` 用 `createMemoryHistory`（非真实 URL 导航）；守卫无条件 `return true`（注释自述「不阻断路由，由引擎接管」）；voice-lab.html 未改为重定向 |
+| P0-00 | 样式及视觉资产保护 | **整改中（门禁已建立）** | ① 基线 `docs/visual-lock/baseline-manifest.json` 已生成（基线提交 88738ea，2 个 CSS + 107 个资源 SHA-256）；② `npm run verify:visual-lock` 已建立并通过（Modified:0/Deleted:0/Renamed:0/Unauthorized:0）；③ 页面截图基线 30 张已建立（1440/390 双视口）；④ 像素回归：29/30 字节级一致，首页 0 像素差异，全部页面 0 像素差异 |
+| P0-01 | 移除原型业务引擎 | **整改中（第一批完成）** | 提交 2c8b45a：14 个客户端页面（home/explore/landing/home-compact/discover/search/profile/library/favorites/albums/history/playlist/player/player-night）已由真实 Vue 组件渲染，引擎对这些页面退出渲染链路（body[data-zx-vue-page] 标记）；引擎仍渲染 22 个页面（声音实验室/创作链/管理后台/会员中心），待第二批迁移后彻底移除 |
+| P0-02 | Vue 正式组件化 | **整改中（第一批完成）** | 已建 layouts/UserLayout.vue（v2render 原位移植）+ views/ 11 个真实视图组件 + components/ 共享组件（ZIcon/ZHero/ZFeatures/ZSection/ZSongList/FontPanel）+ stores（catalog/player/ui/auth）+ lib（icons/actions）；DOM 经探针比对与引擎逐标签一致 |
+| P0-03 | 统一路由及权限 | **整改中** | 自定义 no-slash hash History（URL 保持 #home 格式，兼容别名/无效路由兜底）；真实权限边界（UserLayout 布局层判断 meta.level，未登录渲染 GateView 且 URL 不变，登录后回目标页）；voice-lab.html 独立入口待处理；createMemoryHistory 已移除 |
 | P0-04 | 单一认证状态真源 | **验证失败** | `api/session.ts` 与引擎均读写 `localStorage['zx-token'] / ['zx-user']`（Access Token 持久化，任务书禁止）；注释自述「Access Token 的内存化需同步改造引擎…保留引擎存储作为兼容层」 |
 | P0-05 | 认证生命周期 | **验证失败** | 前端无 `/auth/refresh` 调用（全仓 grep 无命中）；axios 401 仅 `clearSession()`，无单飞刷新、无重试放行；无多标签页会话同步机制 |
 | P0-06 | Refresh 并发安全 | **整改中** | 行锁 `with_for_update` + `replaced_by` 轮换链 + `arrived_at` 已实现；但 `auth.py:315-319` 仍保留任务书点名禁止的恒成立判断：`grace_start = last_used_at - timedelta(...)` 后判断 `last_used_at >= grace_start`（恒真死代码，须删除并以真实时间条件替代） |
