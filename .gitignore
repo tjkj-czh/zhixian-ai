@@ -79,3 +79,6 @@ frontend/baseline-full/
 frontend/vue-full/
 frontend/diff-full/
 frontend/_diag/
+
+# 运行时用户音频（P0-17：禁止入库）
+backend/storage/voice-samples/
