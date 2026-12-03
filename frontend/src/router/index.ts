@@ -1,4 +1,5 @@
 import { createRouter, createMemoryHistory, type RouteRecordRaw } from 'vue-router'
+import EngineLayout from '../components/EngineLayout.vue'
 import { useAuthStore } from '../stores/auth'
 
 type Level = 'public' | 'user' | 'admin'
@@ -49,7 +50,10 @@ const routes: RouteRecordRaw[] = [
   ...PAGES.map<RouteRecordRaw>(([page, title, level]) => ({
     path: '/' + page,
     name: page,
-    component: { render: () => null },
+    // 真实页面组件：所有路由共用 EngineLayout，切换时实例复用，
+    // 由引擎在同一 #app 容器内按 hash 重绘，视觉与原型逐字一致。
+    component: EngineLayout,
+    props: { page, title },
     meta: {
       page,
       title,
@@ -65,11 +69,19 @@ const router = createRouter({
   routes,
 })
 
-// 权限守卫：未登录 / 非管理员一律拒绝进入对应路由记录（页面侧由引擎的 ZX_PAGE_LEVEL 同步拦截）
+/**
+ * 权限守卫：Vue 层只做导航元信息同步，不阻断路由。
+ *
+ * 真实授权由后端统一认证依赖完成；前端展示层的页面门禁由派生引擎的
+ * ZX_PAGE_LEVEL 与登录弹窗接管（视觉 1:1）。前端角色缓存不作为授权依据，
+ * 因此这里不因 user.role 或登录态 return false，避免与引擎门禁产生双重拦截
+ * 导致白屏或重复弹窗。accessState 仅记录到 meta 供组件展示使用。
+ */
 router.beforeEach((to) => {
   const auth = useAuthStore()
-  if (to.meta.requiresAuth && !auth.isLoggedIn) return false
-  if (to.meta.requiresAdmin && !auth.isAdmin) return false
+  to.meta.accessState = to.meta.requiresAdmin
+    ? (auth.isAdmin ? 'allowed' : 'admin-required')
+    : (to.meta.requiresAuth && !auth.isLoggedIn ? 'login-required' : 'allowed')
   return true
 })
 

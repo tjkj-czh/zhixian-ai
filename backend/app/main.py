@@ -25,6 +25,7 @@ from .core import oper_log
 from .core.config import settings
 from .core.database import Base, SessionLocal, engine
 from .core.errors import ApiError
+from .domain.models import now
 from .api import v1_router
 
 DIST_DIR = (Path(__file__).resolve().parents[2] / settings.FRONTEND_DIST).resolve()
@@ -129,6 +130,12 @@ class OperationLogMiddleware:
         self.app = app
 
     async def __call__(self, scope, receive, send):
+        if scope["type"] == "http":
+            # 请求到达服务器的最早时刻，供 refresh 并发/重放判据使用。
+            # 必须在最外层 ASGI 中间件记录：若放到路由函数入口，多线程并发下
+            # 受 GIL 调度影响，后进入路由的请求时间戳会晚于先完成轮换者的
+            # last_used_at，从而被误判为「凭证泄露」并撤销整个会话家族。
+            scope.setdefault("state", {})["arrived_at"] = now()
         if scope["type"] != "http" or not oper_log.should_log(scope.get("path", "")):
             await self.app(scope, receive, send)
             return

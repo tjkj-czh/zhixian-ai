@@ -1,25 +1,4 @@
-# 第三阶段 CI 专用锁定依赖。
-#
-# 说明：仓库根目录 requirements.txt 仍为早期 Flask 原型依赖（由第一/二阶段收尾），
-# 与当前 FastAPI + SQLAlchemy + PostgreSQL 运行栈不一致。为避免修改他人负责的文件，
-# 本文件按 backend/.venv 实际版本单独锁定，仅供 CI 的后端与集成测试任务使用。
-# 版本来源：Windows / Python 3.12 / backend/.venv（2026-12-02 实测）。
-
-SQLAlchemy==2.1.9
-alembic==1.20.1
-fastapi==0.165.0
-starlette==1.10.0
-uvicorn==0.55.0
-pydantic==2.14.4
-pydantic-settings==2.16.3
-psycopg==3.3.9
-psycopg-binary==3.3.9
-python-multipart==0.0.34
-python-jose==3.5.0
-passlib==1.9.5
-bcrypt==5.0.0
-httpx==0.29.0
-numpy==2.5.5
-pytest==9.2.0
-anyio==4.16.0
-greenlet>=3.0.0
+# CI 依赖入口：统一引用正式运行依赖 + 测试依赖，避免多份版本定义漂移。
+# 正式运行依赖：requirements.txt
+# 测试依赖：requirements-test.txt
+-r requirements-test.txt

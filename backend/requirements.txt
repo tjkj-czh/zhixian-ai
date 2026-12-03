@@ -1,8 +1,37 @@
-Flask>=3.0,<4.0
-Flask-SQLAlchemy>=3.1,<4.0
-Flask-JWT-Extended>=4.6,<5.0
-Flask-CORS>=4.0,<6.0
-python-dotenv>=1.0,<2.0
-numpy>=2.0,<3.0
-requests>=2.31,<3.0
-Werkzeug>=3.0,<4.0
+# 知弦 AI 音乐创作平台 · 唯一正式运行依赖
+# 运行环境：Python 3.13（本机实测 3.13.12）；CI 用 3.12，见 requirements-test.txt。
+# 版本来源：backend/.venv 实际安装的精确版本（2026-12-03 实测），不用范围版本。
+# Flask 原型依赖已归档至 legacy_flask/requirements.txt，正式运行栈不再包含。
+
+# Web 框架与服务器
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn==0.55.0
+python-multipart==0.0.34
+
+# 数据校验与配置
+pydantic==2.14.4
+pydantic-settings==2.16.3
+python-dotenv==1.2.4
+
+# 数据库（PostgreSQL 唯一真源）
+SQLAlchemy==2.1.9
+alembic==1.20.1
+psycopg==3.3.9
+psycopg-binary==3.3.9
+greenlet>=3.0.0
+
+# 认证与密码
+python-jose==3.5.0
+passlib==1.9.5
+bcrypt==5.0.0
+
+# 音频算法
+numpy==2.5.5
+
+# LLM 网关（OpenAI 兼容协议，用 requests）
+requests==2.34.2
+
+# 可选：生产多实例共享登录限流。未安装时 rate_limit 自动降级进程内并记录，
+# 不影响单实例运行。需要 Redis 共享限流的部署请自行安装 redis>=5.0。
+# redis>=5.0

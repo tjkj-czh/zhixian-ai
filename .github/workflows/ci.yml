@@ -84,16 +84,41 @@ jobs:
       - name: 后端全量测试（真实 PostgreSQL）
         working-directory: backend
         run: pytest -q --junitxml=pytest-junit.xml
-      - name: 依赖安全扫描
+      - name: Python 依赖安全扫描（严重/高危阻断，工具失败不得视为通过）
         run: |
           pip install pip-audit
-          pip-audit -r backend/requirements-ci.txt --format json > pip-audit.json || true
+          # 不使用 || true：扫描器执行失败必须让本步骤失败，禁止静默放行
+          pip-audit -r backend/requirements-ci.txt --format json > pip-audit.json
           python - <<'PY'
-          import json, pathlib
+          import json, pathlib, sys
           p = pathlib.Path('pip-audit.json')
-          data = json.loads(p.read_text() or '{}') if p.exists() else {}
-          vulns = data.get('vulnerabilities', []) if isinstance(data, dict) else []
-          print(f'pip-audit 扫描依赖完成，发现 {len(vulns)} 条公告（报告已留存）')
+          try:
+              data = json.loads(p.read_text(encoding='utf-8'))
+          except Exception as exc:
+              print(f'pip-audit 报告无法解析，视为扫描失败：{exc}')
+              sys.exit(1)
+          if not isinstance(data, dict) or 'vulnerabilities' not in data:
+              print('pip-audit 报告结构异常，视为扫描失败')
+              sys.exit(1)
+          vulns = data.get('vulnerabilities', [])
+          blocking = []
+          for v in vulns:
+              sev = str(v.get('severity', '')).upper()
+              # pip-audit 不一定给 severity，缺字段时按高危处理（保守，不放宽）
+              if sev in ('CRITICAL', 'HIGH') or not sev:
+                  blocking.append((v.get('name'), v.get('id'), sev or 'UNKNOWN'))
+          if blocking:
+              print('发现严重/高危未处置漏洞，阻断发布：')
+              for name, vid, sev in blocking:
+                  print(f'  [{sev}] {name}: {vid}')
+              sys.exit(1)
+          # 中危：打印清单并要求形成风险评估（报告随 artifact 留存）
+          medium = [v for v in vulns if str(v.get('severity', '')).upper() == 'MODERATE']
+          if medium:
+              print(f'发现 {len(medium)} 条中危漏洞，需在验收记录中形成风险评估与整改期限：')
+              for v in medium:
+                  print(f'  [MODERATE] {v.get("name")}: {v.get("id")}')
+          print(f'pip-audit 通过：{len(vulns)} 条公告，无严重/高危未处置项')
           PY
       - name: 敏感信息扫描
         run: |
@@ -133,10 +158,111 @@ jobs:
             backend/pytest-junit.xml
             pip-audit.json
 
+  security:
+    name: 安全门禁 / npm 依赖 · 源码 · Git 历史敏感信息
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Git 历史扫描需要完整提交历史
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: npm 依赖安全扫描（严重/高危阻断，工具失败不得视为通过）
+        working-directory: frontend
+        run: |
+          npm ci
+          # 不使用 || true：npm audit 执行失败（网络/注册库故障）必须失败，禁止静默放行
+          npm audit --json > npm-audit.json
+          node - <<'JS'
+          const fs = require('fs');
+          let data;
+          try { data = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8')); }
+          catch (e) { console.error('npm-audit 报告无法解析，视为扫描失败：' + e.message); process.exit(1); }
+          if (!data || typeof data !== 'object' || !data.vulnerabilities) {
+            console.error('npm-audit 报告结构异常，视为扫描失败'); process.exit(1);
+          }
+          const blocking = [];
+          const medium = [];
+          for (const [name, v] of Object.entries(data.vulnerabilities)) {
+            const sev = String(v.severity || '').toUpperCase();
+            // 缺 severity 时按高危处理，保守不放宽
+            if (sev === 'CRITICAL' || sev === 'HIGH' || !sev) blocking.push([name, sev || 'UNKNOWN']);
+            else if (sev === 'MODERATE') medium.push([name, sev]);
+          }
+          if (blocking.length) {
+            console.error('发现严重/高危未处置 npm 漏洞，阻断发布：');
+            for (const [n, s] of blocking) console.error(`  [${s}] ${n}`);
+            process.exit(1);
+          }
+          if (medium.length) {
+            console.log(`发现 ${medium.length} 条中危 npm 漏洞，需在验收记录中形成风险评估与整改期限：`);
+            for (const [n, s] of medium) console.log(`  [${s}] ${n}`);
+          }
+          console.log('npm audit 通过：无严重/高危未处置项');
+          JS
+      - name: 源码与 Git 历史敏感信息扫描
+        run: |
+          python - <<'PY'
+          import pathlib, re, subprocess, sys
+          skip = {'.git', 'node_modules', '.venv', 'dist', '__pycache__', 'screenshots',
+                  'results', '.pw-out', 'playwright-results', 'tests', 'test'}
+          patterns = [
+              ('OpenAI/API Key', re.compile(r'sk-[A-Za-z0-9]{24,}')),
+              ('AWS Access Key', re.compile(r'AKIA[0-9A-Z]{16}')),
+              ('私钥', re.compile(r'-----BEGIN (RSA|EC|OPENSSH|DSA) PRIVATE KEY-----')),
+              # 只匹配 16 位以上、含大小写与数字的高熵口令字面量，避免测试弱口令误报
+              ('高熵口令字面量', re.compile(r'(?i)(password|passwd|pwd|secret_key)\s*[:=]\s*["\'][^"\'\s]{16,}["\']')),
+          ]
+          exts = {'.py', '.ts', '.vue', '.js', '.mjs', '.yml', '.yaml', '.json',
+                  '.md', '.txt', '.env', '.example', '.ini', '.cmd', '.bat'}
+          hits = []
+          for p in pathlib.Path('.').rglob('*'):
+              if not p.is_file() or any(part in skip for part in p.parts):
+                  continue
+              if p.suffix.lower() not in exts or p.name.endswith('.env.example'):
+                  continue
+              try:
+                  text = p.read_text(encoding='utf-8')
+              except (UnicodeDecodeError, OSError):
+                  continue
+              for label, pat in patterns:
+                  if pat.search(text):
+                      hits.append(f'{p}: {label}')
+          if hits:
+              print('源码中发现疑似凭证，阻断发布：')
+              for h in hits: print('  ' + h)
+              sys.exit(1)
+
+          # Git 历史扫描：遍历所有提交引入的行，发现真实凭证即阻断
+          try:
+              out = subprocess.run(['git', 'log', '--all', '-p', '--no-color'],
+                                   capture_output=True, text=True, timeout=300)
+          except Exception as exc:
+              print(f'Git 历史扫描执行失败，视为扫描失败：{exc}')
+              sys.exit(1)
+          if out.returncode != 0:
+              print('Git 历史扫描执行失败，视为扫描失败：' + out.stderr[:500])
+              sys.exit(1)
+          hist = []
+          for label, pat in patterns[:3]:  # 历史只扫高置信度模式，避免误报阻断
+              if pat.search(out.stdout):
+                  hist.append(label)
+          if hist:
+              print('Git 历史中发现疑似真实凭证，需先撤销/轮换后再发布：' + ', '.join(hist))
+              sys.exit(1)
+          print('源码与 Git 历史扫描通过：未发现硬编码凭证')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-reports
+          path: frontend/npm-audit.json
+
   e2e:
     name: Playwright / 端到端与视觉回归
     runs-on: ubuntu-latest
-    needs: [frontend, backend]
+    needs: [frontend, backend, security]
     services:
       postgres:
         image: postgres:16

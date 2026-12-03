@@ -151,10 +151,26 @@ def log_login(db: Session, *, username: str, user_id: str | None, request: Reque
 
 
 def client_ip(request: Request) -> str:
+    """解析来源 IP：默认只信 TCP 对端，绝不直接信客户端提供的 X-Forwarded-For。
+
+    仅当 TRUST_PROXY 开启、且 TCP 对端 IP 显式列入 TRUSTED_PROXY_IPS 白名单时，
+    才采信 XFF；并从右向左跳过所有可信代理跳，取第一个不可信地址作为真实 IP，
+    防止客户端伪造 XFF 前缀绕过限流。
+    """
+    from .config import settings
+
+    peer = (request.client.host if request.client else "unknown")[:64]
+    if not settings.TRUST_PROXY or peer not in settings.TRUSTED_PROXY_IPS:
+        return peer
     forwarded = request.headers.get("x-forwarded-for", "")
-    if forwarded:
-        return forwarded.split(",")[0].strip()[:64]
-    return (request.client.host if request.client else "unknown")[:64]
+    if not forwarded:
+        return peer
+    hops = [h.strip() for h in forwarded.split(",") if h.strip()]
+    # 从右往左：跳过可信代理，取最靠近客户端的第一个不可信地址
+    for hop in reversed(hops):
+        if hop not in settings.TRUSTED_PROXY_IPS:
+            return hop[:64]
+    return peer
 
 
 def write_audit(db: Session, *, tenant_id: str | None, actor_id: str | None,

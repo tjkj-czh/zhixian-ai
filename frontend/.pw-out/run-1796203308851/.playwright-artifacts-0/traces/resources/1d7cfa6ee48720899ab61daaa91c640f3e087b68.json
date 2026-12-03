@@ -1,1 +1,0 @@
-{"max_upload_mb":20,"min_seconds":3.0,"max_seconds":60.0,"max_profiles":20,"sample_rate_hz":22050,"thresholds":{"min_confidence":0.6,"min_duration_seconds":0.25,"deviation_tolerance_cents":50.0,"max_deviation_cents":60.0},"engines":{"server_default":"yin","available":["autocorrelation","yin"],"client":"audio-worklet-yin-1.0.0"}}

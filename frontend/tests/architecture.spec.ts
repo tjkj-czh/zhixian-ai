@@ -16,10 +16,13 @@ describe('视觉基线不可变', () => {
     expect(sha('public/style.css')).toBe(STYLE_SHA)
   })
 
-  it('index.html 仍以 link 原样引用 style.css，且保留 #app 容器', () => {
+  it('index.html 仍以 link 原样引用 style.css，且保留 Vue 挂载根节点', () => {
     const html = read('index.html')
     expect(html).toContain('<link rel="stylesheet" href="/style.css?v=20261214">')
-    expect(html).toContain('<div id="app"></div>')
+    // Vue 挂载到 #vue-root，#app 容器由 RouterView → EngineLayout 在运行时提供，
+    // 保持与静态原型一致的 DOM 结构（引擎向 #app 写入 DOM，样式 1:1）。
+    expect(html).toContain('<div id="vue-root"></div>')
+    expect(read('src/components/EngineLayout.vue')).toContain('id="app"')
     expect(html).toContain('<dialog class="dialog" id="dialog"></dialog>')
   })
 

@@ -1,7 +1,8 @@
 # 知弦 AI 音乐创作平台 · 第三阶段生产级整改验收报告
 
 验收基准提交：`efd57a6e62bb61faed984e3d3342ab2d963daa58`
-报告生成：2026-12-02（17:22 补录最终浏览器 E2E 结果）
+报告生成：2026-12-02（17:22 补录最终浏览器 E2E 结果；17:40 补录未登录门禁修复）；
+2026-12-03 补录 §12：派生脚本固化门禁修复，消除「重跑派生被 HEAD 覆盖」风险
 范围：仅第三阶段声音测评模块及其依赖的认证/状态隔离问题；第一、二阶段由并行任务负责，
 本报告不评价、不改动其业务实现。
 
@@ -242,3 +243,143 @@ PostgreSQL 服务 `zhixian_stage3_svc`（5000）、Vite dev server（5180）。
 - 建议下一步：① 产品确定前端架构归属并统一入口、消除共享文件并发写；② 补齐带人工 f0
   标注的真实清唱数据集后复评 pYIN/CREPE/RMVPE；③ 由并行任务收尾 `requirements.txt`
   与认证层后重跑全套联调。
+
+
+---
+
+## 11. 补充修复：未登录访问页面出现空白页（用户截图反馈，17:40）
+
+**来源**：用户反馈截图 `127.0.0.1:5180/#create` 未登录时只剩顶部一条背景图、下方大面积空白。
+
+**实测根因**（Chromium headless shell 1248 + Playwright 1.65.2 复现）：
+
+`render()` 的未登录拦截分支确实写入了提示内容（DOM 文本为
+`请先登录 「子期 · AI 创作」需要登录后才能使用。 立即登录 返回首页`），
+但它把孤立的 `<section class="panel">` 直接放进 `<div class="z-app">`。
+`.z-app` 在 `style.css` 中是 `display:grid` 的完整客户端布局
+（`grid-template-rows: header 1fr` + 侧栏列），该面板被压进首行/首列，
+实测尺寸仅 **190×46 px**，`height:100%` 又随内容塌缩，视觉上等同于空白页。
+同时该分支 `dialogOpen=false`，登录框必须手动点「立即登录」才出现。
+
+**修复**（`frontend/public/app.js` 与 `frontend/src/engine/prototype.js` 逐字同步）：
+
+1. 门禁容器改为块级并撑满视口（`display:block;min-height:100vh;height:auto`），
+   面板恢复 560px 宽、完整可见；补充一行引导小字。
+2. 未登录访问受限页面时**直接弹出「登录知弦」对话框**；用 `zxAuthGatePrompted`
+   记录本次页面，弹窗关闭后不反复打扰；`hashchange` 时重置，返回后再次访问仍会提示。
+3. 非管理员访问后台（已登录但权限不足）只显示提示，**不弹**登录框。
+
+**验证**（本机真实浏览器，非伪造记录）：
+
+| 场景 | 结果 |
+|---|---|
+| 未登录 `#create` | 弹「登录知弦」框 + 面板 560×217 可见，`display:block`、`min-height:800px` |
+| 关闭弹窗 | 门禁面板仍完整可见，不空白 |
+| 点「立即登录」 | 重新弹出登录框 |
+| 弹窗内注册并登录 | 自动关闭弹窗、进入「AI 创作工坊」，`zxUser` 为真 |
+| 会话清理后访问 `#voice` | 重新弹窗 + 面板可见 |
+| 未登录 `#home` | 不弹窗，正常渲染 |
+| 回归 | 第三阶段 Playwright E2E **8/8 通过**；`vite build` 成功 |
+
+视觉证据：`docs/stage3-auth-gate-login.png`（弹窗态）、
+`docs/stage3-auth-gate-panel.png`（关闭弹窗后的门禁页）。
+
+**构建产物同步**：重新执行 `vite build`；`dist/assets/main-*.js` 已含新门禁字面量
+（`display:block;min-height:100vh`、`登录后即可继续使用`），旧 `margin:14vh auto` 已移除；
+`dist/` 与 `public/` 的 `app.js`、`voice-core.js`、`voice-lab.js`、`voice-lab.html`、
+`worklets/pitch-processor.js`、`style.css` MD5 全部一致。
+
+**该风险已于 2026-12-03 根治，详见 §12**：门禁修复不再靠手工同步
+`prototype.js`，而是固化为 `scripts/derive-engine.mjs` 的派生期幂等变换；
+重跑派生（无论 HEAD 是否已合入修复）都会得到带正确门禁的引擎，且不再改 HEAD、不需 commit。
+另：`#profile` 页的「退出登录」按钮在当前原型布局中不可见（并行任务负责的页面），
+本次未改动；会话清理与退出后重新弹窗均通过引擎接口验证。
+
+---
+
+## 12. 派生脚本固化门禁修复（2026-12-03）
+
+**用户诉求**：「派生脚本也一起改了吧，别被 HEAD 冲掉」——即 §11 提出的手工同步
+`prototype.js` 不可持续，要求把修复落到派生流程本身。
+
+### 12.1 实测发现的两个连带缺陷
+
+改造前先核实，发现不止"修复会被冲掉"一个问题：
+
+1. **取源机制**：`derive-engine.mjs` 刻意锚定
+   `git HEAD:frontend/public/app.js`（脚本注释："工作区注入的接线不属于原型视图，
+   不能混进引擎"）。而 HEAD 里 `render()` 仍是**旧门禁**
+   （`margin:14vh auto` 的孤立 panel）。重跑派生必然把门禁修复冲掉。
+2. **派生脚本本身已跑不通（更隐蔽）**：当前 HEAD 的 `})();` 被
+   `/*S3-BLOCK*/` 接线粘在第 632 行行尾（该行 1009 字符），而脚本用
+   `lines.findIndex(l => l.trim() === '})();')` 找**独立成行**的结束边界，
+   结果 `endIdx = -1` → 直接抛 `无法定位 IIFE 边界，拒绝派生`。
+   连带 `prototype.js` 头部记录的仍是旧 SHA `7a34188c…`，而当前 HEAD 为
+   `212cfdbb…`，架构测试 `源 SHA 与 Git HEAD 完全对应` 实际处于失败态。
+
+### 12.2 改造方案（不改 HEAD、不 commit、不碰并行任务的原型基准）
+
+把门禁修复做成 `derive-engine.mjs` 里**幂等、自包含**的派生期变换，让脚本成为单一真源：
+
+- `applyAuthGateFix(text, label)`：检测 `zxAuthGatePrompted` 判定是否已修复（幂等）；
+  严格校验三处旧门禁锚点齐全，缺一即抛错拒绝派生（不静默产出错误视图）；随后逐字替换
+  ① `function render(){` 前声明 `zxAuthGatePrompted`、
+  ② `margin:14vh auto` 门禁面板整行 → 块级容器 + 引导小字 + 自动弹登录框、
+  ③ `hashchange` 追加标记重置。替换串与 `public/app.js` 的修复逐字一致。
+- **IIFE 边界兼容两种形态**：独立 `})();` 行（早期 HEAD）、`})();` 粘在长行行尾
+  （当前 HEAD）。后者把 `/*S3-BLOCK*/` 注入接线整行排除（符合脚本原契约，且 Vue 入口
+  不加载 `voice-lab.js`、`window.ZXVoiceLab` 不存在，该接线本就不生效）；
+  若为普通 IIFE 内部代码粘尾，则保留前缀、只剥 `})();`。
+- **源 SHA 仍取"补丁前 HEAD 原始字节"**，与 `architecture.spec.ts` 的
+  `headAppJsSha()` 口径一致；变换只作用于 `src`，不参与 SHA 计算。
+- 产物头部注释改为说明"修复由本脚本派生期幂等注入，重跑不丢失"，不再声称"禁止手工编辑、
+  需人工保留"。
+
+### 12.3 验证结果（本机实测，非伪造）
+
+| 项目 | 结果 |
+|---|---|
+| `node scripts/derive-engine.mjs` | 成功，`authGate applied`、`inlineWiringExcluded true`；不再抛边界错 |
+| 二次运行幂等 | ✅ 两次产物字节完全一致（`idempotent: true`） |
+| 产物门禁修复 | ✅ 块级容器 / 自动弹框 / `zxAuthGatePrompted` / hashchange 重置齐全，无旧居中样式，无乱码 |
+| 头部 SHA 与 HEAD 对应 | ✅ `212cfdbb…`（由旧值 `7a34188c…` 修正） |
+| `vitest run tests/architecture.spec.ts` | ✅ **10/10 通过**（含 `源 SHA 与 Git HEAD 完全对应`，由挂转绿） |
+| Vue 入口浏览器实测（Chromium） | ✅ 未登录 `#create`/`#voice` 自动弹「登录知弦」、面板 560×225、`display:block` + `min-height:900px`、零 pageerror；未登录 `#home` 不弹窗正常渲染 |
+| 静态原型 `/voice-lab.html` 未登录 `#voice` | ✅ 同样弹窗、不空白 |
+| `vite build` | ✅ 成功；`dist/assets/main-*.js` 含新门禁字面量，`dist` 与 `public` 六文件 MD5 全一致 |
+
+### 12.4 回归中发现的一处后端问题（非本次改动引入，如实记录）
+
+复跑第三阶段 Playwright E2E 得 **7/8**，用例 4「人工自评」失败：点击保存后页面显示
+「声音画像保存失败，请稍后重试」。直接 HTTP 探测与后端复现确认根因：
+
+```
+psycopg.errors.NotNullViolation: null value in column "confidence"
+of relation "voice_profile" violates not-null constraint
+```
+
+- 人工自评按第三阶段契约**刻意令 `confidence=None`**（前端显示"尚未测量"），
+  用例 3「上传」有真实 confidence 故能通过；
+- ORM `models.py:86` 定义 `confidence: Mapped[float | None]`（可空），
+  迁移 `0001_baseline.py:66` 亦为 `confidence FLOAT`（可空）；
+- 但**运行中的 `zhixian` 库**把该列设成了 `NOT NULL`。`backend/app/core/config.py`
+  于 2026-12-03 09:22 被并行进程改动（PG 迁移进行中），判断为迁移/重建表时
+  库表与 ORM 定义不一致所致。
+
+该问题**与本次派生脚本 / 前端引擎改动无关**（E2E 走 `/voice-lab.html` 静态入口，
+不加载重新派生的 `prototype.js`），也不是第三阶段代码缺陷。最小修复是对服务库执行
+`ALTER TABLE voice_profile ALTER COLUMN confidence DROP NOT NULL;`（与 ORM/迁移定义对齐），
+待并行 PG 迁移收敛后复核；本次按边界未擅自改动后端与数据库。
+（另：12-02 的 `frontend/playwright-results/last-run.json` 证据文件已被并行任务后续操作清理，
+§8 的 8/8 为当时实测记录；12-03 本次复跑为 7/8，原因即上文后端库约束回归，均未粉饰。）
+需强调：此处**不能**在 `_create_profile` 里给 `confidence` 填默认值绕过——
+那等于把"尚未测量"伪装成实测值，直接违反第三阶段"未测量字段返回 `null`"的硬契约，
+因此唯一正确解法是对齐库表约束，而非改业务代码。其余 7 项
+（含上传、推荐交接、会话隔离、代际、录音取消）全部通过。
+
+### 12.5 结论
+
+本次用户诉求已完成：门禁修复固化进 `derive-engine.mjs`，重跑派生不会被 HEAD 冲掉；
+并顺带修复了派生脚本的 IIFE 边界失效与架构测试 SHA 不一致。
+§9 遗留项 2「共享 `app.js` 并发覆盖风险」中"视图修复被派生覆盖"这一支已消除；
+前端静态原型与 Vue 重写并存的架构冲突仍需产品决策。

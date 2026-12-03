@@ -1,0 +1,12 @@
+# 历史归档：早期 Flask 原型的技术栈依赖（V1.0，已被 FastAPI 正式栈取代）。
+# 仅作历史参考，禁止用于正式运行或 CI。正式依赖见 backend/requirements.txt。
+# 归档日期：2026-12-03
+
+Flask>=3.0,<4.0
+Flask-SQLAlchemy>=3.1,<4.0
+Flask-JWT-Extended>=4.6,<5.0
+Flask-CORS>=4.0,<6.0
+python-dotenv>=1.0,<2.0
+numpy>=2.0,<3.0
+requests>=2.31,<3.0
+Werkzeug>=3.0,<4.0

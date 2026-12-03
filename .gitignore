@@ -45,13 +45,15 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Playwright 运行产物（截图与视觉报告保留作为交付物）
+# Playwright / 测试运行产物（由 GitHub Actions Artifacts 留存，不进入源码）
+frontend/.pw-out/
+frontend/playwright-results/
 frontend/e2e/results/
 frontend/e2e/report/
+frontend/e2e/screenshots/
 frontend/test-results/
+vitest.config.ts.timestamp-*.mjs
 backend/.svc_storage/
-
-frontend/node_modules.bak/
 
 frontend/node_modules.bak/
 
@@ -63,3 +65,6 @@ frontend/dist-snap/
 
 # 手写版前端回收站（待测试稳定后删除）
 frontend/.trash-handwritten/
+
+# 旧启动器回收站（已合并为根目录 start.cmd，待测试稳定后删除）
+.trash-launchers/

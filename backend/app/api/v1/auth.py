@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, Field
+from sqlalchemy import update
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
@@ -88,13 +89,18 @@ def _clear_refresh_cookie(response: Response) -> None:
                            domain=settings.COOKIE_DOMAIN)
 
 
-def _issue_tokens(user: User, session: AuthSession) -> tuple[str, datetime]:
-    """签发 Refresh Token 并写入会话哈希；Access Token 由调用方按需签发。"""
+def _issue_tokens(user: User, session: AuthSession) -> tuple[str, datetime, str]:
+    """签发 Refresh Token 并写入会话哈希；Access Token 由调用方按需签发。
+
+    返回 (refresh, expires_at, jti)。jti 写入 replaced_by 作为轮换链追踪依据：
+    旧凭证在轮换后短时间内再次出现，可据此判定为并发重试而非泄露。
+    """
     refresh, refresh_exp = create_refresh_token(user.id, session.id, user.role, user.tenant_id)
     session.refresh_hash = refresh_token_hash(refresh)
     session.expires_at = refresh_exp.replace(tzinfo=None)
     session.last_used_at = now()
-    return refresh, refresh_exp
+    jti = decode_token(refresh, "refresh").get("jti") or ""
+    return refresh, refresh_exp, jti
 
 
 @router.post("/register")
@@ -133,7 +139,7 @@ def register(data: RegisterIn, request: Request, response: Response,
         db.flush()
         db.add_all([quota, session])
         db.flush()
-        refresh, _ = _issue_tokens(user, session)
+        refresh, _, _ = _issue_tokens(user, session)
         assign_role(db, user_id, tenant_id, "user")
         ensure_member_seed(db, commit=False)
         db.flush()
@@ -199,7 +205,7 @@ def login(data: LoginIn, request: Request, response: Response,
         expires_at=now() + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS),
     )
     db.add(session)
-    refresh, _ = _issue_tokens(user, session)
+    refresh, _, _ = _issue_tokens(user, session)
     write_audit(db, tenant_id=user.tenant_id, actor_id=user.id,
                 action="auth.login", target=user.id, details={"ip": ip})
     log_login(db, username=username, user_id=user.id, request=request,
@@ -217,6 +223,14 @@ def login(data: LoginIn, request: Request, response: Response,
 @router.post("/refresh")
 def refresh_session(request: Request, response: Response,
                     data: RefreshIn | None = None, db: Session = Depends(get_db)):
+    # 请求到达时间：用于区分「并发重试」与「顺序复用」。
+    # 真正并发：请求 B 在 A 完成轮换前已到达并排队等锁 → arrived_at <= last_used_at。
+    # 顺序复用：请求在轮换完成后才发出 → arrived_at > last_used_at（判为泄露）。
+    # 到达时刻由最外层 ASGI 中间件（OperationLogMiddleware）在 scope 中记录，
+    # 而不是在本路由函数入口记录——后者受 GIL 调度影响，并发线程进入路由的
+    # 先后顺序不稳定，会把并发重试误判成顺序重放并撤销整个会话家族。
+    # query_params/body 解析、依赖注入、DB 连接获取都发生在到达之后，不计入。
+    arrived_at = request.state.arrived_at if hasattr(request.state, "arrived_at") else now()
     # CSRF：Cookie 认证只接受同源请求
     origin = request.headers.get("origin")
     if origin and origin not in settings.CORS_ORIGINS:
@@ -233,8 +247,12 @@ def refresh_session(request: Request, response: Response,
         _clear_refresh_cookie(response)
         raise HTTPException(401, exc.message, headers={"X-Token-Error": exc.code})
 
-    session = db.get(AuthSession, payload.get("sid"))
+    # 事务级行锁：校验旧凭证→生成新凭证→更新哈希在同一事务内串行完成。
+    # 同一会话的并发刷新在此排队，保证旧令牌至多产生一个有效后继。
+    session = db.query(AuthSession).filter(AuthSession.id == payload.get("sid")) \
+        .with_for_update(nowait=False).first()
     if not session or session.revoked_at is not None or session.expires_at < now():
+        db.rollback()
         _clear_refresh_cookie(response)
         raise HTTPException(401, "登录已失效，请重新登录")
 
@@ -246,30 +264,81 @@ def refresh_session(request: Request, response: Response,
         _clear_refresh_cookie(response)
         raise HTTPException(403, "账号已停用，请联系管理员")
 
-    if session.refresh_hash != refresh_token_hash(token):
-        # 旧令牌被复用：视为泄露，撤销该用户全部会话
-        db.query(AuthSession).filter(AuthSession.user_id == user.id,
-                                     AuthSession.revoked_at.is_(None)) \
-            .update({"revoked_at": now(), "revoked_reason": "token_reuse"},
-                    synchronize_session=False)
+    # Token 与会话/租户强绑定，防止跨账号、跨租户重放
+    if (payload.get("sub") != user.id or payload.get("tid") != user.tenant_id):
+        db.rollback()
+        _clear_refresh_cookie(response)
+        raise HTTPException(401, "登录凭证与会话不匹配")
+
+    old_hash = session.refresh_hash
+    token_hash = refresh_token_hash(token)
+    current_jti = payload.get("jti") or ""
+
+    if token_hash == old_hash:
+        # 正常轮换：持有当前有效凭证。纯 Core 条件更新（行锁已串行，条件更新双保险）：
+        # 只有 refresh_hash 仍等于 old_hash 且会话未撤销时才写入，杜绝并发重入。
+        # replaced_by 记录本凭证的 jti，供宽限期内识别并发重试。
+        refresh, refresh_exp = create_refresh_token(
+            user.id, session.id, user.role, user.tenant_id)
+        updated = db.execute(
+            update(AuthSession)
+            .where(AuthSession.id == session.id,
+                   AuthSession.refresh_hash == old_hash,
+                   AuthSession.revoked_at.is_(None))
+            .values(refresh_hash=refresh_token_hash(refresh),
+                    expires_at=refresh_exp.replace(tzinfo=None),
+                    last_used_at=now(), replaced_by=current_jti)
+        )
+        if updated.rowcount != 1:
+            # 理论上行锁下不会发生；保守回滚并要求重试，绝不放宽安全语义
+            db.rollback()
+            _clear_refresh_cookie(response)
+            raise HTTPException(409, "会话正在刷新，请重试")
         write_audit(db, tenant_id=user.tenant_id, actor_id=user.id,
-                    action="auth.refresh_reuse", target=session.id,
+                    action="auth.refresh", target=session.id, details={"ip": client_ip(request)})
+        db.commit()
+        access, _ = create_access_token(user.id, session.id, user.role, user.tenant_id)
+        _set_refresh_cookie(response, refresh, session.expires_at)
+        _no_store(response)
+        return {"token": access, "token_type": "bearer",
+                "expires_in": settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+                "user": _user_payload(user)}
+
+    # hash 不匹配：区分「并发重试」与「凭证泄露」
+    # 并发重试的判据（三者同时满足）：
+    #   1. 本会话上一代凭证 jti 正好是本次 token（同一凭证的轮换链）；
+    #   2. 本请求在轮换完成前就已到达（arrived_at <= 上一轮 last_used_at），
+    #      说明它是排队等锁的并发请求，而非事后重放；
+    #   3. 轮换发生在宽限期内（兜底防御时钟漂移与极端排队）。
+    # 命中并发：幂等返回当前会话的新 Access Token，不撤销任何会话、不签发新 Refresh，
+    # 避免多标签页误伤；否则判定为凭证复用，撤销全部会话。
+    grace_start = session.last_used_at - timedelta(
+        seconds=settings.REFRESH_ROTATION_GRACE_SECONDS)
+    if (session.replaced_by == current_jti
+            and arrived_at <= session.last_used_at
+            and session.last_used_at >= grace_start):
+        write_audit(db, tenant_id=user.tenant_id, actor_id=user.id,
+                    action="auth.refresh_concurrent", target=session.id,
                     details={"ip": client_ip(request)})
         db.commit()
-        _clear_refresh_cookie(response)
-        raise HTTPException(401, "登录状态异常，请重新登录")
+        access, _ = create_access_token(user.id, session.id, user.role, user.tenant_id)
+        _no_store(response)
+        return {"token": access, "token_type": "bearer",
+                "expires_in": settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+                "user": _user_payload(user),
+                "refresh_deferred": True}
 
-    refresh, _ = _issue_tokens(user, session)
+    # 真正的凭证复用：旧凭证被撤销/停用/非本会话上一代，撤销该用户全部会话
+    db.query(AuthSession).filter(AuthSession.user_id == user.id,
+                                 AuthSession.revoked_at.is_(None)) \
+        .update({"revoked_at": now(), "revoked_reason": "token_reuse"},
+                synchronize_session=False)
     write_audit(db, tenant_id=user.tenant_id, actor_id=user.id,
-                action="auth.refresh", target=session.id, details={"ip": client_ip(request)})
+                action="auth.refresh_reuse", target=session.id,
+                details={"ip": client_ip(request)})
     db.commit()
-
-    access, _ = create_access_token(user.id, session.id, user.role, user.tenant_id)
-    _set_refresh_cookie(response, refresh, session.expires_at)
-    _no_store(response)
-    return {"token": access, "token_type": "bearer",
-            "expires_in": settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
-            "user": _user_payload(user)}
+    _clear_refresh_cookie(response)
+    raise HTTPException(401, "登录状态异常，请重新登录")
 
 
 @router.get("/me")

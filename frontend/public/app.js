@@ -63,25 +63,72 @@ let zxUser=null;try{zxUser=JSON.parse(localStorage.getItem(ZX_USER_KEY)||'null')
 const zxToken=()=>{try{return localStorage.getItem(ZX_TOKEN_KEY)||''}catch{return ''}};
 const zxSaveSession=(token,user)=>{try{localStorage.setItem(ZX_TOKEN_KEY,token);localStorage.setItem(ZX_USER_KEY,JSON.stringify(user))}catch{}zxUser=user;if(window.ZXVoiceLab)ZXVoiceLab.onSessionChange(user)};
 const zxClearSession=()=>{try{localStorage.removeItem(ZX_TOKEN_KEY);localStorage.removeItem(ZX_USER_KEY)}catch{}zxUser=null;if(window.ZXVoiceLab)ZXVoiceLab.onSessionChange(null)};
+// 认证类接口（登录/注册）的失败属于表单校验结果，不是「会话失效」。
+// 必须让错误原文回到弹窗内的错误位，绝不能触发全局 401 兜底清会话。
+const ZX_AUTH_PATHS=['/auth/login','/auth/register'];
+function zxApiErrorText(res,data){
+  let d=data&&(data.detail||data.message);
+  if(Array.isArray(d))d=d[0]&&(d[0].msg||d[0].detail);
+  if(typeof d==='string'&&d)return d;
+  if(res.status===400)return '请求参数有误，请检查后重试';
+  if(res.status===401)return '用户名或密码错误，请重新输入';
+  if(res.status===403)return '账号已被停用，请联系管理员';
+  if(res.status===404)return '请求的服务不存在，请确认后端版本';
+  if(res.status===409)return '用户名已存在，请更换后重试';
+  if(res.status===422)return '输入内容不符合要求，请检查后重试';
+  if(res.status===429)return '登录失败次数过多，请稍后再试';
+  if(res.status>=500)return '服务器暂时无法处理请求，请稍后重试';
+  return '请求失败（'+res.status+'）';
+}
 async function zxApi(path,opt={}){
   const headers={},tk=zxToken(),method=opt.method||'GET';
   if(tk)headers.Authorization='Bearer '+tk;
   if(opt.body!==undefined)headers['Content-Type']='application/json';
   let res;
   try{res=await fetch(ZX_API_BASE+path,{method,headers,body:opt.body===undefined?undefined:JSON.stringify(opt.body)})}
-  catch{throw new ZxApiError('网络异常，请确认后端服务已启动',0)}
+  catch{throw new ZxApiError('无法连接服务器，请确认后端服务已启动并检查网络',0)}
   let data=null;try{data=await res.json()}catch{}
+  // 登录/注册：任意非 2xx 都把服务端原文抛给弹窗错误位，绝不触发全局会话清理。
+  if(ZX_AUTH_PATHS.indexOf(path)>=0){
+    if(!res.ok)throw new ZxApiError(zxApiErrorText(res,data),res.status);
+    return data;
+  }
   if(res.status===401){zxClearSession();zxOnUnauthorized();throw new ZxApiError('登录已失效，请重新登录',401)}
-  if(!res.ok){let d=data&&(data.detail||data.message);if(Array.isArray(d))d=d[0]&&(d[0].msg||d[0].detail);throw new ZxApiError((typeof d==='string'&&d)||('请求失败（'+res.status+'）'),res.status)}
+  if(!res.ok){throw new ZxApiError(zxApiErrorText(res,data),res.status)}
   return data;
 }
 function zxOnUnauthorized(){
   try{const dlg=$('#dialog');if(dlg&&dlg.open)dlg.close()}catch{}
-  toast('登录已失效，请重新登录');
+  if(window.__zxAuthModal){try{window.__zxAuthModal.close()}catch{}}
+  toastTop('登录已失效，请重新登录');
   if(adminPages.includes(location.hash.slice(1))){location.hash='home'}else{render()}
 }
+// 认证弹窗实例（原型 1:1 组件）。createZhixianAuth 由 login-modal.js 提供；
+// 组件未加载时回退到旧 #dialog 表单，保证任何入口都能登录。
+let __zxAuthModal=null;
 function zxAuthDialog(mode='login'){
   const isLogin=mode==='login';
+  if(typeof window.createZhixianAuth==='function'){
+    try{if(__zxAuthModal&&__zxAuthModal.destroy)__zxAuthModal.destroy()}catch{}
+    __zxAuthModal=window.createZhixianAuth({
+      onLogin:async({username,password})=>{
+        const d=await zxApi('/auth/login',{method:'POST',body:{username,password}});
+        zxSaveSession(d.token,d.user);
+        toast('欢迎回来，'+(d.user.display_name||d.user.username));
+        render();
+      },
+      onRegister:async({username,password})=>{
+        const d=await zxApi('/auth/register',{method:'POST',body:{username,password}});
+        zxSaveSession(d.token,d.user);
+        toast('注册成功，已自动登录');
+        render();
+      }
+    });
+    window.__zxAuthModal=__zxAuthModal;
+    __zxAuthModal.open(isLogin?'login':'register');
+    return;
+  }
+  // 回退：组件脚本未就绪
   dialog(isLogin?'登录知弦':'注册知弦',`<form id="zxAuthForm" data-mode="${mode}">
   <div class="field"><label>用户名</label><input name="username" required minlength="2" maxlength="64" autocomplete="username" placeholder="2–64 个字符"></div>
   ${isLogin?'':`<div class="field"><label>邮箱（可选）</label><input name="email" type="email" autocomplete="email" placeholder="用于找回账号"></div>`}
@@ -455,17 +502,20 @@ Object.assign(names,{'home-compact':'精简首页','create-chat':'子期创作�
 function workbenchContent(){let nav=voiceRoutes.includes(page)?[['voice','声音实验室','mic'],['test','音域测试','wave'],['report','声音报告','chart'],['recommend','歌曲推荐','music']]:createRoutes.includes(page)||page==='studio'?[['create','创作工坊','music'],['create-chat','子期对话','spark'],['lyrics','AI作词','pen'],['compose','AI作曲','music'],['arrange','智能编曲','sliders'],['sing','AI演唱','mic'],['studio','音乐工作站','wave']]:[];return `<div class="zx-workbench ${voiceRoutes.includes(page)?'zx-voice-workbench':''}">${nav.length?`<nav class="zx-workbench-nav" aria-label="功能导航">${v2nav(nav,page)}</nav>`:''}<div class="zx-workbench-body">${renderers[page]()}</div></div>`}
 function v2render(){let workbench=!v2pages[page];let showBar=playerOpen&&!page.startsWith('player');let dark=!['explore','search','profile','landing','library','favorites','albums','history'].includes(page);let side=page==='explore'?'light':['library','favorites','albums','history'].includes(page)?'library':page.startsWith('player')?'player':'normal';return `<div class="z-app z-${page} ${workbench?'z-workbench-shell':''} ${showBar?'has-player':'no-player'} ${dark?'z-dark':'z-light'}" data-song="${song%6}">${v2header()}${v2sidebar(side)}<main class="z-main">${workbench?workbenchContent():v2pages[page]()}</main>${showBar?v2bar():''}</div>`}
 
-function render(){if(typeof zxTipHide==='function')zxTipHide();if(typeof zxCloseAllSelects==='function')zxCloseAllSelects();page=location.hash.slice(1)||(document.body.dataset.defaultPage||'home');if(ZX_ALIAS[page])page=ZX_ALIAS[page];if(!names[page])page='home';const isAdmin=adminPages.includes(page),lvl=zxLevel(page);
+let zxAuthGatePrompted='';function render(){if(typeof zxTipHide==='function')zxTipHide();if(typeof zxCloseAllSelects==='function')zxCloseAllSelects();page=location.hash.slice(1)||(document.body.dataset.defaultPage||'home');if(ZX_ALIAS[page])page=ZX_ALIAS[page];if(!names[page])page='home';const isAdmin=adminPages.includes(page),lvl=zxLevel(page);
 if((lvl==='admin'&&(!zxUser||zxUser.role!=='admin'))||(lvl==='user'&&!zxUser)){
   const needAdmin=lvl==='admin',gt=needAdmin?'需要管理员权限':'请先登录';
   const gd=needAdmin?(zxUser?'当前账号不是管理员，无法访问运营后台。':'运营后台需要管理员账号登录。'):'「'+(names[page]||'该页面')+'」需要登录后才能使用。';
   const gb=needAdmin?(zxUser?B('返回首页','go-home','home','primary'):B('登录','login','user','primary')):(B('立即登录','login','user','primary')+B('返回首页','go-home','home','z-outline'));
   document.title=gt+' · 知弦';document.body.classList.remove('zx-reference');
-  $('#app').innerHTML=`<div class="z-app"><section class="panel" style="max-width:560px;margin:14vh auto;text-align:center"><h2>${gt}</h2><p>${gd}</p><div class="row" style="justify-content:center;margin-top:1.2em;gap:.8em">${gb}</div></section></div>`;
+  /* 未登录门禁：.z-app 是 display:grid 的完整客户端布局（header 行 + 侧栏列），孤立 .panel 会被压进首行/首列（实测约 190x46px），视觉上等同于空白页；改用块级容器撑满视口，保证提示始终可见，并直接弹出登录框。 */
+  $('#app').innerHTML=`<div class="z-app" style="display:block;min-height:100vh;height:auto;overflow:auto;padding:0 16px;box-sizing:border-box"><section class="panel" style="max-width:560px;margin:12vh auto;text-align:center;padding:clamp(24px,4vh,44px)"><h2>${gt}</h2><p>${gd}</p><div class="row" style="justify-content:center;margin-top:1.2em;gap:.8em">${gb}</div><p style="margin:1em 0 0"><small>登录后即可继续使用；也可以先返回首页浏览公开内容。</small></p></section></div>`;if(!zxUser&&zxAuthGatePrompted!==page){zxAuthGatePrompted=page;const dlg=$('#dialog');if(dlg&&!dlg.open)zxAuthDialog('login');}
   return;
 }
 document.title=names[page]+' · 知弦';document.body.classList.toggle('zx-reference',!isAdmin);if(!isAdmin){const prior=$('.z-main');const same=prior?.closest('.z-app')?.dataset.route===page;const top=same?prior.scrollTop:0;$('#app').innerHTML=v2render();$('.z-app').dataset.route=page;$('.z-main').scrollTop=top;if(page==='voice'&&localAudio)previewAudio();return}$('#app').innerHTML=header()+`<div class="shell admin-shell">${sidebar(true)}<main class="workspace">${admin()}</main></div>`;}
 function toast(t){$('.toast')?.remove();let el=document.createElement('div');el.className='toast';el.textContent=t;document.body.append(el);setTimeout(()=>el.remove(),2800)}
+// 会话失效等需要立刻被看到的提示：定位到屏幕中上（样式在 login-modal.css 的 .toast-top）
+function toastTop(t){$('.toast-top')?.remove();let el=document.createElement('div');el.className='toast toast-top';el.setAttribute('role','alert');el.textContent=t;document.body.append(el);setTimeout(()=>el.remove(),3600)}
 function dialog(title,body){const d=$('#dialog');d.innerHTML=`<div class="row between"><h2>${title}</h2>${B('','close','close','ghost')}</div><div class="zx-dialog-body">${body}</div>`;d.showModal()}
 function saveFile(name,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function previewAudio(){if(!localAudio||!$('#audioPreview'))return;$('#audioPreview').innerHTML=`<div class="zx-local-sample"><span>${I('music')} ${esc(localAudio.name||'本地录音')}</span>${B(playing?'暂停试听':'播放试听','toggle',playing?'pause':'play','primary')}</div>`}
@@ -628,7 +678,7 @@ document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.clos
 document.addEventListener('focusout',()=>zxTipHide());
 window.addEventListener('scroll',()=>{zxTipHide();zxCloseAllSelects()},true);
 window.addEventListener('resize',()=>{zxTipHide();zxCloseAllSelects()});
-window.addEventListener('hashchange',()=>{$('#dialog').close();render();scrollTo(0,0)});render();zxFontBoot();zxBootstrapAuth();
+window.addEventListener('hashchange',()=>{zxAuthGatePrompted='';$('#dialog').close();render();scrollTo(0,0)});render();zxFontBoot();zxBootstrapAuth();
 /*S3-BLOCK*/Object.defineProperty(window,'zxUser',{configurable:true,get:()=>zxUser});Object.assign(window,{zxApi,zxToken,zxGuardNeedLogin,zxClearSession,zxLogout,zxToWav,setAudio,render,toast,B,A,I,banner,field,panel,notice,esc,wave,v2wave,dialog,state});if(window.ZXVoiceLab){renderers.voice=()=>ZXVoiceLab.renderVoice();renderers.test=()=>ZXVoiceLab.renderTest();renderers.report=()=>ZXVoiceLab.renderReport();renderers.recommend=()=>ZXVoiceLab.renderRecommend();renderers.create=()=>ZXVoiceLab.renderCreate();renderers['create-chat']=()=>ZXVoiceLab.renderCreate();if(v2pages.create)v2pages.create=()=>ZXVoiceLab.renderCreate();document.addEventListener('click',(e)=>{const el=e.target&&e.target.closest&&e.target.closest('[data-action]');if(!el)return;const raw=el.dataset.action||'';if(raw.indexOf('lab-')!==0)return;const sub=raw.slice(4),si=sub.indexOf(':'),nm=si<0?sub:sub.slice(0,si),ag=si<0?'':sub.slice(si+1);e.stopImmediatePropagation();ZXVoiceLab.handleAction(nm,ag,'',el);},true);render();}})();
 
 function zxOnlineFonts(){if(document.getElementById('zx-online-fonts'))return;const l=document.createElement('link');l.id='zx-online-fonts';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap';l.onerror=()=>{l.remove();toast('在线字体暂不可用，已继续使用本机中文字体')};document.head.appendChild(l)}

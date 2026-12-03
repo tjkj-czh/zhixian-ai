@@ -1,0 +1,44 @@
+/* 知弦登录弹窗 —— 1:1 复刻自 design/页面/zhixian_login_modal/modal.css
+ * 仅调整两处 assets 路径以匹配本站 public/assets 下的登录专用资源；其余逐字保留。
+ * 命名空间 .zx-auth 独立，不改动 style.css，视觉基线哈希不受影响。 */
+.zx-auth { --zx-ink:#164551; --zx-teal:#0d7180; --zx-gold:#f4d99e; color:var(--zx-ink); font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif; box-sizing:border-box; width:min(480px,calc(100vw - 28px)); max-width:none; max-height:calc(100dvh - 28px); padding:0; border:1px solid #c9dcd7; border-radius:22px; background:#f7f7ef; box-shadow:0 28px 90px #00252f80,0 0 0 3px #f5e6bc30; overflow:auto; scrollbar-width:thin; }
+.zx-auth *, .zx-auth *::before,.zx-auth *::after {box-sizing:border-box}
+.zx-auth::backdrop {background:rgba(3,31,40,.56)}
+.zx-auth[open]{animation:zx-auth-enter .24s ease-out both}
+@keyframes zx-auth-enter {from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.zx-auth-head {position:relative; min-height:150px; padding:24px 28px 20px; isolation:isolate; overflow:hidden; color:#fff4d8; background:linear-gradient(90deg,#073b49 0%,#0b4652e8 28%,#0b465266 67%,#073b4914 100%), url('/assets/login-landscape.png') 68% 40%/cover no-repeat;}
+.zx-auth-head::after{content:'';position:absolute;inset:auto 0 0;height:40px;background:linear-gradient(transparent,#0b4f5a66);z-index:-1}
+.zx-auth-brand{display:block;width:166px;height:auto; margin:-7px 0 7px -6px;object-fit:contain;}
+.zx-auth-title{font-family:'KaiTi','STKaiti','AR PL KaitiM GB','Noto Serif CJK SC',serif;font-weight:700;font-size:29px;letter-spacing:2px;margin:0;line-height:1.3;color:#ffe9b8;text-shadow:0 2px 8px #002b37aa}
+.zx-auth-sub{font-size:12px;color:#d3e9e7;letter-spacing:.9px;margin:8px 0 0;line-height:1.6}
+.zx-auth-close{position:absolute;right:14px;top:14px;width:34px;height:34px;border:1px solid #dcebe84a;border-radius:50%;background:#06374366;color:#fff9e5;display:grid;place-items:center;cursor:pointer;transition:background .18s}
+.zx-auth-close:hover{background:#147c85}
+.zx-auth-wave{position:absolute;bottom:0;left:0;width:100%;height:23px;pointer-events:none;}
+.zx-auth-body{position:relative;padding:24px 28px 25px;background:linear-gradient(180deg,#fcfbf4 0%,#f5f8f4 78%,#eff6f3 100%);}
+.zx-auth-body::before{content:'';position:absolute;inset:0;pointer-events:none;border:1px solid #c4a66e26;border-top:0;border-radius:0 0 21px 21px;}
+.zx-auth-field{display:block;margin:0 0 17px;}
+.zx-auth-label{display:block;font-size:13px;font-weight:650;margin:0 0 8px;letter-spacing:.3px;color:#254e57}
+.zx-auth-control{display:flex;align-items:center;gap:10px;padding:0 13px;height:46px;background:#ffffffbc;border:1px solid #b9d5d5;border-radius:10px;transition:border-color .15s,box-shadow .15s;}
+.zx-auth-control:focus-within{border-color:#268e98;box-shadow:0 0 0 3px #278b941a;}
+.zx-auth-icon{width:19px;height:19px;flex:none;stroke:#52848a;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.zx-auth-control input{min-width:0;flex:1;height:100%;border:none;outline:none;background:transparent;color:#143e48;font:inherit;font-size:14px;}
+.zx-auth-control input::placeholder{color:#8a9d9e}
+.zx-auth-eye{border:0;background:transparent;display:grid;place-items:center;padding:4px;cursor:pointer;color:#467b83;}
+.zx-auth-eye .zx-auth-icon{width:18px;height:18px}
+.zx-auth-error{font-size:12px;color:#a33f30;margin:-4px 0 10px;line-height:1.5;}
+.zx-auth-error:empty{display:none}
+.zx-auth-submit{position:relative;width:100%;height:46px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;border:1px solid #e0c27d;cursor:pointer;color:#fff2d2;font:inherit;font-size:16px;font-weight:650;letter-spacing:2px;background:linear-gradient(180deg,#168b92 0%,#09616e 100%);box-shadow:0 4px 12px #14636b26,inset 0 1px 0 #ffffff50;transition:filter .15s,transform .15s;}
+.zx-auth-submit:hover{filter:brightness(1.09);transform:translateY(-1px)}
+.zx-auth-submit:disabled{opacity:.65;cursor:wait;transform:none;}
+.zx-auth-submit .zx-auth-icon{stroke:currentColor;}
+.zx-auth-footer{display:flex;align-items:center;justify-content:center;gap:5px;margin:19px 0 0;font-size:13px;color:#688186;}
+.zx-auth-switch{border:0;background:none;color:#0b7581;font:inherit;font-weight:650;cursor:pointer;padding:4px 3px;}
+.zx-auth-switch:hover{text-decoration:underline;}
+.zx-auth-note{display:flex;align-items:center;justify-content:center;gap:9px;margin:20px 0 0;color:#809b9a;font-family:'KaiTi','STKaiti','AR PL KaitiM GB',serif;font-size:12px;letter-spacing:1px;}
+.zx-auth-note::before,.zx-auth-note::after{content:'';width:40px;height:1px;background:linear-gradient(90deg,transparent,#b5b28a)}
+.zx-auth-note::after{transform:rotate(180deg)}
+.zx-auth button:focus-visible{outline:2px solid #299da8;outline-offset:3px;}
+@media(max-width:420px){.zx-auth{border-radius:17px}.zx-auth-head{padding:20px 21px 18px;min-height:136px}.zx-auth-body{padding:20px 21px 22px}.zx-auth-title{font-size:26px}.zx-auth-brand{width:150px}}
+@media(prefers-reduced-motion:reduce){.zx-auth[open]{animation:none}.zx-auth *{transition:none!important}}
+/* 会话失效提示：屏幕中上居中，区别于业务 toast 的右下角 */
+.toast.toast-top{position:fixed;top:8vh;bottom:auto;left:50%;right:auto;transform:translateX(-50%);max-width:min(520px,calc(100vw - 24px));text-align:center;z-index:3000}

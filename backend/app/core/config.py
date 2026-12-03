@@ -44,6 +44,9 @@ class Settings(BaseSettings):
     JWT_AUDIENCE: str = "zhixian-web"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
+    # Refresh 轮换宽限期：旧凭证被本会话轮换后，在此窗口内再次出现视为
+    # 多标签页并发重试（幂等拒绝，不撤销会话）；超出窗口才判定为泄露。
+    REFRESH_ROTATION_GRACE_SECONDS: float = 30.0
 
     # Refresh Token Cookie（HttpOnly + SameSite；生产强制 Secure）
     REFRESH_COOKIE_NAME: str = "zx_refresh"
@@ -57,6 +60,16 @@ class Settings(BaseSettings):
     LOGIN_LOCK_SECONDS: int = 300
     PASSWORD_MIN_LENGTH: int = 8
     PASSWORD_MAX_LENGTH: int = 128
+    # 限流容量与清理：进程内降级模式下限制键数量并惰性清理，防止无界增长
+    LOGIN_LIMITER_MAX_KEYS: int = 10000
+    LOGIN_LIMITER_CLEANUP_EVERY: int = 200
+    # 全局请求维度限流窗口内的最大失败数（防爆破跨账号 dispersed 攻击）
+    LOGIN_GLOBAL_MAX_ATTEMPTS: int = 200
+    # 可信代理：只有来源 IP 在此白名单内且 TRUST_PROXY 开启时才采信 X-Forwarded-For
+    TRUST_PROXY: bool = False
+    TRUSTED_PROXY_IPS: list[str] = []
+    # Redis 共享限流（可选）：配置后多实例共享；不可达时降级到进程内并记录
+    REDIS_URL: str | None = None
 
     # 数据库：PostgreSQL 为唯一真源
     DATABASE_URL: str = "postgresql+psycopg://postgres:postgres@127.0.0.1:5432/zhixian"
@@ -83,6 +96,7 @@ class Settings(BaseSettings):
     AUDIO_ANALYSIS_WORKERS: int = 2
     AUDIO_ANALYSIS_CONCURRENCY: int = 2
     AUDIO_ANALYSIS_TIMEOUT_SECONDS: float = 25.0
+    AUDIO_ANALYSIS_QUEUE_TIMEOUT_SECONDS: float = 10.0
     UPLOAD_DEDUP_WINDOW_SECONDS: int = 600
     RANGE_MIN_CONFIDENCE: float = 0.6
     RANGE_MIN_DURATION: float = 0.25

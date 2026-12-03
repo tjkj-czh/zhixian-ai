@@ -1,0 +1,11 @@
+﻿=== PATH node/npm ===
+node.exe => C:\Users\Administrator\.workbuddy\binaries\node\versions\22.22.2-6\node.exe
+node.exe => D:\kft\node\nodejs\node.exe
+npm.cmd => C:\Users\Administrator\.workbuddy\binaries\node\versions\22.22.2-6\npm.cmd
+npm.cmd => D:\kft\node\nodejs\npm.cmd
+=== candidate versions ===
+C:\Users\Administrator\.workbuddy\binaries\node\versions\22.22.2-3\node.exe => MISSING
+D:\kft\node\nodejs\node.exe => v14.17.0
+=== ports ===
+port 5000 listeners=0
+port 5180 listeners=0

@@ -1,0 +1,7 @@
+# 知弦 AI 音乐创作平台 · 测试依赖（独立于正式运行依赖）
+# 安装：pip install -r requirements-test.txt  （会一并安装 requirements.txt）
+-r requirements.txt
+
+pytest==9.2.0
+httpx==0.29.0
+anyio==4.16.0
