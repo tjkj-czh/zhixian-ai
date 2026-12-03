@@ -167,6 +167,13 @@ export function useGlobalBehaviors() {
       if (t.closest('.zx-font-panel') || t.closest('.zx-font-switch')) return
       closeFontPanel()
     })
+
+    // data-state 输入写回（原型 input 监听：state[x.dataset.state]=x.value）
+    on(document, 'input', (e) => {
+      const x = e.target as HTMLElement
+      const nm = x.dataset?.state
+      if (nm && nm in createForm) (createForm as any)[nm] = (x as HTMLInputElement).value
+    })
   })
 
   onBeforeUnmount(() => cleanups.forEach((fn) => fn()))

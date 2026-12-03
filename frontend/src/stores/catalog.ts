@@ -66,3 +66,6 @@ export const createForm = reactive({
 
 /** 歌词编辑器内容（原型 lyrics） */
 export const lyrics = ref('[主歌 A]\n路过岁月长长的站台\n又想起那棵老槐树\n村口的老路还在不在\n是否依旧等我回来\n\n[副歌]\n家乡的风，吹在心上\n我多想再听父母的叮咛\n一盏灯火，照亮归途\n山水依旧，等我回家。')
+
+/** 子期对话消息（原型 chatMessages 数组） */
+export const chatMessages = ref<string[]>([])

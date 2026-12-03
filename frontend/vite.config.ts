@@ -22,9 +22,10 @@ export default defineConfig({
     outDir: 'dist',
     emptyOutDir: true,
     rollupOptions: {
+      // P0-01：正式应用单入口。admin.html / voice-lab.html 已改为历史地址重定向，
+      // 由 public/voice-lab.html 与根 admin.html 的内联脚本完成，不再参与打包。
       input: {
         main: resolve(process.cwd(), 'index.html'),
-        admin: resolve(process.cwd(), 'admin.html'),
       },
     },
   },

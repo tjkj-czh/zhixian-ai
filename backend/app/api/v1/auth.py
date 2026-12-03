@@ -309,11 +309,10 @@ def refresh_session(request: Request, response: Response,
     #   1. 本会话上一代凭证 jti 正好是本次 token（同一凭证的轮换链）；
     #   2. 本请求在轮换完成前就已到达（arrived_at <= 上一轮 last_used_at），
     #      说明它是排队等锁的并发请求，而非事后重放；
-    #   3. 轮换发生在宽限期内（兜底防御时钟漂移与极端排队）。
-    # 命中并发：幂等返回当前会话的新 Access Token，不撤销任何会话、不签发新 Refresh，
-    # 避免多标签页误伤；否则判定为凭证复用，撤销全部会话。
-    grace_start = session.last_used_at - timedelta(
-        seconds=settings.REFRESH_ROTATION_GRACE_SECONDS)
+    #   3. 轮换发生在宽限期内（相对当前服务端时间，兜底防御时钟漂移与极端排队）。
+    # P0-06 修复：旧实现 grace_start = last_used_at - Δ 恒成立（同源相减永真），
+    # 现改为 now() - Δ 作为窗口起点，宽限期判断具备真实约束力。
+    grace_start = now() - timedelta(seconds=settings.REFRESH_ROTATION_GRACE_SECONDS)
     if (session.replaced_by == current_jti
             and arrived_at <= session.last_used_at
             and session.last_used_at >= grace_start):

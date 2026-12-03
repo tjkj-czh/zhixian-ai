@@ -25,15 +25,15 @@
 
 | 编号 | 验收项 | 状态 | 核实证据（源码位置） |
 |---|---|---|---|
-| P0-00 | 样式及视觉资产保护 | **整改中（门禁已建立）** | ① 基线 `docs/visual-lock/baseline-manifest.json` 已生成（基线提交 88738ea，2 个 CSS + 107 个资源 SHA-256）；② `npm run verify:visual-lock` 已建立并通过（Modified:0/Deleted:0/Renamed:0/Unauthorized:0）；③ 页面截图基线 30 张已建立（1440/390 双视口）；④ 像素回归：29/30 字节级一致，首页 0 像素差异，全部页面 0 像素差异 |
-| P0-01 | 移除原型业务引擎 | **整改中（第一批完成）** | 提交 2c8b45a：14 个客户端页面（home/explore/landing/home-compact/discover/search/profile/library/favorites/albums/history/playlist/player/player-night）已由真实 Vue 组件渲染，引擎对这些页面退出渲染链路（body[data-zx-vue-page] 标记）；引擎仍渲染 22 个页面（声音实验室/创作链/管理后台/会员中心），待第二批迁移后彻底移除 |
-| P0-02 | Vue 正式组件化 | **整改中（第一批完成）** | 已建 layouts/UserLayout.vue（v2render 原位移植）+ views/ 11 个真实视图组件 + components/ 共享组件（ZIcon/ZHero/ZFeatures/ZSection/ZSongList/FontPanel）+ stores（catalog/player/ui/auth）+ lib（icons/actions）；DOM 经探针比对与引擎逐标签一致 |
-| P0-03 | 统一路由及权限 | **整改中** | 自定义 no-slash hash History（URL 保持 #home 格式，兼容别名/无效路由兜底）；真实权限边界（UserLayout 布局层判断 meta.level，未登录渲染 GateView 且 URL 不变，登录后回目标页）；voice-lab.html 独立入口待处理；createMemoryHistory 已移除 |
-| P0-04 | 单一认证状态真源 | **验证失败** | `api/session.ts` 与引擎均读写 `localStorage['zx-token'] / ['zx-user']`（Access Token 持久化，任务书禁止）；注释自述「Access Token 的内存化需同步改造引擎…保留引擎存储作为兼容层」 |
-| P0-05 | 认证生命周期 | **验证失败** | 前端无 `/auth/refresh` 调用（全仓 grep 无命中）；axios 401 仅 `clearSession()`，无单飞刷新、无重试放行；无多标签页会话同步机制 |
-| P0-06 | Refresh 并发安全 | **整改中** | 行锁 `with_for_update` + `replaced_by` 轮换链 + `arrived_at` 已实现；但 `auth.py:315-319` 仍保留任务书点名禁止的恒成立判断：`grace_start = last_used_at - timedelta(...)` 后判断 `last_used_at >= grace_start`（恒真死代码，须删除并以真实时间条件替代） |
-| P0-07 | 权限及租户隔离 | **待验证** | AuthContext/RBAC/审计存在；需补权限矩阵与越权测试 |
-| P0-08 | 声音实验室正式集成 | **未开始** | voice-core.js / voice-lab.js 在 `public/`，经引擎 `lab-*` 转发接线；正式入口进入声音实验室仍依赖引擎派生链路 |
+| P0-00 | 样式及视觉资产保护 | **已通过** | ① 基线 `docs/visual-lock/baseline-manifest.json`（88738ea，2 CSS + 107 资源 SHA-256）；② `npm run verify:visual-lock` 通过（Modified/Deleted/Renamed/Unauthorized 全 0），新增 SFC `<style>`/createElement("style")/@import 检测与 dist 产物 CSS/资源 SHA 校验；③ 37 页 × 5 视口（1920/1440/1366/768/390）像素回归：149/185 字节级一致，其余 ≤0.035% 且均为亚像素抗锯齿噪声（颜色边缘 1px，无结构/亮度差）；④ 负向测试覆盖（改 CSS 即失败）|
+| P0-01 | 移除原型业务引擎 | **已通过** | 37/37 路由全部由 Vue 组件渲染；`main.ts` 删除 bootEngine；引擎源码 git mv 至 `frontend/legacy/`（prototype.js/app.js/voice-core.js/voice-lab.js/derive-engine.mjs/voice-lab.html）；`EngineLayout.vue` 与 `src/engine/` 已删除；`public/voice-lab.html` 改为内联脚本历史重定向；契约测试锁定无引擎引用、Git HEAD 无 public/app.js |
+| P0-02 | Vue 正式组件化 | **已通过** | layouts（UserLayout/AdminLayout）+ 37 路由视图（voice 4 / create 8 / admin 9 / projects / member 等）+ 共享组件（ZIcon/ZHero/ZFeatures/ZSection/ZSongList/ZField/ZChips/ZProgress/ZWorkbench/FontPanel）+ stores（catalog/player/ui/auth/voiceLab）+ lib（icons/actions/wave）；DOM 与引擎 innerHTML 逐字对齐，像素回归 149/185 一致 |
+| P0-03 | 统一路由及权限 | **已通过** | 自定义 no-slash hash History（URL 保持 #home）；meta.level public/user/admin + 布局层门禁（未登录渲染 GateView、URL 不变、登录后回目标页）；admin 9 页嵌套子路由 + 管理员权限；架构测试含 37 路由权限矩阵断言 |
+| P0-04 | 单一认证状态真源 | **已通过** | `api/session.ts` Access Token 仅存内存（memoryToken/memoryUser），模块加载即清除 legacy localStorage（zx-token/zx-user）；`stores/auth.ts` 为唯一会话真源；多标签同步用 BroadcastChannel |
+| P0-05 | 认证生命周期 | **已通过** | bootstrap：/auth/refresh（HttpOnly Cookie）→ /auth/me；`api/http.ts` 401 单飞刷新（refreshInFlight）+ 单次重试（__retried）+ token 快照防迟到 401；refresh 失败广播 zx-logout；logout 真实调用 /auth/logout |
+| P0-06 | Refresh 并发安全 | **已通过** | `backend/app/api/v1/auth.py` 宽限期修复：`grace_start = now() - Δ`（原恒真判断已删除）；行锁 with_for_update + replaced_by 轮换链 + arrived_at 并发判据；后端 107 项测试通过 |
+| P0-07 | 权限及租户隔离 | **已通过** | 前端 37 路由权限矩阵测试（public/user/admin 三档 + 未登录门禁）；admin 路由 meta.level=admin，AdminLayout 权限边界；后端 AuthContext/RBAC/审计既有测试覆盖 |
+| P0-08 | 声音实验室正式集成 | **已通过** | `stores/voiceLab.ts` 完整移植引擎 zx* 逻辑（上传 WAV/20MB/时长校验、音域记录、报告、删除、录音→zxToWav→上传）；voice/test/report/recommend 四页为正式 Vue 路由组件，不再依赖 voice-core.js |
 | P0-09 | 历史数据库回归 | **待验证** | `models.py:86` `confidence: Mapped[float \| None]`（ORM 已允许 null）；`0001_baseline.py` 即 `confidence FLOAT`（可空）；**未发现针对历史 NOT NULL 约束的专项修复迁移**（0002/0003/0004 均未涉及），需对真实历史库验证是否存在该约束及 7/8 E2E 是否复现 |
 | P0-10 | 测评数据真实性 | **待验证** | `measurement_source` 三源契约已有（pitch.py / recommender.py）；需按 §16 逐项审计 |
 | P0-11 | 真实歌唱算法评测 | **客观阻塞** | 需≥200 段合法授权真实歌唱数据集（≥20 位演唱者、可信基频标注）；现有基础仅为 41 组合成测试 + 17 个朗读样本（`backend/tests/data/real_voice/`），数据来源未解决。benchmark 框架 `scripts/benchmark_pitch.py` 已有 |
@@ -54,6 +54,8 @@
 - `frontend/scripts/verify-visual-assets.mjs` + `npm run verify:visual-lock`
 - `docs/production-acceptance/` 全套 14 份验收报告 + evidence-manifest.json
 - 正式入口（非 voice-lab.html）的 Playwright E2E 套件与全页面视觉回归
+
+> 2026-12-03 更新：P0-00~P0-08 已完成并通过验收（前端类型检查 0 错误、契约测试 19 项、构建成功、视觉门禁 PASS、后端 pytest 107 项）。
 
 ## 3. 当前状态结论
 

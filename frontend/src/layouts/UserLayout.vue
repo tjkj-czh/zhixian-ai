@@ -18,11 +18,19 @@ import { dialog, openFontPanel, toast, zBtn } from '../stores/ui'
  * 页面内容由嵌套 RouterView 渲染进 <main class="z-main">。
  */
 
-const route = useRoute()
 const auth = useAuthStore()
+const route = useRoute()
 const page = computed(() => String(route.name || 'home'))
 
 const dark = computed(() => !['explore', 'search', 'profile', 'landing', 'library', 'favorites', 'albums', 'history'].includes(page.value))
+// 引擎 v2render：workbench = !v2pages[page] —— 不在 v2 专属页面表内的路由走
+// workbenchContent() 外壳，.z-app 需挂 z-workbench-shell（布局网格与 .zx-workbench
+// :before 的 hero 背景绘制都依赖该类，缺失会导致工作台系页面整页背景缺失）。
+const V2_PAGES = new Set([
+  'create', 'home-compact', 'home', 'explore', 'landing', 'library', 'favorites',
+  'albums', 'history', 'discover', 'playlist', 'player', 'player-night', 'search', 'profile',
+])
+const workbench = computed(() => !V2_PAGES.has(page.value))
 const sideKind = computed(() =>
   page.value === 'explore' ? 'light'
     : ['library', 'favorites', 'albums', 'history'].includes(page.value) ? 'library'
@@ -30,7 +38,8 @@ const sideKind = computed(() =>
         : 'normal')
 const showBar = computed(() => playerOpen.value && !page.value.startsWith('player'))
 
-/** 权限边界（P0-03）：URL 不变，未授权时整个布局被门禁页替代（与引擎门禁分支一致） */
+/** 权限边界（P0-03）：URL 不变，未授权时整个布局被门禁页替代（与引擎门禁分支一致）。
+ *  引导期（bootstrap 进行中）渲染空白占位，避免门禁闪烁并误触登录弹窗（引擎启动时同步读会话，无此间隙）。 */
 const allowed = computed(() => {
   const level = route.meta.level as string | undefined
   if (!level || level === 'public') return true
@@ -39,11 +48,13 @@ const allowed = computed(() => {
 })
 
 /* ===== 文档级副作用（原型 render() 内的 title 与 body class） ===== */
-watch(() => page.value, (p) => {
+// 依赖 allowed：门禁页（GateView）会改写 title / 移除 zx-reference / 删除 zxVuePage 标记，
+// 授权翻转后布局必须重新应用这三项，否则登录后页面丢失基础样式标记
+watch(() => [page.value, allowed.value] as const, ([p]) => {
   document.title = (PAGES[p] || '知弦') + ' · 知弦'
   document.body.classList.toggle('zx-reference', true)
-  // 标记当前页面由正式 Vue 渲染：引擎渲染链路据此退出（过渡期）
-  document.body.dataset.zxVuePage = p
+  // 标记当前页面由正式 Vue 渲染（全局控件行为据此接管）
+  document.body.dataset.zxVuePage = String(p)
 }, { immediate: true })
 onBeforeUnmount(() => { delete document.body.dataset.zxVuePage })
 
@@ -106,13 +117,15 @@ function waveRects(n: number, seed: number) {
 </script>
 
 <template>
+  <!-- 认证引导中：空白占位（bootstrap 完成后按权限渲染门禁或布局） -->
+  <div v-if="!auth.ready" id="app" class="zx-engine-host"></div>
   <!-- 未登录/权限不足：渲染门禁页（无客户端外壳，与引擎门禁分支 DOM 一致） -->
-  <GateView v-if="!allowed" />
+  <GateView v-else-if="!allowed" />
   <template v-else>
   <div id="app" class="zx-engine-host">
     <div
       class="z-app"
-      :class="[`z-${page}`, showBar ? 'has-player' : 'no-player', dark ? 'z-dark' : 'z-light']"
+      :class="[`z-${page}`, workbench ? 'z-workbench-shell' : '', showBar ? 'has-player' : 'no-player', dark ? 'z-dark' : 'z-light']"
       :data-song="song % 6"
       :data-route="page"
     >

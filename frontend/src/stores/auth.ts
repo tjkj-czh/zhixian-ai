@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { http } from '../api/http'
+import { http, onUnauthorized } from '../api/http'
 import { clearSession, getToken, getUser, setToken, setUser } from '../api/session'
 import { dialog, toast, toastTop } from './ui'
 import type { User } from '../types'
@@ -22,11 +22,13 @@ export const PERSONAL_PAGES = new Set(['favorites', 'albums', 'history', 'projec
 export const pageLevel = (p: string) => PAGE_LEVEL[p] || 'public'
 
 /**
- * 单一认证状态真源（Pinia AuthStore）。
+ * 单一认证状态真源（P0-04/P0-05 完成）。
  *
- * 过渡期说明：登录弹窗 UI 由 public/login-modal.js 的 createZhixianAuth 提供
- * （视觉 1:1 锁定组件），认证请求与状态统一收敛到本 Store；引擎仍从同一
- * localStorage 会话读取登录态，登录/退出时双向同步（引擎退出正式链路时移除）。
+ * 生命周期闭环：注册 → 登录（内存 Access Token + HttpOnly Refresh Cookie）
+ * → 页面刷新 → /auth/refresh Cookie 恢复会话 → Access Token 过期 →
+ * Axios 401 单飞自动刷新 → 继续业务 → 服务端注销（/auth/logout 撤销会话）。
+ *
+ * 多标签页同步：BroadcastChannel 广播登录/登出，其它标签页重新引导或清理。
  */
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<User | null>(getUser())
@@ -40,17 +42,41 @@ export const useAuthStore = defineStore('auth', () => {
     return l === 'public' || (l === 'user' && isLoggedIn.value) || (l === 'admin' && isAdmin.value)
   }
 
-  /** 引擎桥：登录/退出后同步引擎登录态（过渡期） */
-  function syncEngine() {
-    const engine = (window as any).__ZX_ENGINE__
-    if (engine && typeof engine.setUser === 'function') engine.setUser(user.value)
+  /* ===== 多标签页会话同步（P0-05）===== */
+  let bc: BroadcastChannel | null = null
+  function setupChannel() {
+    try {
+      bc = new BroadcastChannel('zx-auth')
+      bc.onmessage = (ev) => {
+        const msg = ev.data as { type: string }
+        if (msg?.type === 'zx-logout') {
+          clearSession()
+          user.value = null
+        } else if (msg?.type === 'zx-login') {
+          // 其它标签页刚登录：本页通过共享 Cookie 重新引导会话
+          void bootstrap(true)
+        }
+      }
+    } catch { /* 浏览器不支持时静默降级 */ }
+  }
+  function broadcast(type: 'zx-login' | 'zx-logout') {
+    try { bc?.postMessage({ type }) } catch { /* ignore */ }
   }
 
-  async function bootstrap() {
+  /** 会话恢复：内存无 Token 时用 HttpOnly Refresh Cookie 换取新 Access Token */
+  async function bootstrap(silent = false) {
     if (!getToken()) {
-      user.value = null
-      ready.value = true
-      return
+      try {
+        const { data } = await http.post('/auth/refresh')
+        const t = pickToken(data)
+        if (!t) throw new Error('no token')
+        setToken(t, data?.user ?? null)
+        setUser(data?.user ?? null)
+      } catch {
+        user.value = null
+        ready.value = true
+        return
+      }
     }
     try {
       const { data } = await http.get('/auth/me')
@@ -62,13 +88,14 @@ export const useAuthStore = defineStore('auth', () => {
     } finally {
       ready.value = true
     }
+    if (!silent) ready.value = true
   }
 
   async function doLogin(username: string, password: string) {
     const { data } = await http.post('/auth/login', { username, password })
     setToken(pickToken(data), data?.user ?? null)
     user.value = data?.user ?? null
-    syncEngine()
+    broadcast('zx-login')
     toast('欢迎回来，' + (user.value!.display_name || user.value!.username))
     return user.value
   }
@@ -79,20 +106,22 @@ export const useAuthStore = defineStore('auth', () => {
     const { data } = await http.post('/auth/register', body)
     setToken(pickToken(data), data?.user ?? null)
     user.value = data?.user ?? null
-    syncEngine()
+    broadcast('zx-login')
     toast('注册成功，已自动登录')
     return user.value
   }
 
   async function logout() {
     try {
+      // 服务端注销：撤销 Refresh 会话并清除 Cookie（P0-05 必须真实调用）
       await http.post('/auth/logout')
     } catch {
-      /* 退出失败也要清本地态 */
+      /* 网络异常时也要清理本地态，但不得虚假提示服务端已注销成功 */
+      toastTop('注销请求未送达，本地会话已清理')
     }
     clearSession()
     user.value = null
-    syncEngine()
+    broadcast('zx-logout')
     toast('已退出登录')
     if (location.hash.slice(1) !== 'home') location.hash = 'home'
   }
@@ -103,7 +132,7 @@ export const useAuthStore = defineStore('auth', () => {
   function openAuthDialog(mode: 'login' | 'register' = 'login') {
     const creator = (window as any).createZhixianAuth
     if (typeof creator === 'function') {
-      try { if (authModal?.destroy) authModal.destroy() } catch {}
+      try { if (authModal?.destroy) authModal.destroy() } catch { /* ignore */ }
       const modal = creator({
         onLogin: async ({ username, password }: { username: string; password: string }) => {
           await doLogin(username, password)
@@ -113,7 +142,6 @@ export const useAuthStore = defineStore('auth', () => {
         },
       })
       authModal = modal
-      ;(window as any).__zxAuthModal = modal
       modal.open(mode === 'login' ? 'login' : 'register')
       return
     }
@@ -131,19 +159,23 @@ export const useAuthStore = defineStore('auth', () => {
   </div></form>`)
   }
 
-  /** 会话失效提示（原型 zxOnUnauthorized 的 Vue 层部分；引擎页面走引擎内部实现） */
-  function onUnauthorized() {
+  /** 会话失效提示（Axios 单飞刷新失败后的统一出口） */
+  function showUnauthorized() {
     try {
       const dlg = document.getElementById('dialog') as HTMLDialogElement | null
       if (dlg?.open) dlg.close()
-    } catch {}
-    try { (window as any).__zxAuthModal?.close?.() } catch {}
+    } catch { /* ignore */ }
+    try { (window as any).__zxAuthModal?.close?.() } catch { /* ignore */ }
     toastTop('登录已失效，请重新登录')
+    user.value = null
   }
+
+  setupChannel()
+  onUnauthorized(showUnauthorized)
 
   return {
     user, ready, isLoggedIn, isAdmin,
     canSee, bootstrap, doLogin, doRegister, logout,
-    openAuthDialog, onUnauthorized,
+    openAuthDialog, showUnauthorized,
   }
 })

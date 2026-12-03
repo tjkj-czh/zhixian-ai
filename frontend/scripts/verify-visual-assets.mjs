@@ -110,6 +110,74 @@ for (const entryInfo of manifest.styleLoadOrder || []) {
   }
 }
 
+// 6. Vue 组件不得携带 <style> 块、动态样式注入或外部 CSS 引入（P0-00 §2.3）
+const scanForStyleViolations = (dir) => {
+  if (!fs.existsSync(dir)) return
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const abs = path.join(dir, entry.name)
+    if (entry.isDirectory()) scanForStyleViolations(abs)
+    else if (/\.(vue|ts|mjs|js)$/i.test(entry.name)) {
+      const c = fs.readFileSync(abs, 'utf8')
+      const rel = path.relative(projectDir, abs).split(path.sep).join('/')
+      if (/<style[\s>]/.test(c)) {
+        problems.push(`SFC-STYLE ${rel}: Vue SFC 含 <style> 块（禁止绕过样式锁定）`)
+        unauthorized++
+      }
+      if (/createElement\(['"]style['"]/.test(c)) {
+        problems.push(`JS-STYLE ${rel}: 动态注入 style 标签`)
+        unauthorized++
+      }
+      if (/@import\s+url?\(/.test(c)) {
+        problems.push(`CSS-IMPORT ${rel}: 外部 CSS 引入`)
+        unauthorized++
+      }
+    }
+  }
+}
+scanForStyleViolations(path.join(frontendDir, 'src'))
+
+// 7. 生产构建产物一致性（P0-00 §2.8）：dist 存在时校验锁定 CSS 与视觉资源原样进入产物
+const distDir = path.join(frontendDir, 'dist')
+if (fs.existsSync(distDir)) {
+  for (const item of manifest.cssFiles) {
+    const distFile = path.join(distDir, path.basename(item.path))
+    if (!fs.existsSync(distFile)) {
+      problems.push(`DIST-MISSING ${path.basename(item.path)}（生产构建丢失锁定样式）`)
+      modified++
+      continue
+    }
+    if (sha256(distFile) !== item.sha256) {
+      problems.push(`DIST-CHANGED ${path.basename(item.path)}（dist 中样式与源码 SHA 不一致）`)
+      modified++
+    }
+  }
+  const distIndex = path.join(distDir, 'index.html')
+  if (fs.existsSync(distIndex)) {
+    const html = fs.readFileSync(distIndex, 'utf8')
+    for (const item of manifest.cssFiles) {
+      const name = path.basename(item.path)
+      if (!html.includes(name)) {
+        problems.push(`DIST-LOAD-ORDER index.html 未引用 ${name}`)
+        modified++
+      }
+    }
+    const iStyle = html.indexOf('style.css')
+    const iLogin = html.indexOf('login-modal.css')
+    if (iStyle > -1 && iLogin > -1 && iLogin < iStyle) {
+      problems.push('DIST-LOAD-ORDER login-modal.css 先于 style.css 加载（顺序错误）')
+      modified++
+    }
+  }
+  let distAssetsMissing = 0
+  for (const item of manifest.visualAssets) {
+    const rel = path.relative(path.join(projectDir, 'frontend', 'public'), path.join(projectDir, item.path))
+    const distFile = path.join(distDir, rel)
+    if (!fs.existsSync(distFile)) { distAssetsMissing++; problems.push(`DIST-MISSING ${item.path}`) }
+    else if (sha256(distFile) !== item.sha256) { distAssetsMissing++; problems.push(`DIST-CHANGED ${item.path}`) }
+  }
+  if (distAssetsMissing) changedAssets += distAssetsMissing
+}
+
 // 汇总（§2.7 要求 Modified/Deleted/Renamed/Unauthorized 全为 0）
 console.log('VISUAL-LOCK 校验结果:')
 console.log(`  Modified: ${modified}`)

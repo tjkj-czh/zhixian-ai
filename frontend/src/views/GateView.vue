@@ -31,8 +31,8 @@ onMounted(() => {
   document.body.classList.remove('zx-reference')
   // 门禁页也由 Vue 渲染，引擎据此退出（过渡期）
   document.body.dataset.zxVuePage = page.value
-  // 与原型一致：每个页面只自动弹出一次登录框
-  if (!auth.isLoggedIn && prompted.value !== page.value) {
+  // 与原型一致：每个页面只自动弹出一次登录框（仅在引导完成且确实未登录时）
+  if (!auth.isLoggedIn && auth.ready && prompted.value !== page.value) {
     prompted.value = page.value
     auth.openAuthDialog('login')
   }

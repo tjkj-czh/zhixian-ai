@@ -73,3 +73,9 @@ frontend/.trash-handwritten/
 frontend/baseline-screens/
 frontend/vue-screens/
 frontend/diff/
+
+# 像素回归采集产物（本机留存，不进源码）
+frontend/baseline-full/
+frontend/vue-full/
+frontend/diff-full/
+frontend/_diag/

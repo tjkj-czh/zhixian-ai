@@ -9,10 +9,15 @@
 <link rel="stylesheet" href="/login-modal.css?v=20261215">
 </head>
 <body data-default-page="admin">
-<!-- Vue 正式挂载根节点；页面视图由 RouterView → EngineLayout 提供 #app 容器 -->
+<!-- 历史地址兼容重定向（P0-01/P0-03）：管理后台已并入正式 Vue 应用（/#admin）。
+     保留本入口使旧书签 /admin.html#users 等地址继续可用，hash 原样透传。 -->
 <div id="vue-root"></div>
 <dialog class="dialog" id="dialog"></dialog>
-<script src="/login-modal.js?v=20261215"></script>
-<script type="module" src="/src/main.ts"></script>
+<script>
+(function () {
+  var h = location.hash || '#admin'
+  location.replace('/' + h)
+})()
+</script>
 </body>
 </html>

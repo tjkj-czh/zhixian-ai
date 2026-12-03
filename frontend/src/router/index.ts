@@ -1,7 +1,7 @@
 import { createRouter, type RouteRecordRaw, type RouterHistory } from 'vue-router'
 import type { Component } from 'vue'
 import UserLayout from '../layouts/UserLayout.vue'
-import EngineLayout from '../components/EngineLayout.vue'
+import AdminLayout from '../layouts/AdminLayout.vue'
 import HomeView from '../views/HomeView.vue'
 import ExploreView from '../views/ExploreView.vue'
 import LandingView from '../views/LandingView.vue'
@@ -12,14 +12,29 @@ import ProfileView from '../views/ProfileView.vue'
 import LibraryView from '../views/LibraryView.vue'
 import PlaylistView from '../views/PlaylistView.vue'
 import PlayerView from '../views/PlayerView.vue'
-import GateView from '../views/GateView.vue'
+import VoiceView from '../views/voice/VoiceView.vue'
+import RangeTestView from '../views/voice/RangeTestView.vue'
+import VoiceReportView from '../views/voice/VoiceReportView.vue'
+import RecommendView from '../views/voice/RecommendView.vue'
+import CreateView from '../views/create/CreateView.vue'
+import CreateChatView from '../views/create/CreateChatView.vue'
+import PlanView from '../views/create/PlanView.vue'
+import LyricsView from '../views/create/LyricsView.vue'
+import ComposeView from '../views/create/ComposeView.vue'
+import ArrangeView from '../views/create/ArrangeView.vue'
+import SingView from '../views/create/SingView.vue'
+import StudioView from '../views/create/StudioView.vue'
+import ProjectsView from '../views/ProjectsView.vue'
+import MemberView from '../views/MemberView.vue'
+import AdminView from '../views/admin/AdminView.vue'
 import { markRaw } from 'vue'
 
 /**
  * 正式 Vue Router：真实导航 + 权限边界（P0-03）。
+ * 全部 37 条路由均由真实 Vue 组件渲染；原型业务引擎已退出正式运行链路（P0-01）。
  *
  * URL 兼容：原站 hash 形如 `#home`（无斜杠），自定义 History 保证
- * 读 `#home` / 写回 `#home`，用户书签与引擎页面链接保持原样。
+ * 读 `#home` / 写回 `#home`，用户书签与旧链接保持原样。
  */
 
 /* ===== 自定义 hash History（no-slash）===== */
@@ -115,14 +130,23 @@ const VIEWS: Record<string, { view: Component; level: Level }> = {
   history: { view: LibraryView, level: 'user' },
   playlist: { view: PlaylistView, level: 'user' },
   profile: { view: ProfileView, level: 'user' },
+  voice: { view: VoiceView, level: 'user' },
+  test: { view: RangeTestView, level: 'user' },
+  report: { view: VoiceReportView, level: 'user' },
+  recommend: { view: RecommendView, level: 'user' },
+  create: { view: CreateView, level: 'user' },
+  'create-chat': { view: CreateChatView, level: 'user' },
+  plan: { view: PlanView, level: 'user' },
+  lyrics: { view: LyricsView, level: 'user' },
+  compose: { view: ComposeView, level: 'user' },
+  arrange: { view: ArrangeView, level: 'user' },
+  sing: { view: SingView, level: 'user' },
+  studio: { view: StudioView, level: 'user' },
+  projects: { view: ProjectsView, level: 'user' },
+  member: { view: MemberView, level: 'user' },
 }
 
-/** 过渡期引擎渲染页面（声音实验室 / 创作链 / 管理后台 / 会员中心） */
-const ENGINE_PAGES = [
-  'create', 'create-chat', 'voice', 'test', 'report', 'recommend', 'plan',
-  'lyrics', 'compose', 'arrange', 'sing', 'studio', 'projects', 'member',
-  'admin', 'users', 'models', 'agents', 'tasks', 'gpu', 'rights', 'billing', 'sys',
-]
+const ADMIN_VIEWS = ['admin', 'users', 'models', 'agents', 'tasks', 'gpu', 'rights', 'billing', 'sys']
 
 const routes: RouteRecordRaw[] = [
   { path: '/', redirect: '/home' },
@@ -138,12 +162,13 @@ const routes: RouteRecordRaw[] = [
       meta: { level, gatePage: name },
     })),
   },
-  // 过渡期：尚未迁移的页面由引擎渲染（P0-01 迁移完成后移除）
-  ...ENGINE_PAGES.map((name) => ({
+  // 运营后台：独立旧皮肤布局，管理员权限（与引擎 admin 分支一致）
+  ...ADMIN_VIEWS.map((name) => ({
     path: '/' + name,
     name,
-    component: EngineLayout,
-    meta: { engine: true },
+    component: AdminLayout,
+    children: [{ path: '', name: name + '-view', component: AdminView }],
+    meta: { level: 'admin' as Level, gateLevel: 'admin', gatePage: name },
   })),
   { path: '/:pathMatch(.*)*', redirect: '/home' },
 ]
