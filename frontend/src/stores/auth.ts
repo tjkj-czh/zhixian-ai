@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { http, onUnauthorized } from '../api/http'
 import { clearSession, getToken, getUser, setToken, setUser } from '../api/session'
 import { dialog, toast, toastTop } from './ui'
+import { disposeVoiceResources } from './voiceLab'
 import type { User } from '../types'
 
 /** 统一后端响应字段：后端返回 token，兼容 access_token 别名 */
@@ -51,6 +52,7 @@ export const useAuthStore = defineStore('auth', () => {
         const msg = ev.data as { type: string }
         if (msg?.type === 'zx-logout') {
           clearSession()
+          disposeVoiceResources()
           user.value = null
         } else if (msg?.type === 'zx-login') {
           // 其它标签页刚登录：本页通过共享 Cookie 重新引导会话
@@ -120,6 +122,8 @@ export const useAuthStore = defineStore('auth', () => {
       toastTop('注销请求未送达，本地会话已清理')
     }
     clearSession()
+    // P0-13：退出登录/账号切换必须回收麦克风与录音缓冲，避免资源泄漏到下一账号
+    disposeVoiceResources()
     user.value = null
     broadcast('zx-logout')
     toast('已退出登录')
@@ -167,6 +171,8 @@ export const useAuthStore = defineStore('auth', () => {
     } catch { /* ignore */ }
     try { (window as any).__zxAuthModal?.close?.() } catch { /* ignore */ }
     toastTop('登录已失效，请重新登录')
+    // P0-13：会话失效同样要回收录音资源（用户可能正在录音时被踢下线）
+    disposeVoiceResources()
     user.value = null
   }
 

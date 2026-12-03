@@ -197,3 +197,23 @@ describe('认证安全（P0-04）', () => {
     expect(c).toContain('__retried')
   })
 })
+
+describe('浏览器资源生命周期（P0-13）', () => {
+  it('录音资源释放在路由离开声音测评链时触发', () => {
+    const r = read('src/router/index.ts')
+    expect(r).toContain('disposeVoiceResources')
+    expect(r).toMatch(/VOICE_CHAIN/)
+  })
+
+  it('退出登录 / 会话失效 / 多标签登出均回收录音资源', () => {
+    const a = read('src/stores/auth.ts')
+    const calls = a.match(/disposeVoiceResources\(\)/g) || []
+    expect(calls.length).toBeGreaterThanOrEqual(3)
+  })
+
+  it('录音实现持有 MediaRecorder 并停止全部音轨', () => {
+    const v = read('src/stores/voiceLab.ts')
+    expect(v).toContain('getTracks()')
+    expect(v).toContain('recording.stop()')
+  })
+})

@@ -27,6 +27,7 @@ import StudioView from '../views/create/StudioView.vue'
 import ProjectsView from '../views/ProjectsView.vue'
 import MemberView from '../views/MemberView.vue'
 import AdminView from '../views/admin/AdminView.vue'
+import { disposeVoiceResources } from '../stores/voiceLab'
 import { markRaw } from 'vue'
 
 /**
@@ -177,6 +178,16 @@ const router = createRouter({
   history: createZxHashHistory(),
   routes,
   scrollBehavior: () => ({ left: 0, top: 0 }),
+})
+
+/* P0-13 浏览器资源生命周期：路由切换时回收录音流 / MediaRecorder / 缓冲。
+ * 录音只属于「声音测评」链（voice/test/report/recommend），离开该链必须释放
+ * 麦克风轨道（否则浏览器常驻录音指示），disposeVoiceResources 对未录音状态是幂等的。 */
+const VOICE_CHAIN = new Set(['voice', 'test', 'report', 'recommend'])
+router.afterEach((to, from) => {
+  const fromName = String(from.name || '')
+  const toName = String(to.name || '')
+  if (VOICE_CHAIN.has(fromName) && !VOICE_CHAIN.has(toName)) void disposeVoiceResources()
 })
 
 export default router
