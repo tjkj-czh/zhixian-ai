@@ -33,12 +33,13 @@ const userTitle = computed(() => (auth.user ? auth.user.display_name || auth.use
 const allowed = computed(() => auth.isLoggedIn && auth.isAdmin)
 
 // 依赖 allowed：管理员登录翻转后需重新应用 title / body 标记（GateView 卸载时会清理）
-watch(() => [page.value, allowed.value] as const, ([p]) => {
+watch(() => [page.value, allowed.value, auth.ready] as const, ([p, layoutAllowed, ready]) => {
+  if (ready && !layoutAllowed) return
   // 引擎管理分支：body 不带 zx-reference，标题取 names[page]
   document.title = (PAGES[p] || '知弦') + ' · 知弦'
   document.body.classList.remove('zx-reference')
   document.body.dataset.zxVuePage = String(p)
-}, { immediate: true })
+}, { immediate: true, flush: 'post' })
 onBeforeUnmount(() => { delete document.body.dataset.zxVuePage })
 
 function onLoginClick() {

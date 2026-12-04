@@ -20,6 +20,7 @@ import numpy as np
 
 NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 ANALYSIS_VERSION = "zx-pitch-2.0.0"
+UPLOAD_ANALYSIS_VERSION = "zx-pitch-2.0.2"
 
 
 # --------------------------------------------------------------------------- 异常
@@ -283,9 +284,14 @@ class YinEngine:
 
     @property
     def version(self) -> str:
-        return "numpy-yin-1.0.0"
+        return "numpy-yin-1.1.0"
 
     def pitch(self, frame: np.ndarray, sr: int, fmin: float, fmax: float):
+        # A shorter centered segment follows changes in sung pitch while keeping
+        # the estimate centered on the same frame used for spectral analysis.
+        length = min(len(frame), round(sr * 1024 / 22050))
+        start = (len(frame) - length) // 2
+        frame = frame[start:start + length]
         n = len(frame)
         tau_min = max(2, int(math.floor(sr / fmax)))
         tau_max = min(int(math.ceil(sr / fmin)), n // 2 - 1)
@@ -394,11 +400,8 @@ def _spectral_features(x: np.ndarray, sr: int, win: int, voiced_idx: list[int],
                        limit: int = 60) -> dict:
     """在有效发声帧上测量谱质心、平坦度、低频能量比与谐波结构。
 
-    复调/器乐判别依据（由真实人声样本标定，见 docs/stage3-benchmark.json）：
-    - fundamental_ratio：基频附近能量占全谱比例。人声（含弱基频）> 0.08，
-      缺失基频的和弦/管风琴音色与纯器乐接近 0。
+    - fundamental_ratio：基频附近能量占全谱比例。
     - offharmonic_peak_ratio：显著谱峰中不落在检出基频整数倍附近的比例。
-      单声部人声 <= 0.23，复调/多乐器可达 0.5。
     - harmonicity：谐波带能量占比，作为实测特征输出，不作为硬拒绝阈值。
     分子分母统一使用 8192 点 FFT，避免量纲不一致。
     """
@@ -469,6 +472,37 @@ def _spectral_features(x: np.ndarray, sr: int, win: int, voiced_idx: list[int],
     }
 
 
+def _has_consistent_harmonics(x: np.ndarray, sr: int, win: int, hop: int,
+                              voiced_idx: list[int], f0s: list[float]) -> bool:
+    """Check for low-order partials and energy aligned with the measured pitch."""
+    nfft = 8192
+    frequencies = np.fft.rfftfreq(nfft, d=1.0 / sr)
+    window = np.hanning(win)
+    indices = np.linspace(0, len(voiced_idx) - 1, min(60, len(voiced_idx)), dtype=int)
+    coherent = 0
+    for position in indices:
+        start = voiced_idx[position] * hop
+        f0 = f0s[position]
+        power = np.abs(np.fft.rfft(x[start:start + win] * window, n=nfft)) ** 2
+        body = power[1:-1]
+        peaks = np.flatnonzero((body > power[:-2]) & (body >= power[2:])) + 1
+        strongest = float(power.max())
+        low_harmonics = np.min(np.abs(frequencies[peaks, None] - f0 * np.array([2, 3])), axis=1)
+        if not np.any((low_harmonics <= 12.0) & (power[peaks] >= 0.04 * strongest)):
+            continue
+        significant = peaks[(frequencies[peaks] >= 65) & (frequencies[peaks] <= 1900)
+                            & (power[peaks] > 0.05 * strongest)]
+        if significant.size < 2:
+            continue
+        peak_frequencies = frequencies[significant]
+        harmonic_order = np.maximum(1, np.rint(peak_frequencies / f0))
+        distance = np.abs(peak_frequencies - f0 * harmonic_order)
+        aligned = distance <= np.maximum(12.0, peak_frequencies * 0.025)
+        if power[significant[aligned]].sum() >= 0.90 * power[significant].sum():
+            coherent += 1
+    return coherent >= 0.60 * len(indices)
+
+
 def analyze_signal(x: np.ndarray, sr: int, info: WavInfo | dict | None = None,
                    engine: PitchAnalysisEngine | None = None,
                    limits: AudioLimits | None = None,
@@ -528,21 +562,16 @@ def analyze_signal(x: np.ndarray, sr: int, info: WavInfo | dict | None = None,
     if spec["flatness"] is not None and spec["flatness"] > 0.45:
         raise AudioRejected("音频近似宽带噪声，未检测到稳定人声基频", "audio_noise_like",
                             {"spectral_flatness": spec["flatness"]})
-    # 复调/器乐判别：阈值来自真实朗读语音与合成基准的实测分布
-    # （真实语音 fundamental_ratio 最低 0.081、offharmonic_peak_ratio 最高 0.230；
-    #   缺失基频和弦与复调样本分别为 0.000 / 0.500）。留出约 4 倍余量。
-    if (spec["fundamental_ratio"] is not None
-            and spec["fundamental_ratio"] < 0.02):
+    weak_fundamental = spec["fundamental_ratio"] is not None and spec["fundamental_ratio"] < 0.02
+    many_offharmonic_peaks = (spec["offharmonic_peak_ratio"] is not None
+                             and spec["offharmonic_peak_ratio"] > 0.42)
+    # A weak fundamental and a high count of off-harmonic peaks also occur in solo singing.
+    # Confirm that the measured pitch lacks harmonic support before using either rejection signal.
+    if (weak_fundamental or many_offharmonic_peaks) and not _has_consistent_harmonics(
+        x, sr, win, hop, voiced_idx, f0s
+    ):
         raise AudioRejected(
-            "未检测到人声基频能量，可能是缺失基频的器乐/和弦或伴奏音乐，请上传单声部清唱",
-            "polyphonic_audio",
-            {"fundamental_ratio": spec["fundamental_ratio"],
-             "offharmonic_peak_ratio": spec["offharmonic_peak_ratio"]},
-        )
-    if (spec["offharmonic_peak_ratio"] is not None
-            and spec["offharmonic_peak_ratio"] > 0.42):
-        raise AudioRejected(
-            "检测到多个不相关基频，可能是复调或伴奏音乐，请上传单声部清唱",
+            "未检测到足够清晰的单声部基频，可能包含复调或伴奏，请尝试清晰的单声部清唱",
             "polyphonic_audio",
             {"fundamental_ratio": spec["fundamental_ratio"],
              "offharmonic_peak_ratio": spec["offharmonic_peak_ratio"]},
@@ -552,11 +581,8 @@ def analyze_signal(x: np.ndarray, sr: int, info: WavInfo | dict | None = None,
                             {"mean_confidence": round(mean_conf, 3)})
 
     pitches = np.array([frames[i].midi for i in voiced_idx], dtype=np.float64)
-    weights = np.array(confs, dtype=np.float64)
     lo = float(np.percentile(pitches, 5))
     hi = float(np.percentile(pitches, 95))
-    if hi - lo < 2.0:
-        hi = lo + 2.0
     med = float(np.median(pitches))
 
     # 音准偏差：只在连续发声段内计算相对该段中位音高的偏离，
@@ -574,12 +600,6 @@ def analyze_signal(x: np.ndarray, sr: int, info: WavInfo | dict | None = None,
 
     comfort_lo = float(np.percentile(pitches, 25))
     comfort_hi = float(np.percentile(pitches, 75))
-    if comfort_hi - comfort_lo < 5.0:
-        pad = (5.0 - (comfort_hi - comfort_lo)) / 2.0
-        comfort_lo, comfort_hi = comfort_lo - pad, comfort_hi + pad
-    comfort_lo, comfort_hi = max(lo, comfort_lo), min(hi, comfort_hi)
-    if comfort_hi <= comfort_lo:
-        comfort_lo, comfort_hi = lo, hi
 
     brightness = (round(float(np.clip(spec["centroid_hz"] / 3000.0, 0.0, 1.0)), 3)
                   if spec["centroid_hz"] is not None else None)
@@ -599,7 +619,7 @@ def analyze_signal(x: np.ndarray, sr: int, info: WavInfo | dict | None = None,
 
     info_dict = asdict(info) if isinstance(info, WavInfo) else (info or {})
     return {
-        "analysis_version": ANALYSIS_VERSION,
+        "analysis_version": UPLOAD_ANALYSIS_VERSION,
         "algorithm_version": engine.version,
         "algorithm_name": engine.name,
         "measurement_source": measurement_source,

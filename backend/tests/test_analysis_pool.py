@@ -6,19 +6,24 @@
 用 asyncio.run 驱动，避免引入 pytest-asyncio 插件依赖。
 """
 import asyncio
+import io
 import threading
 import time
+import wave
 
 import pytest
 
 from app.core import config
 from app.services import analysis_pool as pool
+from app.services import analysis_worker
+from app.services.pitch import AudioRejected, analyze_bytes
 
 
 def test_run_timeout_does_not_release_permit_early():
     """运行超时后许可仍被底层任务占用，直到真实完成才释放。"""
     async def scenario():
         pool.shutdown()  # 重置执行器
+        pool.start()
         entered = threading.Event()
         release = threading.Event()
 
@@ -50,6 +55,7 @@ def test_concurrency_cap_respected():
     """实际运行任务数不超过并发上限。"""
     async def scenario():
         pool.shutdown()
+        pool.start()
         active = 0
         peak = 0
         lock = threading.Lock()
@@ -78,6 +84,7 @@ def test_queue_timeout_raises_busy():
     """排队超时抛 AnalysisBusy，与运行超时区分。"""
     async def scenario():
         pool.shutdown()
+        pool.start()
         release = threading.Event()
 
         def task():
@@ -123,3 +130,29 @@ def test_queue_depth_limit_rejects_when_full(monkeypatch):
     else:  # pragma: no cover - 上限为 0 时必拒绝
         raise AssertionError("队列上限为 0 时未拒绝请求")
     assert pool.get_stats()["queue_rejected"] == before + 1
+
+
+def _reserve_memory(size):
+    return len(bytes(size))
+
+
+def test_production_process_memory_limit_recovers_slot(monkeypatch):
+    monkeypatch.setattr(config.settings, "AUDIO_ANALYSIS_WORKER_MEMORY_MB", 192)
+    monkeypatch.setattr(config.settings, "AUDIO_ANALYSIS_GLOBAL_CONCURRENCY", 1)
+    pool.start()
+
+    # bytes() reserves address space before touching the pages. An RSS sampler
+    # alone would let the allocation finish and send the length back.
+    with pytest.raises(analysis_worker.SharedPoolBusy, match="内存上限"):
+        analysis_worker.run_worker(_reserve_memory, (256 * 1024 ** 2,), {})
+
+    assert analysis_worker.run_worker(abs, (-14,), {}) == 14
+
+
+def test_production_limit_allows_analysis_dependencies():
+    silence = io.BytesIO()
+    with wave.open(silence, "wb") as recording:
+        recording.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+        recording.writeframes(bytes(16000 * 4 * 2))
+    with pytest.raises(AudioRejected, match="发声|静音"):
+        analysis_worker.run_worker(analyze_bytes, (silence.getvalue(),), {})

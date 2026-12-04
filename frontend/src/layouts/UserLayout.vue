@@ -50,12 +50,13 @@ const allowed = computed(() => {
 /* ===== 文档级副作用（原型 render() 内的 title 与 body class） ===== */
 // 依赖 allowed：门禁页（GateView）会改写 title / 移除 zx-reference / 删除 zxVuePage 标记，
 // 授权翻转后布局必须重新应用这三项，否则登录后页面丢失基础样式标记
-watch(() => [page.value, allowed.value] as const, ([p]) => {
+watch(() => [page.value, allowed.value, auth.ready] as const, ([p, layoutAllowed, ready]) => {
+  if (ready && !layoutAllowed) return
   document.title = (PAGES[p] || '知弦') + ' · 知弦'
   document.body.classList.toggle('zx-reference', true)
   // 标记当前页面由正式 Vue 渲染（全局控件行为据此接管）
   document.body.dataset.zxVuePage = String(p)
-}, { immediate: true })
+}, { immediate: true, flush: 'post' })
 onBeforeUnmount(() => { delete document.body.dataset.zxVuePage })
 
 /* ===== 顶部导航（v2mainNav / activeRoute） ===== */

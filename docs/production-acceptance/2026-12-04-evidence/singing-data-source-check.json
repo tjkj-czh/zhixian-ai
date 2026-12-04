@@ -1,0 +1,55 @@
+[
+  {
+    "terms": {
+      "Name": "License",
+      "Count": 7
+    },
+    "url": "https://sites.google.com/site/unvoicedsoundseparation/mir-1k",
+    "status": 200
+  },
+  {
+    "url": "https://mac.citi.sinica.edu.tw/ikala/",
+    "status": "request-failed",
+    "error": "HttpRequestException"
+  },
+  {
+    "terms": [
+      {
+        "Name": "Creative Commons",
+        "Count": 9
+      },
+      {
+        "Name": "license",
+        "Count": 21
+      },
+      {
+        "Name": "singers",
+        "Count": 42
+      },
+      {
+        "Name": "VocalSet",
+        "Count": 74
+      }
+    ],
+    "url": "https://zenodo.org/records/1442513",
+    "status": 200
+  },
+  {
+    "terms": [
+      {
+        "Name": "Creative Commons",
+        "Count": 4
+      },
+      {
+        "Name": "license",
+        "Count": 11
+      },
+      {
+        "Name": "non-commercial",
+        "Count": 2
+      }
+    ],
+    "url": "https://medleydb.weebly.com/downloads.html",
+    "status": 200
+  }
+]

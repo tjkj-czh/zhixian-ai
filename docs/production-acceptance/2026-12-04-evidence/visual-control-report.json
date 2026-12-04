@@ -1,0 +1,63 @@
+{
+  "identical": 8,
+  "diff": 4,
+  "missing": 0,
+  "rows": [
+    {
+      "key": "desktop-home",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "key": "desktop-voice",
+      "status": "DIFF",
+      "pixels": 938,
+      "ratio": 0.072
+    },
+    {
+      "key": "desktop-test",
+      "status": "DIFF",
+      "pixels": 290924,
+      "ratio": 22.448
+    },
+    {
+      "key": "desktop-report",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "desktop-recommend",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "desktop-create",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "mobile-home",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "mobile-voice",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "mobile-test",
+      "status": "DIFF",
+      "pixels": 82093,
+      "ratio": 24.94
+    },
+    {
+      "key": "mobile-report",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "mobile-recommend",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "mobile-create",
+      "status": "IDENTICAL"
+    }
+  ]
+}

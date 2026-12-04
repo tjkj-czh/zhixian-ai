@@ -1,0 +1,33 @@
+{
+  "recovery": {
+    "health": 200,
+    "login": 200,
+    "ready": 200,
+    "probe": {
+      "status": "ready"
+    }
+  },
+  "scenario": "Redis CLIENT PAUSE ALL",
+  "before": {
+    "health": 200,
+    "login": 200,
+    "ready": 200,
+    "probe": {
+      "status": "ready"
+    }
+  },
+  "outage": {
+    "health": 200,
+    "login": 503,
+    "ready": 503,
+    "probe": {
+      "status": "not_ready",
+      "failed": [
+        "redis"
+      ]
+    }
+  },
+  "workers": 2,
+  "elapsed_seconds": 33.0645815,
+  "register": 200
+}

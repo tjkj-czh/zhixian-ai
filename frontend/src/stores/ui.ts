@@ -35,13 +35,15 @@ export function toastTop(t: string) {
 }
 
 /** 原型 dialog()：复用 index.html 的 <dialog id="dialog"> */
-export function dialog(title: string, body: string) {
+export function dialog(title: string, trustedBody: string) {
   const d = document.getElementById('dialog') as HTMLDialogElement | null
   if (!d) return
   d.innerHTML =
-    `<div class="row between"><h2>${title}</h2><button class="ghost" data-action="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>` +
-    `<div class="zx-dialog-body">${body}</div>`
-  d.showModal()
+    `<div class="row between"><h2></h2><button class="ghost" data-action="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>` +
+    `<div class="zx-dialog-body">${trustedBody}</div>`
+  d.querySelector('h2')!.textContent = title
+  d.querySelector('[data-action="close"]')?.addEventListener('click', () => d.close())
+  if (!d.open) d.showModal()
 }
 
 /* ===== 本地字体库（12 款，离线可用，localStorage 记忆；非敏感偏好，允许持久化） ===== */

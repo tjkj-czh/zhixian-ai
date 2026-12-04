@@ -12,6 +12,7 @@ import threading
 import time
 from collections import OrderedDict
 from typing import Iterable
+from fastapi import HTTPException
 
 from .config import settings
 
@@ -164,15 +165,30 @@ class LoginRateLimiter:
                 return self._failure_mem(dim, limit)
 
     def _degrade_redis(self, exc: Exception) -> None:
-        """Redis 运行期不可达：降级进程内并明确记录，绝不把降级视为通过。"""
+        if settings.MULTI_INSTANCE:
+            log.error("Shared login limiter unavailable: %s", exc)
+            raise HTTPException(503, "共享认证限流暂不可用") from exc
         log.error("Redis 限流运行期失败，降级进程内：%s", exc)
         with self._mutex:
             self._redis_enabled = False
             self._redis = None
 
+    def redis_ready(self) -> bool:
+        if not self._redis_enabled:
+            self._init_redis()
+        try:
+            return bool(self._redis and self._redis.ping())
+        except Exception:
+            return False
+
+    def _require_shared_backend(self):
+        if settings.MULTI_INSTANCE and not self._redis_enabled and not self.redis_ready():
+            raise HTTPException(503, "共享认证限流暂不可用")
+
     # ---------- 对外接口 ----------
     def retry_after(self, key: str) -> int:
         """返回任一维度命中锁定的剩余秒数，0 表示放行。"""
+        self._require_shared_backend()
         dims = self._dims(key)
         if self._redis_enabled:
             return max(self._retry_after_redis(d) for d in dims)
@@ -186,6 +202,7 @@ class LoginRateLimiter:
 
     def record_failure(self, key: str) -> int:
         """三个维度同时记一次失败，返回任一维度触发的最大剩余锁定秒数。"""
+        self._require_shared_backend()
         dims = self._dims(key)
         if self._redis_enabled:
             waits = []
@@ -204,6 +221,7 @@ class LoginRateLimiter:
 
     def reset(self, key: str) -> None:
         """登录成功后只重置该账号与来源IP维度，全局维度保留（防止分散爆破）。"""
+        self._require_shared_backend()
         acct, ip, _ = self._dims(key)
         if self._redis_enabled:
             try:

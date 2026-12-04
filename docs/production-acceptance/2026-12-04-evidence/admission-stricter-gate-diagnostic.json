@@ -1,0 +1,212 @@
+{
+  "version": "zx-pitch-2.0.2",
+  "candidates": [
+    {
+      "minimum_offharmonic_peak_ratio": 0.24,
+      "maximum_harmonicity": 1.0,
+      "outcomes": {
+        "vocadito_40": {
+          "total": 40,
+          "accepted_current": 40,
+          "newly_rejected": 1
+        },
+        "vocalset-200": {
+          "total": 200,
+          "accepted_current": 169,
+          "newly_rejected": 19
+        },
+        "vocalset-holdout": {
+          "total": 20,
+          "accepted_current": 2,
+          "newly_rejected": 2
+        },
+        "guitar_only": {
+          "total": 12,
+          "accepted_current": 5,
+          "newly_rejected": 5
+        },
+        "mixture_12dB": {
+          "total": 12,
+          "accepted_current": 12,
+          "newly_rejected": 3
+        },
+        "mixture_6dB": {
+          "total": 12,
+          "accepted_current": 11,
+          "newly_rejected": 11
+        },
+        "mixture_0dB": {
+          "total": 12,
+          "accepted_current": 7,
+          "newly_rejected": 7
+        }
+      }
+    },
+    {
+      "minimum_offharmonic_peak_ratio": 0.28,
+      "maximum_harmonicity": 1.0,
+      "outcomes": {
+        "vocadito_40": {
+          "total": 40,
+          "accepted_current": 40,
+          "newly_rejected": 0
+        },
+        "vocalset-200": {
+          "total": 200,
+          "accepted_current": 169,
+          "newly_rejected": 14
+        },
+        "vocalset-holdout": {
+          "total": 20,
+          "accepted_current": 2,
+          "newly_rejected": 2
+        },
+        "guitar_only": {
+          "total": 12,
+          "accepted_current": 5,
+          "newly_rejected": 4
+        },
+        "mixture_12dB": {
+          "total": 12,
+          "accepted_current": 12,
+          "newly_rejected": 1
+        },
+        "mixture_6dB": {
+          "total": 12,
+          "accepted_current": 11,
+          "newly_rejected": 6
+        },
+        "mixture_0dB": {
+          "total": 12,
+          "accepted_current": 7,
+          "newly_rejected": 7
+        }
+      }
+    },
+    {
+      "minimum_offharmonic_peak_ratio": 0.32,
+      "maximum_harmonicity": 1.0,
+      "outcomes": {
+        "vocadito_40": {
+          "total": 40,
+          "accepted_current": 40,
+          "newly_rejected": 0
+        },
+        "vocalset-200": {
+          "total": 200,
+          "accepted_current": 169,
+          "newly_rejected": 9
+        },
+        "vocalset-holdout": {
+          "total": 20,
+          "accepted_current": 2,
+          "newly_rejected": 2
+        },
+        "guitar_only": {
+          "total": 12,
+          "accepted_current": 5,
+          "newly_rejected": 1
+        },
+        "mixture_12dB": {
+          "total": 12,
+          "accepted_current": 12,
+          "newly_rejected": 1
+        },
+        "mixture_6dB": {
+          "total": 12,
+          "accepted_current": 11,
+          "newly_rejected": 5
+        },
+        "mixture_0dB": {
+          "total": 12,
+          "accepted_current": 7,
+          "newly_rejected": 6
+        }
+      }
+    },
+    {
+      "minimum_offharmonic_peak_ratio": 0.24,
+      "maximum_harmonicity": 0.58,
+      "outcomes": {
+        "vocadito_40": {
+          "total": 40,
+          "accepted_current": 40,
+          "newly_rejected": 0
+        },
+        "vocalset-200": {
+          "total": 200,
+          "accepted_current": 169,
+          "newly_rejected": 2
+        },
+        "vocalset-holdout": {
+          "total": 20,
+          "accepted_current": 2,
+          "newly_rejected": 1
+        },
+        "guitar_only": {
+          "total": 12,
+          "accepted_current": 5,
+          "newly_rejected": 5
+        },
+        "mixture_12dB": {
+          "total": 12,
+          "accepted_current": 12,
+          "newly_rejected": 1
+        },
+        "mixture_6dB": {
+          "total": 12,
+          "accepted_current": 11,
+          "newly_rejected": 2
+        },
+        "mixture_0dB": {
+          "total": 12,
+          "accepted_current": 7,
+          "newly_rejected": 5
+        }
+      }
+    },
+    {
+      "minimum_offharmonic_peak_ratio": 0.28,
+      "maximum_harmonicity": 0.58,
+      "outcomes": {
+        "vocadito_40": {
+          "total": 40,
+          "accepted_current": 40,
+          "newly_rejected": 0
+        },
+        "vocalset-200": {
+          "total": 200,
+          "accepted_current": 169,
+          "newly_rejected": 2
+        },
+        "vocalset-holdout": {
+          "total": 20,
+          "accepted_current": 2,
+          "newly_rejected": 1
+        },
+        "guitar_only": {
+          "total": 12,
+          "accepted_current": 5,
+          "newly_rejected": 4
+        },
+        "mixture_12dB": {
+          "total": 12,
+          "accepted_current": 12,
+          "newly_rejected": 0
+        },
+        "mixture_6dB": {
+          "total": 12,
+          "accepted_current": 11,
+          "newly_rejected": 1
+        },
+        "mixture_0dB": {
+          "total": 12,
+          "accepted_current": 7,
+          "newly_rejected": 5
+        }
+      }
+    }
+  ],
+  "note": "Supplementary strict gate applied to samples already admitted by the current production analyzer. No production change.",
+  "seconds": 29.434
+}

@@ -1,0 +1,227 @@
+{
+  "identical": 55,
+  "diff": 0,
+  "missing": 0,
+  "rows": [
+    {
+      "key": "1920-admin",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1920-users",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1920-models",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1920-agents",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1920-tasks",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1920-gpu",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1920-rights",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1920-billing",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1920-sys",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1920-profile",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1920-home-compact",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1440-admin",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1440-users",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1440-models",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1440-agents",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1440-tasks",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1440-gpu",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1440-rights",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1440-billing",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1440-sys",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1440-profile",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1440-home-compact",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1366-admin",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1366-users",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1366-models",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1366-agents",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1366-tasks",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1366-gpu",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1366-rights",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1366-billing",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1366-sys",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1366-profile",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1366-home-compact",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "768-admin",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "768-users",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "768-models",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "768-agents",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "768-tasks",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "768-gpu",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "768-rights",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "768-billing",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "768-sys",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "768-profile",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "768-home-compact",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "390-admin",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "390-users",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "390-models",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "390-agents",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "390-tasks",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "390-gpu",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "390-rights",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "390-billing",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "390-sys",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "390-profile",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "390-home-compact",
+      "status": "IDENTICAL"
+    }
+  ]
+}

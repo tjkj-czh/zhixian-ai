@@ -1,0 +1,40 @@
+{
+  "apiPort": 5704,
+  "postgresPort": 5703,
+  "environment": "production",
+  "sameApiProcess": true,
+  "elapsedSeconds": 5.629,
+  "exitCode": 0,
+  "phases": [
+    {
+      "phase": "available",
+      "healthStatus": 200,
+      "readyStatus": 200,
+      "ready": {
+        "status": "ready"
+      },
+      "elapsedSeconds": 1.691
+    },
+    {
+      "phase": "postgresql_stopped",
+      "healthStatus": 200,
+      "readyStatus": 503,
+      "ready": {
+        "status": "not_ready",
+        "failed": [
+          "postgresql"
+        ]
+      },
+      "elapsedSeconds": 3.042
+    },
+    {
+      "phase": "postgresql_restarted",
+      "healthStatus": 200,
+      "readyStatus": 200,
+      "ready": {
+        "status": "ready"
+      },
+      "elapsedSeconds": 0.127
+    }
+  ]
+}

@@ -1,53 +1,70 @@
-/**
- * 单一认证状态真源（P0-04 完成：Access Token 仅存运行时内存）。
- *
- * 安全约束（任务书 P0-04）：
- *  - Access Token 只保存在本模块的内存变量中，禁止写入 localStorage /
- *    sessionStorage / IndexedDB 等持久化存储；
- *  - 用户身份同样不入持久化存储，页面刷新后由 HttpOnly Refresh Cookie
- *    经 POST /auth/refresh 恢复会话（bootstrap()）；
- *  - 旧 zx-token / zx-user 缓存在本模块首次加载时主动清除（历史遗留清理）。
- *
- * Cookie 由后端签发（Secure / SameSite=Lax / Path=/api/v1/auth），前端不读写。
- */
+import { shallowRef } from 'vue'
 import type { User } from '../types'
 
-const LEGACY_TOKEN_KEY = 'zx-token'
-const LEGACY_USER_KEY = 'zx-user'
+let token: string | null = null
+let generation = 0
+let sessionId: string | null = null
+const cleanups = new Set<() => void>()
+export const sessionUser = shallowRef<User | null>(null)
 
-let memoryToken: string | null = null
-let memoryUser: User | null = null
+export function snapshot() {
+  return {
+    generation,
+    sessionId,
+    userId: sessionUser.value?.id,
+    tenantId: sessionUser.value?.tenant_id,
+  }
+}
+export type SessionSnapshot = ReturnType<typeof snapshot>
 
-/* 历史遗留清理：旧版本曾把 token/user 写入 localStorage（任务书明令禁止），
-   模块加载即清除，后续任何代码路径都不再写入。 */
-try {
-  localStorage.removeItem(LEGACY_TOKEN_KEY)
-  localStorage.removeItem(LEGACY_USER_KEY)
-} catch { /* ignore */ }
-
-export function getToken(): string | null {
-  return memoryToken
+export function isCurrent(s: SessionSnapshot) {
+  const current = snapshot()
+  return s.generation === current.generation && s.sessionId === current.sessionId
+    && s.userId === current.userId && s.tenantId === current.tenantId
 }
 
-export function setToken(token: string | null, user?: User | null): void {
-  memoryToken = token
-  if (user !== undefined) memoryUser = user
+export function onSessionReset(cleanup: () => void) {
+  cleanups.add(cleanup)
+  return () => cleanups.delete(cleanup)
 }
 
-export function getUser(): User | null {
-  return memoryUser
-}
-
-/** 仅同步用户身份，不动 token（用于 /auth/me / /auth/refresh 响应后的状态同步） */
-export function setUser(user: User | null): void {
-  memoryUser = user
-}
-
-export function clearSession(): void {
-  memoryToken = null
-  memoryUser = null
+function clearPrivateStorage() {
   try {
-    localStorage.removeItem(LEGACY_TOKEN_KEY)
-    localStorage.removeItem(LEGACY_USER_KEY)
-  } catch { /* ignore */ }
+    for (const key of ['zx-token', 'zx-user', 'zx-active-profile', 'zx-project', 'zx-lyrics']) {
+      localStorage.removeItem(key)
+    }
+    sessionStorage.removeItem('zx-creation-handoff')
+  } catch { /* Storage can be disabled. */ }
+}
+clearPrivateStorage()
+
+export function clearSession() {
+  generation++
+  token = null
+  sessionId = null
+  sessionUser.value = null
+  clearPrivateStorage()
+  for (const cleanup of cleanups) cleanup()
+}
+
+export function getToken() { return token }
+
+export function acceptSession(value: string, user: User, id: string) {
+  if (sessionId !== id || sessionUser.value?.id !== user.id || sessionUser.value?.tenant_id !== user.tenant_id) {
+    clearSession()
+  }
+  token = value
+  sessionId = id
+  sessionUser.value = user
+}
+
+let cookieOperations: Promise<unknown> = Promise.resolve()
+export function withSessionCookie<T>(operation: () => Promise<T>): Promise<T> {
+  const next = cookieOperations.catch(() => undefined).then(async () =>
+    typeof navigator !== 'undefined' && navigator.locks
+      ? navigator.locks.request('zx-session-cookie', operation)
+      : operation(),
+  )
+  cookieOperations = next
+  return next
 }

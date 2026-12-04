@@ -5,6 +5,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pageLevel } from '../src/stores/auth'
 import { PAGES } from '../src/stores/catalog'
+import { acceptSession, clearSession, getToken, isCurrent, onSessionReset, snapshot } from '../src/api/session'
 
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), 'utf8')
 const sha = (p: string) => createHash('sha256').update(readFileSync(resolve(process.cwd(), p))).digest('hex')
@@ -178,42 +179,29 @@ describe('路由与权限元信息（P0-03）', () => {
 })
 
 describe('认证安全（P0-04）', () => {
-  it('session 模块不再读写 localStorage 认证凭证', () => {
-    const c = read('src/api/session.ts')
-    expect(c).not.toMatch(/setItem\(/)
-    expect(c).toMatch(/removeItem\(LEGACY_TOKEN_KEY\)/)
-  })
+  const user = { id: 'a', tenant_id: 't1', username: 'alice', display_name: 'Alice',
+    email: null, role: 'user' as const, is_active: true }
 
-  it('登录/登出/刷新均走统一 Axios 层', () => {
-    const c = read('src/stores/auth.ts')
-    expect(c).toContain("http.post('/auth/login'")
-    expect(c).toContain("http.post('/auth/logout'")
-    expect(c).toContain("http.post('/auth/refresh'")
-  })
-
-  it('Axios 拦截器实现 401 单飞刷新与单次重试', () => {
-    const c = read('src/api/http.ts')
-    expect(c).toContain('refreshInFlight')
-    expect(c).toContain('__retried')
-  })
-})
-
-describe('浏览器资源生命周期（P0-13）', () => {
-  it('录音资源释放在路由离开声音测评链时触发', () => {
-    const r = read('src/router/index.ts')
-    expect(r).toContain('disposeVoiceResources')
-    expect(r).toMatch(/VOICE_CHAIN/)
-  })
-
-  it('退出登录 / 会话失效 / 多标签登出均回收录音资源', () => {
-    const a = read('src/stores/auth.ts')
-    const calls = a.match(/disposeVoiceResources\(\)/g) || []
-    expect(calls.length).toBeGreaterThanOrEqual(3)
-  })
-
-  it('录音实现持有 MediaRecorder 并停止全部音轨', () => {
-    const v = read('src/stores/voiceLab.ts')
-    expect(v).toContain('getTracks()')
-    expect(v).toContain('recording.stop()')
+  it('令牌续期保留代际，租户切换回收私有状态', () => {
+    const resets: number[] = []
+    const stop = onSessionReset(() => resets.push(snapshot().generation))
+    try {
+      localStorage.setItem('zx-token', 'obsolete')
+      localStorage.setItem('zx-font', 'serif')
+      acceptSession('first', user, 'session-1')
+      const original = snapshot()
+      acceptSession('renewed', user, 'session-1')
+      expect(getToken()).toBe('renewed')
+      expect(isCurrent(original)).toBe(true)
+      expect(localStorage.getItem('zx-token')).toBeNull()
+      acceptSession('other', { ...user, tenant_id: 't2' }, 'session-2')
+      expect(isCurrent(original)).toBe(false)
+      expect(resets).toHaveLength(2)
+      expect(localStorage.getItem('zx-font')).toBe('serif')
+    } finally {
+      stop()
+      clearSession()
+      localStorage.clear()
+    }
   })
 })

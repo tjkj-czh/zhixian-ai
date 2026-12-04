@@ -9,10 +9,12 @@
 """
 import threading
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from fastapi.testclient import TestClient
 
+from app.api.v1.auth import COOKIE_PATH
 from app.core.config import settings
 from app.core.security import create_refresh_token, decode_token
 from app.domain.models import AuthSession, User
@@ -73,23 +75,23 @@ def test_concurrent_refresh_produces_single_valid_successor(fresh_client, db):
     def worker():
         # 独立 Cookie 罐，全部预置同一个旧凭证（模拟多标签页同时刷新）
         with TestClient(app) as c:
-            c.cookies.set(COOKIE, old)
-            barrier.wait()
+            c.cookies.set(COOKIE, old, domain="testserver.local", path=COOKIE_PATH)
+            barrier.wait(timeout=15)
             r = c.post(f"{API}/auth/refresh")
-            new = c.cookies.get(COOKIE)
-            results.append((r.status_code, new, r.json().get("token")))
+            issued = r.cookies.get(COOKIE)
+            results.append((r.status_code, issued, r.json().get("token")))
 
-    threads = [threading.Thread(target=worker) for _ in range(8)]
-    for t in threads:
-        t.start()
-    for t in threads:
-        t.join()
+    with ThreadPoolExecutor(8) as workers:
+        calls = [workers.submit(worker) for _ in range(8)]
+        for call in calls:
+            call.result(timeout=30)
 
     oks = [x for x in results if x[0] == 200]
     # 至少一个成功；所有成功响应不得产生多个不同的新 Refresh Token 后继
-    assert oks, results
-    new_tokens = {x[1] for x in oks}
-    assert len(new_tokens) == 1, f"旧凭证产生了多个有效后继：{new_tokens}"
+    assert oks, [status for status, _, _ in results]
+    issued = [cookie for _, cookie, _ in oks if cookie]
+    assert len(issued) == 1, "并发刷新必须只返回一次新 Cookie"
+    assert issued[0] != old
 
     # 任何成功返回的 Access Token 都仍可用 → 没有误撤销会话
     for _, _, access in oks:
@@ -130,21 +132,20 @@ def test_logout_and_refresh_concurrency_does_not_revive(fresh_client, db):
 
     def do_logout():
         with TestClient(app) as c:
-            barrier.wait()
+            barrier.wait(timeout=15)
             outcome["logout"] = c.post(
                 f"{API}/auth/logout", headers=auth(data["token"])).status_code
 
     def do_refresh():
         with TestClient(app) as c:
-            c.cookies.set(COOKIE, old)
-            barrier.wait()
+            c.cookies.set(COOKIE, old, domain="testserver.local", path=COOKIE_PATH)
+            barrier.wait(timeout=15)
             outcome["refresh"] = c.post(f"{API}/auth/refresh").status_code
 
-    ts = [threading.Thread(target=do_logout), threading.Thread(target=do_refresh)]
-    for t in ts:
-        t.start()
-    for t in ts:
-        t.join()
+    with ThreadPoolExecutor(2) as workers:
+        calls = [workers.submit(do_logout), workers.submit(do_refresh)]
+        for call in calls:
+            call.result(timeout=30)
 
     assert outcome["logout"] == 200
     # 无论刷新先后，最终会话必须处于撤销态

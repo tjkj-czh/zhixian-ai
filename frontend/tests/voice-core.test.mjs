@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 // voice-core.js 同时供浏览器 <script> 与 Node 使用：加载后挂在 globalThis.ZXCore
-await import('../public/voice-core.js');
+await import('../legacy/voice-core.js');
 const Core = globalThis.ZXCore;
 assert.ok(Core, 'ZXCore 未挂载');
 

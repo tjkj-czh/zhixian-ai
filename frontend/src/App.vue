@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import VoiceDialogs from './components/VoiceDialogs.vue'
 import { RouterView } from 'vue-router'
 import { useGlobalBehaviors } from './composables/globalBehaviors'
 
@@ -8,4 +9,5 @@ useGlobalBehaviors()
 
 <template>
   <RouterView />
+  <VoiceDialogs />
 </template>

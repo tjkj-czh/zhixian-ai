@@ -1,0 +1,1117 @@
+{
+  "identical": 0,
+  "diff": 185,
+  "missing": 0,
+  "rows": [
+    {
+      "key": "1366-admin",
+      "status": "DIFF",
+      "pixels": 44663,
+      "ratio": 4.257
+    },
+    {
+      "key": "1366-agents",
+      "status": "DIFF",
+      "pixels": 39949,
+      "ratio": 3.808
+    },
+    {
+      "key": "1366-albums",
+      "status": "DIFF",
+      "pixels": 145389,
+      "ratio": 13.859
+    },
+    {
+      "key": "1366-arrange",
+      "status": "DIFF",
+      "pixels": 55691,
+      "ratio": 5.309
+    },
+    {
+      "key": "1366-billing",
+      "status": "DIFF",
+      "pixels": 39872,
+      "ratio": 3.801
+    },
+    {
+      "key": "1366-compose",
+      "status": "DIFF",
+      "pixels": 242869,
+      "ratio": 23.15
+    },
+    {
+      "key": "1366-create-chat",
+      "status": "DIFF",
+      "pixels": 253455,
+      "ratio": 24.16
+    },
+    {
+      "key": "1366-create",
+      "status": "DIFF",
+      "pixels": 200278,
+      "ratio": 19.091
+    },
+    {
+      "key": "1366-discover",
+      "status": "DIFF",
+      "pixels": 101212,
+      "ratio": 9.648
+    },
+    {
+      "key": "1366-explore",
+      "status": "DIFF",
+      "pixels": 130848,
+      "ratio": 12.473
+    },
+    {
+      "key": "1366-favorites",
+      "status": "DIFF",
+      "pixels": 319057,
+      "ratio": 30.413
+    },
+    {
+      "key": "1366-gpu",
+      "status": "DIFF",
+      "pixels": 37465,
+      "ratio": 3.571
+    },
+    {
+      "key": "1366-history",
+      "status": "DIFF",
+      "pixels": 144825,
+      "ratio": 13.805
+    },
+    {
+      "key": "1366-home-compact",
+      "status": "DIFF",
+      "pixels": 96218,
+      "ratio": 9.172
+    },
+    {
+      "key": "1366-home",
+      "status": "DIFF",
+      "pixels": 52943,
+      "ratio": 5.047
+    },
+    {
+      "key": "1366-landing",
+      "status": "DIFF",
+      "pixels": 177566,
+      "ratio": 16.926
+    },
+    {
+      "key": "1366-library",
+      "status": "DIFF",
+      "pixels": 166954,
+      "ratio": 15.914
+    },
+    {
+      "key": "1366-lyrics",
+      "status": "DIFF",
+      "pixels": 230989,
+      "ratio": 22.018
+    },
+    {
+      "key": "1366-member",
+      "status": "DIFF",
+      "pixels": 504972,
+      "ratio": 48.134
+    },
+    {
+      "key": "1366-models",
+      "status": "DIFF",
+      "pixels": 40820,
+      "ratio": 3.891
+    },
+    {
+      "key": "1366-plan",
+      "status": "DIFF",
+      "pixels": 240564,
+      "ratio": 22.931
+    },
+    {
+      "key": "1366-player-night",
+      "status": "DIFF",
+      "pixels": 198722,
+      "ratio": 18.942
+    },
+    {
+      "key": "1366-player",
+      "status": "DIFF",
+      "pixels": 153091,
+      "ratio": 14.593
+    },
+    {
+      "key": "1366-playlist",
+      "status": "DIFF",
+      "pixels": 226385,
+      "ratio": 21.579
+    },
+    {
+      "key": "1366-profile",
+      "status": "DIFF",
+      "pixels": 176206,
+      "ratio": 16.796
+    },
+    {
+      "key": "1366-projects",
+      "status": "DIFF",
+      "pixels": 260025,
+      "ratio": 24.786
+    },
+    {
+      "key": "1366-recommend",
+      "status": "DIFF",
+      "pixels": 546387,
+      "ratio": 52.082
+    },
+    {
+      "key": "1366-report",
+      "status": "DIFF",
+      "pixels": 548568,
+      "ratio": 52.29
+    },
+    {
+      "key": "1366-rights",
+      "status": "DIFF",
+      "pixels": 40088,
+      "ratio": 3.821
+    },
+    {
+      "key": "1366-search",
+      "status": "DIFF",
+      "pixels": 322549,
+      "ratio": 30.746
+    },
+    {
+      "key": "1366-sing",
+      "status": "DIFF",
+      "pixels": 253736,
+      "ratio": 24.186
+    },
+    {
+      "key": "1366-studio",
+      "status": "DIFF",
+      "pixels": 367973,
+      "ratio": 35.076
+    },
+    {
+      "key": "1366-sys",
+      "status": "DIFF",
+      "pixels": 40241,
+      "ratio": 3.836
+    },
+    {
+      "key": "1366-tasks",
+      "status": "DIFF",
+      "pixels": 39807,
+      "ratio": 3.794
+    },
+    {
+      "key": "1366-test",
+      "status": "DIFF",
+      "pixels": 386693,
+      "ratio": 36.86
+    },
+    {
+      "key": "1366-users",
+      "status": "DIFF",
+      "pixels": 37476,
+      "ratio": 3.572
+    },
+    {
+      "key": "1366-voice",
+      "status": "DIFF",
+      "pixels": 250625,
+      "ratio": 23.89
+    },
+    {
+      "key": "1440-admin",
+      "status": "DIFF",
+      "pixels": 46773,
+      "ratio": 3.609
+    },
+    {
+      "key": "1440-agents",
+      "status": "DIFF",
+      "pixels": 39026,
+      "ratio": 3.011
+    },
+    {
+      "key": "1440-albums",
+      "status": "DIFF",
+      "pixels": 127751,
+      "ratio": 9.857
+    },
+    {
+      "key": "1440-arrange",
+      "status": "DIFF",
+      "pixels": 380703,
+      "ratio": 29.375
+    },
+    {
+      "key": "1440-billing",
+      "status": "DIFF",
+      "pixels": 38870,
+      "ratio": 2.999
+    },
+    {
+      "key": "1440-compose",
+      "status": "DIFF",
+      "pixels": 220434,
+      "ratio": 17.009
+    },
+    {
+      "key": "1440-create-chat",
+      "status": "DIFF",
+      "pixels": 259861,
+      "ratio": 20.051
+    },
+    {
+      "key": "1440-create",
+      "status": "DIFF",
+      "pixels": 405241,
+      "ratio": 31.269
+    },
+    {
+      "key": "1440-discover",
+      "status": "DIFF",
+      "pixels": 149794,
+      "ratio": 11.558
+    },
+    {
+      "key": "1440-explore",
+      "status": "DIFF",
+      "pixels": 223671,
+      "ratio": 17.259
+    },
+    {
+      "key": "1440-favorites",
+      "status": "DIFF",
+      "pixels": 452843,
+      "ratio": 34.942
+    },
+    {
+      "key": "1440-gpu",
+      "status": "DIFF",
+      "pixels": 36433,
+      "ratio": 2.811
+    },
+    {
+      "key": "1440-history",
+      "status": "DIFF",
+      "pixels": 127442,
+      "ratio": 9.833
+    },
+    {
+      "key": "1440-home-compact",
+      "status": "DIFF",
+      "pixels": 95166,
+      "ratio": 7.343
+    },
+    {
+      "key": "1440-home",
+      "status": "DIFF",
+      "pixels": 89477,
+      "ratio": 6.904
+    },
+    {
+      "key": "1440-landing",
+      "status": "DIFF",
+      "pixels": 254405,
+      "ratio": 19.63
+    },
+    {
+      "key": "1440-library",
+      "status": "DIFF",
+      "pixels": 153840,
+      "ratio": 11.87
+    },
+    {
+      "key": "1440-lyrics",
+      "status": "DIFF",
+      "pixels": 171075,
+      "ratio": 13.2
+    },
+    {
+      "key": "1440-member",
+      "status": "DIFF",
+      "pixels": 687305,
+      "ratio": 53.033
+    },
+    {
+      "key": "1440-models",
+      "status": "DIFF",
+      "pixels": 40781,
+      "ratio": 3.147
+    },
+    {
+      "key": "1440-plan",
+      "status": "DIFF",
+      "pixels": 196368,
+      "ratio": 15.152
+    },
+    {
+      "key": "1440-player-night",
+      "status": "DIFF",
+      "pixels": 394771,
+      "ratio": 30.461
+    },
+    {
+      "key": "1440-player",
+      "status": "DIFF",
+      "pixels": 170400,
+      "ratio": 13.148
+    },
+    {
+      "key": "1440-playlist",
+      "status": "DIFF",
+      "pixels": 332526,
+      "ratio": 25.658
+    },
+    {
+      "key": "1440-profile",
+      "status": "DIFF",
+      "pixels": 312675,
+      "ratio": 24.126
+    },
+    {
+      "key": "1440-projects",
+      "status": "DIFF",
+      "pixels": 416734,
+      "ratio": 32.155
+    },
+    {
+      "key": "1440-recommend",
+      "status": "DIFF",
+      "pixels": 736477,
+      "ratio": 56.827
+    },
+    {
+      "key": "1440-report",
+      "status": "DIFF",
+      "pixels": 738845,
+      "ratio": 57.01
+    },
+    {
+      "key": "1440-rights",
+      "status": "DIFF",
+      "pixels": 39022,
+      "ratio": 3.011
+    },
+    {
+      "key": "1440-search",
+      "status": "DIFF",
+      "pixels": 437460,
+      "ratio": 33.755
+    },
+    {
+      "key": "1440-sing",
+      "status": "DIFF",
+      "pixels": 215012,
+      "ratio": 16.59
+    },
+    {
+      "key": "1440-studio",
+      "status": "DIFF",
+      "pixels": 378462,
+      "ratio": 29.202
+    },
+    {
+      "key": "1440-sys",
+      "status": "DIFF",
+      "pixels": 39174,
+      "ratio": 3.023
+    },
+    {
+      "key": "1440-tasks",
+      "status": "DIFF",
+      "pixels": 38722,
+      "ratio": 2.988
+    },
+    {
+      "key": "1440-test",
+      "status": "DIFF",
+      "pixels": 463185,
+      "ratio": 35.74
+    },
+    {
+      "key": "1440-users",
+      "status": "DIFF",
+      "pixels": 36406,
+      "ratio": 2.809
+    },
+    {
+      "key": "1440-voice",
+      "status": "DIFF",
+      "pixels": 224020,
+      "ratio": 17.285
+    },
+    {
+      "key": "1920-admin",
+      "status": "DIFF",
+      "pixels": 50932,
+      "ratio": 2.456
+    },
+    {
+      "key": "1920-agents",
+      "status": "DIFF",
+      "pixels": 41068,
+      "ratio": 1.981
+    },
+    {
+      "key": "1920-albums",
+      "status": "DIFF",
+      "pixels": 222968,
+      "ratio": 10.753
+    },
+    {
+      "key": "1920-arrange",
+      "status": "DIFF",
+      "pixels": 735366,
+      "ratio": 35.463
+    },
+    {
+      "key": "1920-billing",
+      "status": "DIFF",
+      "pixels": 40936,
+      "ratio": 1.974
+    },
+    {
+      "key": "1920-compose",
+      "status": "DIFF",
+      "pixels": 303424,
+      "ratio": 14.633
+    },
+    {
+      "key": "1920-create-chat",
+      "status": "DIFF",
+      "pixels": 475766,
+      "ratio": 22.944
+    },
+    {
+      "key": "1920-create",
+      "status": "DIFF",
+      "pixels": 599593,
+      "ratio": 28.916
+    },
+    {
+      "key": "1920-discover",
+      "status": "DIFF",
+      "pixels": 97131,
+      "ratio": 4.684
+    },
+    {
+      "key": "1920-explore",
+      "status": "DIFF",
+      "pixels": 316679,
+      "ratio": 15.272
+    },
+    {
+      "key": "1920-favorites",
+      "status": "DIFF",
+      "pixels": 615267,
+      "ratio": 29.671
+    },
+    {
+      "key": "1920-gpu",
+      "status": "DIFF",
+      "pixels": 38408,
+      "ratio": 1.852
+    },
+    {
+      "key": "1920-history",
+      "status": "DIFF",
+      "pixels": 222791,
+      "ratio": 10.744
+    },
+    {
+      "key": "1920-home-compact",
+      "status": "DIFF",
+      "pixels": 254499,
+      "ratio": 12.273
+    },
+    {
+      "key": "1920-home",
+      "status": "DIFF",
+      "pixels": 234735,
+      "ratio": 11.32
+    },
+    {
+      "key": "1920-landing",
+      "status": "DIFF",
+      "pixels": 374162,
+      "ratio": 18.044
+    },
+    {
+      "key": "1920-library",
+      "status": "DIFF",
+      "pixels": 269067,
+      "ratio": 12.976
+    },
+    {
+      "key": "1920-lyrics",
+      "status": "DIFF",
+      "pixels": 521073,
+      "ratio": 25.129
+    },
+    {
+      "key": "1920-member",
+      "status": "DIFF",
+      "pixels": 1060213,
+      "ratio": 51.129
+    },
+    {
+      "key": "1920-models",
+      "status": "DIFF",
+      "pixels": 42833,
+      "ratio": 2.066
+    },
+    {
+      "key": "1920-plan",
+      "status": "DIFF",
+      "pixels": 308362,
+      "ratio": 14.871
+    },
+    {
+      "key": "1920-player-night",
+      "status": "DIFF",
+      "pixels": 531723,
+      "ratio": 25.643
+    },
+    {
+      "key": "1920-player",
+      "status": "DIFF",
+      "pixels": 184264,
+      "ratio": 8.886
+    },
+    {
+      "key": "1920-playlist",
+      "status": "DIFF",
+      "pixels": 383055,
+      "ratio": 18.473
+    },
+    {
+      "key": "1920-profile",
+      "status": "DIFF",
+      "pixels": 415739,
+      "ratio": 20.049
+    },
+    {
+      "key": "1920-projects",
+      "status": "DIFF",
+      "pixels": 644227,
+      "ratio": 31.068
+    },
+    {
+      "key": "1920-recommend",
+      "status": "DIFF",
+      "pixels": 1140427,
+      "ratio": 54.997
+    },
+    {
+      "key": "1920-report",
+      "status": "DIFF",
+      "pixels": 1144239,
+      "ratio": 55.181
+    },
+    {
+      "key": "1920-rights",
+      "status": "DIFF",
+      "pixels": 41029,
+      "ratio": 1.979
+    },
+    {
+      "key": "1920-search",
+      "status": "DIFF",
+      "pixels": 642780,
+      "ratio": 30.998
+    },
+    {
+      "key": "1920-sing",
+      "status": "DIFF",
+      "pixels": 171653,
+      "ratio": 8.278
+    },
+    {
+      "key": "1920-studio",
+      "status": "DIFF",
+      "pixels": 602655,
+      "ratio": 29.063
+    },
+    {
+      "key": "1920-sys",
+      "status": "DIFF",
+      "pixels": 41209,
+      "ratio": 1.987
+    },
+    {
+      "key": "1920-tasks",
+      "status": "DIFF",
+      "pixels": 40708,
+      "ratio": 1.963
+    },
+    {
+      "key": "1920-test",
+      "status": "DIFF",
+      "pixels": 898788,
+      "ratio": 43.344
+    },
+    {
+      "key": "1920-users",
+      "status": "DIFF",
+      "pixels": 38567,
+      "ratio": 1.86
+    },
+    {
+      "key": "1920-voice",
+      "status": "DIFF",
+      "pixels": 394107,
+      "ratio": 19.006
+    },
+    {
+      "key": "390-admin",
+      "status": "DIFF",
+      "pixels": 57228,
+      "ratio": 17.386
+    },
+    {
+      "key": "390-agents",
+      "status": "DIFF",
+      "pixels": 62243,
+      "ratio": 18.91
+    },
+    {
+      "key": "390-albums",
+      "status": "DIFF",
+      "pixels": 68057,
+      "ratio": 20.676
+    },
+    {
+      "key": "390-arrange",
+      "status": "DIFF",
+      "pixels": 91200,
+      "ratio": 27.707
+    },
+    {
+      "key": "390-billing",
+      "status": "DIFF",
+      "pixels": 60921,
+      "ratio": 18.508
+    },
+    {
+      "key": "390-compose",
+      "status": "DIFF",
+      "pixels": 105630,
+      "ratio": 32.091
+    },
+    {
+      "key": "390-create-chat",
+      "status": "DIFF",
+      "pixels": 100684,
+      "ratio": 30.588
+    },
+    {
+      "key": "390-create",
+      "status": "DIFF",
+      "pixels": 61164,
+      "ratio": 18.582
+    },
+    {
+      "key": "390-discover",
+      "status": "DIFF",
+      "pixels": 32415,
+      "ratio": 9.848
+    },
+    {
+      "key": "390-explore",
+      "status": "DIFF",
+      "pixels": 22525,
+      "ratio": 6.843
+    },
+    {
+      "key": "390-favorites",
+      "status": "DIFF",
+      "pixels": 67801,
+      "ratio": 20.598
+    },
+    {
+      "key": "390-gpu",
+      "status": "DIFF",
+      "pixels": 59043,
+      "ratio": 17.937
+    },
+    {
+      "key": "390-history",
+      "status": "DIFF",
+      "pixels": 67830,
+      "ratio": 20.607
+    },
+    {
+      "key": "390-home-compact",
+      "status": "DIFF",
+      "pixels": 47483,
+      "ratio": 14.426
+    },
+    {
+      "key": "390-home",
+      "status": "DIFF",
+      "pixels": 57489,
+      "ratio": 17.465
+    },
+    {
+      "key": "390-landing",
+      "status": "DIFF",
+      "pixels": 10948,
+      "ratio": 3.326
+    },
+    {
+      "key": "390-library",
+      "status": "DIFF",
+      "pixels": 58012,
+      "ratio": 17.624
+    },
+    {
+      "key": "390-lyrics",
+      "status": "DIFF",
+      "pixels": 108802,
+      "ratio": 33.054
+    },
+    {
+      "key": "390-member",
+      "status": "DIFF",
+      "pixels": 63385,
+      "ratio": 19.257
+    },
+    {
+      "key": "390-models",
+      "status": "DIFF",
+      "pixels": 62510,
+      "ratio": 18.991
+    },
+    {
+      "key": "390-plan",
+      "status": "DIFF",
+      "pixels": 103305,
+      "ratio": 31.384
+    },
+    {
+      "key": "390-player-night",
+      "status": "DIFF",
+      "pixels": 62346,
+      "ratio": 18.941
+    },
+    {
+      "key": "390-player",
+      "status": "DIFF",
+      "pixels": 73295,
+      "ratio": 22.267
+    },
+    {
+      "key": "390-playlist",
+      "status": "DIFF",
+      "pixels": 23651,
+      "ratio": 7.185
+    },
+    {
+      "key": "390-profile",
+      "status": "DIFF",
+      "pixels": 26822,
+      "ratio": 8.149
+    },
+    {
+      "key": "390-projects",
+      "status": "DIFF",
+      "pixels": 80851,
+      "ratio": 24.563
+    },
+    {
+      "key": "390-recommend",
+      "status": "DIFF",
+      "pixels": 210554,
+      "ratio": 63.967
+    },
+    {
+      "key": "390-report",
+      "status": "DIFF",
+      "pixels": 203094,
+      "ratio": 61.701
+    },
+    {
+      "key": "390-rights",
+      "status": "DIFF",
+      "pixels": 61157,
+      "ratio": 18.58
+    },
+    {
+      "key": "390-search",
+      "status": "DIFF",
+      "pixels": 81107,
+      "ratio": 24.641
+    },
+    {
+      "key": "390-sing",
+      "status": "DIFF",
+      "pixels": 102301,
+      "ratio": 31.079
+    },
+    {
+      "key": "390-studio",
+      "status": "DIFF",
+      "pixels": 138746,
+      "ratio": 42.152
+    },
+    {
+      "key": "390-sys",
+      "status": "DIFF",
+      "pixels": 60498,
+      "ratio": 18.38
+    },
+    {
+      "key": "390-tasks",
+      "status": "DIFF",
+      "pixels": 61019,
+      "ratio": 18.538
+    },
+    {
+      "key": "390-test",
+      "status": "DIFF",
+      "pixels": 138520,
+      "ratio": 42.083
+    },
+    {
+      "key": "390-users",
+      "status": "DIFF",
+      "pixels": 61594,
+      "ratio": 18.712
+    },
+    {
+      "key": "390-voice",
+      "status": "DIFF",
+      "pixels": 91524,
+      "ratio": 27.805
+    },
+    {
+      "key": "768-admin",
+      "status": "DIFF",
+      "pixels": 33334,
+      "ratio": 4.239
+    },
+    {
+      "key": "768-agents",
+      "status": "DIFF",
+      "pixels": 27854,
+      "ratio": 3.542
+    },
+    {
+      "key": "768-albums",
+      "status": "DIFF",
+      "pixels": 121980,
+      "ratio": 15.511
+    },
+    {
+      "key": "768-arrange",
+      "status": "DIFF",
+      "pixels": 162255,
+      "ratio": 20.632
+    },
+    {
+      "key": "768-billing",
+      "status": "DIFF",
+      "pixels": 27366,
+      "ratio": 3.48
+    },
+    {
+      "key": "768-compose",
+      "status": "DIFF",
+      "pixels": 191988,
+      "ratio": 24.413
+    },
+    {
+      "key": "768-create-chat",
+      "status": "DIFF",
+      "pixels": 236583,
+      "ratio": 30.083
+    },
+    {
+      "key": "768-create",
+      "status": "DIFF",
+      "pixels": 200028,
+      "ratio": 25.435
+    },
+    {
+      "key": "768-discover",
+      "status": "DIFF",
+      "pixels": 80719,
+      "ratio": 10.264
+    },
+    {
+      "key": "768-explore",
+      "status": "DIFF",
+      "pixels": 50310,
+      "ratio": 6.397
+    },
+    {
+      "key": "768-favorites",
+      "status": "DIFF",
+      "pixels": 112448,
+      "ratio": 14.299
+    },
+    {
+      "key": "768-gpu",
+      "status": "DIFF",
+      "pixels": 25117,
+      "ratio": 3.194
+    },
+    {
+      "key": "768-history",
+      "status": "DIFF",
+      "pixels": 117739,
+      "ratio": 14.971
+    },
+    {
+      "key": "768-home-compact",
+      "status": "DIFF",
+      "pixels": 135411,
+      "ratio": 17.218
+    },
+    {
+      "key": "768-home",
+      "status": "DIFF",
+      "pixels": 141962,
+      "ratio": 18.051
+    },
+    {
+      "key": "768-landing",
+      "status": "DIFF",
+      "pixels": 333171,
+      "ratio": 42.365
+    },
+    {
+      "key": "768-library",
+      "status": "DIFF",
+      "pixels": 99947,
+      "ratio": 12.709
+    },
+    {
+      "key": "768-lyrics",
+      "status": "DIFF",
+      "pixels": 175098,
+      "ratio": 22.265
+    },
+    {
+      "key": "768-member",
+      "status": "DIFF",
+      "pixels": 521353,
+      "ratio": 66.293
+    },
+    {
+      "key": "768-models",
+      "status": "DIFF",
+      "pixels": 29846,
+      "ratio": 3.795
+    },
+    {
+      "key": "768-plan",
+      "status": "DIFF",
+      "pixels": 316150,
+      "ratio": 40.201
+    },
+    {
+      "key": "768-player-night",
+      "status": "DIFF",
+      "pixels": 62199,
+      "ratio": 7.909
+    },
+    {
+      "key": "768-player",
+      "status": "DIFF",
+      "pixels": 42353,
+      "ratio": 5.385
+    },
+    {
+      "key": "768-playlist",
+      "status": "DIFF",
+      "pixels": 383507,
+      "ratio": 48.765
+    },
+    {
+      "key": "768-profile",
+      "status": "DIFF",
+      "pixels": 307083,
+      "ratio": 39.048
+    },
+    {
+      "key": "768-projects",
+      "status": "DIFF",
+      "pixels": 472170,
+      "ratio": 60.04
+    },
+    {
+      "key": "768-recommend",
+      "status": "DIFF",
+      "pixels": 542188,
+      "ratio": 68.943
+    },
+    {
+      "key": "768-report",
+      "status": "DIFF",
+      "pixels": 543179,
+      "ratio": 69.069
+    },
+    {
+      "key": "768-rights",
+      "status": "DIFF",
+      "pixels": 27683,
+      "ratio": 3.52
+    },
+    {
+      "key": "768-search",
+      "status": "DIFF",
+      "pixels": 302668,
+      "ratio": 38.486
+    },
+    {
+      "key": "768-sing",
+      "status": "DIFF",
+      "pixels": 250764,
+      "ratio": 31.886
+    },
+    {
+      "key": "768-studio",
+      "status": "DIFF",
+      "pixels": 256578,
+      "ratio": 32.626
+    },
+    {
+      "key": "768-sys",
+      "status": "DIFF",
+      "pixels": 27676,
+      "ratio": 3.519
+    },
+    {
+      "key": "768-tasks",
+      "status": "DIFF",
+      "pixels": 27386,
+      "ratio": 3.482
+    },
+    {
+      "key": "768-test",
+      "status": "DIFF",
+      "pixels": 409545,
+      "ratio": 52.076
+    },
+    {
+      "key": "768-users",
+      "status": "DIFF",
+      "pixels": 25354,
+      "ratio": 3.224
+    },
+    {
+      "key": "768-voice",
+      "status": "DIFF",
+      "pixels": 275547,
+      "ratio": 35.038
+    }
+  ]
+}

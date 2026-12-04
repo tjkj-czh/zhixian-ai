@@ -23,6 +23,7 @@ from ...domain.models import StorageCleanupTask, User, VoiceProfile, VoiceSample
 from ...gateways import storage
 from ...schemas.voice import RangeTestIn
 from ...services import pitch, recommend
+from ...services.storage_cleanup import enqueue, process_cleanup
 from ...services.analysis_pool import AnalysisBusy, AnalysisTimeout, run_analysis
 
 router = APIRouter(prefix="/voice", tags=["声音"])
@@ -52,17 +53,6 @@ def _client_filename(raw: str | None) -> str:
     return "".join(ch for ch in name if ch.isprintable())[:200] or "voice.wav"
 
 
-def _queue_cleanup(db: Session, key: str, reason: str, ctx: AuthContext,
-                   error: Exception | None = None) -> None:
-    """文件删除失败必须留痕，不允许静默吞掉。"""
-    db.add(StorageCleanupTask(
-        id=uid(), tenant_id=ctx.tenant_id, user_id=ctx.user_id, storage_key=key,
-        reason=reason[:60], status="pending", attempts=0,
-        last_error=(str(error)[:500] if error else None),
-    ))
-    db.commit()
-
-
 def _safe_delete(db: Session, key: str, reason: str, ctx: AuthContext) -> bool:
     try:
         storage.delete(key)
@@ -70,7 +60,8 @@ def _safe_delete(db: Session, key: str, reason: str, ctx: AuthContext) -> bool:
     except Exception as exc:  # noqa: BLE001 - 需要记录任意存储异常
         log.warning("voice file delete failed key=%s err=%s", key, exc)
         try:
-            _queue_cleanup(db, key, reason, ctx, exc)
+            enqueue(db, key, reason, ctx, exc)
+            db.commit()
         except Exception:  # noqa: BLE001
             log.exception("failed to enqueue cleanup task key=%s", key)
         return False
@@ -339,7 +330,7 @@ def get_profile(profile_id: str, ctx: AuthContext = Depends(get_auth_context),
 def delete_profile(profile_id: str, ctx: AuthContext = Depends(get_auth_context),
                    db: Session = Depends(get_db)):
     p = db.query(VoiceProfile).filter_by(
-        id=profile_id, tenant_id=ctx.tenant_id, user_id=ctx.user_id).first()
+        id=profile_id, tenant_id=ctx.tenant_id, user_id=ctx.user_id).with_for_update().first()
     if not p:
         raise HTTPException(404, "画像不存在")
     samples = db.query(VoiceSample).filter_by(
@@ -351,13 +342,17 @@ def delete_profile(profile_id: str, ctx: AuthContext = Depends(get_auth_context)
     ).delete(synchronize_session=False)
     db.flush()
     db.delete(p)
+    tasks = [enqueue(db, key, "delete_profile", ctx) for key in keys]
+    db.flush()
+    task_ids = [task.id for task in tasks]
     db.commit()
 
-    pending = 0
-    for key in keys:
-        if not _safe_delete(db, key, "delete_profile", ctx):
-            pending += 1
-    return {"deleted": profile_id, "files": {"total": len(keys), "pending_cleanup": pending}}
+    try:
+        processed = process_cleanup(ids=task_ids, limit=len(task_ids))
+    except Exception:
+        log.exception("Deferred profile storage cleanup to background worker")
+        processed = {"done": 0}
+    return {"deleted": profile_id, "files": {"total": len(keys), "pending_cleanup": len(keys) - processed["done"]}}
 
 
 @router.get("/profiles/{profile_id}/recommend")
@@ -368,7 +363,12 @@ def get_recommend(profile_id: str, topic: str = "其他",
     if not p:
         raise HTTPException(404, "画像不存在")
     try:
-        return recommend(p.features or {}, topic[:40],
+        features = {
+            **(p.features or {}), "min_midi": p.min_midi, "max_midi": p.max_midi,
+            "measurement_source": p.measurement_source,
+            "comfortable_range": {"min_midi": p.comfort_min_midi, "max_midi": p.comfort_max_midi},
+        }
+        return recommend(features, topic[:40],
                          profile_meta={"id": p.id, "profile_version": p.profile_version})
     except ValueError as exc:
         raise HTTPException(400, str(exc))
@@ -397,22 +397,4 @@ def list_cleanup_tasks(status: str = "pending", limit: int = 50,
 def retry_cleanup_tasks(limit: int = 50, ctx: AuthContext = Depends(require_admin),
                         db: Session = Depends(get_db)):
     limit = max(1, min(200, limit))
-    tasks = db.query(StorageCleanupTask).filter(
-        StorageCleanupTask.tenant_id == ctx.tenant_id,
-        StorageCleanupTask.status.in_(("pending", "failed")),
-    ).order_by(StorageCleanupTask.created_at.asc()).limit(limit).all()
-
-    done = failed = 0
-    for t in tasks:
-        t.attempts += 1
-        try:
-            storage.delete(t.storage_key)
-            t.status = "done"
-            t.last_error = None
-            done += 1
-        except Exception as exc:  # noqa: BLE001 - 核查结果必须落库
-            t.status = "failed"
-            t.last_error = str(exc)[:500]
-            failed += 1
-        db.commit()
-    return {"retried": len(tasks), "done": done, "failed": failed}
+    return process_cleanup(tenant_id=ctx.tenant_id, limit=limit)

@@ -12,7 +12,8 @@ on:
   workflow_dispatch:
 
 env:
-  PG_DSN: postgresql+psycopg://zhixian:ci-only-not-a-real-secret@127.0.0.1:5432/zhixian_ci
+  DATABASE_URL: postgresql+psycopg://zhixian:ci-only-not-a-real-secret@127.0.0.1:5432/zhixian_stage3_test
+  ZX_TEST_PG_URL: postgresql+psycopg://zhixian:ci-only-not-a-real-secret@127.0.0.1:5432/zhixian_stage3_test
   SECRET_KEY: ci-only-secret-key-32-bytes-minimum-length
   STORAGE_ROOT: /tmp/zx-ci-storage
   FRONTEND_DIST: ../frontend/dist
@@ -25,22 +26,20 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_DB: zhixian_ci
+          POSTGRES_DB: zhixian_stage3_test
           POSTGRES_USER: zhixian
           POSTGRES_PASSWORD: ci-only-not-a-real-secret
         ports: ['5432:5432']
         options: >-
-          --health-cmd "pg_isready -U zhixian -d zhixian_ci"
+          --health-cmd "pg_isready -U zhixian -d zhixian_stage3_test"
           --health-interval 5s --health-timeout 3s --health-retries 20
     env:
-      DATABASE_URL: ${{ env.PG_DSN }}
-      ZX_TEST_PG_URL: ${{ env.PG_DSN }}
       ENV: test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.13'
       - name: 安装 CI 锁定依赖
         run: pip install -r backend/requirements-ci.txt
       - name: 校验 Alembic 迁移链可执行
@@ -55,7 +54,7 @@ jobs:
       - name: 端到端 HTTP 冒烟（对运行中服务）
         working-directory: backend
         run: |
-          python -m uvicorn app.main:app --host 127.0.0.1 --port 5000 --log-level warning &
+          python -m uvicorn app.main:app --host 127.0.0.1 --port 5000 --timeout-graceful-shutdown 5 --log-level warning &
           echo $! > /tmp/uvicorn.pid
           for i in $(seq 1 40); do
             curl -fsS http://127.0.0.1:5000/api/health >/dev/null && break
@@ -91,12 +90,9 @@ jobs:
       - name: 校验产物包含声音实验室模块
         working-directory: frontend
         run: |
-          test -f dist/voice-core.js
-          test -f dist/voice-lab.js
           test -f dist/worklets/pitch-processor.js
-          test -f dist/voice-lab.html
-          grep -q 'voice-core.js' dist/voice-lab.html
-          grep -q 'voice-lab.js' dist/voice-lab.html
+          grep -q 'assets/main-' dist/index.html
+          npm run verify:visual-lock
       - uses: actions/upload-artifact@v4
         with:
           name: stage3-frontend-dist
@@ -110,22 +106,25 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_DB: zhixian_ci
+          POSTGRES_DB: zhixian_stage3_test
           POSTGRES_USER: zhixian
           POSTGRES_PASSWORD: ci-only-not-a-real-secret
         ports: ['5432:5432']
         options: >-
-          --health-cmd "pg_isready -U zhixian -d zhixian_ci"
+          --health-cmd "pg_isready -U zhixian -d zhixian_stage3_test"
           --health-interval 5s --health-timeout 3s --health-retries 20
     env:
-      DATABASE_URL: ${{ env.PG_DSN }}
-      ZX_TEST_PG_URL: ${{ env.PG_DSN }}
-      ENV: test
+      ENV: production
+      DEBUG: 'false'
+      FORCE_HTTPS: 'true'
+      CORS_ORIGINS: '["http://localhost:5000"]'
+      ACCESS_TOKEN_EXPIRE_MINUTES: '1'
+      ZX_E2E_SHORT_TOKEN: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.13'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -135,10 +134,7 @@ jobs:
         working-directory: frontend
         run: |
           npm ci
-          # 并行前端任务把 package.json 精简为仅 vite，@playwright/test 不再是声明依赖。
-          # 第三阶段 E2E 需要它，这里以 --no-save / --no-package-lock 临时安装，
-          # 不改动共享的 package.json 与 lock 文件。
-          npm install --no-save --no-package-lock @playwright/test@1.65.2
+
       - uses: actions/download-artifact@v4
         with:
           name: stage3-frontend-dist
@@ -149,15 +145,22 @@ jobs:
       - name: 建表（服务启动用）
         working-directory: backend
         run: alembic upgrade head
+      - name: 启动 FastAPI
+        working-directory: backend
+        run: |
+          python -m uvicorn app.main:app --host 127.0.0.1 --port 5000 --timeout-graceful-shutdown 5 --log-level warning &
+          for i in $(seq 1 40); do
+            curl -fsS http://127.0.0.1:5000/api/ready >/dev/null && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:5000/api/ready
       - name: Playwright 端到端
         working-directory: frontend
         env:
-          ZX_BACKEND_CMD: python -m uvicorn app.main:app --host 127.0.0.1 --port 5000 --log-level warning
-          ZX_BACKEND_CWD: ../backend
           CI: 'true'
-        run: npx playwright test --config playwright.stage3.config.mjs
+        run: npm run e2e
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: stage3-playwright-report
-          path: frontend/playwright-results
+          path: /tmp/zx-playwright

@@ -1,0 +1,71 @@
+[
+  {
+    "name": "annotations",
+    "entries": 43261,
+    "matching": 32260,
+    "prefixes": [
+      "Annotated VocalSet"
+    ],
+    "examples": [
+      "Annotated VocalSet/extended 1/all files.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f1_arpeggios_belt_c_a.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f1_arpeggios_belt_c_e.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f1_arpeggios_belt_c_i.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f1_arpeggios_belt_c_o.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f1_arpeggios_belt_c_u.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f1_scales_belt_a.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f1_scales_belt_e.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f1_scales_belt_i.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f1_scales_belt_o.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f1_scales_belt_u.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f2_arpeggios_belt_a.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f2_arpeggios_belt_e.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f2_arpeggios_belt_i.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f2_arpeggios_belt_o.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f2_arpeggios_belt_u.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f2_scales_belt_a.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f2_scales_belt_e.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f2_scales_belt_i.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f2_scales_belt_o.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f2_scales_belt_u.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f3_arpeggios_belt_a.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f3_arpeggios_belt_e.csv",
+      "Annotated VocalSet/extended 1/with file header/belt/f3_arpeggios_belt_i.csv"
+    ]
+  },
+  {
+    "name": "audio",
+    "entries": 5227,
+    "matching": 3615,
+    "prefixes": [
+      "FULL",
+      "__MACOSX"
+    ],
+    "examples": [
+      "FULL/female9/excerpts/vibrato/f9_caro_vibrato.wav",
+      "FULL/female9/excerpts/vibrato/f9_row_vibrato.wav",
+      "FULL/female9/excerpts/vibrato/f9_dona_vibrato.wav",
+      "FULL/female9/excerpts/straight/f9_dona_straight.wav",
+      "FULL/female9/excerpts/straight/f9_row_straight.wav",
+      "FULL/female9/excerpts/straight/f9_caro_straight.wav",
+      "FULL/female9/excerpts/spoken/f9_row_spoken.wav",
+      "FULL/female9/scales/vocal_fry/f9_scales_vocal_fry_o.wav",
+      "FULL/female9/scales/vocal_fry/f9_scales_vocal_fry_i.wav",
+      "FULL/female9/scales/vocal_fry/f9_scales_vocal_fry_e.wav",
+      "FULL/female9/scales/vocal_fry/f9_scales_vocal_fry_u.wav",
+      "FULL/female9/scales/vocal_fry/f9_scales_vocal_fry_a.wav",
+      "FULL/female9/scales/slow_forte/f9_scales_c_slow_forte_i.wav",
+      "FULL/female9/scales/slow_forte/f9_scales_c_slow_forte_o.wav",
+      "FULL/female9/scales/slow_forte/f9_scales_f_slow_forte_o.wav",
+      "FULL/female9/scales/slow_forte/f9_scales_f_slow_forte_i.wav",
+      "FULL/female9/scales/slow_forte/f9_scales_f_slow_forte_e.wav",
+      "FULL/female9/scales/slow_forte/f9_scales_f_slow_forte_a.wav",
+      "FULL/female9/scales/slow_forte/f9_scales_f_slow_forte_u.wav",
+      "FULL/female9/scales/slow_forte/f9_scales_c_slow_forte_u.wav",
+      "FULL/female9/scales/slow_forte/f9_scales_c_slow_forte_a.wav",
+      "FULL/female9/scales/slow_forte/f9_scales_c_slow_forte_e.wav",
+      "FULL/female9/scales/vibrato/f9_scales_vibrato_e.wav",
+      "FULL/female9/scales/vibrato/f9_scales_vibrato_u.wav"
+    ]
+  }
+]

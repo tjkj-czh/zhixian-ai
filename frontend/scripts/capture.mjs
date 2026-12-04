@@ -8,6 +8,7 @@ import crypto from 'node:crypto'
 const outDir = process.argv[2] || 'baseline'
 const baseURL = process.argv[3] || 'http://127.0.0.1:5180'
 const only = (process.env.ZX_PAGES || '').split(',').filter(Boolean)
+const requireDist = process.env.ZX_CAPTURE_DIST === '1'
 
 const CORE = [
   'home', 'discover', 'explore', 'landing', 'home-compact',
@@ -100,6 +101,34 @@ for (const vp of VIEWPORTS) {
         } else {
           await page.waitForTimeout(350)
         }
+        if (requireDist) {
+          const route = await page.evaluate(() => ({
+            vuePage: document.body.dataset.zxVuePage,
+            bundle: document.querySelector('script[type="module"][src^="/assets/main-"]')?.getAttribute('src'),
+            activeLayout: Boolean(document.querySelector('#vue-root .z-top, #vue-root header.header')),
+          }))
+          if (route.vuePage !== pageName || !route.bundle || !route.activeLayout) {
+            throw new Error('Formal Vue route could not be verified: ' + JSON.stringify(route))
+          }
+          await page.evaluate(() => {
+            const visible = [...document.images].filter((image) => {
+              const bounds = image.getBoundingClientRect()
+              return image.getAttribute('src') && bounds.width && bounds.height && bounds.right > 0 && bounds.bottom > 0
+                && bounds.left < innerWidth && bounds.top < innerHeight
+            })
+            const loads = visible.map(async (image) => {
+              if (image.loading === 'lazy') image.loading = 'eager'
+              await image.decode().catch(() => {
+                throw new Error('Visible image did not load: ' + image.getAttribute('src'))
+              })
+            })
+            let timeout
+            const deadline = new Promise((_, reject) => {
+              timeout = setTimeout(() => reject(new Error('Visible images did not finish loading')), 8000)
+            })
+            return Promise.race([Promise.all(loads), deadline]).finally(() => clearTimeout(timeout))
+          })
+        }
         const file = path.join(outDir, `${vp.name}-${pageName}.png`)
         await page.screenshot({ path: file, animations: 'disabled' })
         const buf = fs.readFileSync(file)
@@ -119,3 +148,6 @@ for (const vp of VIEWPORTS) {
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
 await browser.close()
 console.log('CAPTURED', outDir, Object.keys(manifest).length)
+if (PAGES.some((page) => VIEWPORTS.some((vp) => !manifest[`${vp.name}-${page}`]?.sha256))) {
+  process.exitCode = 1
+}

@@ -1,9 +1,9 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import ZIcon from '../../components/ZIcon.vue'
 import ZWorkbench from '../../components/ZWorkbench.vue'
 import ZProgress from '../../components/ZProgress.vue'
 import { createForm } from '../../stores/catalog'
-import { record } from '../../stores/voiceLab'
+import { record } from '../../stores/voiceRecording'
 import { useAuthStore } from '../../stores/auth'
 
 /** AI 演唱（引擎 sing() 的 Vue 原位移植，DOM 与类名逐字一致）。 */

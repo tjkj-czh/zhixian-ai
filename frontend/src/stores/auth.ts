@@ -1,15 +1,11 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { http, onUnauthorized } from '../api/http'
-import { clearSession, getToken, getUser, setToken, setUser } from '../api/session'
+import {
+  acceptAuth, announceSession, authHttp, onSessionNotice, onUnauthorized, refreshCookie,
+} from '../api/http'
+import { clearSession, getToken, isCurrent, sessionUser, snapshot, withSessionCookie } from '../api/session'
 import { dialog, toast, toastTop } from './ui'
-import { disposeVoiceResources } from './voiceLab'
-import type { User } from '../types'
-
-/** 统一后端响应字段：后端返回 token，兼容 access_token 别名 */
-function pickToken(data: any): string | null {
-  return data?.token ?? data?.access_token ?? null
-}
+import type { AuthResult } from '../types'
 
 /* ===== 权限矩阵：public 公开浏览 / user 需登录 / admin 需管理员（与原型 ZX_PAGE_LEVEL 一致） ===== */
 const USER_PAGES = ['voice', 'test', 'report', 'recommend', 'create', 'create-chat', 'plan', 'lyrics', 'compose', 'arrange', 'sing', 'studio', 'projects', 'favorites', 'albums', 'history', 'playlist', 'profile']
@@ -22,112 +18,68 @@ export const PERSONAL_PAGES = new Set(['favorites', 'albums', 'history', 'projec
 
 export const pageLevel = (p: string) => PAGE_LEVEL[p] || 'public'
 
-/**
- * 单一认证状态真源（P0-04/P0-05 完成）。
- *
- * 生命周期闭环：注册 → 登录（内存 Access Token + HttpOnly Refresh Cookie）
- * → 页面刷新 → /auth/refresh Cookie 恢复会话 → Access Token 过期 →
- * Axios 401 单飞自动刷新 → 继续业务 → 服务端注销（/auth/logout 撤销会话）。
- *
- * 多标签页同步：BroadcastChannel 广播登录/登出，其它标签页重新引导或清理。
- */
 export const useAuthStore = defineStore('auth', () => {
-  const user = ref<User | null>(getUser())
+  const user = sessionUser
   const ready = ref(false)
-  const isLoggedIn = computed(() => !!user.value)
+  const isLoggedIn = computed(() => Boolean(user.value))
   const isAdmin = computed(() => user.value?.role === 'admin')
 
-  /** 页面可见性（原型 zxCanSee） */
   function canSee(p: string) {
-    const l = pageLevel(p)
-    return l === 'public' || (l === 'user' && isLoggedIn.value) || (l === 'admin' && isAdmin.value)
+    const level = pageLevel(p)
+    return level === 'public' || (level === 'user' && isLoggedIn.value) || (level === 'admin' && isAdmin.value)
   }
 
-  /* ===== 多标签页会话同步（P0-05）===== */
-  let bc: BroadcastChannel | null = null
-  function setupChannel() {
-    try {
-      bc = new BroadcastChannel('zx-auth')
-      bc.onmessage = (ev) => {
-        const msg = ev.data as { type: string }
-        if (msg?.type === 'zx-logout') {
-          clearSession()
-          disposeVoiceResources()
-          user.value = null
-        } else if (msg?.type === 'zx-login') {
-          // 其它标签页刚登录：本页通过共享 Cookie 重新引导会话
-          void bootstrap(true)
-        }
-      }
-    } catch { /* 浏览器不支持时静默降级 */ }
-  }
-  function broadcast(type: 'zx-login' | 'zx-logout') {
-    try { bc?.postMessage({ type }) } catch { /* ignore */ }
-  }
-
-  /** 会话恢复：内存无 Token 时用 HttpOnly Refresh Cookie 换取新 Access Token */
-  async function bootstrap(silent = false) {
-    if (!getToken()) {
+  let boot: Promise<void> | undefined
+  function bootstrap() {
+    if (boot) return boot
+    const initial = snapshot()
+    boot = withSessionCookie(async () => {
+      if (!isCurrent(initial) || getToken()) return
       try {
-        const { data } = await http.post('/auth/refresh')
-        const t = pickToken(data)
-        if (!t) throw new Error('no token')
-        setToken(t, data?.user ?? null)
-        setUser(data?.user ?? null)
-      } catch {
-        user.value = null
-        ready.value = true
-        return
-      }
-    }
-    try {
-      const { data } = await http.get('/auth/me')
-      user.value = data?.user ?? null
-      setUser(user.value)
-    } catch {
-      user.value = null
-      clearSession()
-    } finally {
-      ready.value = true
-    }
-    if (!silent) ready.value = true
+        const data = await refreshCookie()
+        if (isCurrent(initial)) acceptAuth(data)
+      } catch { /* A visitor without a valid cookie remains signed out. */ }
+    }).finally(() => { ready.value = true })
+    return boot
+  }
+
+  function signIn(route: 'login' | 'register', body: object) {
+    return withSessionCookie(async () => {
+      const { data } = await authHttp.post<AuthResult>('/auth/' + route, body)
+      acceptAuth(data)
+      announceSession({ type: 'login', data })
+      return data.user
+    })
   }
 
   async function doLogin(username: string, password: string) {
-    const { data } = await http.post('/auth/login', { username, password })
-    setToken(pickToken(data), data?.user ?? null)
-    user.value = data?.user ?? null
-    broadcast('zx-login')
-    toast('欢迎回来，' + (user.value!.display_name || user.value!.username))
-    return user.value
+    const signedIn = await signIn('login', { username, password })
+    toast('欢迎回来，' + (signedIn.display_name || signedIn.username))
+    return signedIn
   }
 
   async function doRegister(username: string, password: string, email?: string) {
-    const body: Record<string, unknown> = { username, password }
-    if (email) body.email = email
-    const { data } = await http.post('/auth/register', body)
-    setToken(pickToken(data), data?.user ?? null)
-    user.value = data?.user ?? null
-    broadcast('zx-login')
+    const signedIn = await signIn('register', { username, password, email: email || undefined })
     toast('注册成功，已自动登录')
-    return user.value
+    return signedIn
   }
 
   async function logout() {
-    try {
-      // 服务端注销：撤销 Refresh 会话并清除 Cookie（P0-05 必须真实调用）
-      await http.post('/auth/logout')
-    } catch {
-      /* 网络异常时也要清理本地态，但不得虚假提示服务端已注销成功 */
-      toastTop('注销请求未送达，本地会话已清理')
-    }
+    const previous = snapshot()
+    const access = getToken()
     clearSession()
-    // P0-13：退出登录/账号切换必须回收麦克风与录音缓冲，避免资源泄漏到下一账号
-    disposeVoiceResources()
-    user.value = null
-    broadcast('zx-logout')
-    toast('已退出登录')
+    if (previous.sessionId) announceSession({ type: 'logout', sessionId: previous.sessionId })
     if (location.hash.slice(1) !== 'home') location.hash = 'home'
+    if (!previous.sessionId) return
+    try {
+      await withSessionCookie(() => authHttp.post('/auth/logout', null, { headers: {
+        'X-ZX-Session': previous.sessionId,
+        ...(access ? { Authorization: 'Bearer ' + access } : {}),
+      } }))
+      if (!isLoggedIn.value) toast('已退出登录')
+    } catch {
+      if (!isLoggedIn.value) toastTop('服务端注销未确认，本地会话已清理')
+    }
   }
 
   /* ===== 登录弹窗（原型 zxAuthDialog 的 Vue 层移植，UI 组件为锁定的 login-modal.js） ===== */
@@ -163,25 +115,25 @@ export const useAuthStore = defineStore('auth', () => {
   </div></form>`)
   }
 
-  /** 会话失效提示（Axios 单飞刷新失败后的统一出口） */
   function showUnauthorized() {
-    try {
-      const dlg = document.getElementById('dialog') as HTMLDialogElement | null
-      if (dlg?.open) dlg.close()
-    } catch { /* ignore */ }
-    try { (window as any).__zxAuthModal?.close?.() } catch { /* ignore */ }
+    const dlg = document.getElementById('dialog') as HTMLDialogElement | null
+    if (dlg?.open) dlg.close()
+    authModal?.destroy?.()
+    authModal = null
     toastTop('登录已失效，请重新登录')
-    // P0-13：会话失效同样要回收录音资源（用户可能正在录音时被踢下线）
-    disposeVoiceResources()
-    user.value = null
   }
 
-  setupChannel()
+  const loggedOut = new Set<string>()
+  onSessionNotice((message) => {
+    const current = snapshot()
+    if (message.type === 'logout') {
+      loggedOut.add(message.sessionId)
+      if (current.sessionId === message.sessionId) clearSession()
+    } else if (message.type === 'login') {
+      if (!loggedOut.has(message.data.session_id)) acceptAuth(message.data)
+    }
+  })
   onUnauthorized(showUnauthorized)
 
-  return {
-    user, ready, isLoggedIn, isAdmin,
-    canSee, bootstrap, doLogin, doRegister, logout,
-    openAuthDialog, showUnauthorized,
-  }
+  return { user, ready, isLoggedIn, isAdmin, canSee, bootstrap, doLogin, doRegister, logout, openAuthDialog, showUnauthorized }
 })

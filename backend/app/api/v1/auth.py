@@ -12,6 +12,7 @@ import unicodedata
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import update
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
@@ -86,7 +87,25 @@ def _set_refresh_cookie(response: Response, token: str, expires_at: datetime) ->
 
 def _clear_refresh_cookie(response: Response) -> None:
     response.delete_cookie(settings.REFRESH_COOKIE_NAME, path=COOKIE_PATH,
-                           domain=settings.COOKIE_DOMAIN)
+                           domain=settings.COOKIE_DOMAIN, httponly=True,
+                           secure=settings.cookie_secure, samesite=settings.COOKIE_SAMESITE)
+
+
+def _check_origin(request: Request) -> None:
+    origin = request.headers.get("origin")
+    if request.headers.get("sec-fetch-site") == "cross-site" or (
+        origin and origin not in settings.CORS_ORIGINS and origin != str(request.base_url).rstrip("/")
+    ):
+        raise HTTPException(403, "非法来源")
+
+
+def _refresh_error(status_code: int, message: str, token_error: str | None = None):
+    response = JSONResponse({"detail": message}, status_code=status_code)
+    if token_error:
+        response.headers["X-Token-Error"] = token_error
+    _clear_refresh_cookie(response)
+    _no_store(response)
+    return response
 
 
 def _issue_tokens(user: User, session: AuthSession) -> tuple[str, datetime, str]:
@@ -106,6 +125,7 @@ def _issue_tokens(user: User, session: AuthSession) -> tuple[str, datetime, str]
 @router.post("/register")
 def register(data: RegisterIn, request: Request, response: Response,
              db: Session = Depends(get_db)):
+    _check_origin(request)
     username = normalize_username(data.username)
     if len(username) < 2:
         raise HTTPException(422, "用户名至少 2 个字符（不含空白）")
@@ -162,12 +182,14 @@ def register(data: RegisterIn, request: Request, response: Response,
     _no_store(response)
     return {"token": access, "token_type": "bearer",
             "expires_in": settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+            "session_id": session.id,
             "user": _user_payload(user)}
 
 
 @router.post("/login")
 def login(data: LoginIn, request: Request, response: Response,
           db: Session = Depends(get_db)):
+    _check_origin(request)
     username = normalize_username(data.username)
     ip = client_ip(request)
     limiter_key = f"{ip}|{username}"
@@ -217,6 +239,7 @@ def login(data: LoginIn, request: Request, response: Response,
     _no_store(response)
     return {"token": access, "token_type": "bearer",
             "expires_in": settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+            "session_id": session.id,
             "user": _user_payload(user)}
 
 
@@ -231,10 +254,7 @@ def refresh_session(request: Request, response: Response,
     # 先后顺序不稳定，会把并发重试误判成顺序重放并撤销整个会话家族。
     # query_params/body 解析、依赖注入、DB 连接获取都发生在到达之后，不计入。
     arrived_at = request.state.arrived_at if hasattr(request.state, "arrived_at") else now()
-    # CSRF：Cookie 认证只接受同源请求
-    origin = request.headers.get("origin")
-    if origin and origin not in settings.CORS_ORIGINS:
-        raise HTTPException(403, "非法来源")
+    _check_origin(request)
 
     token = (request.cookies.get(settings.REFRESH_COOKIE_NAME)
              or (data.refresh_token if data else None))
@@ -244,8 +264,12 @@ def refresh_session(request: Request, response: Response,
     try:
         payload = decode_token(token, "refresh")
     except TokenError as exc:
-        _clear_refresh_cookie(response)
-        raise HTTPException(401, exc.message, headers={"X-Token-Error": exc.code})
+        return _refresh_error(401, exc.message, exc.code)
+
+    expected_session = request.headers.get("x-zx-session")
+    if expected_session and payload["sid"] != expected_session:
+        raise HTTPException(409, "刷新凭证已切换会话")
+
 
     # 事务级行锁：校验旧凭证→生成新凭证→更新哈希在同一事务内串行完成。
     # 同一会话的并发刷新在此排队，保证旧令牌至多产生一个有效后继。
@@ -253,22 +277,19 @@ def refresh_session(request: Request, response: Response,
         .with_for_update(nowait=False).first()
     if not session or session.revoked_at is not None or session.expires_at < now():
         db.rollback()
-        _clear_refresh_cookie(response)
-        raise HTTPException(401, "登录已失效，请重新登录")
+        return _refresh_error(401, "登录已失效，请重新登录")
 
     user = db.get(User, session.user_id)
     if not user or not user.is_active:
         session.revoked_at = now()
         session.revoked_reason = "account_disabled"
         db.commit()
-        _clear_refresh_cookie(response)
-        raise HTTPException(403, "账号已停用，请联系管理员")
+        return _refresh_error(403, "账号已停用，请联系管理员")
 
     # Token 与会话/租户强绑定，防止跨账号、跨租户重放
     if (payload.get("sub") != user.id or payload.get("tid") != user.tenant_id):
         db.rollback()
-        _clear_refresh_cookie(response)
-        raise HTTPException(401, "登录凭证与会话不匹配")
+        return _refresh_error(401, "登录凭证与会话不匹配")
 
     old_hash = session.refresh_hash
     token_hash = refresh_token_hash(token)
@@ -292,7 +313,6 @@ def refresh_session(request: Request, response: Response,
         if updated.rowcount != 1:
             # 理论上行锁下不会发生；保守回滚并要求重试，绝不放宽安全语义
             db.rollback()
-            _clear_refresh_cookie(response)
             raise HTTPException(409, "会话正在刷新，请重试")
         write_audit(db, tenant_id=user.tenant_id, actor_id=user.id,
                     action="auth.refresh", target=session.id, details={"ip": client_ip(request)})
@@ -302,6 +322,7 @@ def refresh_session(request: Request, response: Response,
         _no_store(response)
         return {"token": access, "token_type": "bearer",
                 "expires_in": settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+                "session_id": session.id,
                 "user": _user_payload(user)}
 
     # hash 不匹配：区分「并发重试」与「凭证泄露」
@@ -324,6 +345,7 @@ def refresh_session(request: Request, response: Response,
         _no_store(response)
         return {"token": access, "token_type": "bearer",
                 "expires_in": settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+                "session_id": session.id,
                 "user": _user_payload(user),
                 "refresh_deferred": True}
 
@@ -336,8 +358,7 @@ def refresh_session(request: Request, response: Response,
                 action="auth.refresh_reuse", target=session.id,
                 details={"ip": client_ip(request)})
     db.commit()
-    _clear_refresh_cookie(response)
-    raise HTTPException(401, "登录状态异常，请重新登录")
+    return _refresh_error(401, "登录状态异常，请重新登录")
 
 
 @router.get("/me")
@@ -351,16 +372,42 @@ def me(ctx: AuthContext = Depends(get_auth_context), db: Session = Depends(get_d
 
 
 @router.post("/logout")
-def logout(response: Response, ctx: AuthContext = Depends(get_auth_context),
-           db: Session = Depends(get_db)):
-    session = db.get(AuthSession, ctx.session_id)
-    if session and session.revoked_at is None:
-        session.revoked_at = now()
-        session.revoked_reason = "logout"
-    write_audit(db, tenant_id=ctx.tenant_id, actor_id=ctx.user_id,
-                action="auth.logout", target=ctx.session_id)
-    db.commit()
-    _clear_refresh_cookie(response)
+def logout(request: Request, response: Response, db: Session = Depends(get_db)):
+    _check_origin(request)
+    expected = request.headers.get("x-zx-session")
+    token = request.cookies.get(settings.REFRESH_COOKIE_NAME)
+    payload = None
+    if token:
+        try:
+            payload = decode_token(token, "refresh")
+        except TokenError:
+            pass
+    cookie_session = payload.get("sid") if payload else None
+    if not payload or (expected and cookie_session != expected):
+        authorization = request.headers.get("authorization", "")
+        if authorization.lower().startswith("bearer "):
+            try:
+                payload = decode_token(authorization[7:], "access")
+            except TokenError:
+                payload = None
+        else:
+            payload = None
+    if not payload:
+        return _refresh_error(401, "登录已失效，请重新登录") if not cookie_session else JSONResponse(
+            {"detail": "注销凭证已切换会话"}, status_code=409)
+    if expected and expected != payload["sid"]:
+        raise HTTPException(409, "注销凭证已切换会话")
+    session = db.query(AuthSession).filter_by(id=payload["sid"]).with_for_update().first()
+    if (session and session.user_id == payload["sub"] and session.tenant_id == payload["tid"]
+            and (payload["typ"] != "refresh" or session.refresh_hash == refresh_token_hash(token))):
+        if session.revoked_at is None:
+            session.revoked_at = now()
+            session.revoked_reason = "logout"
+            write_audit(db, tenant_id=session.tenant_id, actor_id=session.user_id,
+                        action="auth.logout", target=session.id)
+        db.commit()
+    if not cookie_session or cookie_session == payload["sid"]:
+        _clear_refresh_cookie(response)
     _no_store(response)
     return {"message": "已退出登录"}
 

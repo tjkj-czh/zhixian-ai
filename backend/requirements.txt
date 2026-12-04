@@ -22,16 +22,16 @@ psycopg-binary==3.3.9
 greenlet>=3.0.0
 
 # 认证与密码
-python-jose==3.5.0
+PyJWT==2.15.1
 passlib==1.9.5
 bcrypt==5.0.0
 
 # 音频算法
 numpy==2.5.5
+psutil==7.2.2
 
 # LLM 网关（OpenAI 兼容协议，用 requests）
 requests==2.34.2
 
-# 可选：生产多实例共享登录限流。未安装时 rate_limit 自动降级进程内并记录，
-# 不影响单实例运行。需要 Redis 共享限流的部署请自行安装 redis>=5.0。
-# redis>=5.0
+# 生产多实例共享登录限流
+redis==8.2.0

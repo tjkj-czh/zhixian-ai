@@ -18,11 +18,12 @@ import functools
 import threading
 import time
 import weakref
-from concurrent.futures import Future, ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
 from ..core.config import settings
+from . import analysis_worker
 
 
 class AnalysisBusy(RuntimeError):
@@ -73,6 +74,8 @@ _SHUTTING_DOWN = False
 
 _EXECUTOR: ThreadPoolExecutor | None = None
 _EXECUTOR_LOCK = threading.Lock()
+_FUTURES: set[Future] = set()
+_FUTURES_LOCK = threading.Lock()
 
 
 def _executor() -> ThreadPoolExecutor:
@@ -107,6 +110,12 @@ def get_stats() -> dict[str, Any]:
     return STATS.snapshot()
 
 
+def start() -> None:
+    global _SHUTTING_DOWN
+    _SHUTTING_DOWN = False
+    analysis_worker.restart()
+
+
 async def run_analysis(fn: Callable[..., Any], *args: Any,
                        timeout: float | None = None,
                        queue_timeout: float | None = None, **kwargs: Any) -> Any:
@@ -119,7 +128,7 @@ async def run_analysis(fn: Callable[..., Any], *args: Any,
     """
     # shutdown 后 _EXECUTOR 置空、_SHUTTING_DOWN 置真；再次提交时由 _executor()
     # 重建执行器并清除标志（重启/测试场景）。仅当执行器仍存在且处于关闭中才拒绝。
-    if _SHUTTING_DOWN and _EXECUTOR is not None:
+    if _SHUTTING_DOWN and (settings.is_production or _EXECUTOR is not None):
         raise AnalysisBusy("服务正在关闭，请稍后重试")
 
     run_timeout = timeout or settings.AUDIO_ANALYSIS_TIMEOUT_SECONDS
@@ -163,10 +172,13 @@ async def run_analysis(fn: Callable[..., Any], *args: Any,
             STATS.in_flight = max(0, STATS.in_flight - 1)
             STATS.total_run_seconds += time.monotonic() - started
         # release 必须在事件循环线程执行
-        loop.call_soon_threadsafe(sem.release)
+        if not loop.is_closed():
+            loop.call_soon_threadsafe(sem.release)
 
     try:
-        fut: Future = _executor().submit(functools.partial(fn, *args, **kwargs))
+        operation = (functools.partial(analysis_worker.run_worker, fn, args, kwargs)
+                     if settings.is_production else functools.partial(fn, *args, **kwargs))
+        fut: Future = _executor().submit(operation)
     except Exception:
         # 提交失败（关闭中/资源耗尽）：归还许可，不记为真实任务
         with STATS._lock:
@@ -176,12 +188,22 @@ async def run_analysis(fn: Callable[..., Any], *args: Any,
 
     # 关键：done 回调绑定真实任务生命周期；无论上层 await 是超时还是取消，
     # 许可只在底层 future 完成后才释放。
-    fut.add_done_callback(lambda _f: _finish())
+    with _FUTURES_LOCK:
+        _FUTURES.add(fut)
+
+    def completed(done):
+        with _FUTURES_LOCK:
+            _FUTURES.discard(done)
+        _finish()
+
+    fut.add_done_callback(completed)
 
     # wrap 成 asyncio future，并用 shield 隔离上层取消（cancel 不应中断底层线程）
     wrapped = asyncio.wrap_future(fut)
     try:
         return await asyncio.wait_for(asyncio.shield(wrapped), timeout=run_timeout)
+    except analysis_worker.SharedPoolBusy as exc:
+        raise AnalysisBusy(str(exc)) from exc
     except asyncio.TimeoutError as exc:
         with STATS._lock:
             STATS.run_timeouts += 1
@@ -196,10 +218,14 @@ def shutdown() -> None:
     """服务关闭：标记关闭、取消未开始任务，并给运行中任务受控回收窗口。"""
     global _EXECUTOR, _SHUTTING_DOWN
     _SHUTTING_DOWN = True
+    analysis_worker.request_stop()
     with _EXECUTOR_LOCK:
         executor = _EXECUTOR
         _EXECUTOR = None
     if executor is not None:
         # cancel_futures 取消仍在队列中未开始的任务；已运行任务无法强制中断，
         # 用 wait=True 让其自然结束，避免许可/统计悬挂与数据写半截。
-        executor.shutdown(wait=True, cancel_futures=True)
+        executor.shutdown(wait=False, cancel_futures=True)
+        with _FUTURES_LOCK:
+            pending = set(_FUTURES)
+        wait(pending, timeout=settings.AUDIO_SHUTDOWN_TIMEOUT_SECONDS)

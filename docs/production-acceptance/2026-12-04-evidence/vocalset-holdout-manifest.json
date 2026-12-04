@@ -1,0 +1,142 @@
+[
+  {
+    "filename": "f1_arpeggios_lip_trill_e.wav",
+    "member": "FULL/female1/arpeggios/lip_trill/f1_arpeggios_lip_trill_e.wav",
+    "sha256": "bad35e91aab4b2ee0062a5e1d14a31d172e9a33a05fb383cf979b94839b81b3c",
+    "size": 627832,
+    "crc32": 1566275650
+  },
+  {
+    "filename": "f2_arpeggios_lip_trill_o.wav",
+    "member": "FULL/female2/arpeggios/lip_trill/f2_arpeggios_lip_trill_o.wav",
+    "sha256": "b1a96ccb3df393877481429b3b2e7851062a429601d13e4666205211b39d1804",
+    "size": 480480,
+    "crc32": 1792565341
+  },
+  {
+    "filename": "f3_arpeggios_lip_trill_a.wav",
+    "member": "FULL/female3/arpeggios/lip_trill/f3_arpeggios_lip_trill_a.wav",
+    "sha256": "367cef0d1dccae3973393524806367bf0911aa9a4bc147305a082f1619e5a7c1",
+    "size": 672636,
+    "crc32": 1173671709
+  },
+  {
+    "filename": "f4_arpeggios_lip_trill_a.wav",
+    "member": "FULL/female4/arpeggios/lip_trill/f4_arpeggios_lip_trill_a.wav",
+    "sha256": "ad308d980cf7d560c5491a8b53792c98a7299324f26dc04f4b3cf19afbb191f1",
+    "size": 615568,
+    "crc32": 3741559787
+  },
+  {
+    "filename": "f5_arpeggios_lip_trill_a.wav",
+    "member": "FULL/female5/arpeggios/lip_trill/f5_arpeggios_lip_trill_a.wav",
+    "sha256": "84e8391a43c060ce4037561b99946573464a8551268feab028b6743d9aae5da8",
+    "size": 680298,
+    "crc32": 408598188
+  },
+  {
+    "filename": "f6_arpeggios_lip_trill_a.wav",
+    "member": "FULL/female6/arpeggios/lip_trill/f6_arpeggios_lip_trill_a.wav",
+    "sha256": "e7058e1ceaf49714e4cea8baf787075ef76d551e7bc10015343c7a1e6f9df403",
+    "size": 1162130,
+    "crc32": 2476465295
+  },
+  {
+    "filename": "f7_arpeggios_lip_trill_a.wav",
+    "member": "FULL/female7/arpeggios/lip_trill/f7_arpeggios_lip_trill_a.wav",
+    "sha256": "faf0279406989c2cbb60e683ea54f16d8a07c1d164c3e8a0e72498281fda2991",
+    "size": 607052,
+    "crc32": 2606794542
+  },
+  {
+    "filename": "f8_arpeggios_lip_trill_e.wav",
+    "member": "FULL/female8/arpeggios/lip_trill/f8_arpeggios_lip_trill_e.wav",
+    "sha256": "396c8e630b0e2cdccab9152ec839b3605e62256cff2bc0a4c0e19f1f11efedba",
+    "size": 617888,
+    "crc32": 1384309395
+  },
+  {
+    "filename": "f9_arpeggios_lip_trill_a.wav",
+    "member": "FULL/female9/arpeggios/lip_trill/f9_arpeggios_lip_trill_a.wav",
+    "sha256": "5550c8f50e035da2a631fa9406cd20d2742194790266ff55f2ff739f5739e04c",
+    "size": 515266,
+    "crc32": 1624092661
+  },
+  {
+    "filename": "m1_arpeggios_lip_trill_e.wav",
+    "member": "FULL/male1/arpeggios/lip_trill/m1_arpeggios_lip_trill_e.wav",
+    "sha256": "e1aada74a2b209919e11e31f53d6c25cde9b7c1965a00edcd884a42d031b9bce",
+    "size": 963714,
+    "crc32": 3613791629
+  },
+  {
+    "filename": "m10_arpeggios_lip_trill_e.wav",
+    "member": "FULL/male10/arpeggios/lip_trill/m10_arpeggios_lip_trill_e.wav",
+    "sha256": "84656d2082342305bbfd9b3fc7a4eb3761550e3b0dda19b4c27c43de6b782a0e",
+    "size": 470262,
+    "crc32": 1447261840
+  },
+  {
+    "filename": "m11_arpeggios_lip_trill_e.wav",
+    "member": "FULL/male11/arpeggios/lip_trill/m11_arpeggios_lip_trill_e.wav",
+    "sha256": "690755998fc7d6c0d625d1b4add8b86107a50559d997ba46afd5393c7d8cea0a",
+    "size": 512688,
+    "crc32": 3423755170
+  },
+  {
+    "filename": "m2_arpeggios_lip_trill_a.wav",
+    "member": "FULL/male2/arpeggios/lip_trill/m2_arpeggios_lip_trill_a.wav",
+    "sha256": "70ff67a5de53d7169e37b780642a6a51b5b4a4a7782e85fd2702002a8789e01d",
+    "size": 767490,
+    "crc32": 2453256353
+  },
+  {
+    "filename": "m3_arpeggios_lip_trill_a.wav",
+    "member": "FULL/male3/arpeggios/lip_trill/m3_arpeggios_lip_trill_a.wav",
+    "sha256": "5a3b0ae8be8f776cf8c7462d20e2204f01785a861d6afe499917aab94035f8a1",
+    "size": 832976,
+    "crc32": 3168589700
+  },
+  {
+    "filename": "m4_arpeggios_lip_trill_a.wav",
+    "member": "FULL/male4/arpeggios/lip_trill/m4_arpeggios_lip_trill_a.wav",
+    "sha256": "adcfe9fb027c821d7b28a6422252986f5589cb9586498dac1f6a322538a0fc1a",
+    "size": 722736,
+    "crc32": 468157135
+  },
+  {
+    "filename": "m5_arpeggios_lip_trill_a.wav",
+    "member": "FULL/male5/arpeggios/lip_trill/m5_arpeggios_lip_trill_a.wav",
+    "sha256": "24ee78048aa777e887156a9a6ac4f672cf7e2cf7706eae6a547551a63fead781",
+    "size": 559238,
+    "crc32": 414220256
+  },
+  {
+    "filename": "m6_arpeggios_lip_trill_a.wav",
+    "member": "FULL/male6/arpeggios/lip_trill/m6_arpeggios_lip_trill_a.wav",
+    "sha256": "f70cf4107b2620640c5989fbc54e49f3ca5f6a9d320372aaa925e0aeea4d6142",
+    "size": 556950,
+    "crc32": 2067264631
+  },
+  {
+    "filename": "m7_arpeggios_lip_trill_a.wav",
+    "member": "FULL/male7/arpeggios/lip_trill/m7_arpeggios_lip_trill_a.wav",
+    "sha256": "056b3764141b0333faac38414f3e14e35d7ca57e4aca8925eaf1ae1207401d3c",
+    "size": 459498,
+    "crc32": 1370191140
+  },
+  {
+    "filename": "m8_arpeggios_lip_trill_a.wav",
+    "member": "FULL/male8/arpeggios/lip_trill/m8_arpeggios_lip_trill_a.wav",
+    "sha256": "ab05e48affcba47f3e9981f934f735754f34636dd2291b3ae54e5a926695b074",
+    "size": 570582,
+    "crc32": 822494491
+  },
+  {
+    "filename": "m9_arpeggios_lip_trill_a.wav",
+    "member": "FULL/male9/arpeggios/lip_trill/m9_arpeggios_lip_trill_a.wav",
+    "sha256": "cb49768103863c590b872c394c0afb981a76dcc9a6bed418785410c4a05f4dea",
+    "size": 456576,
+    "crc32": 1554545316
+  }
+]

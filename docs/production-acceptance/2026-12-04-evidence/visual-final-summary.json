@@ -1,0 +1,12 @@
+{
+  "screenshots": 185,
+  "successful": 185,
+  "routes": 37,
+  "routesWithFiveViews": 37,
+  "exact": 0,
+  "different": 185,
+  "missing": 0,
+  "zeroPixel": 0,
+  "minPercent": 1.916,
+  "maxPercent": 69.1
+}

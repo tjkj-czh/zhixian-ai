@@ -119,6 +119,7 @@ class StorageCleanupTask(Base):
     last_error: Mapped[str | None] = mapped_column(String(500))
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=now, onupdate=now)
+    next_attempt_at: Mapped[datetime] = mapped_column(DateTime, default=now)
 
 
 class MusicProject(Base):

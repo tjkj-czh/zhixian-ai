@@ -2,7 +2,7 @@
 import uuid
 
 import pytest
-from jose import jwt
+import jwt
 from pydantic import ValidationError
 
 from app.core.config import Settings, settings

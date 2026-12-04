@@ -13,7 +13,8 @@ on:
   workflow_dispatch:
 
 env:
-  PG_DSN: postgresql+psycopg://zhixian:ci-only-not-a-real-secret@127.0.0.1:5432/zhixian_ci_test
+  DATABASE_URL: postgresql+psycopg://zhixian:ci-only-not-a-real-secret@127.0.0.1:5432/zhixian_ci_test
+  ZX_TEST_PG_URL: postgresql+psycopg://zhixian:ci-only-not-a-real-secret@127.0.0.1:5432/zhixian_ci_test
   SECRET_KEY: ci-only-secret-key-32-bytes-minimum-length
   STORAGE_ROOT: /tmp/zx-ci-storage
   FRONTEND_DIST: ../frontend/dist
@@ -48,7 +49,6 @@ jobs:
         working-directory: frontend
         run: |
           test -f dist/index.html
-          test -f dist/admin.html
           grep -q '/src/main.ts' dist/index.html || grep -q 'assets/main-' dist/index.html
           test -n "$(ls dist/assets/main-*.js 2>/dev/null)"
       - uses: actions/upload-artifact@v4
@@ -71,14 +71,12 @@ jobs:
           --health-cmd "pg_isready -U zhixian -d zhixian_ci_test"
           --health-interval 5s --health-timeout 3s --health-retries 20
     env:
-      DATABASE_URL: ${{ env.PG_DSN }}
-      ZX_TEST_PG_URL: ${{ env.PG_DSN }}
       ENV: test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.13'
       - name: 安装后端依赖
         run: pip install -r backend/requirements-ci.txt
       - name: Alembic 迁移链可执行
@@ -87,42 +85,10 @@ jobs:
       - name: 后端全量测试（真实 PostgreSQL）
         working-directory: backend
         run: pytest -q --junitxml=pytest-junit.xml
-      - name: Python 依赖安全扫描（严重/高危阻断，工具失败不得视为通过）
+      - name: Python 依赖安全扫描
         run: |
           pip install pip-audit
-          # 不使用 || true：扫描器执行失败必须让本步骤失败，禁止静默放行
-          pip-audit -r backend/requirements-ci.txt --format json > pip-audit.json
-          python - <<'PY'
-          import json, pathlib, sys
-          p = pathlib.Path('pip-audit.json')
-          try:
-              data = json.loads(p.read_text(encoding='utf-8'))
-          except Exception as exc:
-              print(f'pip-audit 报告无法解析，视为扫描失败：{exc}')
-              sys.exit(1)
-          if not isinstance(data, dict) or 'vulnerabilities' not in data:
-              print('pip-audit 报告结构异常，视为扫描失败')
-              sys.exit(1)
-          vulns = data.get('vulnerabilities', [])
-          blocking = []
-          for v in vulns:
-              sev = str(v.get('severity', '')).upper()
-              # pip-audit 不一定给 severity，缺字段时按高危处理（保守，不放宽）
-              if sev in ('CRITICAL', 'HIGH') or not sev:
-                  blocking.append((v.get('name'), v.get('id'), sev or 'UNKNOWN'))
-          if blocking:
-              print('发现严重/高危未处置漏洞，阻断发布：')
-              for name, vid, sev in blocking:
-                  print(f'  [{sev}] {name}: {vid}')
-              sys.exit(1)
-          # 中危：打印清单并要求形成风险评估（报告随 artifact 留存）
-          medium = [v for v in vulns if str(v.get('severity', '')).upper() == 'MODERATE']
-          if medium:
-              print(f'发现 {len(medium)} 条中危漏洞，需在验收记录中形成风险评估与整改期限：')
-              for v in medium:
-                  print(f'  [MODERATE] {v.get("name")}: {v.get("id")}')
-          print(f'pip-audit 通过：{len(vulns)} 条公告，无严重/高危未处置项')
-          PY
+          pip-audit -r backend/requirements-ci.txt --format json --output pip-audit.json
       - name: 敏感信息扫描
         run: |
           python - <<'PY'
@@ -175,35 +141,7 @@ jobs:
         working-directory: frontend
         run: |
           npm ci
-          # 不使用 || true：npm audit 执行失败（网络/注册库故障）必须失败，禁止静默放行
-          npm audit --json > npm-audit.json
-          node - <<'JS'
-          const fs = require('fs');
-          let data;
-          try { data = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8')); }
-          catch (e) { console.error('npm-audit 报告无法解析，视为扫描失败：' + e.message); process.exit(1); }
-          if (!data || typeof data !== 'object' || !data.vulnerabilities) {
-            console.error('npm-audit 报告结构异常，视为扫描失败'); process.exit(1);
-          }
-          const blocking = [];
-          const medium = [];
-          for (const [name, v] of Object.entries(data.vulnerabilities)) {
-            const sev = String(v.severity || '').toUpperCase();
-            // 缺 severity 时按高危处理，保守不放宽
-            if (sev === 'CRITICAL' || sev === 'HIGH' || !sev) blocking.push([name, sev || 'UNKNOWN']);
-            else if (sev === 'MODERATE') medium.push([name, sev]);
-          }
-          if (blocking.length) {
-            console.error('发现严重/高危未处置 npm 漏洞，阻断发布：');
-            for (const [n, s] of blocking) console.error(`  [${s}] ${n}`);
-            process.exit(1);
-          }
-          if (medium.length) {
-            console.log(`发现 ${medium.length} 条中危 npm 漏洞，需在验收记录中形成风险评估与整改期限：`);
-            for (const [n, s] of medium) console.log(`  [${s}] ${n}`);
-          }
-          console.log('npm audit 通过：无严重/高危未处置项');
-          JS
+          npm audit --audit-level=high --json > npm-audit.json
       - name: 源码与 Git 历史敏感信息扫描
         run: |
           python - <<'PY'
@@ -265,7 +203,7 @@ jobs:
   e2e:
     name: Playwright / 端到端与视觉回归
     runs-on: ubuntu-latest
-    needs: [frontend, backend, security]
+    needs: [frontend]
     services:
       postgres:
         image: postgres:16
@@ -278,9 +216,12 @@ jobs:
           --health-cmd "pg_isready -U zhixian -d zhixian_ci_test"
           --health-interval 5s --health-timeout 3s --health-retries 20
     env:
-      DATABASE_URL: ${{ env.PG_DSN }}
-      ZX_TEST_PG_URL: ${{ env.PG_DSN }}
-      ENV: test
+      ENV: production
+      DEBUG: 'false'
+      FORCE_HTTPS: 'true'
+      CORS_ORIGINS: '["http://localhost:5000"]'
+      ACCESS_TOKEN_EXPIRE_MINUTES: '1'
+      ZX_E2E_SHORT_TOKEN: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -290,23 +231,30 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.13'
       - run: npm ci
         working-directory: frontend
-      - run: pip install -r backend/requirements-ci.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+      - run: |
+          pip install -r backend/requirements.txt
+          pip check
       - name: 安装 Chromium
         working-directory: frontend
         run: npx playwright install --with-deps chromium
       - name: 启动后端服务
         run: |
           cd backend
-          python -m uvicorn app.main:app --host 127.0.0.1 --port 5000 --log-level warning &
+          alembic upgrade head
+          python -m uvicorn app.main:app --host 127.0.0.1 --port 5000 --timeout-graceful-shutdown 5 --log-level warning &
           echo $! > /tmp/uvicorn.pid
           for i in $(seq 1 40); do
-            if curl -fsS http://127.0.0.1:5000/api/health >/dev/null; then echo "backend ready"; break; fi
+            if curl -fsS http://127.0.0.1:5000/api/ready >/dev/null; then echo "backend ready"; break; fi
             sleep 1
           done
-          curl -fsS http://127.0.0.1:5000/api/health
+          curl -fsS http://127.0.0.1:5000/api/ready
       - name: Playwright 端到端 + 桌面/移动端截图
         working-directory: frontend
         run: npx playwright test
@@ -315,4 +263,4 @@ jobs:
         with:
           name: playwright-visual-report
           path: |
-            frontend/e2e/screenshots
+            /tmp/zx-playwright

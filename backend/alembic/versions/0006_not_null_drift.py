@@ -103,7 +103,7 @@ def upgrade() -> None:
                     END IF;
                     EXECUTE format('SELECT count(*) FROM %I WHERE %I IS NULL', '{table}', '{column}') INTO nullcnt;
                     IF nullcnt > 0 THEN
-                        RAISE NOTICE 'skip column with existing NULL rows';
+                        RAISE WARNING 'Schema drift: {table}.{column} remains nullable (% historical NULL rows)', nullcnt;
                         RETURN;
                     END IF;
                     EXECUTE format('ALTER TABLE %I ALTER COLUMN %I SET NOT NULL', '{table}', '{column}');

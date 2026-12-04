@@ -1,0 +1,86 @@
+[
+  {
+    "filename": "00_BN1-129-Eb_comp_mic.wav",
+    "member": "00_BN1-129-Eb_comp_mic.wav",
+    "sha256": "59e1e3c9bebdabd48afe28050a2c031e6cf36e5697268301cdf2e74bc66b71f1",
+    "size": 1969056,
+    "crc32": 1018153478
+  },
+  {
+    "filename": "00_Jazz2-187-F#_comp_mic.wav",
+    "member": "00_Jazz2-187-F#_comp_mic.wav",
+    "sha256": "80a465e983eb70dcce01f94e055a41cf0ac7d91a1241afce24cc7cc764cfba81",
+    "size": 1810966,
+    "crc32": 3377330944
+  },
+  {
+    "filename": "01_BN1-129-Eb_comp_mic.wav",
+    "member": "01_BN1-129-Eb_comp_mic.wav",
+    "sha256": "4f7f2359cc26d32307c8cc6793579d9d5ce602f483194ca079efd719a870b671",
+    "size": 1969056,
+    "crc32": 1400286086
+  },
+  {
+    "filename": "01_Jazz2-187-F#_comp_mic.wav",
+    "member": "01_Jazz2-187-F#_comp_mic.wav",
+    "sha256": "f91bc905f7554d25497d1585a054683799bc5e5c91d97b16f871785460b3a146",
+    "size": 1810966,
+    "crc32": 1239393289
+  },
+  {
+    "filename": "02_BN1-129-Eb_comp_mic.wav",
+    "member": "02_BN1-129-Eb_comp_mic.wav",
+    "sha256": "54d0b5d30a727ddbf3f9dbe18663063d6c55c979627ab6993fdede63f0a54cc0",
+    "size": 1969056,
+    "crc32": 1677889570
+  },
+  {
+    "filename": "02_Jazz2-187-F#_comp_mic.wav",
+    "member": "02_Jazz2-187-F#_comp_mic.wav",
+    "sha256": "8c8f612a0a9f52bab9b8c10d490d10edfffa40fff86f09e4ff5e1b9faf766aae",
+    "size": 1810966,
+    "crc32": 64786693
+  },
+  {
+    "filename": "03_BN1-129-Eb_comp_mic.wav",
+    "member": "03_BN1-129-Eb_comp_mic.wav",
+    "sha256": "8fef5aa0807d145e57c5a4befdc729cf3f185cfcc41c64fee7ead7cb1876b629",
+    "size": 1969056,
+    "crc32": 3236131172
+  },
+  {
+    "filename": "03_Jazz2-187-F#_comp_mic.wav",
+    "member": "03_Jazz2-187-F#_comp_mic.wav",
+    "sha256": "96592fcfddeddd03ef3aecee798032c44aada53f4c3e56008ff52000b89c5b06",
+    "size": 1810966,
+    "crc32": 2120300915
+  },
+  {
+    "filename": "04_BN1-129-Eb_comp_mic.wav",
+    "member": "04_BN1-129-Eb_comp_mic.wav",
+    "sha256": "ca4b487760400edabb87ed478a523ad0587c020b8463f97429af4009789f4ebd",
+    "size": 1969056,
+    "crc32": 3897441691
+  },
+  {
+    "filename": "04_Jazz2-187-F#_comp_mic.wav",
+    "member": "04_Jazz2-187-F#_comp_mic.wav",
+    "sha256": "eaf2a0047227569c8b8c2359242ba6fdafdceca116f991cca17884d2808ad9c1",
+    "size": 1810966,
+    "crc32": 3044223011
+  },
+  {
+    "filename": "05_BN1-129-Eb_comp_mic.wav",
+    "member": "05_BN1-129-Eb_comp_mic.wav",
+    "sha256": "a55c99690ece8135baa9b05ffc42ee13ee408bcd3c2b0ef01fe373f69e844c3a",
+    "size": 1969056,
+    "crc32": 3207202930
+  },
+  {
+    "filename": "05_Jazz2-187-F#_comp_mic.wav",
+    "member": "05_Jazz2-187-F#_comp_mic.wav",
+    "sha256": "06a01d0db47078e587b29399c5445e7cbd90665a1da278cb0614f28523e2fe01",
+    "size": 1810966,
+    "crc32": 1097541798
+  }
+]

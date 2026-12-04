@@ -1,0 +1,1602 @@
+[
+  {
+    "name": "f1_arpeggios_lip_trill_a",
+    "singer": "f1",
+    "audio_member": "FULL/female1/arpeggios/lip_trill/f1_arpeggios_lip_trill_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f1_arpeggios_lip_trill_a.csv",
+    "audio_sha256": "55b6c948ff284a2055c40ca884c777c72fb660f897c95458ad0d296090a7a6dc",
+    "f0_sha256": "d389ece2b78fe82655555ba6694a81abd2c7ecf817ad762a0e304a99f0b5c130"
+  },
+  {
+    "name": "f1_row_straight",
+    "singer": "f1",
+    "audio_member": "FULL/female1/excerpts/straight/f1_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f1_row_straight.csv",
+    "audio_sha256": "1f813de45396a2e8671aa3ad93248378668f14648a6a564fa4765abe07e59309",
+    "f0_sha256": "a8f885ddd37b25a781d17b6de131a4df75a93c40408c41d47ac8e06ca7bdcdbe"
+  },
+  {
+    "name": "f1_long_trillo_o",
+    "singer": "f1",
+    "audio_member": "FULL/female1/long_tones/trillo/f1_long_trillo_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/f1_long_trillo_o.csv",
+    "audio_sha256": "d421ec23ef5ccbdca5403b844653917235abdedb2cb0a3d3e88d5a757629d13c",
+    "f0_sha256": "8fe5db91602ea14620f77c4846ae7926c7fff4855a5604f9cc70acb7241b1b27"
+  },
+  {
+    "name": "f1_scales_c_fast_forte_a",
+    "singer": "f1",
+    "audio_member": "FULL/female1/scales/fast_forte/f1_scales_c_fast_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f1_scales_c_fast_forte_a.csv",
+    "audio_sha256": "6d2b4a3c4dddcc4f134cf1ab25e4dc23d1bc04347b7cf4da0cb070467b322289",
+    "f0_sha256": "1b34510c1ba6991e02d2ce627ee860c2498704fdb5e1bcea9d626f8eb32a1f22"
+  },
+  {
+    "name": "f1_arpeggios_lip_trill_u",
+    "singer": "f1",
+    "audio_member": "FULL/female1/arpeggios/lip_trill/f1_arpeggios_lip_trill_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f1_arpeggios_lip_trill_u.csv",
+    "audio_sha256": "f567a7ea2933be28a198ff5bbf381f6d5eb2dfb5f0408498b06fe76f87d69ca2",
+    "f0_sha256": "970b16c99fae643ebf35cb74907315ecef303a3843f675d3f9534b0a9772e0f7"
+  },
+  {
+    "name": "f1_row_vibrato",
+    "singer": "f1",
+    "audio_member": "FULL/female1/excerpts/vibrato/f1_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f1_row_vibrato.csv",
+    "audio_sha256": "ab5d833bb1623cf78de72841d7789670afd8423fc5ec721bcbe0a8cc45a28205",
+    "f0_sha256": "2e750fd2364af101574a2b2f064e71495f038a314a6d85fe8dfe45ca722131ed"
+  },
+  {
+    "name": "f1_long_trillo_u",
+    "singer": "f1",
+    "audio_member": "FULL/female1/long_tones/trillo/f1_long_trillo_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/f1_long_trillo_u.csv",
+    "audio_sha256": "5acff81cc2f3a44e5aa6e84ce56846bdae65d71827528adcadff0865e75e96af",
+    "f0_sha256": "a96a39cbb3fbac5fbf12aa72d9874c265b556f97936701563486885d0d510199"
+  },
+  {
+    "name": "f1_scales_c_fast_piano_o",
+    "singer": "f1",
+    "audio_member": "FULL/female1/scales/fast_piano/f1_scales_c_fast_piano_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f1_scales_c_fast_piano_o.csv",
+    "audio_sha256": "07989ed2b37de6a45aeaf3963bc494cc765c63967160ba8c755f5717e94d1577",
+    "f0_sha256": "ed700dab986d3fa0c20a3c6eebd0749be0b664336f3b2c0d5e55a87ea6bbc8b6"
+  },
+  {
+    "name": "f1_arpeggios_lip_trill_i",
+    "singer": "f1",
+    "audio_member": "FULL/female1/arpeggios/lip_trill/f1_arpeggios_lip_trill_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f1_arpeggios_lip_trill_i.csv",
+    "audio_sha256": "57a733b4b91acdbbf234ac8b7cc3ea047361e31f94891095e224e33f7b067e9d",
+    "f0_sha256": "cad8fe685717e271ab2026a793fbab0c93f8f6cce7e8c5548d442f1cb1eb6e82"
+  },
+  {
+    "name": "f1_dona_straight",
+    "singer": "f1",
+    "audio_member": "FULL/female1/excerpts/straight/f1_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f1_dona_straight.csv",
+    "audio_sha256": "ea67f1c18c59726e1962d6d178f929a31d8c5ddf1662c1b253dc36b083e08efb",
+    "f0_sha256": "ebad38893318ee3116f717ea778da49a1e07a4021f62c1bf67cd5d35f654d5bb"
+  },
+  {
+    "name": "f2_arpeggios_lip_trill_e",
+    "singer": "f2",
+    "audio_member": "FULL/female2/arpeggios/lip_trill/f2_arpeggios_lip_trill_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f2_arpeggios_lip_trill_e.csv",
+    "audio_sha256": "5d23c5d7d3828cfc0a92a2249430dd08648e1487ff5a06301dd2260e3183d5a9",
+    "f0_sha256": "cab0c659be1946119d6589e5affca766f1aa3aaeab0cf9e1b5e3ed5242dda8e2"
+  },
+  {
+    "name": "f2_row_straight",
+    "singer": "f2",
+    "audio_member": "FULL/female2/excerpts/straight/f2_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f2_row_straight.csv",
+    "audio_sha256": "9226d123d0a1d6f52fd1f406ff4da9fe0a73debb1c5363e3266f2acbe703a4c7",
+    "f0_sha256": "900f5c2a27a245ac2b72e5f731882d2bc8221b5844e4582b0b7d3efcdb488873"
+  },
+  {
+    "name": "f2_long_trillo_u",
+    "singer": "f2",
+    "audio_member": "FULL/female2/long_tones/trillo/f2_long_trillo_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/f2_long_trillo_u.csv",
+    "audio_sha256": "aeeb1af667c3c3131b1d61a14b2eba80e64e9ea4ac3a2dbe21800dcb3e2ee063",
+    "f0_sha256": "477fa649b8d4a073c7e12a1103f83ca77633c189dac96404f7edad9467470824"
+  },
+  {
+    "name": "f2_scales_c_fast_piano_o",
+    "singer": "f2",
+    "audio_member": "FULL/female2/scales/fast_piano/f2_scales_c_fast_piano_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f2_scales_c_fast_piano_o.csv",
+    "audio_sha256": "4d9272f54ebc860ef2cfccd461990ec6e025183ae9cd48aad70b92e1d453c7bb",
+    "f0_sha256": "787582d3b5995c5e76526546e2c05ccd177c9190f0ed1631bc286753d0380bd3"
+  },
+  {
+    "name": "f2_arpeggios_lip_trill_i",
+    "singer": "f2",
+    "audio_member": "FULL/female2/arpeggios/lip_trill/f2_arpeggios_lip_trill_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f2_arpeggios_lip_trill_i.csv",
+    "audio_sha256": "7d681ca84eb1f7116fbba0df8d8b9943a76b3685eb6402441e7d8fba9749fb8b",
+    "f0_sha256": "512ab2b34c795e27e1ab4fc3c8b6a5ac7c8681e75b5b79a2aa87cbb420518def"
+  },
+  {
+    "name": "f2_row_vibrato",
+    "singer": "f2",
+    "audio_member": "FULL/female2/excerpts/vibrato/f2_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f2_row_vibrato.csv",
+    "audio_sha256": "e6fa96911e9630d5f5e9f0aa17e746f6d2611f318fde2f33e91b9b432831efc2",
+    "f0_sha256": "c6c05a9395f41c94944ed7c5c6d6c1e43fdf91b6c7b574b73a85bcf4cb95a38e"
+  },
+  {
+    "name": "f2_long_trillo_o",
+    "singer": "f2",
+    "audio_member": "FULL/female2/long_tones/trillo/f2_long_trillo_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/f2_long_trillo_o.csv",
+    "audio_sha256": "2173d328b5c10ac5d417b5fcbe16c9cb0d2315e4a0e0ffa23cd49993a2c63feb",
+    "f0_sha256": "90c2d42650a064084491a87b871dc6b1f389fb6c762ab5d31c0c7c1fb2a503fe"
+  },
+  {
+    "name": "f2_scales_c_fast_forte_i",
+    "singer": "f2",
+    "audio_member": "FULL/female2/scales/fast_forte/f2_scales_c_fast_forte_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f2_scales_c_fast_forte_i.csv",
+    "audio_sha256": "3c4219befe7eca386efa6f6ffe0433e0bf28a0a0d3469265344ef14239cb6e6e",
+    "f0_sha256": "22547621114abd718352189911f8de3b8dfb7957f733232f1ac348f94fe3fdde"
+  },
+  {
+    "name": "f2_arpeggios_lip_trill_a",
+    "singer": "f2",
+    "audio_member": "FULL/female2/arpeggios/lip_trill/f2_arpeggios_lip_trill_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f2_arpeggios_lip_trill_a.csv",
+    "audio_sha256": "fb13dcc005338b40dfa9a03c9afa75910ae6e70a8593643bc271f838ab1db0e9",
+    "f0_sha256": "fccc0a09a7077e5c18db12843a9aae01e91af8c95ed1690841b7f6e3d8b47ce1"
+  },
+  {
+    "name": "f2_dona_straight",
+    "singer": "f2",
+    "audio_member": "FULL/female2/excerpts/straight/f2_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f2_dona_straight.csv",
+    "audio_sha256": "ad59edc0bfd82728a15eb8f267135da752630bace68057f9a44a4f16ec8866b2",
+    "f0_sha256": "12abecc591cfb0b75e64f28ca0b60842a09bf76e2bd8a7418c83096c7edd1dff"
+  },
+  {
+    "name": "f3_arpeggios_f_fast_piano_e",
+    "singer": "f3",
+    "audio_member": "FULL/female3/arpeggios/fast_piano/f3_arpeggios_f_fast_piano_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f3_arpeggios_f_fast_piano_e.csv",
+    "audio_sha256": "4857099338297eb9562e3d1a9181017dc1388a1e1f0a9b7ff97b815e28f69ec9",
+    "f0_sha256": "5be173b8cbf220d1d0b7e2167f4f67f53703a78ed630b10fe8a1b2627b199f43"
+  },
+  {
+    "name": "f3_row_vibrato",
+    "singer": "f3",
+    "audio_member": "FULL/female3/excerpts/vibrato/f3_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f3_row_vibrato.csv",
+    "audio_sha256": "b490c2a7716219febbd04fb0e71478ac6cf973803b7fce9b6a840d9291aad3f0",
+    "f0_sha256": "fa7dd3a070c9dd1e9bb94f6f39190beeb8b124c012bfe444f202875019450a57"
+  },
+  {
+    "name": "f3_long_forte_a",
+    "singer": "f3",
+    "audio_member": "FULL/female3/long_tones/forte/f3_long_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/forte/f3_long_forte_a.csv",
+    "audio_sha256": "8a73f50676d4ebf015861eecf9ac81855c912fcb7db03039aa58847d4253fc1b",
+    "f0_sha256": "89ab50503b725ecaf17df9391d7f28846b10d729afccf2f952bbbdf4d60e72d2"
+  },
+  {
+    "name": "f3_scales_c_fast_forte_o",
+    "singer": "f3",
+    "audio_member": "FULL/female3/scales/fast_forte/f3_scales_c_fast_forte_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f3_scales_c_fast_forte_o.csv",
+    "audio_sha256": "1fa390c31bac914215f918b97dc5fceb761f29180b787923110cbbb84a6da4b0",
+    "f0_sha256": "1145fa2309b4ea01f46e19455237f115f5e304d66354ab096cd3e766eaff2f38"
+  },
+  {
+    "name": "f3_arpeggios_f_fast_piano_u",
+    "singer": "f3",
+    "audio_member": "FULL/female3/arpeggios/fast_piano/f3_arpeggios_f_fast_piano_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f3_arpeggios_f_fast_piano_u.csv",
+    "audio_sha256": "64478f96e6463cfb0783b551787f6cd3f0995eebf9bbdb87a0bd28a6699aa4d4",
+    "f0_sha256": "8fc5c65ce8190f7f5b5560b5659881729369123e1a71c8a5215992c6ce74ea4d"
+  },
+  {
+    "name": "f3_row_straight",
+    "singer": "f3",
+    "audio_member": "FULL/female3/excerpts/straight/f3_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f3_row_straight.csv",
+    "audio_sha256": "28ee7862f84a3b4eec85fd763683f6d67f4f8d0a399fcca5b62ce5a182e7dd56",
+    "f0_sha256": "c95486b1cfb4765e8e5bb83aa94561f8711cd2844c67dd2668fb865d0d5d6bee"
+  },
+  {
+    "name": "f3_long_forte_e",
+    "singer": "f3",
+    "audio_member": "FULL/female3/long_tones/forte/f3_long_forte_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/forte/f3_long_forte_e.csv",
+    "audio_sha256": "a3528242711596d7c666d4a3b49769fd54953add64ffc4c050f3e5ae109310af",
+    "f0_sha256": "7d151e50df48d4d003e2fbe67db4f651cc58f8cfa1fe8bc97aaa3bf819405ce3"
+  },
+  {
+    "name": "f3_scales_c_fast_forte_a",
+    "singer": "f3",
+    "audio_member": "FULL/female3/scales/fast_forte/f3_scales_c_fast_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f3_scales_c_fast_forte_a.csv",
+    "audio_sha256": "80b9cd026312d71e6e66bccacc1a40c2c402df3545f911a5263d64f258257050",
+    "f0_sha256": "42f5f090d2dccf9bf90dc77ae96dcf830a6669ad476afc14e65c5bd17ade6aa8"
+  },
+  {
+    "name": "f3_arpeggios_c_fast_piano_a",
+    "singer": "f3",
+    "audio_member": "FULL/female3/arpeggios/fast_piano/f3_arpeggios_c_fast_piano_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f3_arpeggios_c_fast_piano_a.csv",
+    "audio_sha256": "5b556a4876e428d1d6ccea7d7a9782bcb10c8849f2b4dd124946cd7beba73352",
+    "f0_sha256": "a78b53f26d79a8d0c17b65f7842ed03bb9961553a2eb5ae7515c5a9fdb3c647d"
+  },
+  {
+    "name": "f3_dona_vibrato",
+    "singer": "f3",
+    "audio_member": "FULL/female3/excerpts/vibrato/f3_dona_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f3_dona_vibrato.csv",
+    "audio_sha256": "ba62568f7ed8628c62019be9e6318621549fefbc6ab018b4fb78c716ec86ba58",
+    "f0_sha256": "73c0f31628fab8990d5bdfdf7c07bb673ea69a1c32baf23b9242e3e678e06a9c"
+  },
+  {
+    "name": "f4_arpeggios_f_fast_forte_e",
+    "singer": "f4",
+    "audio_member": "FULL/female4/arpeggios/fast_forte/f4_arpeggios_f_fast_forte_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f4_arpeggios_f_fast_forte_e.csv",
+    "audio_sha256": "5431ea407087803ddbb88ed2ccd7e83e5ebe3ba0747e5a4761f4f06505932ac0",
+    "f0_sha256": "a168539438f829cc41766feadc68a6d56a2ca8bef2f49b5851860450e733ad24"
+  },
+  {
+    "name": "f4_row_vibrato",
+    "singer": "f4",
+    "audio_member": "FULL/female4/excerpts/vibrato/f4_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f4_row_vibrato.csv",
+    "audio_sha256": "4363f25f6c7f6b838cad8ea5ebc802641a77485c59b3ca2baaa8a85798d10db0",
+    "f0_sha256": "84839799865179eab2d3bace2ff992eb979a4ff6ccf2ce13c8fa12cea46bba93"
+  },
+  {
+    "name": "f4_long_trillo_o",
+    "singer": "f4",
+    "audio_member": "FULL/female4/long_tones/trillo/f4_long_trillo_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/f4_long_trillo_o.csv",
+    "audio_sha256": "f78292a3699245158ace7b867ecfa9bc04a3d1cf1b96631b47e61527a81c8116",
+    "f0_sha256": "7c1abdc39ca68f76e57abf6cee7f0a0857cd8bfe10df0777130711fc29b847d6"
+  },
+  {
+    "name": "f4_scales_c_fast_piano_o",
+    "singer": "f4",
+    "audio_member": "FULL/female4/scales/fast_piano/f4_scales_c_fast_piano_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f4_scales_c_fast_piano_o.csv",
+    "audio_sha256": "fb4b26aaf961374dafe768366654cecbc0534043a05561202ac619595e7c13c8",
+    "f0_sha256": "245c2bac34068d03e91e634d8e39fb983ee41cfe73dedea36c77ca6df9b1d959"
+  },
+  {
+    "name": "f4_arpeggios_f_fast_piano_e",
+    "singer": "f4",
+    "audio_member": "FULL/female4/arpeggios/fast_piano/f4_arpeggios_f_fast_piano_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f4_arpeggios_f_fast_piano_e.csv",
+    "audio_sha256": "9c3d80a8a4f43fb7fcd2fb5297f1b1de0f96a419c5e22d36e90545e4466d6984",
+    "f0_sha256": "3f0f2327a6cbb67843d599eccda9757b89d620dfcc1de3c02c38ea838115220c"
+  },
+  {
+    "name": "f4_row_straight",
+    "singer": "f4",
+    "audio_member": "FULL/female4/excerpts/straight/f4_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f4_row_straight.csv",
+    "audio_sha256": "f823620aad0222d56251544b4619f3c0089d0267e68381543774359d87e59465",
+    "f0_sha256": "9d5a9b71b628a1f6cb04abc3ff4eccd9ba2037108a9deca748493054fcf3670a"
+  },
+  {
+    "name": "f4_long_trillo_u",
+    "singer": "f4",
+    "audio_member": "FULL/female4/long_tones/trillo/f4_long_trillo_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/f4_long_trillo_u.csv",
+    "audio_sha256": "d6b59ffd372d9653daa9eee82fa9af4811b74e6667e433b6bfe0aa50f4b8b9bb",
+    "f0_sha256": "1bacee459a38108bd02332dbff26537c4a5221f3e0ab2d28c3d6dd7a574785c9"
+  },
+  {
+    "name": "f4_scales_c_fast_piano_u",
+    "singer": "f4",
+    "audio_member": "FULL/female4/scales/fast_piano/f4_scales_c_fast_piano_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f4_scales_c_fast_piano_u.csv",
+    "audio_sha256": "1aa9a9d73d3de42ba16d4c894474d24a993a06989a2f7331e67bc3c90e56a94d",
+    "f0_sha256": "4f6181e89693249571839a9544d6d3527b2d706bc2cbb72f61bff2eea4ccabc6"
+  },
+  {
+    "name": "f4_arpeggios_c_fast_piano_u",
+    "singer": "f4",
+    "audio_member": "FULL/female4/arpeggios/fast_piano/f4_arpeggios_c_fast_piano_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f4_arpeggios_c_fast_piano_u.csv",
+    "audio_sha256": "a2b4a6f30896132290051fe172de472878697ac81acbaf26c6cd586f2d24a3be",
+    "f0_sha256": "1049105228c69a32202c888810efb517681a3b54a21b646e01776b5f95df4ce4"
+  },
+  {
+    "name": "f4_dona_vibrato",
+    "singer": "f4",
+    "audio_member": "FULL/female4/excerpts/vibrato/f4_dona_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f4_dona_vibrato.csv",
+    "audio_sha256": "bc3f4cae68929b96b48d1dab96e9ed50b2e7bf24a39f1ae0d81070cea8d9a763",
+    "f0_sha256": "8a1884e4d70edba8f66b79553dfa076ec3e45745d4d8eebb63563500f0d73d51"
+  },
+  {
+    "name": "f5_arpeggios_c_fast_forte_i",
+    "singer": "f5",
+    "audio_member": "FULL/female5/arpeggios/fast_forte/f5_arpeggios_c_fast_forte_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f5_arpeggios_c_fast_forte_i.csv",
+    "audio_sha256": "9bb51f38f0aeab001c161c34fdc2e556fabf8c853f09922db1561b3c10ff4e22",
+    "f0_sha256": "555e2dd4020eada32dc958c84828d93ab745d1ed6e044db5833225212411f015"
+  },
+  {
+    "name": "f5_row_straight",
+    "singer": "f5",
+    "audio_member": "FULL/female5/excerpts/straight/f5_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f5_row_straight.csv",
+    "audio_sha256": "369237d97cc9f6d606e5e847b69419474554bd556feb36ec963f985e71e40996",
+    "f0_sha256": "de6ad48fe999d50690df67c798889e71f8910c59efa90e8ca5945502ebec7bea"
+  },
+  {
+    "name": "f5_long_straight_a",
+    "singer": "f5",
+    "audio_member": "FULL/female5/long_tones/straight/f5_long_straight_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f5_long_straight_a.csv",
+    "audio_sha256": "90161b7728264d0141612025f39c4ee07e48bdf78469e8fda40ac290d1f0da11",
+    "f0_sha256": "5a72537acc212fcdc9eacf4fdfbab46a2f2ca924512f3073840e759cb76b0ae2"
+  },
+  {
+    "name": "f5_scales_c_fast_piano_e",
+    "singer": "f5",
+    "audio_member": "FULL/female5/scales/fast_piano/f5_scales_c_fast_piano_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f5_scales_c_fast_piano_e.csv",
+    "audio_sha256": "68f6675b1c0149e8874c8a72925c3e9b50ec8c63605f4e7349e31588f1fb1336",
+    "f0_sha256": "93e8b07588b7a95b6341d96607567128708034ad6ea9d63ead5505adc82f4327"
+  },
+  {
+    "name": "f5_arpeggios_c_fast_forte_u",
+    "singer": "f5",
+    "audio_member": "FULL/female5/arpeggios/fast_forte/f5_arpeggios_c_fast_forte_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f5_arpeggios_c_fast_forte_u.csv",
+    "audio_sha256": "9c2719a276496ac1f6020ebc1132561b66af06c5d2c3057f23ee03ea2e55abd5",
+    "f0_sha256": "5b3679d2d917164771c0d2ed0b587a4cca4405b4821ba9210bbc9f2b096d9ca2"
+  },
+  {
+    "name": "f5_row_vibrato",
+    "singer": "f5",
+    "audio_member": "FULL/female5/excerpts/vibrato/f5_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f5_row_vibrato.csv",
+    "audio_sha256": "101f64fb64febf8da101ef0b573cc87c238492ecd915bcf1a716d93c84aa55ef",
+    "f0_sha256": "17831d105906a5d4192795b9e5416af45047c3f519b38414df5c1dcaf0568b24"
+  },
+  {
+    "name": "f5_long_forte_a",
+    "singer": "f5",
+    "audio_member": "FULL/female5/long_tones/forte/f5_long_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/forte/f5_long_forte_a.csv",
+    "audio_sha256": "9cb21da1c475249039506b65c3c81c62cb1789969e0e92691341a4b63a63fd2f",
+    "f0_sha256": "f9269f0b781977557cd37774e2105ba383cf6c79ed9d1d1bd2f03b0d31b34e6c"
+  },
+  {
+    "name": "f5_scales_f_fast_piano_i",
+    "singer": "f5",
+    "audio_member": "FULL/female5/scales/fast_piano/f5_scales_f_fast_piano_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f5_scales_f_fast_piano_i.csv",
+    "audio_sha256": "9a193fb0da154e0bdbb9c19bceb50dc8dfb7775a21835bd138de1cf3419868d1",
+    "f0_sha256": "3fe7f73667bed6aa8ec4b0332b26ceff2408c231525d428700fec18f32ecacb7"
+  },
+  {
+    "name": "f5_arpeggios_f_fast_forte_i",
+    "singer": "f5",
+    "audio_member": "FULL/female5/arpeggios/fast_forte/f5_arpeggios_f_fast_forte_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f5_arpeggios_f_fast_forte_i.csv",
+    "audio_sha256": "50ddeacaf1050701e9c17e7c538644a43096979cfc04129a36918c56ee0dd140",
+    "f0_sha256": "5c36e7db088932e1dfc3b5423ddbeb753e2aef583bcd7395a1f610db4a7a1d66"
+  },
+  {
+    "name": "f5_dona_straight",
+    "singer": "f5",
+    "audio_member": "FULL/female5/excerpts/straight/f5_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f5_dona_straight.csv",
+    "audio_sha256": "f5da8c744623d4b14ce3b3d04daa3e133cb1561425a5523b78d511f10a28fdef",
+    "f0_sha256": "2988aa46d9f96c7005bfc692f53d50b66f1e5d6a7b23be7d4bae5cc8df2ce61d"
+  },
+  {
+    "name": "f6_arpeggios_belt_2_i",
+    "singer": "f6",
+    "audio_member": "FULL/female6/arpeggios/belt/f6_arpeggios_belt_2_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/f6_arpeggios_belt_2_i.csv",
+    "audio_sha256": "a38cb6c8d53d378f2e74fdf1f4fd4eedb8d79d7b05ccfcad6520580a23befee7",
+    "f0_sha256": "6e74b1985df46438931ff89803c4c2be5fa0dfb6ede8f10fbdfc1f57683a9bf2"
+  },
+  {
+    "name": "f6_row_straight",
+    "singer": "f6",
+    "audio_member": "FULL/female6/excerpts/straight/f6_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f6_row_straight.csv",
+    "audio_sha256": "c26f1e9dee371d4b2afea4e750d50681a36a736000bac7b572bf52de323a0d8d",
+    "f0_sha256": "11b3191d87f9cf9d6cc0e5e2707367c9047ab1ff63847c78a6e52a078ba36c0f"
+  },
+  {
+    "name": "f6_long_trillo_u",
+    "singer": "f6",
+    "audio_member": "FULL/female6/long_tones/trillo/f6_long_trillo_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/f6_long_trillo_u.csv",
+    "audio_sha256": "ef35749fd732f93171463236cbc33282de8a4e70fe512688b2ea0335563595e3",
+    "f0_sha256": "899df3ba9705d6506c4f8aa534bcec2c4052fd7deb77b88d69cac70182e2f840"
+  },
+  {
+    "name": "f6_scales_f_fast_piano_a",
+    "singer": "f6",
+    "audio_member": "FULL/female6/scales/fast_piano/f6_scales_f_fast_piano_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f6_scales_f_fast_piano_a.csv",
+    "audio_sha256": "a3e3ba7c1d363096e4d3ce6066671a8e133452c6a5c012be868a93cd8a4a34cf",
+    "f0_sha256": "4a04e89637202d45299dfa2a61757f8e022fb0d509075d335feb701804664b78"
+  },
+  {
+    "name": "f6_arpeggios_belt_2_e",
+    "singer": "f6",
+    "audio_member": "FULL/female6/arpeggios/belt/f6_arpeggios_belt_2_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/f6_arpeggios_belt_2_e.csv",
+    "audio_sha256": "ab11bf427dad70ed140991f465b5be530890c4eda1f68a1bd50725fdc15ff8ac",
+    "f0_sha256": "ece8c1aa8dd9594435747db1aca3c6df2a2d7268c78c719b5c8864b891c83472"
+  },
+  {
+    "name": "f6_row_vibrato",
+    "singer": "f6",
+    "audio_member": "FULL/female6/excerpts/vibrato/f6_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f6_row_vibrato.csv",
+    "audio_sha256": "c8da97fbea003528e4804e8c655bd6cadfdfd3682862e8053241ebbed6bf69cb",
+    "f0_sha256": "3cf7894b15ab8c09a8e068696dd68f3855dd27175835d11e0da6de4d457dcce3"
+  },
+  {
+    "name": "f6_long_trillo_i",
+    "singer": "f6",
+    "audio_member": "FULL/female6/long_tones/trillo/f6_long_trillo_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/f6_long_trillo_i.csv",
+    "audio_sha256": "9bd36988edf9b5ebe36e64970b17b7a7f568161468e355631bf37e051bfc191e",
+    "f0_sha256": "a7a7183ed8f2e379efb996964d7eeb11736f9f20bc78dc886107c264b01c453d"
+  },
+  {
+    "name": "f6_scales_f_fast_forte_a",
+    "singer": "f6",
+    "audio_member": "FULL/female6/scales/fast_forte/f6_scales_f_fast_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f6_scales_f_fast_forte_a.csv",
+    "audio_sha256": "377a2824735f65d136460d5f890161774ea27fc3e0ae28d95ce4655a8ca4eca7",
+    "f0_sha256": "e228de7e6056fcd9de8f80ab74c74291b72d4ac8554ee953939612aa64416a8c"
+  },
+  {
+    "name": "f6_arpeggios_belt_2_o",
+    "singer": "f6",
+    "audio_member": "FULL/female6/arpeggios/belt/f6_arpeggios_belt_2_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/f6_arpeggios_belt_2_o.csv",
+    "audio_sha256": "e6852af6d5279ab425ec7627bc77bca2a7a357da562e5baa29b5b0e51ed3e27b",
+    "f0_sha256": "3268f8e424017c853b254aa5842ed21d2609165928bb6a36442e0a71663d5539"
+  },
+  {
+    "name": "f6_dona_vibrato",
+    "singer": "f6",
+    "audio_member": "FULL/female6/excerpts/vibrato/f6_dona_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f6_dona_vibrato.csv",
+    "audio_sha256": "45ed15650b9343305ec919b6b2dd3c74f8d78ee51f9f304322836cc4458bf3d5",
+    "f0_sha256": "379c8a8cfe57d3833abf4af81854b68de0264f3583b7736d737052fc40e2cc99"
+  },
+  {
+    "name": "f7_arpeggios_lip_trill_u",
+    "singer": "f7",
+    "audio_member": "FULL/female7/arpeggios/lip_trill/f7_arpeggios_lip_trill_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f7_arpeggios_lip_trill_u.csv",
+    "audio_sha256": "9a3fe46d49b5695eb9ec88dc5335202ddd412c5d6b37f6eb30e1c51025e93767",
+    "f0_sha256": "81852cbc01d869dbe57435c238280eea1875213f0db5e692af56f48c71f50e5d"
+  },
+  {
+    "name": "f7_row_straight",
+    "singer": "f7",
+    "audio_member": "FULL/female7/excerpts/straight/f7_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f7_row_straight.csv",
+    "audio_sha256": "b15a59cd7aa3e0c18b70354d35516e1ae69059aefa64e72534293ef2d1b9a4f9",
+    "f0_sha256": "c345d9335f9e01c123afbef1f1f9c2d99debe28a8b2acaa2561bee74c855b4d5"
+  },
+  {
+    "name": "f7_ long_trillo_o",
+    "singer": "f7",
+    "audio_member": "FULL/female7/long_tones/trillo/f7_ long_trillo_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/f7_ long_trillo_o.csv",
+    "audio_sha256": "35e57a7ce58c05a0a83c13d19ef12c459bd4dc86ed6496f8d689ce8ef50b5605",
+    "f0_sha256": "1f12ec4a8abe6a801687f1351534ed62f0b75555744de4746a40052acdb44ac8"
+  },
+  {
+    "name": "f7_scales_c_fast_piano_e",
+    "singer": "f7",
+    "audio_member": "FULL/female7/scales/fast_piano/f7_scales_c_fast_piano_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f7_scales_c_fast_piano_e.csv",
+    "audio_sha256": "43893a12dd70b6273db79ee5e9556a859ac7b8fe135025902ebc39fb00e921fe",
+    "f0_sha256": "f6cd5371f50eec5c81cdadcb8ac096c30effc376188f0a733ae94214cbddb93b"
+  },
+  {
+    "name": "f7_arpeggios_lip_trill_i",
+    "singer": "f7",
+    "audio_member": "FULL/female7/arpeggios/lip_trill/f7_arpeggios_lip_trill_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f7_arpeggios_lip_trill_i.csv",
+    "audio_sha256": "dec9cf282dfb20aec3484822c04d7703c30007db2b1e722171948611edf2df30",
+    "f0_sha256": "a4c9e21a465fdcb2e54c3f5b8df61cd661fce28a406533daccc9c5f471e79364"
+  },
+  {
+    "name": "f7_row_vibrato",
+    "singer": "f7",
+    "audio_member": "FULL/female7/excerpts/vibrato/f7_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f7_row_vibrato.csv",
+    "audio_sha256": "65f026fc0c4e21968c365421634f4c55e99c2edfff2741100a766f061afe86a6",
+    "f0_sha256": "edbef88b355467bdb30a23d734bbd081651620a067be2cc87447687d3c494e88"
+  },
+  {
+    "name": "f7_ long_trillo_u",
+    "singer": "f7",
+    "audio_member": "FULL/female7/long_tones/trillo/f7_ long_trillo_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/f7_ long_trillo_u.csv",
+    "audio_sha256": "ea8168c25f0ffd011a6945d45a0f9044fd05dc73c0c0d4a012f6fcd14b391065",
+    "f0_sha256": "396627566653fd8e9cddce2b69f6c897a40f364596c6a26fdb980116e0794aac"
+  },
+  {
+    "name": "f7_scales_c_fast_forte_u",
+    "singer": "f7",
+    "audio_member": "FULL/female7/scales/fast_forte/f7_scales_c_fast_forte_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f7_scales_c_fast_forte_u.csv",
+    "audio_sha256": "e0948c70404959900310c4cd5554930c85aee7719805ba0a09b5565fa93db10a",
+    "f0_sha256": "e04f884977f7b284f6ab010d2de612897a6095c99f55d4d4ec51ab5cd2c6d18c"
+  },
+  {
+    "name": "f7_arpeggios_lip_trill_o",
+    "singer": "f7",
+    "audio_member": "FULL/female7/arpeggios/lip_trill/f7_arpeggios_lip_trill_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f7_arpeggios_lip_trill_o.csv",
+    "audio_sha256": "4b16c75ec582c2e0658a3f539fa387af866b6be5722d8acde4579c2fb84ff859",
+    "f0_sha256": "b0fdc6275b63cedd4dd71f8eeabc7fe3fc55129ef4a7fa2daf90cc0efe0526f7"
+  },
+  {
+    "name": "f7_dona_straight",
+    "singer": "f7",
+    "audio_member": "FULL/female7/excerpts/straight/f7_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f7_dona_straight.csv",
+    "audio_sha256": "8f39af9998b5b990dd19890bef42b6c352ef768c31399ba487399e555bffd6cc",
+    "f0_sha256": "c7169b46d9c327b05af61aaf80d317d22620b4c8974bde3e2f60ae349f6081b6"
+  },
+  {
+    "name": "f8_arpeggios_lip_trill_o",
+    "singer": "f8",
+    "audio_member": "FULL/female8/arpeggios/lip_trill/f8_arpeggios_lip_trill_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f8_arpeggios_lip_trill_o.csv",
+    "audio_sha256": "b042293cecf9c98f0fae15ea5c8414021f6a19465d49b079256872f6befb090b",
+    "f0_sha256": "93676caa105f893a5313a842696f5e7f49d7d062fa2f8efb67ffc40c69cfaa9c"
+  },
+  {
+    "name": "f8_row_vibrato",
+    "singer": "f8",
+    "audio_member": "FULL/female8/excerpts/vibrato/f8_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f8_row_vibrato.csv",
+    "audio_sha256": "77d4d3c9098fa6cd9b919318e998b3195720645315fac9f77f1e8fe8705e6bd5",
+    "f0_sha256": "31b1fdb590163365d3f771d6f7c610f7ecb9171812af9f0be9aba4e1ac45787a"
+  },
+  {
+    "name": "f8_long_trillo_i",
+    "singer": "f8",
+    "audio_member": "FULL/female8/long_tones/trillo/f8_long_trillo_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/f8_long_trillo_i.csv",
+    "audio_sha256": "b36e778a93c17b10db26e8205c9239d52a3105d813687feeca825bd4f945a977",
+    "f0_sha256": "f0e2d69415307272d88a392b7c4a78d19251643a7b27f1580c54355454120950"
+  },
+  {
+    "name": "f8_scales_c_fast_piano_i",
+    "singer": "f8",
+    "audio_member": "FULL/female8/scales/fast_piano/f8_scales_c_fast_piano_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f8_scales_c_fast_piano_i.csv",
+    "audio_sha256": "cf98d4121a38b9e894a3147e6bcb02abaf277850b37a0d55661dc1104980e828",
+    "f0_sha256": "b3c879ea1a20a68a093f1494c66a1f812817092dbdce5d15a00f13275fd1bc94"
+  },
+  {
+    "name": "f8_arpeggios_lip_trill_u",
+    "singer": "f8",
+    "audio_member": "FULL/female8/arpeggios/lip_trill/f8_arpeggios_lip_trill_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f8_arpeggios_lip_trill_u.csv",
+    "audio_sha256": "914c36f402a8fa5b2c2800e5e2073d62bb3b6ed0f17613f5dd78b8db07ab991d",
+    "f0_sha256": "3fed0753c5aa249aea53a0d68680e25c9e2e61470b13066e4be85e864d98f387"
+  },
+  {
+    "name": "f8_row_straight",
+    "singer": "f8",
+    "audio_member": "FULL/female8/excerpts/straight/f8_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f8_row_straight.csv",
+    "audio_sha256": "3a07840a89a94d0090b5df731a54a19a1e3ebd2c83d51e7ed1a2c8f40ca05254",
+    "f0_sha256": "f798faf3271c65b7007835d286dee70e9092129e46631a58783c7eaf22ecf4c2"
+  },
+  {
+    "name": "f8_long_trillo_u",
+    "singer": "f8",
+    "audio_member": "FULL/female8/long_tones/trillo/f8_long_trillo_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/f8_long_trillo_u.csv",
+    "audio_sha256": "6bc6f1d63f3608a1323dc2ff22a6b11c4559c49706d4ac9e3a359f4edafbf45e",
+    "f0_sha256": "a032d9e01558302fb75f6baae1e5451fb5e5687b40e4cb46505caa2f68dc39fd"
+  },
+  {
+    "name": "f8_scales_f_fast_piano_u",
+    "singer": "f8",
+    "audio_member": "FULL/female8/scales/fast_piano/f8_scales_f_fast_piano_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f8_scales_f_fast_piano_u.csv",
+    "audio_sha256": "7208345c608ce2fc49862bb17154c31a09f5c519b8f0eca73021a8a5b5c9b813",
+    "f0_sha256": "435982b85caeb2ef265080a2879560c21c78829ff08fb5a0cb88629f5b095ff9"
+  },
+  {
+    "name": "f8_arpeggios_lip_trill_a",
+    "singer": "f8",
+    "audio_member": "FULL/female8/arpeggios/lip_trill/f8_arpeggios_lip_trill_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f8_arpeggios_lip_trill_a.csv",
+    "audio_sha256": "7c468b0fbae75e8bff63f46e2b77be4a3903f95fcc7be408d20aba8ded3772f1",
+    "f0_sha256": "755afa21224f69de0e5adee8f321bf47641f449673800ca98b9f35ada77bff5f"
+  },
+  {
+    "name": "f8_dona_straight",
+    "singer": "f8",
+    "audio_member": "FULL/female8/excerpts/straight/f8_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f8_dona_straight.csv",
+    "audio_sha256": "38eff26f2edb069d80ab161c0f7e1052f52e3433376e45a90d33f9235902ad9f",
+    "f0_sha256": "13058de26f044753e0a73091f7a3a4dbb1d5eaf69a7f9b79f1010f6200fe4754"
+  },
+  {
+    "name": "f9_arpeggios_belt_a",
+    "singer": "f9",
+    "audio_member": "FULL/female9/arpeggios/belt/f9_arpeggios_belt_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/f9_arpeggios_belt_a.csv",
+    "audio_sha256": "8c362fc9a1cbb85c3454fe4320210820ffddacb3e57c1e6fb88a28f64bfa78f7",
+    "f0_sha256": "2b9b4bfefdf90d82f6770ffd5fd6b11e9fcf287298b9a1823c1e82417d4f42ff"
+  },
+  {
+    "name": "f9_row_straight",
+    "singer": "f9",
+    "audio_member": "FULL/female9/excerpts/straight/f9_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f9_row_straight.csv",
+    "audio_sha256": "5534fabe9e7fcf9ec919068ef2e9845835ee33b5edc9d0e2939ee5004ff1b4dc",
+    "f0_sha256": "47f6f814054580e839ae856322de86008cdec931fe1a4f3937d1cd3064bfd31a"
+  },
+  {
+    "name": "f9_long_trillo_o",
+    "singer": "f9",
+    "audio_member": "FULL/female9/long_tones/trillo/f9_long_trillo_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/f9_long_trillo_o.csv",
+    "audio_sha256": "3e6734cdca716018ec67356f259fb62bb57eb2b8fde39609344dbba2c4cc7eed",
+    "f0_sha256": "cbe1177a694ecb2addcb579ce0f33021c02602d5f2ddbd5ceb7f609fbdb9a00c"
+  },
+  {
+    "name": "f9_scales_f_fast_forte_a",
+    "singer": "f9",
+    "audio_member": "FULL/female9/scales/fast_forte/f9_scales_f_fast_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f9_scales_f_fast_forte_a.csv",
+    "audio_sha256": "9b2c377fda57c3be4841b3d0ecb462718e7c9a0a05d3f129dd72dd4d75d58476",
+    "f0_sha256": "b0727632928cead17071e2b353e36cd8664a6b36efd6bfeb9302dcd216f90ca1"
+  },
+  {
+    "name": "f9_arpeggios_belt_u",
+    "singer": "f9",
+    "audio_member": "FULL/female9/arpeggios/belt/f9_arpeggios_belt_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/f9_arpeggios_belt_u.csv",
+    "audio_sha256": "1f59b070ce20c809d915c2fe8f0c1e953a863bc176cd855c6700430cf86b8a96",
+    "f0_sha256": "f5049d073b152aac2d55b863df5cbdc577ebced7ddb59fdba8074a0012bfa0cd"
+  },
+  {
+    "name": "f9_row_vibrato",
+    "singer": "f9",
+    "audio_member": "FULL/female9/excerpts/vibrato/f9_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f9_row_vibrato.csv",
+    "audio_sha256": "f1505d87344ea70220d225d981f4598a582ebf8d4ab687fd14e89f3f81801ab2",
+    "f0_sha256": "8f9595845cadd0c055ab2b26c7a542d09ddb415480c466d7af7ac231c9e8dc87"
+  },
+  {
+    "name": "f9_long_trillo_e",
+    "singer": "f9",
+    "audio_member": "FULL/female9/long_tones/trillo/f9_long_trillo_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/f9_long_trillo_e.csv",
+    "audio_sha256": "468dd7eaa22b28aa201bc057825a77c8631a42ffde4a776b507ae101fc6be126",
+    "f0_sha256": "9d9b9a6ae523874dec2a2bcc23527ce9d5a50e2d763577240f5f148d66e2c924"
+  },
+  {
+    "name": "f9_scales_c_fast_piano_a",
+    "singer": "f9",
+    "audio_member": "FULL/female9/scales/fast_piano/f9_scales_c_fast_piano_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f9_scales_c_fast_piano_a.csv",
+    "audio_sha256": "2b595a45b32ba29b4c02112c26973978b739bf9e5458a41946a783d89f39572d",
+    "f0_sha256": "5d2a76a49ad9b48009c2dc72929f09a313bd618c83b99807e03dcde53ddc6d84"
+  },
+  {
+    "name": "f9_arpeggios_belt_e",
+    "singer": "f9",
+    "audio_member": "FULL/female9/arpeggios/belt/f9_arpeggios_belt_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/f9_arpeggios_belt_e.csv",
+    "audio_sha256": "9c2e83f5c34ec5b1bff9d7ea8e455131374c28736aa7c01cae1a1d44f85ae26d",
+    "f0_sha256": "48a12640a47316ccc0cb15be6e8f47f84d9cb3b55d7f99c4a15cd90cc456351b"
+  },
+  {
+    "name": "f9_dona_straight",
+    "singer": "f9",
+    "audio_member": "FULL/female9/excerpts/straight/f9_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f9_dona_straight.csv",
+    "audio_sha256": "cfda9ee64305dbd6feb1a606650104c7ef42072fe5e8574ce1aa3b23e90e121f",
+    "f0_sha256": "6495de6dfe76bdb7b346c58a795997c8dc50e26f959339c628c6c5ecbf222cc2"
+  },
+  {
+    "name": "m1_arpeggios_lip_trill_a",
+    "singer": "m1",
+    "audio_member": "FULL/male1/arpeggios/lip_trill/m1_arpeggios_lip_trill_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m1_arpeggios_lip_trill_a.csv",
+    "audio_sha256": "954fef5ee9f7c61a7a9c8743385dd20d938a84ede4b6028d25858e57aa09317e",
+    "f0_sha256": "33a514b8bc9545f0d15fef21889087f0f6e763107a3c209f6124e51cc2d79a70"
+  },
+  {
+    "name": "m1_row_straight",
+    "singer": "m1",
+    "audio_member": "FULL/male1/excerpts/straight/m1_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m1_row_straight.csv",
+    "audio_sha256": "601f875d9f550b1ac2e6ea95814b0634fcb6d8567b258f0f8522f704500f0911",
+    "f0_sha256": "1b5c707bf36e00a22d4d28931aba7b6f6d4635342fdff566853a4ecc107feeb0"
+  },
+  {
+    "name": "m1_long_trillo_u",
+    "singer": "m1",
+    "audio_member": "FULL/male1/long_tones/trillo/m1_long_trillo_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m1_long_trillo_u.csv",
+    "audio_sha256": "58ae14ad2551ecf594bd515a7e04f4a3374ae42a65cb023cbf8290c080519fd8",
+    "f0_sha256": "f3b9f9d26e2d4353f93f56223925d97f8950625b038c07efad1e0a72b106a7fb"
+  },
+  {
+    "name": "m1_scales_c_fast_piano_i",
+    "singer": "m1",
+    "audio_member": "FULL/male1/scales/fast_piano/m1_scales_c_fast_piano_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m1_scales_c_fast_piano_i.csv",
+    "audio_sha256": "409de13abcb956d7e2a9f3186ca6d74a463d3217acc80071e6298f2001022233",
+    "f0_sha256": "62ae56be31c46c2de720b1adba908fbf551c6cf829173568625ae2409e63204d"
+  },
+  {
+    "name": "m1_arpeggios_straight_e",
+    "singer": "m1",
+    "audio_member": "FULL/male1/arpeggios/straight/m1_arpeggios_straight_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m1_arpeggios_straight_e.csv",
+    "audio_sha256": "2d0e06be7f497c4ab433d1b12cff332374f42d230c05aeb295f9c5cb4a69cce6",
+    "f0_sha256": "4714f493b92f2c932a5867679ba23c61cc632a3090eba6468a28f16e4838653a"
+  },
+  {
+    "name": "m1_row_vibrato",
+    "singer": "m1",
+    "audio_member": "FULL/male1/excerpts/vibrato/m1_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m1_row_vibrato.csv",
+    "audio_sha256": "3a3a312f11c8da7d64df1245cb3d0229515d88e608b2dce7b322f3731a945b4a",
+    "f0_sha256": "297442e59ed67f1554ed39f13533062a2ee1b11d70bb7891c6ff1b6cd53ade06"
+  },
+  {
+    "name": "m1_long_straight_u",
+    "singer": "m1",
+    "audio_member": "FULL/male1/long_tones/straight/m1_long_straight_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m1_long_straight_u.csv",
+    "audio_sha256": "533177fc95db9c7272195d310b20603f7cd7a895bb1d3ca0acd9b27afeb4fc25",
+    "f0_sha256": "ef708898eb9bf359893c0e9503caf3a107c9234464c9a24d29a25c206efad123"
+  },
+  {
+    "name": "m1_scales_c_fast_piano_o",
+    "singer": "m1",
+    "audio_member": "FULL/male1/scales/fast_piano/m1_scales_c_fast_piano_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m1_scales_c_fast_piano_o.csv",
+    "audio_sha256": "402fca4a45ea832faa459cc33388371fd1084a966e360ad67e6b2e52f6b2f1bd",
+    "f0_sha256": "a5a3a27f0f129ada03d20b0584d56ea5563a09143e5365d3fe6fd2a223608137"
+  },
+  {
+    "name": "m1_arpeggios_straight_o",
+    "singer": "m1",
+    "audio_member": "FULL/male1/arpeggios/straight/m1_arpeggios_straight_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m1_arpeggios_straight_o.csv",
+    "audio_sha256": "798f8c394e8a672b6a5339622b9703736faa2aba701deaa9c249ab95bb06c93a",
+    "f0_sha256": "297e84cb50085b740f0942451306f0ea0d3c6adc516dcab53efe7065d0a8fde2"
+  },
+  {
+    "name": "m1_dona_straight",
+    "singer": "m1",
+    "audio_member": "FULL/male1/excerpts/straight/m1_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m1_dona_straight.csv",
+    "audio_sha256": "c710ed683750a8a1201fae9bcb81e7c23cda0e8f57f4748439acecbc09514c77",
+    "f0_sha256": "2bd8ecae344c0623fd9b1989177153ecb561b85547ca6c4b8034cf5830fb677d"
+  },
+  {
+    "name": "m10_arpeggios_lip_trill_a",
+    "singer": "m10",
+    "audio_member": "FULL/male10/arpeggios/lip_trill/m10_arpeggios_lip_trill_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m10_arpeggios_lip_trill_a.csv",
+    "audio_sha256": "73c8c04b25cc5b90a744dedfd2cbc855aab88765a274fafcfefe5024d79ea414",
+    "f0_sha256": "7da03c7c2d9c17120024661b4fdac0399f3375367bbe8ce3bf983f891eeec200"
+  },
+  {
+    "name": "m10_row_straight",
+    "singer": "m10",
+    "audio_member": "FULL/male10/excerpts/straight/m10_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m10_row_straight.csv",
+    "audio_sha256": "e1b96ac52d9b1a83810b72c58c2d9d11a5848416f7f0a3b74728e1162da27389",
+    "f0_sha256": "893cd1077540e071e16d585adc5d01649447c5f09f8629218ba6410ca41b1331"
+  },
+  {
+    "name": "m10_long_straight_o",
+    "singer": "m10",
+    "audio_member": "FULL/male10/long_tones/straight/m10_long_straight_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m10_long_straight_o.csv",
+    "audio_sha256": "ba22171555d0b0b00ba05f0c00d3580d9345c47e00c784248c7f2c8fae778935",
+    "f0_sha256": "f463db8cd5500dccfb18e96b9cf94cf2df9f10de8d51a556e32c31b3b3951d21"
+  },
+  {
+    "name": "m10_scales_lip_trill_a",
+    "singer": "m10",
+    "audio_member": "FULL/male10/scales/lip_trill/m10_scales_lip_trill_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m10_scales_lip_trill_a.csv",
+    "audio_sha256": "dc6f2ec0adcb2a7961aea4e9bbe77d3ce61e55ab194956c864875e7a051e7d78",
+    "f0_sha256": "6dc0af18ab2319ff063277639fa879f1ccbc31258fb860d0fc67b8ad04243447"
+  },
+  {
+    "name": "m10_arpeggios_lip_trill_i",
+    "singer": "m10",
+    "audio_member": "FULL/male10/arpeggios/lip_trill/m10_arpeggios_lip_trill_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m10_arpeggios_lip_trill_i.csv",
+    "audio_sha256": "0b3c11761d0a85a4f9c7a0ef786e32719658aa785f8ac91ddef7b334de9bc50c",
+    "f0_sha256": "b673547745a069cdfc5c3cee77c0d121430d44bb06dfacf051f8769ef6db4a18"
+  },
+  {
+    "name": "m10_dona_straight",
+    "singer": "m10",
+    "audio_member": "FULL/male10/excerpts/straight/m10_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m10_dona_straight.csv",
+    "audio_sha256": "db2c1b09ef15fe807c35e8cdfe4197da54ce534b89b11a5f06bc6c1161f0e7d2",
+    "f0_sha256": "c1e794bbe5f1f41cfc448842c91664ff13f4afb0fbab5d87bc9e63016f7bd166"
+  },
+  {
+    "name": "m10_long_straight_u",
+    "singer": "m10",
+    "audio_member": "FULL/male10/long_tones/straight/m10_long_straight_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m10_long_straight_u.csv",
+    "audio_sha256": "84f2cd24972487cd4410b687c237063d48639192e794db0e978197cdb157cefd",
+    "f0_sha256": "1912a3d925cb5422b2dd0c68dc3f7f817a096b9d52302621bdf8b4d8c4a48be0"
+  },
+  {
+    "name": "m10_scales_straight_u",
+    "singer": "m10",
+    "audio_member": "FULL/male10/scales/straight/m10_scales_straight_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m10_scales_straight_u.csv",
+    "audio_sha256": "4e451bb62f6b93ae40025e7a483f521e2547c61cd5e76392c1b392c8fce07abb",
+    "f0_sha256": "37db9f50bb0da9276bfbac51ceeafff7b3ac13018ef1022220b1a76ef9d1dc46"
+  },
+  {
+    "name": "m10_arpeggios_lip_trill_o",
+    "singer": "m10",
+    "audio_member": "FULL/male10/arpeggios/lip_trill/m10_arpeggios_lip_trill_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m10_arpeggios_lip_trill_o.csv",
+    "audio_sha256": "fbd49ab6388d4ddb086e65b213861b4f86faad8a5fe51044d2e5db0a5275dac5",
+    "f0_sha256": "eb131e6a74dd68179e4026ebb51f5a30ab03c542fa8f069a9ebf5721b5e5c896"
+  },
+  {
+    "name": "m10_caro_straight",
+    "singer": "m10",
+    "audio_member": "FULL/male10/excerpts/straight/m10_caro_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m10_caro_straight.csv",
+    "audio_sha256": "66224284432b7809f31e43b961be8e22b345ec770bb9c407cb6cfd1c19bf1b47",
+    "f0_sha256": "d059c9470ce5586d441cf05df9125019f97ecbaa104a16e25f0fa9f66f582c39"
+  },
+  {
+    "name": "m11_arpeggios_lip_trill_u",
+    "singer": "m11",
+    "audio_member": "FULL/male11/arpeggios/lip_trill/m11_arpeggios_lip_trill_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m11_arpeggios_lip_trill_u.csv",
+    "audio_sha256": "4ae2b28e6526f58a29b1bdd79532768d73bd7fd395b3dadf726898cee2c3bc4c",
+    "f0_sha256": "ee13212c53efe758a6a5a466f4a01456f7dce307dcc1adef09a966de31d0cc33"
+  },
+  {
+    "name": "m11_row_straight",
+    "singer": "m11",
+    "audio_member": "FULL/male11/excerpts/straight/m11_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m11_row_straight.csv",
+    "audio_sha256": "91ab503929877de89183a1317c93ceda816881891f98191ff5eafd7f7059beb3",
+    "f0_sha256": "4f380e25fd60a75f32e478f7b8508265cc98464e1677611795479a569f3b8c26"
+  },
+  {
+    "name": "m11_long_forte_e",
+    "singer": "m11",
+    "audio_member": "FULL/male11/long_tones/forte/m11_long_forte_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/forte/m11_long_forte_e.csv",
+    "audio_sha256": "a1593abeb34a428de03131a191e0b05e9a7268d14d570434cad88b915d53e6ae",
+    "f0_sha256": "6855a1667ebfbdfcc5488a30c409147fbf1c6ec030ecc88a784d427cc779aa1b"
+  },
+  {
+    "name": "m11_scales_c_fast_forte_o",
+    "singer": "m11",
+    "audio_member": "FULL/male11/scales/fast_forte/m11_scales_c_fast_forte_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m11_scales_c_fast_forte_o.csv",
+    "audio_sha256": "1f33442591080f753b70c1343231ec1ab719812e8e380fae7c41071834798b88",
+    "f0_sha256": "785caafe0722220f7e59be0a34b71b4e6a254dd222c3264d593f712bdd5b2944"
+  },
+  {
+    "name": "m11_arpeggios_lip_trill_o",
+    "singer": "m11",
+    "audio_member": "FULL/male11/arpeggios/lip_trill/m11_arpeggios_lip_trill_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m11_arpeggios_lip_trill_o.csv",
+    "audio_sha256": "9bd3507d5bcb714856e41434d7a4f22305fe69c4567799e4b3a233a9363430bc",
+    "f0_sha256": "81bc6b0b88cadf4d008caf1cbfaec3e7b29f140779cc5f6f3f64e41d0859e6a7"
+  },
+  {
+    "name": "m11_dona_straight",
+    "singer": "m11",
+    "audio_member": "FULL/male11/excerpts/straight/m11_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m11_dona_straight.csv",
+    "audio_sha256": "d673c7c17f5527f84db1010051cee98a0176bd284421e19cbc36c98cd931d96d",
+    "f0_sha256": "c7989f8103ad0f5ab6b50e2eaef7736ac26749660ff6dbac11b7be571cc3b452"
+  },
+  {
+    "name": "m11_long_trillo_e",
+    "singer": "m11",
+    "audio_member": "FULL/male11/long_tones/trillo/m11_long_trillo_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m11_long_trillo_e.csv",
+    "audio_sha256": "105e5cfa8470a254ccbebcd0192d3d386905d6559903e76b3eeb9d9308da6a14",
+    "f0_sha256": "e80e077bcf8cbdedb8be06196e4f4193b402fd5ac845a7d9c3ef9becc047e9db"
+  },
+  {
+    "name": "m11_scales_c_fast_forte_i",
+    "singer": "m11",
+    "audio_member": "FULL/male11/scales/fast_forte/m11_scales_c_fast_forte_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m11_scales_c_fast_forte_i.csv",
+    "audio_sha256": "953ff01bb2213ff4a54a9a5023ab34e79da3be54452e6f49c055ff0d7dfc4d0f",
+    "f0_sha256": "db796b062a97af2117ef6ed5907a30f352a5490b67b9c1dcda8d9327b3c0047d"
+  },
+  {
+    "name": "m11_arpeggios_lip_trill_a",
+    "singer": "m11",
+    "audio_member": "FULL/male11/arpeggios/lip_trill/m11_arpeggios_lip_trill_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m11_arpeggios_lip_trill_a.csv",
+    "audio_sha256": "b8b81462d9bd797a2ad4edf54b382261dd05ee555881a31eb450b734c1578858",
+    "f0_sha256": "765e781a3dfed6a5d50a59a20d90db8d487db51ae6abb5625390cb572ffde572"
+  },
+  {
+    "name": "m11_dona_vibrato",
+    "singer": "m11",
+    "audio_member": "FULL/male11/excerpts/vibrato/m11_dona_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m11_dona_vibrato.csv",
+    "audio_sha256": "e97c24a5416d0c72a24b00fb1a0638e235ccaabd9aab577aec311f49dd22cff3",
+    "f0_sha256": "c8a9ad19d56ef369e4bac2ea96608476cdc588202bd4808288570cf5ec8a0d14"
+  },
+  {
+    "name": "m2_arpeggios_belt_e",
+    "singer": "m2",
+    "audio_member": "FULL/male2/arpeggios/belt/m2_arpeggios_belt_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/m2_arpeggios_belt_e.csv",
+    "audio_sha256": "590e8d315a70c7215f6f3cc10ce289729e70da6fdc5ef83dbf8185df0893ce7a",
+    "f0_sha256": "17493b05df0398299140bd7e4daf15257b5084d2fb7e327de289db9c3e644af4"
+  },
+  {
+    "name": "m2_row_vibrato",
+    "singer": "m2",
+    "audio_member": "FULL/male2/excerpts/vibrato/m2_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m2_row_vibrato.csv",
+    "audio_sha256": "6be4561965251a6d832fb6cf85f844c02cfaf1889b439c30a72405636faf43e1",
+    "f0_sha256": "880a180b2fc40e84d15db7f5960b99f39c7e8527d3a3cb6d36992b76b91c091c"
+  },
+  {
+    "name": "m2_long_trillo_e",
+    "singer": "m2",
+    "audio_member": "FULL/male2/long_tones/trillo/m2_long_trillo_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m2_long_trillo_e.csv",
+    "audio_sha256": "0c2717179fd3a4077b4f5bef1f5605e3325a76bc55955800352a05257a32a2bf",
+    "f0_sha256": "2c62848fc608e8f18df55d890eae9dfdc4423c06ced462140fc23d7eb876edfa"
+  },
+  {
+    "name": "m2_scales_c_fast_piano_a",
+    "singer": "m2",
+    "audio_member": "FULL/male2/scales/fast_piano/m2_scales_c_fast_piano_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m2_scales_c_fast_piano_a.csv",
+    "audio_sha256": "b6d54e52e4cb1d9331b25f102cc7e962b1e731dc3917f009cab138e41c39818c",
+    "f0_sha256": "7d2a8853b397c38bf2c0ec99e82abcf87a9c2bfb688d7a8f21a7c3cb0cc608be"
+  },
+  {
+    "name": "m2_arpeggios_belt_u",
+    "singer": "m2",
+    "audio_member": "FULL/male2/arpeggios/belt/m2_arpeggios_belt_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/m2_arpeggios_belt_u.csv",
+    "audio_sha256": "9b80f6e719ed4c6ae31c6e81f341c664c087c006d4216159b50b5dc2b1552476",
+    "f0_sha256": "b49f37b89744ae0fac7d22951348ca4a9b74ee4c1b0bdeec47f9d5055492fd86"
+  },
+  {
+    "name": "m2_row_straight",
+    "singer": "m2",
+    "audio_member": "FULL/male2/excerpts/straight/m2_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m2_row_straight.csv",
+    "audio_sha256": "ae79273352598a75726a6bcc24b539768ae3ee6ed97a461e686efe2c9209deba",
+    "f0_sha256": "8d454965f066a0b763fba69e96a311b1bf64db26ae365bf0eecf637c668ad28f"
+  },
+  {
+    "name": "m2_long_trillo_o",
+    "singer": "m2",
+    "audio_member": "FULL/male2/long_tones/trillo/m2_long_trillo_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m2_long_trillo_o.csv",
+    "audio_sha256": "771005e041b3a725860de800765fc81267a38ada3207206d74252d9d822e0d2c",
+    "f0_sha256": "72744c1c2aa153d947d48257c9dba01a15a21119bf42e20577fae6350f9aed71"
+  },
+  {
+    "name": "m2_scales_c_fast_forte_a",
+    "singer": "m2",
+    "audio_member": "FULL/male2/scales/fast_forte/m2_scales_c_fast_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m2_scales_c_fast_forte_a.csv",
+    "audio_sha256": "d14ec4e4d581afdf1c809a7134bdd38ba7f83fd765a22b075744039b629eacf9",
+    "f0_sha256": "273063dd421a62caff41dd18f5e5309522addcd56e2aac1c0170a69be415c8ba"
+  },
+  {
+    "name": "m2_arpeggios_belt_a",
+    "singer": "m2",
+    "audio_member": "FULL/male2/arpeggios/belt/m2_arpeggios_belt_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/m2_arpeggios_belt_a.csv",
+    "audio_sha256": "382e72b57f6ebc1793501c21d190d1f31f5cae4a1f4bf8655937df22a3a8b84d",
+    "f0_sha256": "5e21a5cbc849df71cff3b5c9751b3894decf27a61b8694b2b3190abccc55c94e"
+  },
+  {
+    "name": "m2_dona_straight",
+    "singer": "m2",
+    "audio_member": "FULL/male2/excerpts/straight/m2_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m2_dona_straight.csv",
+    "audio_sha256": "02fcfa4b0196e5e6ef7afeca4f7e536e50b5217cbeb77ddb62f4082a64f45c22",
+    "f0_sha256": "689b2274142795fc776fd31705ae65a7290de665e03dda05f78ee62f4fcb012c"
+  },
+  {
+    "name": "m3_arpeggios_f_fast_forte_a",
+    "singer": "m3",
+    "audio_member": "FULL/male3/arpeggios/fast_forte/m3_arpeggios_f_fast_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m3_arpeggios_f_fast_forte_a.csv",
+    "audio_sha256": "04496201a9e8dce5420157d218e2e2e3502c0d137c7302131933ce3e0a666e77",
+    "f0_sha256": "3eff699cb0c325d3ea2b2bbac513bc8b155aea6fa46c98661c4336ec7ac04387"
+  },
+  {
+    "name": "m3_row_vibrato",
+    "singer": "m3",
+    "audio_member": "FULL/male3/excerpts/vibrato/m3_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m3_row_vibrato.csv",
+    "audio_sha256": "7066f936783a5c46c5a95ec49fc76819614e0f2eac74f6b92aac49085860a441",
+    "f0_sha256": "1c51295e881c00bbe085a4296af2c181b74561180a622a115c172e8a423c20ac"
+  },
+  {
+    "name": "m3_long_trillo_u",
+    "singer": "m3",
+    "audio_member": "FULL/male3/long_tones/trillo/m3_long_trillo_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m3_long_trillo_u.csv",
+    "audio_sha256": "d7f6031e1927de63cfe3b167c42552e3cfce4c66b18dad0c908794a3bac33603",
+    "f0_sha256": "dea312b0b13f5d00bd181b8a5613ccd47fc081f32a350923e7632fd5a88cff61"
+  },
+  {
+    "name": "m3_scales_c_fast_forte_o",
+    "singer": "m3",
+    "audio_member": "FULL/male3/scales/fast_forte/m3_scales_c_fast_forte_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m3_scales_c_fast_forte_o.csv",
+    "audio_sha256": "e0702be2d5ac6822a8728476a96b1ea8b80f2b7c4c82ee43065c9fb793f2ab6f",
+    "f0_sha256": "b587e71a0afdd34497cfb6fa5b4db486a657cd004c831cd9c7b68f538a8dab1b"
+  },
+  {
+    "name": "m3_arpeggios_f_fast_piano_a",
+    "singer": "m3",
+    "audio_member": "FULL/male3/arpeggios/fast_piano/m3_arpeggios_f_fast_piano_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m3_arpeggios_f_fast_piano_a.csv",
+    "audio_sha256": "03dc8f4c551e31f48451bd7c2a938e74aa01dd10b29609b3b01118dfa3da5b08",
+    "f0_sha256": "28e19efa541dc45d8a31a11c7fddbb6196bf586b8ed72744d17d78a8e0c941f8"
+  },
+  {
+    "name": "m3_row_straight",
+    "singer": "m3",
+    "audio_member": "FULL/male3/excerpts/straight/m3_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m3_row_straight.csv",
+    "audio_sha256": "458f0867605ed8ecbc1278263512dc43da0e891ee890b2940ae52c60c7392e9c",
+    "f0_sha256": "986dccc7dfa12d8ee434319a562bc969e7eb8e0f300c429bfb80d941902c6742"
+  },
+  {
+    "name": "m3_long_forte_e",
+    "singer": "m3",
+    "audio_member": "FULL/male3/long_tones/forte/m3_long_forte_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/forte/m3_long_forte_e.csv",
+    "audio_sha256": "bcdc4772bd0bb654a6d63aa5595f5558c18d4a618ccd3164ede8ac4dda2e7d8d",
+    "f0_sha256": "9a7396a8e1bb08922a18d707a249af1fb39fe0bbb8ae63fe66eef260dfe3929e"
+  },
+  {
+    "name": "m3_scales_c_fast_piano_o",
+    "singer": "m3",
+    "audio_member": "FULL/male3/scales/fast_piano/m3_scales_c_fast_piano_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m3_scales_c_fast_piano_o.csv",
+    "audio_sha256": "b69ffcf8ca11c5984d73f642c3039058ff301e86749c44010949c6a3139ff4f4",
+    "f0_sha256": "d97701dc14e6a9bac6d6be7babda2b94177d741fa2ed459b3ee681bc0f96cac6"
+  },
+  {
+    "name": "m3_arpeggios_f_fast_forte_u",
+    "singer": "m3",
+    "audio_member": "FULL/male3/arpeggios/fast_forte/m3_arpeggios_f_fast_forte_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m3_arpeggios_f_fast_forte_u.csv",
+    "audio_sha256": "f30811bc3554d6406bf6ccf096f133b06c2b3f10b644af68a4887e3f05cdf69d",
+    "f0_sha256": "9616c4c35c5335b396c23d92d9106012646d28caf0eb170206828954f498d8d5"
+  },
+  {
+    "name": "m3_dona_vibrato",
+    "singer": "m3",
+    "audio_member": "FULL/male3/excerpts/vibrato/m3_dona_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m3_dona_vibrato.csv",
+    "audio_sha256": "e03a240f5ccee1e265dbd4926d6510a90a6bb6dce47baf331562d53520b73a3c",
+    "f0_sha256": "2913ed11f801c51c969807794aa7a6ffe9f0542398d28c98ba0c0f774bc808cc"
+  },
+  {
+    "name": "m4_arpeggios_c_fast_piano_o",
+    "singer": "m4",
+    "audio_member": "FULL/male4/arpeggios/fast_piano/m4_arpeggios_c_fast_piano_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m4_arpeggios_c_fast_piano_o.csv",
+    "audio_sha256": "ea94835da4c80412d144a807e17b581374b84cd024c53ae1b389a6d6fbcb5817",
+    "f0_sha256": "b740efe9bf72098d9e9047fba2fcdb369c21a8e10acc5f4870102cb0719a96e7"
+  },
+  {
+    "name": "m4_row_straight",
+    "singer": "m4",
+    "audio_member": "FULL/male4/excerpts/straight/m4_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m4_row_straight.csv",
+    "audio_sha256": "618095e65b6593db384604aa86fd045750f3455b8564304e9c5654a8a5758e0a",
+    "f0_sha256": "d6398b8f94abe0462919be3429b8ca5fea21fca201cebd0ba203d7833771811d"
+  },
+  {
+    "name": "m4_long_trillo_u",
+    "singer": "m4",
+    "audio_member": "FULL/male4/long_tones/trillo/m4_long_trillo_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m4_long_trillo_u.csv",
+    "audio_sha256": "c9d6f238b9a3e80040d3c425f5591c7d9922939b0d028c9fa5d3797fbbb26ae2",
+    "f0_sha256": "c755791e0e40bb4c1f6e66d088fb7a70e226c16777f441eaf06dee5747e1141b"
+  },
+  {
+    "name": "m4_scales_f_fast_piano_e",
+    "singer": "m4",
+    "audio_member": "FULL/male4/scales/fast_piano/m4_scales_f_fast_piano_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m4_scales_f_fast_piano_e.csv",
+    "audio_sha256": "7f5d76fb0c93085f5da08972f3ff2c98c1f097a9e388ffc6466b6194f9680a40",
+    "f0_sha256": "a0414191ac05f1a4e3d59ad1fc92f0ab415e831dd293c6d8165b936bf91537a2"
+  },
+  {
+    "name": "m4_arpeggios_c_fast_forte_u",
+    "singer": "m4",
+    "audio_member": "FULL/male4/arpeggios/fast_forte/m4_arpeggios_c_fast_forte_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m4_arpeggios_c_fast_forte_u.csv",
+    "audio_sha256": "937e20e4324fd6939adb43b617d686f993419e3af7da82c39c10bbc4e5b3870a",
+    "f0_sha256": "ddee749621afd48a2805877c88bc9d8d6c9d77162f7145ec50c6797a2686ae7d"
+  },
+  {
+    "name": "m4_dona_straight",
+    "singer": "m4",
+    "audio_member": "FULL/male4/excerpts/straight/m4_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m4_dona_straight.csv",
+    "audio_sha256": "201077f745c67b1b182a949e44091cecfecd653d733f91c3079e2d77f40cf7ee",
+    "f0_sha256": "3789119faed595508a559e3c28dd07f2efd15a36033f5378bd622549098b45ea"
+  },
+  {
+    "name": "m4_long_trillo_i",
+    "singer": "m4",
+    "audio_member": "FULL/male4/long_tones/trillo/m4_long_trillo_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m4_long_trillo_i.csv",
+    "audio_sha256": "c72bd5cbe163854c74c53821b06cae2b51397fead2500866197bc2154d986f9c",
+    "f0_sha256": "c0439ec616c46d43b1ec3410fcccdf2e5855526193df17c3bc7a60ee587fc6a8"
+  },
+  {
+    "name": "m4_scales_f_fast_piano_i",
+    "singer": "m4",
+    "audio_member": "FULL/male4/scales/fast_piano/m4_scales_f_fast_piano_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m4_scales_f_fast_piano_i.csv",
+    "audio_sha256": "5e995def8f6a45312afd856ce8ca50502827eef4140867c30bec83738ce7783a",
+    "f0_sha256": "cf48ab77dc44db1a037a3a0b3b8c3efdc72ea1294e1bf8ad60446f864176834b"
+  },
+  {
+    "name": "m4_arpeggios_f_fast_forte_u",
+    "singer": "m4",
+    "audio_member": "FULL/male4/arpeggios/fast_forte/m4_arpeggios_f_fast_forte_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m4_arpeggios_f_fast_forte_u.csv",
+    "audio_sha256": "f3ecde06728a192ed4691450d777d09a691e3ff38b85ecd2125316fe1e77b071",
+    "f0_sha256": "ebaffd0702cd507ee23f7d4a789ce89c246b5ef214c3310bc6b911a943cbfece"
+  },
+  {
+    "name": "m4_dona_vibrato",
+    "singer": "m4",
+    "audio_member": "FULL/male4/excerpts/vibrato/m4_dona_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m4_dona_vibrato.csv",
+    "audio_sha256": "fc7fe60e140b1ae6572f9135413f5b7b5d96345d3eb866fcf44c922219c2e070",
+    "f0_sha256": "13c18c749a59361e15af4d51a3e01f6cf6ce0042dcd79208baa63cc060b8b7d9"
+  },
+  {
+    "name": "m5_arpeggios_c_fast_forte_e",
+    "singer": "m5",
+    "audio_member": "FULL/male5/arpeggios/fast_forte/m5_arpeggios_c_fast_forte_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m5_arpeggios_c_fast_forte_e.csv",
+    "audio_sha256": "8fbee90f94950f1d9f9b3dd38ec0afe238febd288b9cbfaa791f9b7c9ec746f2",
+    "f0_sha256": "861f3b2c64af150d99cb3be0acc5e076d86d3a0f98c06511a4c4d19dcd192797"
+  },
+  {
+    "name": "m5_row_straight",
+    "singer": "m5",
+    "audio_member": "FULL/male5/excerpts/straight/m5_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m5_row_straight.csv",
+    "audio_sha256": "8b2e362e6df63a5ae35f99cdb3eb1bc1bf1c259f95a4fc205a3646da39876f18",
+    "f0_sha256": "7a6c3100fa6c32078ae26caa5a451a6d5e418dba10200941510b2ddd33a43c1d"
+  },
+  {
+    "name": "m5_long_trillo_u",
+    "singer": "m5",
+    "audio_member": "FULL/male5/long_tones/trillo/m5_long_trillo_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m5_long_trillo_u.csv",
+    "audio_sha256": "2b81fcf59e24edc91df7aec52c0a2352b4d63b1470d5e6858bf067c6788df321",
+    "f0_sha256": "f8ab83e972a3f4494dcb0b67aa85b3a9cb5da92b961797c1ab2bb99dcd6be55f"
+  },
+  {
+    "name": "m5_scales_belt_o",
+    "singer": "m5",
+    "audio_member": "FULL/male5/scales/belt/m5_scales_belt_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/m5_scales_belt_o.csv",
+    "audio_sha256": "f196fa40cf7cbd5f074962847c34cae2aa73aaf54c46c2c7fd9b315cebce3371",
+    "f0_sha256": "bee926c7970df3f14efa57f0fc479468a6272963eccde8f656ba8fe44f3c82cf"
+  },
+  {
+    "name": "m5_arpeggios_c_fast_forte_a",
+    "singer": "m5",
+    "audio_member": "FULL/male5/arpeggios/fast_forte/m5_arpeggios_c_fast_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m5_arpeggios_c_fast_forte_a.csv",
+    "audio_sha256": "932d93657d1d5c6ce74ee172c6b10999cb3a2e743e28fa06f87d2c307ff59e87",
+    "f0_sha256": "1ce9ae92fb3e11271545c5ba5c1b12f05eeb11ee5e436bd406bac52a18e0fa60"
+  },
+  {
+    "name": "m5_row_vibrato",
+    "singer": "m5",
+    "audio_member": "FULL/male5/excerpts/vibrato/m5_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m5_row_vibrato.csv",
+    "audio_sha256": "f1f68639242291243e1eec45207823b6d93fe32c0c56d8a8cc76b3679c659ebf",
+    "f0_sha256": "e5333707fd209852b87c8deacdd0b201b07dbfe3b02398b7ce782ab2b996bc24"
+  },
+  {
+    "name": "m5_long_trillo_i",
+    "singer": "m5",
+    "audio_member": "FULL/male5/long_tones/trillo/m5_long_trillo_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m5_long_trillo_i.csv",
+    "audio_sha256": "dde3d490adf2705e2afd9df90300709aa3934398737785faf03bbe95da3ee790",
+    "f0_sha256": "3cf42875d28cabcee1073996517ab651bc6d22a7903a5c31c69abd0ecc9aa0b8"
+  },
+  {
+    "name": "m5_scales_belt_e",
+    "singer": "m5",
+    "audio_member": "FULL/male5/scales/belt/m5_scales_belt_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/m5_scales_belt_e.csv",
+    "audio_sha256": "c3e01db3d0b4e136535f7b2faebab0d61ae1a7d288fd2b4a4998ca75a1b2c7f4",
+    "f0_sha256": "4114b7cdc5893873914b4221dbfab479ee5a0d64222dd8291b13b948c2ffb411"
+  },
+  {
+    "name": "m5_arpeggios_c_fast_forte_o",
+    "singer": "m5",
+    "audio_member": "FULL/male5/arpeggios/fast_forte/m5_arpeggios_c_fast_forte_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m5_arpeggios_c_fast_forte_o.csv",
+    "audio_sha256": "79149d9e1aa0a37ef935639498c51803b957ca2bdcc5f82b07488cc35a849e77",
+    "f0_sha256": "24c0add0d2464c39f28cc8d0f2026a06b5de8683d2ee8aa6f55075383faea3c8"
+  },
+  {
+    "name": "m5_dona_straight",
+    "singer": "m5",
+    "audio_member": "FULL/male5/excerpts/straight/m5_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m5_dona_straight.csv",
+    "audio_sha256": "f3c1c0456a020abe63d9e8472361ae4a4e8f4d4894e554eb0e055ee0a78fd2c9",
+    "f0_sha256": "a3b0ac583d25786208d80a7450d95c6059c0b484223fbf0f1b7417d5c888924b"
+  },
+  {
+    "name": "m6_arpeggios_f_fast_forte_i",
+    "singer": "m6",
+    "audio_member": "FULL/male6/arpeggios/fast_forte/m6_arpeggios_f_fast_forte_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m6_arpeggios_f_fast_forte_i.csv",
+    "audio_sha256": "f48cf6106dd4a45d6a7bb42a9dabc90bcb63b6b78919cf015aab52d3a202621f",
+    "f0_sha256": "75f0393e5424648183f0dff5a5f5b802cd5a3416b1fc9ab45ffbac5fa3d7d019"
+  },
+  {
+    "name": "m6_row_straight",
+    "singer": "m6",
+    "audio_member": "FULL/male6/excerpts/straight/m6_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m6_row_straight.csv",
+    "audio_sha256": "9f9ea1d172d53edcb48157c3240de02a0d0893cbc716a854abf1d49f3af73fe2",
+    "f0_sha256": "62142a97a614be41957f5c9c87912734b047689ac58f5093918d92d31afd723d"
+  },
+  {
+    "name": "m6_long_trillo_a",
+    "singer": "m6",
+    "audio_member": "FULL/male6/long_tones/trillo/m6_long_trillo_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m6_long_trillo_a.csv",
+    "audio_sha256": "2c0c1efb8fff3205fe6e9850ae19f5ca2d87a75e0f6b4a198d559c7f21ab66ed",
+    "f0_sha256": "67fa12bb45e4aaf0792410b186c6d5485a4ab09bb0ff50756e6215af308867b6"
+  },
+  {
+    "name": "m6_scales_c_fast_forte_o",
+    "singer": "m6",
+    "audio_member": "FULL/male6/scales/fast_forte/m6_scales_c_fast_forte_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m6_scales_c_fast_forte_o.csv",
+    "audio_sha256": "ddf4ba87288e2084dda55f0c8cb6195b69bbdff39a0313355e334ea5e83598ba",
+    "f0_sha256": "df672fa81c5c6af88a3891dd87fdeeeaa7ad128eca3341e70cc06035f7932a82"
+  },
+  {
+    "name": "m6_arpeggios_c_fast_forte_u",
+    "singer": "m6",
+    "audio_member": "FULL/male6/arpeggios/fast_forte/m6_arpeggios_c_fast_forte_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m6_arpeggios_c_fast_forte_u.csv",
+    "audio_sha256": "e9d43246952af88c39e34f3ef1608eaecc0e29cfc277e3f6534e35bbdbc0a6f9",
+    "f0_sha256": "23aae91fdf74c4e499ad05dd5b4e5c695d0b54d05aabe77c061da9dceceabc14"
+  },
+  {
+    "name": "m6_dona_straight",
+    "singer": "m6",
+    "audio_member": "FULL/male6/excerpts/straight/m6_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m6_dona_straight.csv",
+    "audio_sha256": "01eb6750712c20bde1ec0fa18780a933a9cda0eb7e4fc5f8eaf0362f867b0d8c",
+    "f0_sha256": "36813df2b013ec5b5e56cca19147753d714b09312d8db292f25330cd3347438a"
+  },
+  {
+    "name": "m6_long_forte_o",
+    "singer": "m6",
+    "audio_member": "FULL/male6/long_tones/forte/m6_long_forte_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/forte/m6_long_forte_o.csv",
+    "audio_sha256": "ed28262892da3019a775a2449dfd076de7ef7c0d747db1135d77d692750e9b46",
+    "f0_sha256": "bfef4c1177377b7b4e13ce43bb0631acc70068d7163c6bf9be75d05c96628fec"
+  },
+  {
+    "name": "m6_scales_c_fast_piano_u",
+    "singer": "m6",
+    "audio_member": "FULL/male6/scales/fast_piano/m6_scales_c_fast_piano_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m6_scales_c_fast_piano_u.csv",
+    "audio_sha256": "e8f535203e5b814f0efe3ea4623d42bf12d6e651f9034feb0ead20a1c43c1d90",
+    "f0_sha256": "ae9cb2e76b52283a91ff70029ea1bc10ad3d94ea1e3d6a6e6ceb8f666dc836a9"
+  },
+  {
+    "name": "m6_arpeggios_f_fast_forte_o",
+    "singer": "m6",
+    "audio_member": "FULL/male6/arpeggios/fast_forte/m6_arpeggios_f_fast_forte_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m6_arpeggios_f_fast_forte_o.csv",
+    "audio_sha256": "6dc56ae1295716bbb4107df30eb35a8876a2bdc4d42a26d3927ae96d33724f70",
+    "f0_sha256": "0d79996ccca38789e63fe9d88f8be95c0c4d2ba8e8b4cf40bc29bac9db01666d"
+  },
+  {
+    "name": "m6_row_vibrato",
+    "singer": "m6",
+    "audio_member": "FULL/male6/excerpts/vibrato/m6_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m6_row_vibrato.csv",
+    "audio_sha256": "cdd6a765113a5f769cc0da13ea788210587c45390dd1a797cde154bc9fe814b4",
+    "f0_sha256": "9e68cbcaef72d9fe71fa2565652fa698fa30a0273ee31b596cd46ab334deca99"
+  },
+  {
+    "name": "m7_arpeggios_lip_trill_o",
+    "singer": "m7",
+    "audio_member": "FULL/male7/arpeggios/lip_trill/m7_arpeggios_lip_trill_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m7_arpeggios_lip_trill_o.csv",
+    "audio_sha256": "bc53f71c282d7a5f5106548695313f3843cd3c9cc890aac8656c9709f4eae90d",
+    "f0_sha256": "52fc9f286ec80409864be986b33891339d2aa39f2c7ceb2ca75d3b37e7c5f64a"
+  },
+  {
+    "name": "m7_row_straight",
+    "singer": "m7",
+    "audio_member": "FULL/male7/excerpts/straight/m7_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m7_row_straight.csv",
+    "audio_sha256": "549b9e396c92f1001bc0ec1f93028106d11f3203ffd6c83b282e9bc99afcc4ec",
+    "f0_sha256": "06d6185b4efb5135f012402d93c163df670dbb18672ded5a2f6b0e79691280b5"
+  },
+  {
+    "name": "m7_long_trillo_u",
+    "singer": "m7",
+    "audio_member": "FULL/male7/long_tones/trillo/m7_long_trillo_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m7_long_trillo_u.csv",
+    "audio_sha256": "34cd957e26562aec1dce221b01bde0aa94edb370ec26fd64513d9e1882a842a2",
+    "f0_sha256": "94ef9455c8a2572c8ef8ca04eb9ab965f63364a030f1963a58ed0cd7dbd36a39"
+  },
+  {
+    "name": "m7_scales_c_fast_piano_i",
+    "singer": "m7",
+    "audio_member": "FULL/male7/scales/fast_piano/m7_scales_c_fast_piano_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m7_scales_c_fast_piano_i.csv",
+    "audio_sha256": "5ae620bda6f0af768f589ae0156a43bf35f50d8d1aeb5c6b8354551eb239a2a1",
+    "f0_sha256": "5e6c53c5b9c36a3c4ebd40e988ca539fd47095bc2df03af3971e314c3efbb74b"
+  },
+  {
+    "name": "m7_arpeggios_lip_trill_e",
+    "singer": "m7",
+    "audio_member": "FULL/male7/arpeggios/lip_trill/m7_arpeggios_lip_trill_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m7_arpeggios_lip_trill_e.csv",
+    "audio_sha256": "113524b8b7944350ca5e79d40004ae593e2181ca71e4f7f0403527b9f1391982",
+    "f0_sha256": "70e396fca0977704412dcd6c6c71f11cfca5bad7124050e51d054668826ab28d"
+  },
+  {
+    "name": "m7_row_vibrato",
+    "singer": "m7",
+    "audio_member": "FULL/male7/excerpts/vibrato/m7_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m7_row_vibrato.csv",
+    "audio_sha256": "8128fdae0c672a8a9775aca56f5cc106ee549ca300b9ddcf40ef540698513211",
+    "f0_sha256": "4c26dd25f0f47a660bb08f39a557db209b950570069d604919866961e5aac0b4"
+  },
+  {
+    "name": "m7_long_trillo_o",
+    "singer": "m7",
+    "audio_member": "FULL/male7/long_tones/trillo/m7_long_trillo_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m7_long_trillo_o.csv",
+    "audio_sha256": "02e09e98cc9ece1147780d6a16aaba3ff5de845d21b32b74b98b54fcd0e74d16",
+    "f0_sha256": "a9917a8b4d27a7f6b76de8af80d01528fd3ee3c544dbf7bf14097ceee1981749"
+  },
+  {
+    "name": "m7_scales_c_fast_piano_u",
+    "singer": "m7",
+    "audio_member": "FULL/male7/scales/fast_piano/m7_scales_c_fast_piano_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m7_scales_c_fast_piano_u.csv",
+    "audio_sha256": "53f97385898f87d3f566970be3623f7c1c6bd5be3f4d3ce1ccc7b32e0de29629",
+    "f0_sha256": "5cdced7e3dffa26338d6b5a3a8e09be40fe92089cda6ad6a8deb99c9adf4f54f"
+  },
+  {
+    "name": "m7_arpeggios_lip_trill_u",
+    "singer": "m7",
+    "audio_member": "FULL/male7/arpeggios/lip_trill/m7_arpeggios_lip_trill_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m7_arpeggios_lip_trill_u.csv",
+    "audio_sha256": "a47356015b15455ba6e87c7d71297306b8af123619cad231d5e91425d2e9e37e",
+    "f0_sha256": "879a413d6549737c8a4097784b06fb59e56da8c04906cf27ef9bd05038fa1ae4"
+  },
+  {
+    "name": "m7_dona_straight",
+    "singer": "m7",
+    "audio_member": "FULL/male7/excerpts/straight/m7_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m7_dona_straight.csv",
+    "audio_sha256": "70827851af8ccea4e8e296a9716fba727ba849e12b58039018f5db6690036ad3",
+    "f0_sha256": "ecec94d15d097d390f2f92f6a2ddad4667fdcd42c2b33ee0fa4770710e74a09c"
+  },
+  {
+    "name": "m8_arpeggios_f_fast_piano_a",
+    "singer": "m8",
+    "audio_member": "FULL/male8/arpeggios/fast_piano/m8_arpeggios_f_fast_piano_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m8_arpeggios_f_fast_piano_a.csv",
+    "audio_sha256": "046834e30127d284b3a8ea133f78ac1db9484b148be3553afe781a6e056784f2",
+    "f0_sha256": "ced1e66d88c165badfbcbac2e5cd620305834c8f1ccc05f6317c3f1dd28f3522"
+  },
+  {
+    "name": "m8_row_vibrato",
+    "singer": "m8",
+    "audio_member": "FULL/male8/excerpts/vibrato/m8_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m8_row_vibrato.csv",
+    "audio_sha256": "872540b058abeee4b51fc5d6f457644ef0a5f627cba1d06d143f2285427b8b0f",
+    "f0_sha256": "dfba04471529597f136a4da663ed4292346d14a9fec2644b859a1f0f17bcb2a4"
+  },
+  {
+    "name": "m8_long_trillo_u",
+    "singer": "m8",
+    "audio_member": "FULL/male8/long_tones/trillo/m8_long_trillo_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m8_long_trillo_u.csv",
+    "audio_sha256": "8c9c1f4c121ae57644a1a99915a370c87c6a1f718e6e7ca145d9a6a08bd32b91",
+    "f0_sha256": "502ca302343fc27836e1afc4b71841f709f9d07f2d802fd7788c9ccbdba383db"
+  },
+  {
+    "name": "m8_scales_c_fast_piano_a",
+    "singer": "m8",
+    "audio_member": "FULL/male8/scales/fast_piano/m8_scales_c_fast_piano_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m8_scales_c_fast_piano_a.csv",
+    "audio_sha256": "14ed455fa467d0f0bea8cd9f321ac39b53c1d244377df448fbde156d0a30f195",
+    "f0_sha256": "e1d947b2db456a0d10cdb2c6da0f6fd359d3af3488d68b8ef1d232f7b1c307d3"
+  },
+  {
+    "name": "m8_arpeggios_f_fast_piano_e",
+    "singer": "m8",
+    "audio_member": "FULL/male8/arpeggios/fast_piano/m8_arpeggios_f_fast_piano_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m8_arpeggios_f_fast_piano_e.csv",
+    "audio_sha256": "1eb9401ad855dfe4eced0836af563eaffc3662338954d5fcc5948d03fa9bb726",
+    "f0_sha256": "35d54f098f21e773242dbd8f9e1d5ae779166d4498b702c29392c2c9d335ddf6"
+  },
+  {
+    "name": "m8_dona_straight",
+    "singer": "m8",
+    "audio_member": "FULL/male8/excerpts/straight/m8_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m8_dona_straight.csv",
+    "audio_sha256": "af24733d372cc1891fdf33f2c025912cb8bd306ead9cd892bc2bee5111c75373",
+    "f0_sha256": "08f569e93f2794a0a224068128c73ba685b204db9751d3af6da247fb5c75e507"
+  },
+  {
+    "name": "m8_long_forte_u",
+    "singer": "m8",
+    "audio_member": "FULL/male8/long_tones/forte/m8_long_forte_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/forte/m8_long_forte_u.csv",
+    "audio_sha256": "f5022100599b8d51c8761d0a3ee100281bfd5a49849f872c085316333166437d",
+    "f0_sha256": "9eeda7908d6ed7bcc6be289bda5bc31140c6a04688a9afd55f7dce85db03497c"
+  },
+  {
+    "name": "m8_scales_c_fast_piano_u",
+    "singer": "m8",
+    "audio_member": "FULL/male8/scales/fast_piano/m8_scales_c_fast_piano_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m8_scales_c_fast_piano_u.csv",
+    "audio_sha256": "cd2f6c0d253cb38d6aa53d69c78d7c6be3d9125c8cd7f1c8e281b0db3a5cf678",
+    "f0_sha256": "c1a024c350ada8f54bfe62d2bba3ec335ca80bace16c25712e5c506901911ea9"
+  },
+  {
+    "name": "m8_arpeggios_f_fast_piano_o",
+    "singer": "m8",
+    "audio_member": "FULL/male8/arpeggios/fast_piano/m8_arpeggios_f_fast_piano_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m8_arpeggios_f_fast_piano_o.csv",
+    "audio_sha256": "8ddf531d1aa30128c18d9c4e4eff9f3c14ff993a0a8782b2becf951d11e07704",
+    "f0_sha256": "742154874f3d79e2b523907fc4aeeacb87c20aaf0a2944fbd09beadb8a98ddf5"
+  },
+  {
+    "name": "m8_dona_vibrato",
+    "singer": "m8",
+    "audio_member": "FULL/male8/excerpts/vibrato/m8_dona_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m8_dona_vibrato.csv",
+    "audio_sha256": "637c91d2f60d9b2fcc661c3cd37e61d557ac7242f6b8cc4a4b9d4e78d71d348e",
+    "f0_sha256": "2cefc851d4fa22474f145c0fc5362621e344606b5b1f30aeff3c448f814a40b8"
+  },
+  {
+    "name": "m9_arpeggios_lip_trill_i",
+    "singer": "m9",
+    "audio_member": "FULL/male9/arpeggios/lip_trill/m9_arpeggios_lip_trill_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m9_arpeggios_lip_trill_i.csv",
+    "audio_sha256": "3793c5d28de6946017d57a37023adb3d90916306fa6a4e9800f29405bc5b6c49",
+    "f0_sha256": "ee74218b5f233c424ad7264df9b6d72df313a16fff1a717d5ae17eaabd546521"
+  },
+  {
+    "name": "m9_row_vibrato",
+    "singer": "m9",
+    "audio_member": "FULL/male9/excerpts/vibrato/m9_row_vibrato.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m9_row_vibrato.csv",
+    "audio_sha256": "9e9b919b90681c64347c90070d32ebcbb6a78d6da7889fdc20f247f7cdd41854",
+    "f0_sha256": "a0a0d3bd96fa1b139d912a294fd0d925eba6e3a1c0eb3d45e31d519a2630f61b"
+  },
+  {
+    "name": "m9_long_trillo_e",
+    "singer": "m9",
+    "audio_member": "FULL/male9/long_tones/trillo/m9_long_trillo_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m9_long_trillo_e.csv",
+    "audio_sha256": "f2b8799d2a137033cea7eb7861b2668607c73683ccc1217ddd0cb8e89a557a7a",
+    "f0_sha256": "9517a2bfb34daf506829988c69eb3185f64c49b85182793f72c2672baf4c5ca4"
+  },
+  {
+    "name": "m9_scales_c_fast_forte_i",
+    "singer": "m9",
+    "audio_member": "FULL/male9/scales/fast_forte/m9_scales_c_fast_forte_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m9_scales_c_fast_forte_i.csv",
+    "audio_sha256": "5dfca1c89e4b57d85e03144b9e74b11b36227f9865ab4490de24f0e7d03c65c0",
+    "f0_sha256": "950bbf5e0788fe0c535f2fcb5326be51180f385c654c98ef756bec49f40f13ff"
+  },
+  {
+    "name": "m9_arpeggios_lip_trill_u",
+    "singer": "m9",
+    "audio_member": "FULL/male9/arpeggios/lip_trill/m9_arpeggios_lip_trill_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m9_arpeggios_lip_trill_u.csv",
+    "audio_sha256": "7fe43eb594921b78b935bf015e695a7a6a6f3879e7284e871c9f5b385862b669",
+    "f0_sha256": "012f7271ab9e58906489437c7dad3c91ce9a07a623dc9244e6820b84ebefe717"
+  },
+  {
+    "name": "m9_row_straight",
+    "singer": "m9",
+    "audio_member": "FULL/male9/excerpts/straight/m9_row_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m9_row_straight.csv",
+    "audio_sha256": "1403097ffae43ecce27c61d287a3828c2937166ca4826b2f11a73c3121f1baa2",
+    "f0_sha256": "c4ee9290b69d167e5abf554f67770cae05bd1f1c43571f8d547f76545ab61e5e"
+  },
+  {
+    "name": "m9_long_trillo_i",
+    "singer": "m9",
+    "audio_member": "FULL/male9/long_tones/trillo/m9_long_trillo_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m9_long_trillo_i.csv",
+    "audio_sha256": "bf0ccbbac65485edafc61d8c2070c3f51de7b4d656c3b77f10e0e336c3b017d8",
+    "f0_sha256": "30f5b063a6669948559be18180da2224c537e9c3ea97180ea222a52287c82642"
+  },
+  {
+    "name": "m9_scales_c_fast_forte_a",
+    "singer": "m9",
+    "audio_member": "FULL/male9/scales/fast_forte/m9_scales_c_fast_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m9_scales_c_fast_forte_a.csv",
+    "audio_sha256": "49879ed08d1abfdd39152518f216e4d31ef791168ed2249161a3977df601b50c",
+    "f0_sha256": "f2111e2e4f1e816d0555755849bc65d37843453db7eaeefafccb481a87f91a03"
+  },
+  {
+    "name": "m9_arpeggios_lip_trill_e",
+    "singer": "m9",
+    "audio_member": "FULL/male9/arpeggios/lip_trill/m9_arpeggios_lip_trill_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m9_arpeggios_lip_trill_e.csv",
+    "audio_sha256": "cc424d7430956fe4c06023c856accb056223e3b9d5723b5e3decbe99bdb21cc8",
+    "f0_sha256": "042578e32e3d63080132b99c5ecdbc8906bf3d0ceec49aa2014378473065b654"
+  },
+  {
+    "name": "m9_dona_straight",
+    "singer": "m9",
+    "audio_member": "FULL/male9/excerpts/straight/m9_dona_straight.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m9_dona_straight.csv",
+    "audio_sha256": "347cfc7f81e9c467943bdd08341eada4b8d4485308b88a21983764f317d32e01",
+    "f0_sha256": "f3ce42e8ff8267adb3ddb120e3c925975a1ff5758cff0f5116eb57b888d148c4"
+  }
+]

@@ -1,0 +1,3470 @@
+{
+  "version": "zx-pitch-2.0.1",
+  "elapsedSeconds": 17.098,
+  "groups": {
+    "guitarset-holdout": {
+      "before": {
+        "accepted": 6,
+        "polyphonic_audio": 6
+      },
+      "after": {
+        "accepted": 6,
+        "polyphonic_audio": 6
+      }
+    },
+    "vocadito": {
+      "before": {
+        "accepted": 40
+      },
+      "after": {
+        "accepted": 40
+      }
+    },
+    "vocalset-200": {
+      "before": {
+        "polyphonic_audio": 35,
+        "accepted": 161,
+        "audio_too_short": 4
+      },
+      "after": {
+        "polyphonic_audio": 29,
+        "accepted": 167,
+        "audio_too_short": 4
+      }
+    },
+    "vocalset-holdout": {
+      "before": {
+        "polyphonic_audio": 19,
+        "accepted": 1
+      },
+      "after": {
+        "polyphonic_audio": 18,
+        "accepted": 2
+      }
+    }
+  },
+  "rows": [
+    {
+      "group": "vocalset-200",
+      "name": "f1_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.2204,
+        "offharmonic_peak_ratio": 0.745
+      },
+      "elapsedSeconds": 0.0594
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_arpeggios_lip_trill_i",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.3032,
+        "offharmonic_peak_ratio": 0.71
+      },
+      "elapsedSeconds": 0.0558
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_arpeggios_lip_trill_u",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.2673,
+        "offharmonic_peak_ratio": 0.732
+      },
+      "elapsedSeconds": 0.0471
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.962,
+        "min_midi": 63.85,
+        "max_midi": 72.66,
+        "sample_count": 658
+      },
+      "elapsedSeconds": 0.1142
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_long_trillo_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.972,
+        "min_midi": 59.9,
+        "max_midi": 77.72,
+        "sample_count": 260
+      },
+      "elapsedSeconds": 0.0485
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_long_trillo_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.982,
+        "min_midi": 59.86,
+        "max_midi": 77.6,
+        "sample_count": 235
+      },
+      "elapsedSeconds": 0.0473
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.962,
+        "min_midi": 59.86,
+        "max_midi": 72.31,
+        "sample_count": 480
+      },
+      "elapsedSeconds": 0.0739
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.892,
+        "min_midi": 59.56,
+        "max_midi": 72.15,
+        "sample_count": 493
+      },
+      "elapsedSeconds": 0.0758
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_scales_c_fast_forte_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.823,
+        "min_midi": 59.28,
+        "max_midi": 74.67,
+        "sample_count": 141
+      },
+      "elapsedSeconds": 0.0311
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_scales_c_fast_piano_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.949,
+        "min_midi": 59.79,
+        "max_midi": 74.44,
+        "sample_count": 137
+      },
+      "elapsedSeconds": 0.031
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.3493,
+        "offharmonic_peak_ratio": 0.768
+      },
+      "elapsedSeconds": 0.0442
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_arpeggios_lip_trill_e",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.3964,
+        "offharmonic_peak_ratio": 0.692
+      },
+      "elapsedSeconds": 0.0428
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_arpeggios_lip_trill_i",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.3632,
+        "offharmonic_peak_ratio": 0.666
+      },
+      "elapsedSeconds": 0.0466
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.978,
+        "min_midi": 61.41,
+        "max_midi": 73.29,
+        "sample_count": 646
+      },
+      "elapsedSeconds": 0.0997
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_long_trillo_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.941,
+        "min_midi": 59.4,
+        "max_midi": 78.34,
+        "sample_count": 235
+      },
+      "elapsedSeconds": 0.0461
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_long_trillo_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.946,
+        "min_midi": 59.58,
+        "max_midi": 78.03,
+        "sample_count": 187
+      },
+      "elapsedSeconds": 0.0408
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.975,
+        "min_midi": 59.89,
+        "max_midi": 72.13,
+        "sample_count": 563
+      },
+      "elapsedSeconds": 0.0806
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.911,
+        "min_midi": 59.48,
+        "max_midi": 72.53,
+        "sample_count": 635
+      },
+      "elapsedSeconds": 0.089
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_scales_c_fast_forte_i",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.927,
+        "min_midi": 59.81,
+        "max_midi": 74.23,
+        "sample_count": 129
+      },
+      "elapsedSeconds": 0.0297
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_scales_c_fast_piano_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.964,
+        "min_midi": 59.09,
+        "max_midi": 73.62,
+        "sample_count": 120
+      },
+      "elapsedSeconds": 0.0281
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_arpeggios_c_fast_piano_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.903,
+        "min_midi": 59.43,
+        "max_midi": 71.65,
+        "sample_count": 103
+      },
+      "elapsedSeconds": 0.0264
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_arpeggios_f_fast_piano_e",
+      "before": "audio_too_short",
+      "after": "audio_too_short",
+      "details": {
+        "duration": 2.95,
+        "min_seconds": 3.0
+      },
+      "elapsedSeconds": 0.0001
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_arpeggios_f_fast_piano_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.965,
+        "min_midi": 64.76,
+        "max_midi": 76.93,
+        "sample_count": 105
+      },
+      "elapsedSeconds": 0.0279
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_dona_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.935,
+        "min_midi": 63.64,
+        "max_midi": 74.05,
+        "sample_count": 756
+      },
+      "elapsedSeconds": 0.1017
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_long_forte_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.953,
+        "min_midi": 59.91,
+        "max_midi": 78.22,
+        "sample_count": 283
+      },
+      "elapsedSeconds": 0.0473
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_long_forte_e",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.947,
+        "min_midi": 60.01,
+        "max_midi": 78.02,
+        "sample_count": 320
+      },
+      "elapsedSeconds": 0.0505
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.968,
+        "min_midi": 59.91,
+        "max_midi": 72.35,
+        "sample_count": 504
+      },
+      "elapsedSeconds": 0.0744
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.946,
+        "min_midi": 59.73,
+        "max_midi": 72.22,
+        "sample_count": 465
+      },
+      "elapsedSeconds": 0.0691
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_scales_c_fast_forte_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.893,
+        "min_midi": 60.43,
+        "max_midi": 73.34,
+        "sample_count": 126
+      },
+      "elapsedSeconds": 0.0301
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_scales_c_fast_forte_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.919,
+        "min_midi": 60.58,
+        "max_midi": 73.55,
+        "sample_count": 127
+      },
+      "elapsedSeconds": 0.0287
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_arpeggios_c_fast_piano_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.963,
+        "min_midi": 60.81,
+        "max_midi": 73.17,
+        "sample_count": 49
+      },
+      "elapsedSeconds": 0.0199
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_arpeggios_f_fast_forte_e",
+      "before": "audio_too_short",
+      "after": "audio_too_short",
+      "details": {
+        "duration": 2.95,
+        "min_seconds": 3.0
+      },
+      "elapsedSeconds": 0.0001
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_arpeggios_f_fast_piano_e",
+      "before": "audio_too_short",
+      "after": "audio_too_short",
+      "details": {
+        "duration": 2.95,
+        "min_seconds": 3.0
+      },
+      "elapsedSeconds": 0.0
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_dona_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.945,
+        "min_midi": 61.76,
+        "max_midi": 74.03,
+        "sample_count": 730
+      },
+      "elapsedSeconds": 0.1003
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_long_trillo_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.985,
+        "min_midi": 59.44,
+        "max_midi": 77.42,
+        "sample_count": 208
+      },
+      "elapsedSeconds": 0.044
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_long_trillo_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.994,
+        "min_midi": 59.7,
+        "max_midi": 77.51,
+        "sample_count": 224
+      },
+      "elapsedSeconds": 0.0451
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.965,
+        "min_midi": 60.26,
+        "max_midi": 72.32,
+        "sample_count": 382
+      },
+      "elapsedSeconds": 0.0618
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.913,
+        "min_midi": 59.26,
+        "max_midi": 72.21,
+        "sample_count": 369
+      },
+      "elapsedSeconds": 0.0669
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_scales_c_fast_piano_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.969,
+        "min_midi": 71.93,
+        "max_midi": 74.64,
+        "sample_count": 13
+      },
+      "elapsedSeconds": 0.0093
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_scales_c_fast_piano_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.98,
+        "min_midi": 64.92,
+        "max_midi": 73.95,
+        "sample_count": 69
+      },
+      "elapsedSeconds": 0.0245
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_arpeggios_c_fast_forte_i",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.96,
+        "min_midi": 59.05,
+        "max_midi": 71.03,
+        "sample_count": 62
+      },
+      "elapsedSeconds": 0.0233
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_arpeggios_c_fast_forte_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.964,
+        "min_midi": 59.49,
+        "max_midi": 71.0,
+        "sample_count": 58
+      },
+      "elapsedSeconds": 0.0227
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_arpeggios_f_fast_forte_i",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.968,
+        "min_midi": 64.43,
+        "max_midi": 76.97,
+        "sample_count": 67
+      },
+      "elapsedSeconds": 0.0238
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.98,
+        "min_midi": 63.2,
+        "max_midi": 73.76,
+        "sample_count": 723
+      },
+      "elapsedSeconds": 0.1018
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_long_forte_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.916,
+        "min_midi": 59.16,
+        "max_midi": 84.64,
+        "sample_count": 406
+      },
+      "elapsedSeconds": 0.0812
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_long_straight_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.987,
+        "min_midi": 59.67,
+        "max_midi": 77.4,
+        "sample_count": 346
+      },
+      "elapsedSeconds": 0.0596
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.987,
+        "min_midi": 59.77,
+        "max_midi": 71.95,
+        "sample_count": 503
+      },
+      "elapsedSeconds": 0.077
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.88,
+        "min_midi": 58.99,
+        "max_midi": 71.85,
+        "sample_count": 587
+      },
+      "elapsedSeconds": 0.0859
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_scales_c_fast_piano_e",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.877,
+        "min_midi": 60.29,
+        "max_midi": 72.7,
+        "sample_count": 106
+      },
+      "elapsedSeconds": 0.0279
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_scales_f_fast_piano_i",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.942,
+        "min_midi": 65.06,
+        "max_midi": 77.6,
+        "sample_count": 108
+      },
+      "elapsedSeconds": 0.0282
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_arpeggios_belt_2_e",
+      "before": "polyphonic_audio",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.944,
+        "min_midi": 60.09,
+        "max_midi": 72.46,
+        "sample_count": 248
+      },
+      "elapsedSeconds": 0.0508
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_arpeggios_belt_2_i",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.924,
+        "min_midi": 60.31,
+        "max_midi": 72.23,
+        "sample_count": 253
+      },
+      "elapsedSeconds": 0.043
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_arpeggios_belt_2_o",
+      "before": "polyphonic_audio",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.963,
+        "min_midi": 60.22,
+        "max_midi": 72.16,
+        "sample_count": 263
+      },
+      "elapsedSeconds": 0.0502
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_dona_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.925,
+        "min_midi": 62.76,
+        "max_midi": 72.89,
+        "sample_count": 713
+      },
+      "elapsedSeconds": 0.0912
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_long_trillo_i",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.99,
+        "min_midi": 70.64,
+        "max_midi": 77.43,
+        "sample_count": 154
+      },
+      "elapsedSeconds": 0.034
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_long_trillo_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.983,
+        "min_midi": 66.46,
+        "max_midi": 77.37,
+        "sample_count": 169
+      },
+      "elapsedSeconds": 0.0327
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.977,
+        "min_midi": 60.07,
+        "max_midi": 72.13,
+        "sample_count": 372
+      },
+      "elapsedSeconds": 0.0537
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.949,
+        "min_midi": 59.63,
+        "max_midi": 71.87,
+        "sample_count": 464
+      },
+      "elapsedSeconds": 0.0642
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_scales_f_fast_forte_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.878,
+        "min_midi": 64.07,
+        "max_midi": 78.59,
+        "sample_count": 132
+      },
+      "elapsedSeconds": 0.027
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_scales_f_fast_piano_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.921,
+        "min_midi": 64.59,
+        "max_midi": 78.42,
+        "sample_count": 133
+      },
+      "elapsedSeconds": 0.0266
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_ long_trillo_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.956,
+        "min_midi": 60.87,
+        "max_midi": 78.54,
+        "sample_count": 154
+      },
+      "elapsedSeconds": 0.0338
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_ long_trillo_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.973,
+        "min_midi": 60.74,
+        "max_midi": 78.75,
+        "sample_count": 155
+      },
+      "elapsedSeconds": 0.0346
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_arpeggios_lip_trill_i",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.2447,
+        "offharmonic_peak_ratio": 0.745
+      },
+      "elapsedSeconds": 0.0439
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_arpeggios_lip_trill_o",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.3267,
+        "offharmonic_peak_ratio": 0.544
+      },
+      "elapsedSeconds": 0.0402
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_arpeggios_lip_trill_u",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.3402,
+        "offharmonic_peak_ratio": 0.554
+      },
+      "elapsedSeconds": 0.0373
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.979,
+        "min_midi": 63.57,
+        "max_midi": 73.73,
+        "sample_count": 772
+      },
+      "elapsedSeconds": 0.1007
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.977,
+        "min_midi": 60.05,
+        "max_midi": 72.27,
+        "sample_count": 478
+      },
+      "elapsedSeconds": 0.0683
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.904,
+        "min_midi": 59.73,
+        "max_midi": 72.54,
+        "sample_count": 522
+      },
+      "elapsedSeconds": 0.0768
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_scales_c_fast_forte_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.956,
+        "min_midi": 60.56,
+        "max_midi": 75.03,
+        "sample_count": 126
+      },
+      "elapsedSeconds": 0.0291
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_scales_c_fast_piano_e",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.929,
+        "min_midi": 59.92,
+        "max_midi": 74.73,
+        "sample_count": 126
+      },
+      "elapsedSeconds": 0.0281
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.2195,
+        "offharmonic_peak_ratio": 0.661
+      },
+      "elapsedSeconds": 0.0576
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_arpeggios_lip_trill_o",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.3279,
+        "offharmonic_peak_ratio": 0.668
+      },
+      "elapsedSeconds": 0.0512
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_arpeggios_lip_trill_u",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.3691,
+        "offharmonic_peak_ratio": 0.709
+      },
+      "elapsedSeconds": 0.0606
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.978,
+        "min_midi": 63.69,
+        "max_midi": 72.61,
+        "sample_count": 783
+      },
+      "elapsedSeconds": 0.1162
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_long_trillo_i",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.969,
+        "min_midi": 60.08,
+        "max_midi": 77.52,
+        "sample_count": 215
+      },
+      "elapsedSeconds": 0.0389
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_long_trillo_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.984,
+        "min_midi": 59.94,
+        "max_midi": 77.73,
+        "sample_count": 213
+      },
+      "elapsedSeconds": 0.039
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.981,
+        "min_midi": 59.93,
+        "max_midi": 72.13,
+        "sample_count": 691
+      },
+      "elapsedSeconds": 0.0915
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.869,
+        "min_midi": 59.52,
+        "max_midi": 71.34,
+        "sample_count": 670
+      },
+      "elapsedSeconds": 0.0844
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_scales_c_fast_piano_i",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.927,
+        "min_midi": 60.08,
+        "max_midi": 72.99,
+        "sample_count": 165
+      },
+      "elapsedSeconds": 0.0314
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_scales_f_fast_piano_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.976,
+        "min_midi": 65.15,
+        "max_midi": 78.25,
+        "sample_count": 160
+      },
+      "elapsedSeconds": 0.0329
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_arpeggios_belt_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.894,
+        "min_midi": 59.72,
+        "max_midi": 72.65,
+        "sample_count": 169
+      },
+      "elapsedSeconds": 0.0338
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_arpeggios_belt_e",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.912,
+        "min_midi": 60.15,
+        "max_midi": 71.98,
+        "sample_count": 173
+      },
+      "elapsedSeconds": 0.0341
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_arpeggios_belt_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.969,
+        "min_midi": 60.11,
+        "max_midi": 72.55,
+        "sample_count": 181
+      },
+      "elapsedSeconds": 0.0351
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.978,
+        "min_midi": 62.12,
+        "max_midi": 73.97,
+        "sample_count": 596
+      },
+      "elapsedSeconds": 0.0935
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_long_trillo_e",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.885,
+        "min_midi": 60.06,
+        "max_midi": 77.69,
+        "sample_count": 205
+      },
+      "elapsedSeconds": 0.0437
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_long_trillo_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.916,
+        "min_midi": 60.21,
+        "max_midi": 77.86,
+        "sample_count": 191
+      },
+      "elapsedSeconds": 0.0352
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.974,
+        "min_midi": 60.16,
+        "max_midi": 72.33,
+        "sample_count": 422
+      },
+      "elapsedSeconds": 0.0644
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.825,
+        "min_midi": 59.47,
+        "max_midi": 72.14,
+        "sample_count": 475
+      },
+      "elapsedSeconds": 0.0711
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_scales_c_fast_piano_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.931,
+        "min_midi": 60.27,
+        "max_midi": 84.0,
+        "sample_count": 121
+      },
+      "elapsedSeconds": 0.0289
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_scales_f_fast_forte_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.927,
+        "min_midi": 64.79,
+        "max_midi": 84.43,
+        "sample_count": 130
+      },
+      "elapsedSeconds": 0.0294
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1121,
+        "offharmonic_peak_ratio": 0.521
+      },
+      "elapsedSeconds": 0.0424
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_arpeggios_lip_trill_i",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1639,
+        "offharmonic_peak_ratio": 0.505
+      },
+      "elapsedSeconds": 0.0397
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_arpeggios_lip_trill_o",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.0816,
+        "offharmonic_peak_ratio": 0.531
+      },
+      "elapsedSeconds": 0.0435
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_caro_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.914,
+        "min_midi": 49.43,
+        "max_midi": 73.62,
+        "sample_count": 1206
+      },
+      "elapsedSeconds": 0.1455
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.927,
+        "min_midi": 50.67,
+        "max_midi": 73.71,
+        "sample_count": 740
+      },
+      "elapsedSeconds": 0.0924
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_long_straight_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.899,
+        "min_midi": 47.39,
+        "max_midi": 72.27,
+        "sample_count": 252
+      },
+      "elapsedSeconds": 0.0438
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_long_straight_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.946,
+        "min_midi": 47.66,
+        "max_midi": 65.7,
+        "sample_count": 258
+      },
+      "elapsedSeconds": 0.0445
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.939,
+        "min_midi": 47.29,
+        "max_midi": 59.77,
+        "sample_count": 475
+      },
+      "elapsedSeconds": 0.0685
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_scales_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1339,
+        "offharmonic_peak_ratio": 0.537
+      },
+      "elapsedSeconds": 0.0438
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_scales_straight_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.968,
+        "min_midi": 47.83,
+        "max_midi": 61.49,
+        "sample_count": 370
+      },
+      "elapsedSeconds": 0.0557
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.0959,
+        "offharmonic_peak_ratio": 0.624
+      },
+      "elapsedSeconds": 0.0431
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_arpeggios_lip_trill_o",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1686,
+        "offharmonic_peak_ratio": 0.58
+      },
+      "elapsedSeconds": 0.0378
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_arpeggios_lip_trill_u",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1464,
+        "offharmonic_peak_ratio": 0.692
+      },
+      "elapsedSeconds": 0.0371
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.889,
+        "min_midi": 49.43,
+        "max_midi": 62.41,
+        "sample_count": 785
+      },
+      "elapsedSeconds": 0.0984
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_dona_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.797,
+        "min_midi": 48.59,
+        "max_midi": 62.98,
+        "sample_count": 821
+      },
+      "elapsedSeconds": 0.1107
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_long_forte_e",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.75,
+        "min_midi": 47.57,
+        "max_midi": 73.76,
+        "sample_count": 242
+      },
+      "elapsedSeconds": 0.0498
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_long_trillo_e",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.806,
+        "min_midi": 46.19,
+        "max_midi": 60.14,
+        "sample_count": 215
+      },
+      "elapsedSeconds": 0.0425
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.865,
+        "min_midi": 46.9,
+        "max_midi": 59.99,
+        "sample_count": 579
+      },
+      "elapsedSeconds": 0.0825
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_scales_c_fast_forte_i",
+      "before": "polyphonic_audio",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.711,
+        "min_midi": 46.33,
+        "max_midi": 62.16,
+        "sample_count": 136
+      },
+      "elapsedSeconds": 0.0376
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_scales_c_fast_forte_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.797,
+        "min_midi": 47.32,
+        "max_midi": 62.12,
+        "sample_count": 134
+      },
+      "elapsedSeconds": 0.0304
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.0743,
+        "offharmonic_peak_ratio": 0.605
+      },
+      "elapsedSeconds": 0.064
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_arpeggios_straight_e",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.942,
+        "min_midi": 47.46,
+        "max_midi": 59.48,
+        "sample_count": 377
+      },
+      "elapsedSeconds": 0.0588
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_arpeggios_straight_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.969,
+        "min_midi": 47.29,
+        "max_midi": 59.7,
+        "sample_count": 375
+      },
+      "elapsedSeconds": 0.0581
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.962,
+        "min_midi": 51.18,
+        "max_midi": 61.4,
+        "sample_count": 833
+      },
+      "elapsedSeconds": 0.1104
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_long_straight_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.991,
+        "min_midi": 59.73,
+        "max_midi": 65.04,
+        "sample_count": 228
+      },
+      "elapsedSeconds": 0.0451
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_long_trillo_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.987,
+        "min_midi": 59.04,
+        "max_midi": 64.97,
+        "sample_count": 192
+      },
+      "elapsedSeconds": 0.041
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.95,
+        "min_midi": 47.62,
+        "max_midi": 59.72,
+        "sample_count": 484
+      },
+      "elapsedSeconds": 0.0731
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.686,
+        "min_midi": 45.71,
+        "max_midi": 60.05,
+        "sample_count": 515
+      },
+      "elapsedSeconds": 0.0831
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_scales_c_fast_piano_i",
+      "before": "polyphonic_audio",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.737,
+        "min_midi": 46.41,
+        "max_midi": 60.08,
+        "sample_count": 128
+      },
+      "elapsedSeconds": 0.0374
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_scales_c_fast_piano_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.79,
+        "min_midi": 46.43,
+        "max_midi": 60.49,
+        "sample_count": 134
+      },
+      "elapsedSeconds": 0.0299
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_arpeggios_belt_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.0066,
+        "offharmonic_peak_ratio": 0.303
+      },
+      "elapsedSeconds": 0.0461
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_arpeggios_belt_e",
+      "before": "polyphonic_audio",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.722,
+        "min_midi": 47.47,
+        "max_midi": 60.81,
+        "sample_count": 154
+      },
+      "elapsedSeconds": 0.046
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_arpeggios_belt_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.914,
+        "min_midi": 48.29,
+        "max_midi": 68.21,
+        "sample_count": 218
+      },
+      "elapsedSeconds": 0.0459
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.903,
+        "min_midi": 51.44,
+        "max_midi": 61.32,
+        "sample_count": 810
+      },
+      "elapsedSeconds": 0.1387
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_long_trillo_e",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.0506,
+        "offharmonic_peak_ratio": 0.428
+      },
+      "elapsedSeconds": 0.0657
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_long_trillo_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.841,
+        "min_midi": 47.54,
+        "max_midi": 64.89,
+        "sample_count": 226
+      },
+      "elapsedSeconds": 0.0449
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.897,
+        "min_midi": 47.42,
+        "max_midi": 59.8,
+        "sample_count": 653
+      },
+      "elapsedSeconds": 0.1172
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.75,
+        "min_midi": 47.07,
+        "max_midi": 59.99,
+        "sample_count": 507
+      },
+      "elapsedSeconds": 0.0797
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_scales_c_fast_forte_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.759,
+        "min_midi": 47.81,
+        "max_midi": 62.07,
+        "sample_count": 116
+      },
+      "elapsedSeconds": 0.0313
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_scales_c_fast_piano_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.905,
+        "min_midi": 47.45,
+        "max_midi": 59.96,
+        "sample_count": 121
+      },
+      "elapsedSeconds": 0.0283
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_arpeggios_f_fast_forte_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.876,
+        "min_midi": 52.23,
+        "max_midi": 76.29,
+        "sample_count": 116
+      },
+      "elapsedSeconds": 0.0314
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_arpeggios_f_fast_forte_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.898,
+        "min_midi": 52.12,
+        "max_midi": 69.23,
+        "sample_count": 115
+      },
+      "elapsedSeconds": 0.0275
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_arpeggios_f_fast_piano_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.902,
+        "min_midi": 52.34,
+        "max_midi": 63.85,
+        "sample_count": 116
+      },
+      "elapsedSeconds": 0.0353
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_dona_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.857,
+        "min_midi": 48.13,
+        "max_midi": 61.25,
+        "sample_count": 743
+      },
+      "elapsedSeconds": 0.1004
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_long_forte_e",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.897,
+        "min_midi": 47.34,
+        "max_midi": 71.55,
+        "sample_count": 263
+      },
+      "elapsedSeconds": 0.0456
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_long_trillo_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.933,
+        "min_midi": 47.15,
+        "max_midi": 65.43,
+        "sample_count": 197
+      },
+      "elapsedSeconds": 0.0397
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.936,
+        "min_midi": 47.32,
+        "max_midi": 59.5,
+        "sample_count": 537
+      },
+      "elapsedSeconds": 0.076
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.817,
+        "min_midi": 46.11,
+        "max_midi": 59.59,
+        "sample_count": 517
+      },
+      "elapsedSeconds": 0.0727
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_scales_c_fast_forte_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.85,
+        "min_midi": 46.56,
+        "max_midi": 72.71,
+        "sample_count": 137
+      },
+      "elapsedSeconds": 0.0287
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_scales_c_fast_piano_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.924,
+        "min_midi": 47.25,
+        "max_midi": 60.86,
+        "sample_count": 142
+      },
+      "elapsedSeconds": 0.0283
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_arpeggios_c_fast_forte_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.804,
+        "min_midi": 45.81,
+        "max_midi": 66.5,
+        "sample_count": 74
+      },
+      "elapsedSeconds": 0.0242
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_arpeggios_c_fast_piano_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.821,
+        "min_midi": 45.65,
+        "max_midi": 59.66,
+        "sample_count": 44
+      },
+      "elapsedSeconds": 0.0173
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_arpeggios_f_fast_forte_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.888,
+        "min_midi": 51.91,
+        "max_midi": 69.15,
+        "sample_count": 127
+      },
+      "elapsedSeconds": 0.0292
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.922,
+        "min_midi": 50.33,
+        "max_midi": 61.74,
+        "sample_count": 553
+      },
+      "elapsedSeconds": 0.08
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_dona_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.714,
+        "min_midi": 50.85,
+        "max_midi": 73.57,
+        "sample_count": 610
+      },
+      "elapsedSeconds": 0.0842
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_long_trillo_i",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.889,
+        "min_midi": 47.92,
+        "max_midi": 65.19,
+        "sample_count": 176
+      },
+      "elapsedSeconds": 0.0338
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_long_trillo_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.946,
+        "min_midi": 47.65,
+        "max_midi": 66.5,
+        "sample_count": 159
+      },
+      "elapsedSeconds": 0.0315
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.904,
+        "min_midi": 47.95,
+        "max_midi": 60.11,
+        "sample_count": 445
+      },
+      "elapsedSeconds": 0.0633
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_scales_f_fast_piano_e",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.925,
+        "min_midi": 52.94,
+        "max_midi": 66.71,
+        "sample_count": 107
+      },
+      "elapsedSeconds": 0.0281
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_scales_f_fast_piano_i",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.961,
+        "min_midi": 55.01,
+        "max_midi": 66.62,
+        "sample_count": 88
+      },
+      "elapsedSeconds": 0.0264
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_arpeggios_c_fast_forte_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.798,
+        "min_midi": 46.71,
+        "max_midi": 76.47,
+        "sample_count": 75
+      },
+      "elapsedSeconds": 0.0249
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_arpeggios_c_fast_forte_e",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.759,
+        "min_midi": 46.71,
+        "max_midi": 60.43,
+        "sample_count": 77
+      },
+      "elapsedSeconds": 0.0276
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_arpeggios_c_fast_forte_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.904,
+        "min_midi": 46.89,
+        "max_midi": 60.18,
+        "sample_count": 78
+      },
+      "elapsedSeconds": 0.0257
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.934,
+        "min_midi": 48.91,
+        "max_midi": 61.48,
+        "sample_count": 650
+      },
+      "elapsedSeconds": 0.0903
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_long_trillo_i",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.838,
+        "min_midi": 47.83,
+        "max_midi": 65.54,
+        "sample_count": 207
+      },
+      "elapsedSeconds": 0.0387
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_long_trillo_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.936,
+        "min_midi": 47.5,
+        "max_midi": 65.6,
+        "sample_count": 193
+      },
+      "elapsedSeconds": 0.0378
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.908,
+        "min_midi": 46.71,
+        "max_midi": 59.98,
+        "sample_count": 408
+      },
+      "elapsedSeconds": 0.061
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.852,
+        "min_midi": 46.68,
+        "max_midi": 59.88,
+        "sample_count": 440
+      },
+      "elapsedSeconds": 0.0671
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_scales_belt_e",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.843,
+        "min_midi": 47.46,
+        "max_midi": 62.29,
+        "sample_count": 206
+      },
+      "elapsedSeconds": 0.0383
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_scales_belt_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.908,
+        "min_midi": 47.87,
+        "max_midi": 74.14,
+        "sample_count": 192
+      },
+      "elapsedSeconds": 0.0361
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_arpeggios_c_fast_forte_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.956,
+        "min_midi": 47.95,
+        "max_midi": 60.07,
+        "sample_count": 80
+      },
+      "elapsedSeconds": 0.0235
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_arpeggios_f_fast_forte_i",
+      "before": "audio_too_short",
+      "after": "audio_too_short",
+      "details": {
+        "duration": 2.96,
+        "min_seconds": 3.0
+      },
+      "elapsedSeconds": 0.0001
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_arpeggios_f_fast_forte_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.952,
+        "min_midi": 52.88,
+        "max_midi": 65.26,
+        "sample_count": 82
+      },
+      "elapsedSeconds": 0.0251
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.953,
+        "min_midi": 51.65,
+        "max_midi": 61.99,
+        "sample_count": 632
+      },
+      "elapsedSeconds": 0.0816
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_long_forte_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.954,
+        "min_midi": 48.15,
+        "max_midi": 65.4,
+        "sample_count": 334
+      },
+      "elapsedSeconds": 0.0527
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_long_trillo_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.914,
+        "min_midi": 48.29,
+        "max_midi": 65.81,
+        "sample_count": 291
+      },
+      "elapsedSeconds": 0.051
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.973,
+        "min_midi": 48.49,
+        "max_midi": 60.8,
+        "sample_count": 596
+      },
+      "elapsedSeconds": 0.0854
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.861,
+        "min_midi": 48.28,
+        "max_midi": 61.3,
+        "sample_count": 693
+      },
+      "elapsedSeconds": 0.0953
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_scales_c_fast_forte_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.83,
+        "min_midi": 48.56,
+        "max_midi": 63.43,
+        "sample_count": 127
+      },
+      "elapsedSeconds": 0.029
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_scales_c_fast_piano_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.945,
+        "min_midi": 48.9,
+        "max_midi": 63.26,
+        "sample_count": 119
+      },
+      "elapsedSeconds": 0.0266
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_arpeggios_lip_trill_e",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1375,
+        "offharmonic_peak_ratio": 0.673
+      },
+      "elapsedSeconds": 0.0439
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_arpeggios_lip_trill_o",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.107,
+        "offharmonic_peak_ratio": 0.702
+      },
+      "elapsedSeconds": 0.0427
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_arpeggios_lip_trill_u",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.121,
+        "offharmonic_peak_ratio": 0.715
+      },
+      "elapsedSeconds": 0.042
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.953,
+        "min_midi": 51.76,
+        "max_midi": 61.31,
+        "sample_count": 823
+      },
+      "elapsedSeconds": 0.1096
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_long_trillo_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.731,
+        "min_midi": 47.05,
+        "max_midi": 70.81,
+        "sample_count": 248
+      },
+      "elapsedSeconds": 0.0415
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_long_trillo_u",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1304,
+        "offharmonic_peak_ratio": 0.444
+      },
+      "elapsedSeconds": 0.052
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.948,
+        "min_midi": 47.66,
+        "max_midi": 59.92,
+        "sample_count": 510
+      },
+      "elapsedSeconds": 0.0735
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.811,
+        "min_midi": 47.18,
+        "max_midi": 71.87,
+        "sample_count": 583
+      },
+      "elapsedSeconds": 0.0831
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_scales_c_fast_piano_i",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.861,
+        "min_midi": 47.08,
+        "max_midi": 60.68,
+        "sample_count": 114
+      },
+      "elapsedSeconds": 0.0356
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_scales_c_fast_piano_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.878,
+        "min_midi": 47.29,
+        "max_midi": 60.11,
+        "sample_count": 114
+      },
+      "elapsedSeconds": 0.0284
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_arpeggios_f_fast_piano_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.776,
+        "min_midi": 40.98,
+        "max_midi": 53.81,
+        "sample_count": 99
+      },
+      "elapsedSeconds": 0.0277
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_arpeggios_f_fast_piano_e",
+      "before": "polyphonic_audio",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.713,
+        "min_midi": 40.99,
+        "max_midi": 53.0,
+        "sample_count": 83
+      },
+      "elapsedSeconds": 0.0355
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_arpeggios_f_fast_piano_o",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.81,
+        "min_midi": 41.05,
+        "max_midi": 53.13,
+        "sample_count": 109
+      },
+      "elapsedSeconds": 0.0298
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.929,
+        "min_midi": 47.84,
+        "max_midi": 72.02,
+        "sample_count": 817
+      },
+      "elapsedSeconds": 0.1125
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_dona_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.882,
+        "min_midi": 48.39,
+        "max_midi": 61.5,
+        "sample_count": 836
+      },
+      "elapsedSeconds": 0.1037
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_long_forte_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.924,
+        "min_midi": 47.9,
+        "max_midi": 65.92,
+        "sample_count": 328
+      },
+      "elapsedSeconds": 0.0511
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_long_trillo_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.962,
+        "min_midi": 47.33,
+        "max_midi": 65.27,
+        "sample_count": 245
+      },
+      "elapsedSeconds": 0.0422
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.779,
+        "min_midi": 47.11,
+        "max_midi": 59.55,
+        "sample_count": 554
+      },
+      "elapsedSeconds": 0.076
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_scales_c_fast_piano_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.854,
+        "min_midi": 46.95,
+        "max_midi": 61.81,
+        "sample_count": 138
+      },
+      "elapsedSeconds": 0.0291
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_scales_c_fast_piano_u",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.923,
+        "min_midi": 48.08,
+        "max_midi": 61.85,
+        "sample_count": 148
+      },
+      "elapsedSeconds": 0.03
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_arpeggios_lip_trill_e",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.2838,
+        "offharmonic_peak_ratio": 0.466
+      },
+      "elapsedSeconds": 0.0417
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_arpeggios_lip_trill_i",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.447,
+        "offharmonic_peak_ratio": 0.472
+      },
+      "elapsedSeconds": 0.0406
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_arpeggios_lip_trill_u",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.3973,
+        "offharmonic_peak_ratio": 0.5
+      },
+      "elapsedSeconds": 0.0395
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_dona_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.98,
+        "min_midi": 63.4,
+        "max_midi": 73.59,
+        "sample_count": 791
+      },
+      "elapsedSeconds": 0.1068
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_long_trillo_e",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.953,
+        "min_midi": 59.38,
+        "max_midi": 72.2,
+        "sample_count": 204
+      },
+      "elapsedSeconds": 0.0374
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_long_trillo_i",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.973,
+        "min_midi": 59.71,
+        "max_midi": 71.77,
+        "sample_count": 236
+      },
+      "elapsedSeconds": 0.0417
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_row_straight",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.977,
+        "min_midi": 59.64,
+        "max_midi": 71.96,
+        "sample_count": 526
+      },
+      "elapsedSeconds": 0.075
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_row_vibrato",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.968,
+        "min_midi": 59.3,
+        "max_midi": 71.94,
+        "sample_count": 528
+      },
+      "elapsedSeconds": 0.0735
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_scales_c_fast_forte_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.909,
+        "min_midi": 59.47,
+        "max_midi": 84.12,
+        "sample_count": 136
+      },
+      "elapsedSeconds": 0.0299
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_scales_c_fast_forte_i",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.959,
+        "min_midi": 59.74,
+        "max_midi": 73.03,
+        "sample_count": 134
+      },
+      "elapsedSeconds": 0.0298
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f1_arpeggios_lip_trill_e",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.2339,
+        "offharmonic_peak_ratio": 0.734
+      },
+      "elapsedSeconds": 0.0497
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f2_arpeggios_lip_trill_o",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.4511,
+        "offharmonic_peak_ratio": 0.64
+      },
+      "elapsedSeconds": 0.0431
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f3_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.3042,
+        "offharmonic_peak_ratio": 0.693
+      },
+      "elapsedSeconds": 0.0533
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f4_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.4337,
+        "offharmonic_peak_ratio": 0.483
+      },
+      "elapsedSeconds": 0.0302
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f5_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.294,
+        "offharmonic_peak_ratio": 0.818
+      },
+      "elapsedSeconds": 0.0474
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f6_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.2358,
+        "offharmonic_peak_ratio": 0.726
+      },
+      "elapsedSeconds": 0.0798
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f7_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.2122,
+        "offharmonic_peak_ratio": 0.693
+      },
+      "elapsedSeconds": 0.0504
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f8_arpeggios_lip_trill_e",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.2349,
+        "offharmonic_peak_ratio": 0.847
+      },
+      "elapsedSeconds": 0.0514
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f9_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.2372,
+        "offharmonic_peak_ratio": 0.617
+      },
+      "elapsedSeconds": 0.0473
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m10_arpeggios_lip_trill_e",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1467,
+        "offharmonic_peak_ratio": 0.556
+      },
+      "elapsedSeconds": 0.045
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m11_arpeggios_lip_trill_e",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1126,
+        "offharmonic_peak_ratio": 0.571
+      },
+      "elapsedSeconds": 0.0468
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m1_arpeggios_lip_trill_e",
+      "before": "polyphonic_audio",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.57,
+        "min_midi": 47.04,
+        "max_midi": 60.12,
+        "sample_count": 289
+      },
+      "elapsedSeconds": 0.0726
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m2_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.08,
+        "offharmonic_peak_ratio": 0.563
+      },
+      "elapsedSeconds": 0.0601
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m3_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1291,
+        "offharmonic_peak_ratio": 0.565
+      },
+      "elapsedSeconds": 0.058
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m4_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.2496,
+        "offharmonic_peak_ratio": 0.603
+      },
+      "elapsedSeconds": 0.0479
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m5_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1503,
+        "offharmonic_peak_ratio": 0.599
+      },
+      "elapsedSeconds": 0.0501
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m6_arpeggios_lip_trill_a",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.852,
+        "min_midi": 47.89,
+        "max_midi": 60.06,
+        "sample_count": 247
+      },
+      "elapsedSeconds": 0.0438
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m7_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1299,
+        "offharmonic_peak_ratio": 0.617
+      },
+      "elapsedSeconds": 0.0439
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m8_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1098,
+        "offharmonic_peak_ratio": 0.463
+      },
+      "elapsedSeconds": 0.0369
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m9_arpeggios_lip_trill_a",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1983,
+        "offharmonic_peak_ratio": 0.434
+      },
+      "elapsedSeconds": 0.0437
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "00_BN1-129-Eb_comp_mic",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.803,
+        "min_midi": 38.2,
+        "max_midi": 59.9,
+        "sample_count": 838
+      },
+      "elapsedSeconds": 0.1158
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "00_Jazz2-187-F#_comp_mic",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1188,
+        "offharmonic_peak_ratio": 0.597
+      },
+      "elapsedSeconds": 0.1112
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "01_BN1-129-Eb_comp_mic",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.821,
+        "min_midi": 39.03,
+        "max_midi": 58.13,
+        "sample_count": 803
+      },
+      "elapsedSeconds": 0.1146
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "01_Jazz2-187-F#_comp_mic",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1582,
+        "offharmonic_peak_ratio": 0.494
+      },
+      "elapsedSeconds": 0.1115
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "02_BN1-129-Eb_comp_mic",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1538,
+        "offharmonic_peak_ratio": 0.506
+      },
+      "elapsedSeconds": 0.1313
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "02_Jazz2-187-F#_comp_mic",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.795,
+        "min_midi": 37.1,
+        "max_midi": 51.54,
+        "sample_count": 781
+      },
+      "elapsedSeconds": 0.115
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "03_BN1-129-Eb_comp_mic",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.813,
+        "min_midi": 38.81,
+        "max_midi": 55.76,
+        "sample_count": 781
+      },
+      "elapsedSeconds": 0.1223
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "03_Jazz2-187-F#_comp_mic",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1406,
+        "offharmonic_peak_ratio": 0.581
+      },
+      "elapsedSeconds": 0.103
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "04_BN1-129-Eb_comp_mic",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.8,
+        "min_midi": 39.0,
+        "max_midi": 51.29,
+        "sample_count": 735
+      },
+      "elapsedSeconds": 0.1079
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "04_Jazz2-187-F#_comp_mic",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1652,
+        "offharmonic_peak_ratio": 0.547
+      },
+      "elapsedSeconds": 0.114
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "05_BN1-129-Eb_comp_mic",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.762,
+        "min_midi": 41.1,
+        "max_midi": 54.75,
+        "sample_count": 814
+      },
+      "elapsedSeconds": 0.1147
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "05_Jazz2-187-F#_comp_mic",
+      "before": "polyphonic_audio",
+      "after": "polyphonic_audio",
+      "details": {
+        "fundamental_ratio": 0.1493,
+        "offharmonic_peak_ratio": 0.642
+      },
+      "elapsedSeconds": 0.1109
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_1",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.938,
+        "min_midi": 45.56,
+        "max_midi": 54.85,
+        "sample_count": 951
+      },
+      "elapsedSeconds": 0.1414
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_10",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.876,
+        "min_midi": 44.75,
+        "max_midi": 55.58,
+        "sample_count": 334
+      },
+      "elapsedSeconds": 0.0541
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_11",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.936,
+        "min_midi": 51.69,
+        "max_midi": 63.95,
+        "sample_count": 462
+      },
+      "elapsedSeconds": 0.0794
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_12",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.966,
+        "min_midi": 54.09,
+        "max_midi": 61.06,
+        "sample_count": 543
+      },
+      "elapsedSeconds": 0.0781
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_13",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.875,
+        "min_midi": 44.21,
+        "max_midi": 56.51,
+        "sample_count": 724
+      },
+      "elapsedSeconds": 0.0991
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_14",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.942,
+        "min_midi": 53.66,
+        "max_midi": 63.75,
+        "sample_count": 415
+      },
+      "elapsedSeconds": 0.0629
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_15",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.909,
+        "min_midi": 52.32,
+        "max_midi": 77.14,
+        "sample_count": 619
+      },
+      "elapsedSeconds": 0.0835
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_16",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.951,
+        "min_midi": 53.81,
+        "max_midi": 65.58,
+        "sample_count": 526
+      },
+      "elapsedSeconds": 0.0775
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_17",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.942,
+        "min_midi": 54.0,
+        "max_midi": 65.96,
+        "sample_count": 773
+      },
+      "elapsedSeconds": 0.1095
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_18",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.933,
+        "min_midi": 46.16,
+        "max_midi": 56.91,
+        "sample_count": 639
+      },
+      "elapsedSeconds": 0.1149
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_19",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.891,
+        "min_midi": 47.62,
+        "max_midi": 60.48,
+        "sample_count": 994
+      },
+      "elapsedSeconds": 0.1434
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_2",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.939,
+        "min_midi": 59.96,
+        "max_midi": 79.36,
+        "sample_count": 1202
+      },
+      "elapsedSeconds": 0.148
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_20",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.905,
+        "min_midi": 53.45,
+        "max_midi": 63.26,
+        "sample_count": 281
+      },
+      "elapsedSeconds": 0.0629
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_21",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.876,
+        "min_midi": 44.07,
+        "max_midi": 70.6,
+        "sample_count": 818
+      },
+      "elapsedSeconds": 0.1103
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_22",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.912,
+        "min_midi": 54.18,
+        "max_midi": 63.03,
+        "sample_count": 523
+      },
+      "elapsedSeconds": 0.0803
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_23",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.87,
+        "min_midi": 43.8,
+        "max_midi": 52.94,
+        "sample_count": 546
+      },
+      "elapsedSeconds": 0.0877
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_24",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.935,
+        "min_midi": 55.33,
+        "max_midi": 63.95,
+        "sample_count": 522
+      },
+      "elapsedSeconds": 0.0745
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_25",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.95,
+        "min_midi": 53.49,
+        "max_midi": 65.17,
+        "sample_count": 485
+      },
+      "elapsedSeconds": 0.0696
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_26",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.889,
+        "min_midi": 40.3,
+        "max_midi": 53.83,
+        "sample_count": 450
+      },
+      "elapsedSeconds": 0.0637
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_27",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.938,
+        "min_midi": 50.82,
+        "max_midi": 60.92,
+        "sample_count": 436
+      },
+      "elapsedSeconds": 0.0653
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_28",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.928,
+        "min_midi": 41.48,
+        "max_midi": 51.11,
+        "sample_count": 423
+      },
+      "elapsedSeconds": 0.0617
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_29",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.95,
+        "min_midi": 52.91,
+        "max_midi": 60.54,
+        "sample_count": 520
+      },
+      "elapsedSeconds": 0.0762
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_3",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.934,
+        "min_midi": 48.03,
+        "max_midi": 56.05,
+        "sample_count": 578
+      },
+      "elapsedSeconds": 0.0911
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_30",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.86,
+        "min_midi": 47.37,
+        "max_midi": 65.82,
+        "sample_count": 419
+      },
+      "elapsedSeconds": 0.0731
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_31",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.897,
+        "min_midi": 53.7,
+        "max_midi": 65.16,
+        "sample_count": 452
+      },
+      "elapsedSeconds": 0.076
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_32",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.953,
+        "min_midi": 54.03,
+        "max_midi": 62.94,
+        "sample_count": 811
+      },
+      "elapsedSeconds": 0.1174
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_33",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.889,
+        "min_midi": 45.38,
+        "max_midi": 58.28,
+        "sample_count": 1002
+      },
+      "elapsedSeconds": 0.1484
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_34",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.842,
+        "min_midi": 41.27,
+        "max_midi": 62.19,
+        "sample_count": 937
+      },
+      "elapsedSeconds": 0.1234
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_35",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.863,
+        "min_midi": 41.11,
+        "max_midi": 51.52,
+        "sample_count": 476
+      },
+      "elapsedSeconds": 0.0708
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_36",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.856,
+        "min_midi": 42.54,
+        "max_midi": 55.74,
+        "sample_count": 812
+      },
+      "elapsedSeconds": 0.1223
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_37",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.973,
+        "min_midi": 56.49,
+        "max_midi": 66.71,
+        "sample_count": 1365
+      },
+      "elapsedSeconds": 0.168
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_38",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.895,
+        "min_midi": 54.34,
+        "max_midi": 66.91,
+        "sample_count": 809
+      },
+      "elapsedSeconds": 0.1206
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_39",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.939,
+        "min_midi": 52.6,
+        "max_midi": 66.52,
+        "sample_count": 1094
+      },
+      "elapsedSeconds": 0.1391
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_4",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.892,
+        "min_midi": 41.55,
+        "max_midi": 50.85,
+        "sample_count": 672
+      },
+      "elapsedSeconds": 0.092
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_40",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.946,
+        "min_midi": 54.67,
+        "max_midi": 65.6,
+        "sample_count": 582
+      },
+      "elapsedSeconds": 0.0838
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_5",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.918,
+        "min_midi": 52.08,
+        "max_midi": 60.19,
+        "sample_count": 844
+      },
+      "elapsedSeconds": 0.1081
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_6",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.912,
+        "min_midi": 56.91,
+        "max_midi": 65.77,
+        "sample_count": 768
+      },
+      "elapsedSeconds": 0.1026
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_7",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.951,
+        "min_midi": 56.95,
+        "max_midi": 68.69,
+        "sample_count": 577
+      },
+      "elapsedSeconds": 0.0796
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_8",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.92,
+        "min_midi": 45.06,
+        "max_midi": 50.9,
+        "sample_count": 419
+      },
+      "elapsedSeconds": 0.0738
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_9",
+      "before": "accepted",
+      "after": "accepted",
+      "details": {
+        "confidence": 0.947,
+        "min_midi": 56.59,
+        "max_midi": 67.31,
+        "sample_count": 566
+      },
+      "elapsedSeconds": 0.0868
+    }
+  ]
+}

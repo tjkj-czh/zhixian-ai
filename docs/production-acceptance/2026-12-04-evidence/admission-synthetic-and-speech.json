@@ -1,0 +1,388 @@
+{
+  "meta": {
+    "generated_by": "backend/scripts/benchmark_pitch.py",
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "numpy": "2.5.5",
+    "sample_rate": 22050,
+    "algorithm_version": "zx-pitch-2.0.0",
+    "engines": [
+      "autocorrelation",
+      "yin"
+    ],
+    "sample_count_total": 41,
+    "sample_count_real_voice": 17,
+    "data_sources": {
+      "synthetic": "脚本内生成，种子 20261202，可完全复现",
+      "real_voice": "tests/data/real_voice"
+    },
+    "hardware": "本机 CPU（未采集 CPU 型号/核心数）；Python 堆峰值由 tracemalloc 实测"
+  },
+  "engine_comparison": {
+    "autocorrelation": {
+      "engine": "autocorrelation",
+      "samples": 41,
+      "mean_abs_cents": 1.34,
+      "median_abs_cents": 1.01,
+      "max_abs_cents": 6.98,
+      "octave_error_rate": 0.0,
+      "octave_errors": 0,
+      "voiced_ratio_mean": 0.999,
+      "mean_elapsed_ms": 26.7,
+      "p95_elapsed_ms": 42.0,
+      "errors": [],
+      "by_kind": {
+        "sine": {
+          "engine": "autocorrelation",
+          "samples": 8,
+          "mean_abs_cents": 2.26,
+          "median_abs_cents": 1.5,
+          "max_abs_cents": 6.98,
+          "octave_error_rate": 0.0,
+          "octave_errors": 0,
+          "voiced_ratio_mean": 1.0,
+          "mean_elapsed_ms": 37.7,
+          "p95_elapsed_ms": 39.4,
+          "errors": []
+        },
+        "harmonic_vibrato": {
+          "engine": "autocorrelation",
+          "samples": 8,
+          "mean_abs_cents": 0.76,
+          "median_abs_cents": 0.02,
+          "max_abs_cents": 2.98,
+          "octave_error_rate": 0.0,
+          "octave_errors": 0,
+          "voiced_ratio_mean": 1.0,
+          "mean_elapsed_ms": 38.6,
+          "p95_elapsed_ms": 38.3,
+          "errors": []
+        },
+        "noisy_voice": {
+          "engine": "autocorrelation",
+          "samples": 3,
+          "mean_abs_cents": 1.33,
+          "median_abs_cents": 1.02,
+          "max_abs_cents": 1.98,
+          "octave_error_rate": 0.0,
+          "octave_errors": 0,
+          "voiced_ratio_mean": 0.991,
+          "mean_elapsed_ms": 39.7,
+          "p95_elapsed_ms": 40.4,
+          "errors": []
+        },
+        "glissando": {
+          "engine": "autocorrelation",
+          "samples": 1,
+          "mean_abs_cents": null,
+          "median_abs_cents": null,
+          "max_abs_cents": null,
+          "octave_error_rate": 0.0,
+          "octave_errors": 0,
+          "voiced_ratio_mean": 1.0,
+          "mean_elapsed_ms": 42.0,
+          "p95_elapsed_ms": 42.0,
+          "errors": []
+        }
+      }
+    },
+    "yin": {
+      "engine": "yin",
+      "samples": 41,
+      "mean_abs_cents": 0.31,
+      "median_abs_cents": 0.02,
+      "max_abs_cents": 5.02,
+      "octave_error_rate": 0.0,
+      "octave_errors": 0,
+      "voiced_ratio_mean": 0.997,
+      "mean_elapsed_ms": 25.7,
+      "p95_elapsed_ms": 40.5,
+      "errors": [],
+      "by_kind": {
+        "sine": {
+          "engine": "yin",
+          "samples": 8,
+          "mean_abs_cents": 0.02,
+          "median_abs_cents": 0.02,
+          "max_abs_cents": 0.04,
+          "octave_error_rate": 0.0,
+          "octave_errors": 0,
+          "voiced_ratio_mean": 1.0,
+          "mean_elapsed_ms": 34.2,
+          "p95_elapsed_ms": 34.5,
+          "errors": []
+        },
+        "harmonic_vibrato": {
+          "engine": "yin",
+          "samples": 8,
+          "mean_abs_cents": 0.02,
+          "median_abs_cents": 0.02,
+          "max_abs_cents": 0.04,
+          "octave_error_rate": 0.0,
+          "octave_errors": 0,
+          "voiced_ratio_mean": 1.0,
+          "mean_elapsed_ms": 34.4,
+          "p95_elapsed_ms": 34.7,
+          "errors": []
+        },
+        "noisy_voice": {
+          "engine": "yin",
+          "samples": 3,
+          "mean_abs_cents": 2.34,
+          "median_abs_cents": 1.98,
+          "max_abs_cents": 5.02,
+          "octave_error_rate": 0.0,
+          "octave_errors": 0,
+          "voiced_ratio_mean": 0.973,
+          "mean_elapsed_ms": 40.5,
+          "p95_elapsed_ms": 39.3,
+          "errors": []
+        },
+        "glissando": {
+          "engine": "yin",
+          "samples": 1,
+          "mean_abs_cents": null,
+          "median_abs_cents": null,
+          "max_abs_cents": null,
+          "octave_error_rate": 0.0,
+          "octave_errors": 0,
+          "voiced_ratio_mean": 1.0,
+          "mean_elapsed_ms": 34.5,
+          "p95_elapsed_ms": 34.5,
+          "errors": []
+        }
+      }
+    }
+  },
+  "rejection_rules": {
+    "autocorrelation": {
+      "expected_reject": 16,
+      "actually_rejected": 16,
+      "correct": 16,
+      "false_accept": [],
+      "false_reject": [],
+      "reject_codes": [
+        "audio_clipped",
+        "audio_silent",
+        "audio_too_long",
+        "audio_too_short",
+        "empty_file",
+        "file_too_large",
+        "insufficient_voice",
+        "polyphonic_audio",
+        "wav_bitdepth_unsupported",
+        "wav_channels_unsupported",
+        "wav_encoding_unsupported",
+        "wav_header_invalid",
+        "wav_samplerate_unsupported"
+      ]
+    },
+    "yin": {
+      "expected_reject": 16,
+      "actually_rejected": 16,
+      "correct": 16,
+      "false_accept": [],
+      "false_reject": [],
+      "reject_codes": [
+        "audio_clipped",
+        "audio_silent",
+        "audio_too_long",
+        "audio_too_short",
+        "empty_file",
+        "file_too_large",
+        "insufficient_voice",
+        "polyphonic_audio",
+        "wav_bitdepth_unsupported",
+        "wav_channels_unsupported",
+        "wav_encoding_unsupported",
+        "wav_header_invalid",
+        "wav_samplerate_unsupported"
+      ]
+    }
+  },
+  "concurrency": {
+    "w2_j4": {
+      "workers": 2,
+      "jobs": 4,
+      "wall_ms": 587.8,
+      "per_job_ms": 146.9,
+      "python_heap_peak_mb": 2.12
+    },
+    "w2_j8": {
+      "workers": 2,
+      "jobs": 8,
+      "wall_ms": 1323.2,
+      "per_job_ms": 165.4,
+      "python_heap_peak_mb": 2.13
+    },
+    "w4_j8": {
+      "workers": 4,
+      "jobs": 8,
+      "wall_ms": 1282.2,
+      "per_job_ms": 160.3,
+      "python_heap_peak_mb": 3.35
+    },
+    "serial_4": {
+      "wall_ms": 141.9,
+      "per_job_ms": 35.5
+    }
+  },
+  "real_voice": {
+    "sample_count": 17,
+    "labeled_f0": 0,
+    "data_type": "公开 LibriSpeech / DeepSpeech 测试集的真实朗读语音（非歌唱）",
+    "sources": [
+      "speechbrain/speechbrain tests/samples/ASR (LibriSpeech)",
+      "同上，拼接构造"
+    ],
+    "f0_ground_truth": "无人工标注 f0；不计算绝对基频误差，只测引擎间一致性",
+    "yin": {
+      "engine": "yin",
+      "samples": 17,
+      "mean_abs_cents": null,
+      "median_abs_cents": null,
+      "max_abs_cents": null,
+      "octave_error_rate": 0.0,
+      "octave_errors": 0,
+      "voiced_ratio_mean": 0.89,
+      "mean_elapsed_ms": 12.9,
+      "p95_elapsed_ms": 48.6,
+      "errors": []
+    },
+    "autocorrelation": {
+      "engine": "autocorrelation",
+      "samples": 17,
+      "mean_abs_cents": null,
+      "median_abs_cents": null,
+      "max_abs_cents": null,
+      "octave_error_rate": 0.0,
+      "octave_errors": 0,
+      "voiced_ratio_mean": 0.898,
+      "mean_elapsed_ms": 12.2,
+      "p95_elapsed_ms": 44.1,
+      "errors": []
+    },
+    "rejected_by_duration_limit": [
+      {
+        "file": "LDC93S1.wav",
+        "seconds": 2.925
+      },
+      {
+        "file": "spk1_snt1.wav",
+        "seconds": 2.87
+      },
+      {
+        "file": "spk1_snt3.wav",
+        "seconds": 2.72
+      },
+      {
+        "file": "spk1_snt4.wav",
+        "seconds": 2.53
+      },
+      {
+        "file": "spk1_snt5.wav",
+        "seconds": 2.6
+      },
+      {
+        "file": "spk1_snt6.wav",
+        "seconds": 2.29
+      },
+      {
+        "file": "spk2_snt1.wav",
+        "seconds": 2.01
+      },
+      {
+        "file": "spk2_snt2.wav",
+        "seconds": 1.76
+      },
+      {
+        "file": "spk2_snt3.wav",
+        "seconds": 1.88
+      },
+      {
+        "file": "spk2_snt4.wav",
+        "seconds": 2.04
+      },
+      {
+        "file": "spk2_snt5.wav",
+        "seconds": 1.98
+      },
+      {
+        "file": "spk2_snt6.wav",
+        "seconds": 1.8
+      }
+    ],
+    "rejected_unexpected": [],
+    "analyzed": [
+      {
+        "file": "real_join_A.wav",
+        "seconds": 8.74,
+        "voiced_ratio": 0.879,
+        "pitch_deviation": {
+          "mean_cents": 206.5,
+          "segments": 8
+        },
+        "analysis_reliability": 0.818,
+        "elapsed_ms": 53.3
+      },
+      {
+        "file": "real_join_B.wav",
+        "seconds": 7.42,
+        "voiced_ratio": 0.843,
+        "pitch_deviation": {
+          "mean_cents": 273.4,
+          "segments": 8
+        },
+        "analysis_reliability": 0.786,
+        "elapsed_ms": 48.6
+      },
+      {
+        "file": "real_join_C.wav",
+        "seconds": 5.65,
+        "voiced_ratio": 0.922,
+        "pitch_deviation": {
+          "mean_cents": 150.7,
+          "segments": 6
+        },
+        "analysis_reliability": 0.809,
+        "elapsed_ms": 46.1
+      },
+      {
+        "file": "real_join_D.wav",
+        "seconds": 5.82,
+        "voiced_ratio": 0.925,
+        "pitch_deviation": {
+          "mean_cents": 167.1,
+          "segments": 5
+        },
+        "analysis_reliability": 0.794,
+        "elapsed_ms": 39.5
+      },
+      {
+        "file": "spk1_snt2.wav",
+        "seconds": 3.15,
+        "voiced_ratio": 0.881,
+        "pitch_deviation": {
+          "mean_cents": 193.2,
+          "segments": 4
+        },
+        "analysis_reliability": 0.769,
+        "elapsed_ms": 31.1
+      }
+    ],
+    "engine_agreement_cents": {
+      "reference": "autocorrelation（对照基线，非人工标注金标准）",
+      "samples": 5,
+      "mean_abs": 11.2,
+      "max_abs": 19.0
+    },
+    "mean_voiced_ratio": 0.89,
+    "note": "真实朗读语音可验证有效发声识别、时长下限、鲁棒性与耗时；朗读非歌唱，且无人工 f0 标注，因此不据此宣布真实歌唱音高检测达标。"
+  },
+  "caveats": [
+    "纯正弦样本的误差仅代表算法下界，不能代表真实人声。",
+    "合成 vibrato 谐波样本是对清唱的近似，缺少真实声道/共振峰/气声/咬字。",
+    "未标注 f0 的真实样本不计算基频误差；数量为 0 时不宣称真实人声达标。",
+    "并发指标为 Python 层线程池测量；生产环境还受 ASGI 信号量与超时约束。"
+  ]
+}

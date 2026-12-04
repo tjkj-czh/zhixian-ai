@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import asyncio
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -25,8 +26,11 @@ from .core import oper_log
 from .core.config import settings
 from .core.database import Base, SessionLocal, engine
 from .core.errors import ApiError
+from .core.readiness import checks as readiness_checks
+from .core.request_limits import RequestLimits
 from .domain.models import now
 from .api import v1_router
+from .services.storage_cleanup import cleanup_loop
 
 DIST_DIR = (Path(__file__).resolve().parents[2] / settings.FRONTEND_DIST).resolve()
 
@@ -37,30 +41,36 @@ def _bootstrap_standard_data() -> None:
     from .core.rbac import backfill_user_roles, ensure_rbac_seed
     from .domain.models import User
 
-    db = SessionLocal()
-    try:
+    # Keep the startup lock on a dedicated transaction while the seed helpers
+    # commit on their own session. Workers sharing a database seed in turn.
+    with engine.begin() as startup, SessionLocal() as db:
+        startup.exec_driver_sql("SET LOCAL lock_timeout = '30s'")
+        startup.exec_driver_sql("SELECT pg_advisory_xact_lock(1515733587, 1)")
         ensure_rbac_seed(db)
         backfill_user_roles(db)
         ensure_member_seed(db)
         for user_id, tenant_id in db.query(User.id, User.tenant_id).all():
             ensure_free_subscription(db, user_id, tenant_id)
         db.commit()
-    except Exception:
-        db.rollback()
-        raise
-    finally:
-        db.close()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    from .services.analysis_pool import shutdown, start
     if not settings.is_production:
         # 开发/测试兜底；生产必须通过 `alembic upgrade head` 建表
         Base.metadata.create_all(bind=engine)
     _bootstrap_standard_data()
-    yield
-    from .services.analysis_pool import shutdown as _shutdown_pool
-    _shutdown_pool()
+    start()
+    app.state.initialized = True
+    cleanup = asyncio.create_task(cleanup_loop())
+    try:
+        yield
+    finally:
+        app.state.initialized = False
+        cleanup.cancel()
+        await asyncio.gather(cleanup, return_exceptions=True)
+        shutdown()
 
 
 app = FastAPI(
@@ -78,7 +88,7 @@ app.add_middleware(
     allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type", "X-Requested-With"],
+    allow_headers=["Authorization", "Content-Type", "X-Requested-With", "X-ZX-Session"],
     expose_headers=["X-Token-Error"],
     max_age=600,
 )
@@ -87,21 +97,7 @@ if settings.TRUSTED_HOSTS:
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.TRUSTED_HOSTS)
 
 
-@app.middleware("http")
-async def enforce_request_size(request: Request, call_next):
-    """应用层请求体上限：与反向代理的 client_max_body_size 双重兜底。"""
-    raw = request.headers.get("content-length")
-    if raw:
-        try:
-            if int(raw) > settings.MAX_REQUEST_BYTES:
-                return JSONResponse(status_code=413, content={
-                    "error": {"code": "request_too_large",
-                              "message": f"请求体超过上限（{settings.MAX_REQUEST_BYTES // (1024 * 1024)}MB）",
-                              "retryable": False, "details": {}}})
-        except ValueError:
-            return JSONResponse(status_code=400, content={
-                "error": {"code": "invalid_content_length", "message": "Content-Length 不合法"}})
-    return await call_next(request)
+app.add_middleware(RequestLimits)
 
 
 @app.middleware("http")
@@ -200,14 +196,10 @@ def health():
 
 
 @app.get("/api/ready")
-def ready():
-    """就绪探针：验证数据库可用。"""
-    from sqlalchemy import text
-    db = SessionLocal()
-    try:
-        db.execute(text("SELECT 1"))
-    finally:
-        db.close()
+def ready(request: Request):
+    failures = readiness_checks(getattr(request.app.state, "initialized", False))
+    if failures:
+        return JSONResponse({"status": "not_ready", "failed": failures}, status_code=503)
     return {"status": "ready"}
 
 

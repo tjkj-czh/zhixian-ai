@@ -1,0 +1,532 @@
+{
+  "version": "zx-pitch-2.0.2",
+  "duration_seconds": 3.619,
+  "sources": {
+    "vocadito": "https://doi.org/10.5281/zenodo.5578807",
+    "guitarset": "https://doi.org/10.5281/zenodo.3371780"
+  },
+  "method": "Twelve deterministic pairs of separately recorded vocals and guitar. First shared duration up to 12 seconds. Mix guitar at fixed whole-clip RMS ratios, then peak-normalize to 0.84. Vocal and guitar sources are independent recordings and need not be in the same key or tempo.",
+  "summary": {
+    "solo": {
+      "accepted": 12
+    },
+    "guitar_only": {
+      "accepted": 5,
+      "polyphonic_audio": 7
+    },
+    "mixture_12dB": {
+      "accepted": 12
+    },
+    "mixture_6dB": {
+      "accepted": 11,
+      "polyphonic_audio": 1
+    },
+    "mixture_0dB": {
+      "polyphonic_audio": 5,
+      "accepted": 7
+    }
+  },
+  "rows": [
+    {
+      "vocadito": "vocadito_1.wav",
+      "guitarset": "00_BN1-129-Eb_comp_mic.wav",
+      "seconds": 12.0,
+      "entries": [
+        {
+          "kind": "solo",
+          "status": "accepted",
+          "voiced_ratio": 0.876,
+          "harmonicity": 0.64,
+          "offharmonic_peak_ratio": 0.084
+        },
+        {
+          "kind": "guitar_only",
+          "status": "accepted",
+          "voiced_ratio": 0.97,
+          "harmonicity": 0.578,
+          "offharmonic_peak_ratio": 0.35
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 12,
+          "status": "accepted",
+          "voiced_ratio": 0.949,
+          "harmonicity": 0.611,
+          "offharmonic_peak_ratio": 0.218
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 6,
+          "status": "accepted",
+          "voiced_ratio": 0.952,
+          "harmonicity": 0.589,
+          "offharmonic_peak_ratio": 0.33
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 0,
+          "status": "polyphonic_audio"
+        }
+      ]
+    },
+    {
+      "vocadito": "vocadito_16.wav",
+      "guitarset": "00_Jazz2-187-F#_comp_mic.wav",
+      "seconds": 12.0,
+      "entries": [
+        {
+          "kind": "solo",
+          "status": "accepted",
+          "voiced_ratio": 0.919,
+          "harmonicity": 0.736,
+          "offharmonic_peak_ratio": 0.082
+        },
+        {
+          "kind": "guitar_only",
+          "status": "polyphonic_audio"
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 12,
+          "status": "accepted",
+          "voiced_ratio": 0.948,
+          "harmonicity": 0.658,
+          "offharmonic_peak_ratio": 0.211
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 6,
+          "status": "accepted",
+          "voiced_ratio": 0.952,
+          "harmonicity": 0.661,
+          "offharmonic_peak_ratio": 0.292
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 0,
+          "status": "polyphonic_audio"
+        }
+      ]
+    },
+    {
+      "vocadito": "vocadito_22.wav",
+      "guitarset": "01_BN1-129-Eb_comp_mic.wav",
+      "seconds": 12.0,
+      "entries": [
+        {
+          "kind": "solo",
+          "status": "accepted",
+          "voiced_ratio": 0.89,
+          "harmonicity": 0.692,
+          "offharmonic_peak_ratio": 0.157
+        },
+        {
+          "kind": "guitar_only",
+          "status": "accepted",
+          "voiced_ratio": 0.923,
+          "harmonicity": 0.543,
+          "offharmonic_peak_ratio": 0.256
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 12,
+          "status": "accepted",
+          "voiced_ratio": 0.943,
+          "harmonicity": 0.717,
+          "offharmonic_peak_ratio": 0.141
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 6,
+          "status": "accepted",
+          "voiced_ratio": 0.953,
+          "harmonicity": 0.627,
+          "offharmonic_peak_ratio": 0.241
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 0,
+          "status": "accepted",
+          "voiced_ratio": 0.949,
+          "harmonicity": 0.561,
+          "offharmonic_peak_ratio": 0.318
+        }
+      ]
+    },
+    {
+      "vocadito": "vocadito_29.wav",
+      "guitarset": "01_Jazz2-187-F#_comp_mic.wav",
+      "seconds": 12.0,
+      "entries": [
+        {
+          "kind": "solo",
+          "status": "accepted",
+          "voiced_ratio": 0.938,
+          "harmonicity": 0.683,
+          "offharmonic_peak_ratio": 0.121
+        },
+        {
+          "kind": "guitar_only",
+          "status": "polyphonic_audio"
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 12,
+          "status": "accepted",
+          "voiced_ratio": 0.948,
+          "harmonicity": 0.663,
+          "offharmonic_peak_ratio": 0.145
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 6,
+          "status": "accepted",
+          "voiced_ratio": 0.948,
+          "harmonicity": 0.596,
+          "offharmonic_peak_ratio": 0.246
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 0,
+          "status": "accepted",
+          "voiced_ratio": 0.926,
+          "harmonicity": 0.524,
+          "offharmonic_peak_ratio": 0.372
+        }
+      ]
+    },
+    {
+      "vocadito": "vocadito_35.wav",
+      "guitarset": "02_BN1-129-Eb_comp_mic.wav",
+      "seconds": 12.0,
+      "entries": [
+        {
+          "kind": "solo",
+          "status": "accepted",
+          "voiced_ratio": 0.859,
+          "harmonicity": 0.53,
+          "offharmonic_peak_ratio": 0.134
+        },
+        {
+          "kind": "guitar_only",
+          "status": "polyphonic_audio"
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 12,
+          "status": "accepted",
+          "voiced_ratio": 0.859,
+          "harmonicity": 0.527,
+          "offharmonic_peak_ratio": 0.153
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 6,
+          "status": "accepted",
+          "voiced_ratio": 0.88,
+          "harmonicity": 0.496,
+          "offharmonic_peak_ratio": 0.273
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 0,
+          "status": "accepted",
+          "voiced_ratio": 0.88,
+          "harmonicity": 0.425,
+          "offharmonic_peak_ratio": 0.397
+        }
+      ]
+    },
+    {
+      "vocadito": "vocadito_5.wav",
+      "guitarset": "02_Jazz2-187-F#_comp_mic.wav",
+      "seconds": 12.0,
+      "entries": [
+        {
+          "kind": "solo",
+          "status": "accepted",
+          "voiced_ratio": 0.936,
+          "harmonicity": 0.718,
+          "offharmonic_peak_ratio": 0.082
+        },
+        {
+          "kind": "guitar_only",
+          "status": "accepted",
+          "voiced_ratio": 0.936,
+          "harmonicity": 0.456,
+          "offharmonic_peak_ratio": 0.309
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 12,
+          "status": "accepted",
+          "voiced_ratio": 0.959,
+          "harmonicity": 0.647,
+          "offharmonic_peak_ratio": 0.226
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 6,
+          "status": "accepted",
+          "voiced_ratio": 0.947,
+          "harmonicity": 0.586,
+          "offharmonic_peak_ratio": 0.338
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 0,
+          "status": "accepted",
+          "voiced_ratio": 0.945,
+          "harmonicity": 0.524,
+          "offharmonic_peak_ratio": 0.417
+        }
+      ]
+    },
+    {
+      "vocadito": "vocadito_11.wav",
+      "guitarset": "03_BN1-129-Eb_comp_mic.wav",
+      "seconds": 12.0,
+      "entries": [
+        {
+          "kind": "solo",
+          "status": "accepted",
+          "voiced_ratio": 0.954,
+          "harmonicity": 0.839,
+          "offharmonic_peak_ratio": 0.054
+        },
+        {
+          "kind": "guitar_only",
+          "status": "accepted",
+          "voiced_ratio": 0.935,
+          "harmonicity": 0.497,
+          "offharmonic_peak_ratio": 0.315
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 12,
+          "status": "accepted",
+          "voiced_ratio": 0.973,
+          "harmonicity": 0.75,
+          "offharmonic_peak_ratio": 0.19
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 6,
+          "status": "accepted",
+          "voiced_ratio": 0.973,
+          "harmonicity": 0.656,
+          "offharmonic_peak_ratio": 0.339
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 0,
+          "status": "accepted",
+          "voiced_ratio": 0.972,
+          "harmonicity": 0.597,
+          "offharmonic_peak_ratio": 0.348
+        }
+      ]
+    },
+    {
+      "vocadito": "vocadito_18.wav",
+      "guitarset": "03_Jazz2-187-F#_comp_mic.wav",
+      "seconds": 12.0,
+      "entries": [
+        {
+          "kind": "solo",
+          "status": "accepted",
+          "voiced_ratio": 0.84,
+          "harmonicity": 0.63,
+          "offharmonic_peak_ratio": 0.084
+        },
+        {
+          "kind": "guitar_only",
+          "status": "polyphonic_audio"
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 12,
+          "status": "accepted",
+          "voiced_ratio": 0.895,
+          "harmonicity": 0.548,
+          "offharmonic_peak_ratio": 0.271
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 6,
+          "status": "accepted",
+          "voiced_ratio": 0.939,
+          "harmonicity": 0.511,
+          "offharmonic_peak_ratio": 0.338
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 0,
+          "status": "polyphonic_audio"
+        }
+      ]
+    },
+    {
+      "vocadito": "vocadito_24.wav",
+      "guitarset": "04_BN1-129-Eb_comp_mic.wav",
+      "seconds": 12.0,
+      "entries": [
+        {
+          "kind": "solo",
+          "status": "accepted",
+          "voiced_ratio": 0.918,
+          "harmonicity": 0.773,
+          "offharmonic_peak_ratio": 0.098
+        },
+        {
+          "kind": "guitar_only",
+          "status": "accepted",
+          "voiced_ratio": 0.919,
+          "harmonicity": 0.55,
+          "offharmonic_peak_ratio": 0.315
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 12,
+          "status": "accepted",
+          "voiced_ratio": 0.943,
+          "harmonicity": 0.7,
+          "offharmonic_peak_ratio": 0.24
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 6,
+          "status": "accepted",
+          "voiced_ratio": 0.962,
+          "harmonicity": 0.67,
+          "offharmonic_peak_ratio": 0.267
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 0,
+          "status": "accepted",
+          "voiced_ratio": 0.95,
+          "harmonicity": 0.602,
+          "offharmonic_peak_ratio": 0.329
+        }
+      ]
+    },
+    {
+      "vocadito": "vocadito_30.wav",
+      "guitarset": "04_Jazz2-187-F#_comp_mic.wav",
+      "seconds": 12.0,
+      "entries": [
+        {
+          "kind": "solo",
+          "status": "accepted",
+          "voiced_ratio": 0.875,
+          "harmonicity": 0.632,
+          "offharmonic_peak_ratio": 0.24
+        },
+        {
+          "kind": "guitar_only",
+          "status": "polyphonic_audio"
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 12,
+          "status": "accepted",
+          "voiced_ratio": 0.944,
+          "harmonicity": 0.586,
+          "offharmonic_peak_ratio": 0.32
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 6,
+          "status": "polyphonic_audio"
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 0,
+          "status": "polyphonic_audio"
+        }
+      ]
+    },
+    {
+      "vocadito": "vocadito_37.wav",
+      "guitarset": "05_BN1-129-Eb_comp_mic.wav",
+      "seconds": 12.0,
+      "entries": [
+        {
+          "kind": "solo",
+          "status": "accepted",
+          "voiced_ratio": 0.969,
+          "harmonicity": 0.812,
+          "offharmonic_peak_ratio": 0.04
+        },
+        {
+          "kind": "guitar_only",
+          "status": "polyphonic_audio"
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 12,
+          "status": "accepted",
+          "voiced_ratio": 0.981,
+          "harmonicity": 0.771,
+          "offharmonic_peak_ratio": 0.114
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 6,
+          "status": "accepted",
+          "voiced_ratio": 0.979,
+          "harmonicity": 0.681,
+          "offharmonic_peak_ratio": 0.268
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 0,
+          "status": "accepted",
+          "voiced_ratio": 0.984,
+          "harmonicity": 0.553,
+          "offharmonic_peak_ratio": 0.389
+        }
+      ]
+    },
+    {
+      "vocadito": "vocadito_7.wav",
+      "guitarset": "05_Jazz2-187-F#_comp_mic.wav",
+      "seconds": 12.0,
+      "entries": [
+        {
+          "kind": "solo",
+          "status": "accepted",
+          "voiced_ratio": 0.956,
+          "harmonicity": 0.796,
+          "offharmonic_peak_ratio": 0.102
+        },
+        {
+          "kind": "guitar_only",
+          "status": "polyphonic_audio"
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 12,
+          "status": "accepted",
+          "voiced_ratio": 0.943,
+          "harmonicity": 0.721,
+          "offharmonic_peak_ratio": 0.237
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 6,
+          "status": "accepted",
+          "voiced_ratio": 0.95,
+          "harmonicity": 0.631,
+          "offharmonic_peak_ratio": 0.351
+        },
+        {
+          "kind": "mixture",
+          "vocal_to_guitar_rms_db": 0,
+          "status": "polyphonic_audio"
+        }
+      ]
+    }
+  ]
+}

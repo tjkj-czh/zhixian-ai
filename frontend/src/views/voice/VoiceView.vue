@@ -1,13 +1,14 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import ZIcon from '../../components/ZIcon.vue'
 import ZWorkbench from '../../components/ZWorkbench.vue'
 import { waveRects } from '../../lib/wave'
 import {
   zxProfiles, zxVoiceBusy, zxVoiceErr, zxVoiceProgress, zxVoicesLoaded,
-  zxLoadVoices, zxUploadVoice, zxDeleteVoice, zxNoteName, zxVoicePickFile,
-  zxVoicePickFile as pickFile, record, zxSetActiveVoice,
+  zxLoadVoices, zxUploadVoice, deletingProfile, zxNoteName, loadVoiceConfig, voiceConfig,
+  zxVoicePickFile as pickFile, zxSetActiveVoice,
 } from '../../stores/voiceLab'
+import { record } from '../../stores/voiceRecording'
 import { toast } from '../../stores/ui'
 import { useAuthStore } from '../../stores/auth'
 
@@ -16,6 +17,7 @@ const auth = useAuthStore()
 const rects = waveRects(64, 4)
 
 onMounted(() => {
+  void loadVoiceConfig().catch(() => undefined)
   if (auth.isLoggedIn && !zxVoicesLoaded.value && !zxVoiceBusy.value) void zxLoadVoices()
 })
 
@@ -32,6 +34,7 @@ function optAction(act: string) {
   if (act === 'go:test') location.hash = 'test'
   else if (act === 'voice-upload') pickFile()
   else if (act === 'record') void record()
+  else if (act.startsWith('go:')) location.hash = act.slice(3)
 }
 function pick(id: string) {
   zxSetActiveVoice(id)
@@ -87,14 +90,14 @@ function drop(e: DragEvent) {
             <span>{{ p.name || '未命名' }} · {{ p.voice_type || '待分析' }} · {{ zxNoteName(p.min_midi) }} – {{ zxNoteName(p.max_midi) }}（{{ Math.round((Number(p.max_midi) - Number(p.min_midi)) * 10) / 10 }} 半音）</span>
             <span>
               <button type="button" :data-action="'voice-pick:' + p.id" @click="pick(p.id)">设为当前</button>
-              <button type="button" :data-action="'voice-del:' + p.id" @click="zxDeleteVoice(p.id)">删除</button>
+              <button type="button" :data-action="'voice-del:' + p.id" @click="deletingProfile = p">删除</button>
             </span>
           </div>
         </div>
         <div v-else class="upload" id="drop" @dragover.prevent @drop.prevent="drop">
           <ZIcon n="upload" />
           <h3>拖拽 WAV 音频到这里，或选择文件</h3>
-          <small>仅支持 WAV · 单文件不超过 20MB · 建议 10–20 秒清唱</small>
+          <small>仅支持 WAV<template v-if="voiceConfig"> · {{ voiceConfig.max_upload_mb }} MB · {{ voiceConfig.min_seconds }}–{{ voiceConfig.max_seconds }} 秒</template></small>
           <br>
           <button data-action="voice-upload" @click="pickFile()"><ZIcon n="plus" />选择音频</button>
           <div id="audioPreview"></div>

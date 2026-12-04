@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { computed, onMounted, watch } from 'vue'
 import ZIcon from '../../components/ZIcon.vue'
 import ZWorkbench from '../../components/ZWorkbench.vue'
@@ -6,6 +6,7 @@ import {
   zxVoiceBusy, zxVoiceErr, zxVoiceProgress, zxVoicesLoaded,
   zxLoadVoices, zxLoadReco, zxActiveVoice, zxRecoData, zxRecoProfile, zxRecoTopic,
 } from '../../stores/voiceLab'
+import { saveHandoff } from '../../stores/creationHandoff'
 import { useAuthStore } from '../../stores/auth'
 
 /** 曲风推荐（引擎 recommend() 的 Vue 原位移植，DOM 与类名逐字一致）。 */
@@ -19,21 +20,17 @@ const p = computed(() => zxActiveVoice())
 const vs = computed<Record<string, any>>(() => (zxRecoData.value?.voice_summary || {}) as Record<string, any>)
 const key = computed<Record<string, any>>(() => (zxRecoData.value?.key_suggestion || {}) as Record<string, any>)
 const topics = ['思乡', '爱情', '风景', '战争', '悲壮', '赞美']
-const recs = computed(() => {
-  const list = (zxRecoData.value?.recommendations || []) as Array<Record<string, any>>
-  return list.length
-    ? list.map((r) => ({ style: r.style, mood: r.mood || '', bpm: r.bpm, score: Math.round((r.score || 0) * 100), description: r.description || '' }))
-    : null
-})
+const recs = computed(() => zxRecoData.value?.recommendations ?? [])
+function toCreate() {
+  const handoff = zxRecoData.value?.handoff
+  if (!handoff || handoff.voice_profile_id !== p.value?.id) return
+  saveHandoff(handoff)
+  location.hash = 'create'
+}
 
-// 与原型一致：无数据且当前画像未计算过时自动触发（setTimeout(zxLoadReco,0) 的等价实现）
-watch(
-  () => [p.value?.id, zxRecoData.value] as const,
-  ([id]) => {
-    if (id && !zxRecoData.value && zxRecoProfile.value !== id && !zxVoiceBusy.value) void zxLoadReco()
-  },
-  { immediate: true },
-)
+watch(() => [p.value?.id, zxVoiceBusy.value] as const, ([id, busy]) => {
+  if (id && !busy && !zxRecoData.value && zxRecoProfile.value !== id) void zxLoadReco()
+}, { immediate: true })
 
 function pickTopic(t: string) {
   if (!auth.isLoggedIn) { auth.openAuthDialog('login'); return }
@@ -83,16 +80,16 @@ function go(to: string) { location.hash = to }
           <div class="metric-card"><small>建议调性</small><div class="metric">{{ (key.key || '—') + ' ' + (key.mode === 'minor' ? '小调' : '大调') }}</div></div>
         </div>
         <h3 style="margin-top:20px">推荐曲风</h3>
-        <template v-if="recs">
+        <template v-if="recs.length">
           <div v-for="(r, i) in recs" :key="i">
-            <div class="row between"><span><b>{{ r.style }}</b> · {{ r.mood }} · {{ r.bpm }} BPM</span><b>{{ r.score }}%</b></div>
+            <div class="row between"><span><b>{{ r.style }}</b> · {{ r.mood }} · {{ r.bpm }} BPM</span><b>规则适配分 {{ Math.round(r.rule_fit_score * 100) }} / 100</b></div>
             <p class="muted">{{ r.description }}</p>
           </div>
         </template>
         <p v-else>暂无推荐结果</p>
         <div class="notice">{{ zxRecoData.advice || '' }}</div>
         <p class="muted">{{ zxRecoData.catalog_note || '' }}</p>
-        <button class="primary" data-action="go:create" @click="go('create')"><ZIcon n="music" />带着这些参数去创作</button> <button data-action="go:report" @click="go('report')"><ZIcon n="chart" />查看声音报告</button>
+        <button class="primary" data-action="go:create" @click="toCreate"><ZIcon n="music" />带着这些参数去创作</button> <button data-action="go:report" @click="go('report')"><ZIcon n="chart" />查看声音报告</button>
       </section>
       <div v-if="zxVoiceBusy" class="notice">{{ zxVoiceBusy }}<template v-if="zxVoiceProgress > 0"> · {{ zxVoiceProgress }}%</template></div>
       <div v-else-if="zxVoiceErr" class="notice">{{ zxVoiceErr }}</div>

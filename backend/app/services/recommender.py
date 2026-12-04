@@ -50,7 +50,7 @@ def _num(value):
         return None
 
 
-def _comfort(features: dict, lo: float, hi: float) -> dict:
+def _comfort(features: dict) -> dict:
     cr = features.get("comfortable_range")
     if isinstance(cr, dict) and _num(cr.get("min_midi")) is not None \
             and _num(cr.get("max_midi")) is not None:
@@ -59,13 +59,7 @@ def _comfort(features: dict, lo: float, hi: float) -> dict:
                 "max_note": cr.get("max_note") or midi_to_name(_num(cr["max_midi"])),
                 "basis": "measured" if features.get("measurement_source") != "manual_assessment"
                 else "self_reported"}
-    mid = _num(features.get("median_midi"))
-    if mid is None:
-        mid = (lo + hi) / 2
-    c_lo, c_hi = max(lo, mid - 2), min(hi, mid + 2)
-    return {"min_midi": round(c_lo, 2), "max_midi": round(c_hi, 2),
-            "min_note": midi_to_name(c_lo), "max_note": midi_to_name(c_hi),
-            "basis": "range_center_estimate"}
+    return {"min_midi": None, "max_midi": None, "min_note": None, "max_note": None, "basis": "unmeasured"}
 
 
 def choose_key(lo: float, hi: float, topic: str = "", mood: str = "") -> dict:
@@ -95,7 +89,7 @@ def recommend(features: dict, topic: str = "其他", limit: int = 3,
     pitch_dev = features.get("pitch_deviation")
     deviation = _num(pitch_dev.get("mean_cents")) if isinstance(pitch_dev, dict) else None
     stability = _num(features.get("target_stability"))
-    source = features.get("measurement_source") or "unknown"
+    source = features.get("measurement_source")
 
     results = []
     for style, base in TOPIC_STYLES.get(topic, [("抒情流行", .7), ("民谣", .65)]):
@@ -145,7 +139,7 @@ def recommend(features: dict, topic: str = "其他", limit: int = 3,
         advice.append("段内音准波动偏大，避免长音保持")
     advice.append(f"题材「{topic}」建议主歌收敛、副歌释放")
 
-    comfort = _comfort(features, lo, hi)
+    comfort = _comfort(features)
     rule_score = results[0]["rule_fit_score"] if results else 0.0
     handoff = None
     if profile_meta and profile_meta.get("id"):

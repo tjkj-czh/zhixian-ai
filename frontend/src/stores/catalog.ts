@@ -1,4 +1,5 @@
 import { reactive, ref } from 'vue'
+import { onSessionReset } from '../api/session'
 
 /**
  * 目录与共享业务状态（原引擎模块级变量的响应式化）。
@@ -54,7 +55,7 @@ export const liked = ref(new Set<number>())
 export const searchText = ref('')
 
 /** 创作表单状态（原型 state 对象，值逐字一致） */
-export const createForm = reactive({
+const createDefaults = {
   theme: '思乡',
   style: '国风民谣',
   story: '我想写一首思乡的歌，讲述一个年轻人离开家乡多年，想念父母，也怀念小时候村口的老树。歌曲温暖、有希望。',
@@ -62,10 +63,24 @@ export const createForm = reactive({
   bpm: 76,
   mode: '智能创作',
   voice: 'AI 歌手',
-})
+  tempo: '',
+  mood: '',
+}
+export const createForm = reactive({ ...createDefaults })
 
 /** 歌词编辑器内容（原型 lyrics） */
-export const lyrics = ref('[主歌 A]\n路过岁月长长的站台\n又想起那棵老槐树\n村口的老路还在不在\n是否依旧等我回来\n\n[副歌]\n家乡的风，吹在心上\n我多想再听父母的叮咛\n一盏灯火，照亮归途\n山水依旧，等我回家。')
+const defaultLyrics = '[主歌 A]\n路过岁月长长的站台\n又想起那棵老槐树\n村口的老路还在不在\n是否依旧等我回来\n\n[副歌]\n家乡的风，吹在心上\n我多想再听父母的叮咛\n一盏灯火，照亮归途\n山水依旧，等我回家。'
+export const lyrics = ref(defaultLyrics)
 
 /** 子期对话消息（原型 chatMessages 数组） */
 export const chatMessages = ref<string[]>([])
+
+export function resetCatalog() {
+  np.value = null
+  liked.value = new Set()
+  searchText.value = ''
+  Object.assign(createForm, createDefaults)
+  lyrics.value = defaultLyrics
+  chatMessages.value = []
+}
+onSessionReset(resetCatalog)

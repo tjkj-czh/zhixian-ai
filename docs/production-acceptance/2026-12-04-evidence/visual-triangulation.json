@@ -1,0 +1,1484 @@
+{
+  "rows": [
+    {
+      "key": "1366-admin",
+      "route": "admin",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 44663,
+      "historic_vs_current_pixels": 44663
+    },
+    {
+      "key": "1366-agents",
+      "route": "agents",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 39949,
+      "historic_vs_current_pixels": 39949
+    },
+    {
+      "key": "1366-albums",
+      "route": "albums",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 145389,
+      "historic_vs_current_pixels": 145389
+    },
+    {
+      "key": "1366-arrange",
+      "route": "arrange",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 55691,
+      "historic_vs_current_pixels": 55691
+    },
+    {
+      "key": "1366-billing",
+      "route": "billing",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 39872,
+      "historic_vs_current_pixels": 39872
+    },
+    {
+      "key": "1366-compose",
+      "route": "compose",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 242869,
+      "historic_vs_current_pixels": 242869
+    },
+    {
+      "key": "1366-create",
+      "route": "create",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 200278,
+      "historic_vs_current_pixels": 200278
+    },
+    {
+      "key": "1366-create-chat",
+      "route": "create-chat",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 253455,
+      "historic_vs_current_pixels": 253455
+    },
+    {
+      "key": "1366-discover",
+      "route": "discover",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 101212,
+      "historic_vs_current_pixels": 101212
+    },
+    {
+      "key": "1366-explore",
+      "route": "explore",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 130848,
+      "historic_vs_current_pixels": 130848
+    },
+    {
+      "key": "1366-favorites",
+      "route": "favorites",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 319057,
+      "historic_vs_current_pixels": 319057
+    },
+    {
+      "key": "1366-gpu",
+      "route": "gpu",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 37465,
+      "historic_vs_current_pixels": 37465
+    },
+    {
+      "key": "1366-history",
+      "route": "history",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 144825,
+      "historic_vs_current_pixels": 144825
+    },
+    {
+      "key": "1366-home",
+      "route": "home",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 52943,
+      "historic_vs_current_pixels": 52943
+    },
+    {
+      "key": "1366-home-compact",
+      "route": "home-compact",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 96218,
+      "historic_vs_current_pixels": 96218
+    },
+    {
+      "key": "1366-landing",
+      "route": "landing",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 177566,
+      "historic_vs_current_pixels": 177566
+    },
+    {
+      "key": "1366-library",
+      "route": "library",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 166954,
+      "historic_vs_current_pixels": 166954
+    },
+    {
+      "key": "1366-lyrics",
+      "route": "lyrics",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 230989,
+      "historic_vs_current_pixels": 230989
+    },
+    {
+      "key": "1366-member",
+      "route": "member",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 504972,
+      "historic_vs_current_pixels": 504972
+    },
+    {
+      "key": "1366-models",
+      "route": "models",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 40820,
+      "historic_vs_current_pixels": 40820
+    },
+    {
+      "key": "1366-plan",
+      "route": "plan",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 240564,
+      "historic_vs_current_pixels": 240564
+    },
+    {
+      "key": "1366-player",
+      "route": "player",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 153091,
+      "historic_vs_current_pixels": 153091
+    },
+    {
+      "key": "1366-player-night",
+      "route": "player-night",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 198722,
+      "historic_vs_current_pixels": 198722
+    },
+    {
+      "key": "1366-playlist",
+      "route": "playlist",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 226385,
+      "historic_vs_current_pixels": 226385
+    },
+    {
+      "key": "1366-profile",
+      "route": "profile",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 176206,
+      "historic_vs_current_pixels": 176206
+    },
+    {
+      "key": "1366-projects",
+      "route": "projects",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 260025,
+      "historic_vs_current_pixels": 260025
+    },
+    {
+      "key": "1366-recommend",
+      "route": "recommend",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 546387,
+      "historic_vs_current_pixels": 546387
+    },
+    {
+      "key": "1366-report",
+      "route": "report",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 548568,
+      "historic_vs_current_pixels": 548568
+    },
+    {
+      "key": "1366-rights",
+      "route": "rights",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 40088,
+      "historic_vs_current_pixels": 40088
+    },
+    {
+      "key": "1366-search",
+      "route": "search",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 322549,
+      "historic_vs_current_pixels": 322549
+    },
+    {
+      "key": "1366-sing",
+      "route": "sing",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 253736,
+      "historic_vs_current_pixels": 253736
+    },
+    {
+      "key": "1366-studio",
+      "route": "studio",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 367973,
+      "historic_vs_current_pixels": 367973
+    },
+    {
+      "key": "1366-sys",
+      "route": "sys",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 40241,
+      "historic_vs_current_pixels": 40241
+    },
+    {
+      "key": "1366-tasks",
+      "route": "tasks",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 39807,
+      "historic_vs_current_pixels": 39807
+    },
+    {
+      "key": "1366-test",
+      "route": "test",
+      "control_classification": "restored_pitch_test_controls",
+      "control_differing_pixels": 236866,
+      "historic_vs_head_pixels": 175345,
+      "historic_vs_current_pixels": 386693
+    },
+    {
+      "key": "1366-users",
+      "route": "users",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 37476,
+      "historic_vs_current_pixels": 37476
+    },
+    {
+      "key": "1366-voice",
+      "route": "voice",
+      "control_classification": "server_audio_requirements_copy",
+      "control_differing_pixels": 966,
+      "historic_vs_head_pixels": 250890,
+      "historic_vs_current_pixels": 250625
+    },
+    {
+      "key": "1440-admin",
+      "route": "admin",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 46773,
+      "historic_vs_current_pixels": 46773
+    },
+    {
+      "key": "1440-agents",
+      "route": "agents",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 39026,
+      "historic_vs_current_pixels": 39026
+    },
+    {
+      "key": "1440-albums",
+      "route": "albums",
+      "control_classification": "no_pixel_change_at_locked_comparison",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 127751,
+      "historic_vs_current_pixels": 127751
+    },
+    {
+      "key": "1440-arrange",
+      "route": "arrange",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 380703,
+      "historic_vs_current_pixels": 380703
+    },
+    {
+      "key": "1440-billing",
+      "route": "billing",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 38870,
+      "historic_vs_current_pixels": 38870
+    },
+    {
+      "key": "1440-compose",
+      "route": "compose",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 220434,
+      "historic_vs_current_pixels": 220434
+    },
+    {
+      "key": "1440-create",
+      "route": "create",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 405241,
+      "historic_vs_current_pixels": 405241
+    },
+    {
+      "key": "1440-create-chat",
+      "route": "create-chat",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 259861,
+      "historic_vs_current_pixels": 259861
+    },
+    {
+      "key": "1440-discover",
+      "route": "discover",
+      "control_classification": "no_pixel_change_at_locked_comparison",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 149795,
+      "historic_vs_current_pixels": 149794
+    },
+    {
+      "key": "1440-explore",
+      "route": "explore",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 223671,
+      "historic_vs_current_pixels": 223671
+    },
+    {
+      "key": "1440-favorites",
+      "route": "favorites",
+      "control_classification": "no_pixel_change_at_locked_comparison",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 452842,
+      "historic_vs_current_pixels": 452843
+    },
+    {
+      "key": "1440-gpu",
+      "route": "gpu",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 36433,
+      "historic_vs_current_pixels": 36433
+    },
+    {
+      "key": "1440-history",
+      "route": "history",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 127442,
+      "historic_vs_current_pixels": 127442
+    },
+    {
+      "key": "1440-home",
+      "route": "home",
+      "control_classification": "no_pixel_change_at_locked_comparison",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 89479,
+      "historic_vs_current_pixels": 89477
+    },
+    {
+      "key": "1440-home-compact",
+      "route": "home-compact",
+      "control_classification": "no_pixel_change_at_locked_comparison",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 95165,
+      "historic_vs_current_pixels": 95166
+    },
+    {
+      "key": "1440-landing",
+      "route": "landing",
+      "control_classification": "no_pixel_change_at_locked_comparison",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 254405,
+      "historic_vs_current_pixels": 254405
+    },
+    {
+      "key": "1440-library",
+      "route": "library",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 153840,
+      "historic_vs_current_pixels": 153840
+    },
+    {
+      "key": "1440-lyrics",
+      "route": "lyrics",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 171075,
+      "historic_vs_current_pixels": 171075
+    },
+    {
+      "key": "1440-member",
+      "route": "member",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 687305,
+      "historic_vs_current_pixels": 687305
+    },
+    {
+      "key": "1440-models",
+      "route": "models",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 40781,
+      "historic_vs_current_pixels": 40781
+    },
+    {
+      "key": "1440-plan",
+      "route": "plan",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 196368,
+      "historic_vs_current_pixels": 196368
+    },
+    {
+      "key": "1440-player",
+      "route": "player",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 170400,
+      "historic_vs_current_pixels": 170400
+    },
+    {
+      "key": "1440-player-night",
+      "route": "player-night",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 394771,
+      "historic_vs_current_pixels": 394771
+    },
+    {
+      "key": "1440-playlist",
+      "route": "playlist",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 332526,
+      "historic_vs_current_pixels": 332526
+    },
+    {
+      "key": "1440-profile",
+      "route": "profile",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 312675,
+      "historic_vs_current_pixels": 312675
+    },
+    {
+      "key": "1440-projects",
+      "route": "projects",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 416734,
+      "historic_vs_current_pixels": 416734
+    },
+    {
+      "key": "1440-recommend",
+      "route": "recommend",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 736477,
+      "historic_vs_current_pixels": 736477
+    },
+    {
+      "key": "1440-report",
+      "route": "report",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 738845,
+      "historic_vs_current_pixels": 738845
+    },
+    {
+      "key": "1440-rights",
+      "route": "rights",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 39022,
+      "historic_vs_current_pixels": 39022
+    },
+    {
+      "key": "1440-search",
+      "route": "search",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 437460,
+      "historic_vs_current_pixels": 437460
+    },
+    {
+      "key": "1440-sing",
+      "route": "sing",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 215012,
+      "historic_vs_current_pixels": 215012
+    },
+    {
+      "key": "1440-studio",
+      "route": "studio",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 378462,
+      "historic_vs_current_pixels": 378462
+    },
+    {
+      "key": "1440-sys",
+      "route": "sys",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 39174,
+      "historic_vs_current_pixels": 39174
+    },
+    {
+      "key": "1440-tasks",
+      "route": "tasks",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 38722,
+      "historic_vs_current_pixels": 38722
+    },
+    {
+      "key": "1440-test",
+      "route": "test",
+      "control_classification": "restored_pitch_test_controls",
+      "control_differing_pixels": 290924,
+      "historic_vs_head_pixels": 197544,
+      "historic_vs_current_pixels": 463185
+    },
+    {
+      "key": "1440-users",
+      "route": "users",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 36406,
+      "historic_vs_current_pixels": 36406
+    },
+    {
+      "key": "1440-voice",
+      "route": "voice",
+      "control_classification": "server_audio_requirements_copy",
+      "control_differing_pixels": 938,
+      "historic_vs_head_pixels": 224116,
+      "historic_vs_current_pixels": 224020
+    },
+    {
+      "key": "1920-admin",
+      "route": "admin",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 50932,
+      "historic_vs_current_pixels": 50932
+    },
+    {
+      "key": "1920-agents",
+      "route": "agents",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 41068,
+      "historic_vs_current_pixels": 41068
+    },
+    {
+      "key": "1920-albums",
+      "route": "albums",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 222968,
+      "historic_vs_current_pixels": 222968
+    },
+    {
+      "key": "1920-arrange",
+      "route": "arrange",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 735366,
+      "historic_vs_current_pixels": 735366
+    },
+    {
+      "key": "1920-billing",
+      "route": "billing",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 40936,
+      "historic_vs_current_pixels": 40936
+    },
+    {
+      "key": "1920-compose",
+      "route": "compose",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 303424,
+      "historic_vs_current_pixels": 303424
+    },
+    {
+      "key": "1920-create",
+      "route": "create",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 599593,
+      "historic_vs_current_pixels": 599593
+    },
+    {
+      "key": "1920-create-chat",
+      "route": "create-chat",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 475766,
+      "historic_vs_current_pixels": 475766
+    },
+    {
+      "key": "1920-discover",
+      "route": "discover",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 97131,
+      "historic_vs_current_pixels": 97131
+    },
+    {
+      "key": "1920-explore",
+      "route": "explore",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 316679,
+      "historic_vs_current_pixels": 316679
+    },
+    {
+      "key": "1920-favorites",
+      "route": "favorites",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 615267,
+      "historic_vs_current_pixels": 615267
+    },
+    {
+      "key": "1920-gpu",
+      "route": "gpu",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 38408,
+      "historic_vs_current_pixels": 38408
+    },
+    {
+      "key": "1920-history",
+      "route": "history",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 222791,
+      "historic_vs_current_pixels": 222791
+    },
+    {
+      "key": "1920-home",
+      "route": "home",
+      "control_classification": "no_pixel_change_at_locked_comparison",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 234735,
+      "historic_vs_current_pixels": 234735
+    },
+    {
+      "key": "1920-home-compact",
+      "route": "home-compact",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 254499,
+      "historic_vs_current_pixels": 254499
+    },
+    {
+      "key": "1920-landing",
+      "route": "landing",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 374162,
+      "historic_vs_current_pixels": 374162
+    },
+    {
+      "key": "1920-library",
+      "route": "library",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 269067,
+      "historic_vs_current_pixels": 269067
+    },
+    {
+      "key": "1920-lyrics",
+      "route": "lyrics",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 521073,
+      "historic_vs_current_pixels": 521073
+    },
+    {
+      "key": "1920-member",
+      "route": "member",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 1060213,
+      "historic_vs_current_pixels": 1060213
+    },
+    {
+      "key": "1920-models",
+      "route": "models",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 42833,
+      "historic_vs_current_pixels": 42833
+    },
+    {
+      "key": "1920-plan",
+      "route": "plan",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 308362,
+      "historic_vs_current_pixels": 308362
+    },
+    {
+      "key": "1920-player",
+      "route": "player",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 184264,
+      "historic_vs_current_pixels": 184264
+    },
+    {
+      "key": "1920-player-night",
+      "route": "player-night",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 531723,
+      "historic_vs_current_pixels": 531723
+    },
+    {
+      "key": "1920-playlist",
+      "route": "playlist",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 383055,
+      "historic_vs_current_pixels": 383055
+    },
+    {
+      "key": "1920-profile",
+      "route": "profile",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 415739,
+      "historic_vs_current_pixels": 415739
+    },
+    {
+      "key": "1920-projects",
+      "route": "projects",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 644227,
+      "historic_vs_current_pixels": 644227
+    },
+    {
+      "key": "1920-recommend",
+      "route": "recommend",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 1140427,
+      "historic_vs_current_pixels": 1140427
+    },
+    {
+      "key": "1920-report",
+      "route": "report",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 1144239,
+      "historic_vs_current_pixels": 1144239
+    },
+    {
+      "key": "1920-rights",
+      "route": "rights",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 41029,
+      "historic_vs_current_pixels": 41029
+    },
+    {
+      "key": "1920-search",
+      "route": "search",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 642780,
+      "historic_vs_current_pixels": 642780
+    },
+    {
+      "key": "1920-sing",
+      "route": "sing",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 171653,
+      "historic_vs_current_pixels": 171653
+    },
+    {
+      "key": "1920-studio",
+      "route": "studio",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 602655,
+      "historic_vs_current_pixels": 602655
+    },
+    {
+      "key": "1920-sys",
+      "route": "sys",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 41209,
+      "historic_vs_current_pixels": 41209
+    },
+    {
+      "key": "1920-tasks",
+      "route": "tasks",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 40708,
+      "historic_vs_current_pixels": 40708
+    },
+    {
+      "key": "1920-test",
+      "route": "test",
+      "control_classification": "restored_pitch_test_controls",
+      "control_differing_pixels": 402197,
+      "historic_vs_head_pixels": 545909,
+      "historic_vs_current_pixels": 898788
+    },
+    {
+      "key": "1920-users",
+      "route": "users",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 38567,
+      "historic_vs_current_pixels": 38567
+    },
+    {
+      "key": "1920-voice",
+      "route": "voice",
+      "control_classification": "server_audio_requirements_copy",
+      "control_differing_pixels": 1726,
+      "historic_vs_head_pixels": 394288,
+      "historic_vs_current_pixels": 394107
+    },
+    {
+      "key": "390-admin",
+      "route": "admin",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 57228,
+      "historic_vs_current_pixels": 57228
+    },
+    {
+      "key": "390-agents",
+      "route": "agents",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 62243,
+      "historic_vs_current_pixels": 62243
+    },
+    {
+      "key": "390-albums",
+      "route": "albums",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 68057,
+      "historic_vs_current_pixels": 68057
+    },
+    {
+      "key": "390-arrange",
+      "route": "arrange",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 91200,
+      "historic_vs_current_pixels": 91200
+    },
+    {
+      "key": "390-billing",
+      "route": "billing",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 60921,
+      "historic_vs_current_pixels": 60921
+    },
+    {
+      "key": "390-compose",
+      "route": "compose",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 105630,
+      "historic_vs_current_pixels": 105630
+    },
+    {
+      "key": "390-create",
+      "route": "create",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 61164,
+      "historic_vs_current_pixels": 61164
+    },
+    {
+      "key": "390-create-chat",
+      "route": "create-chat",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 100684,
+      "historic_vs_current_pixels": 100684
+    },
+    {
+      "key": "390-discover",
+      "route": "discover",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 32415,
+      "historic_vs_current_pixels": 32415
+    },
+    {
+      "key": "390-explore",
+      "route": "explore",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 22525,
+      "historic_vs_current_pixels": 22525
+    },
+    {
+      "key": "390-favorites",
+      "route": "favorites",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 67801,
+      "historic_vs_current_pixels": 67801
+    },
+    {
+      "key": "390-gpu",
+      "route": "gpu",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 59043,
+      "historic_vs_current_pixels": 59043
+    },
+    {
+      "key": "390-history",
+      "route": "history",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 67830,
+      "historic_vs_current_pixels": 67830
+    },
+    {
+      "key": "390-home",
+      "route": "home",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 57489,
+      "historic_vs_current_pixels": 57489
+    },
+    {
+      "key": "390-home-compact",
+      "route": "home-compact",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 47483,
+      "historic_vs_current_pixels": 47483
+    },
+    {
+      "key": "390-landing",
+      "route": "landing",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 10948,
+      "historic_vs_current_pixels": 10948
+    },
+    {
+      "key": "390-library",
+      "route": "library",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 58012,
+      "historic_vs_current_pixels": 58012
+    },
+    {
+      "key": "390-lyrics",
+      "route": "lyrics",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 108802,
+      "historic_vs_current_pixels": 108802
+    },
+    {
+      "key": "390-member",
+      "route": "member",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 63385,
+      "historic_vs_current_pixels": 63385
+    },
+    {
+      "key": "390-models",
+      "route": "models",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 62510,
+      "historic_vs_current_pixels": 62510
+    },
+    {
+      "key": "390-plan",
+      "route": "plan",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 103305,
+      "historic_vs_current_pixels": 103305
+    },
+    {
+      "key": "390-player",
+      "route": "player",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 73295,
+      "historic_vs_current_pixels": 73295
+    },
+    {
+      "key": "390-player-night",
+      "route": "player-night",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 62346,
+      "historic_vs_current_pixels": 62346
+    },
+    {
+      "key": "390-playlist",
+      "route": "playlist",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 23651,
+      "historic_vs_current_pixels": 23651
+    },
+    {
+      "key": "390-profile",
+      "route": "profile",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 26822,
+      "historic_vs_current_pixels": 26822
+    },
+    {
+      "key": "390-projects",
+      "route": "projects",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 80851,
+      "historic_vs_current_pixels": 80851
+    },
+    {
+      "key": "390-recommend",
+      "route": "recommend",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 210554,
+      "historic_vs_current_pixels": 210554
+    },
+    {
+      "key": "390-report",
+      "route": "report",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 203094,
+      "historic_vs_current_pixels": 203094
+    },
+    {
+      "key": "390-rights",
+      "route": "rights",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 61157,
+      "historic_vs_current_pixels": 61157
+    },
+    {
+      "key": "390-search",
+      "route": "search",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 81107,
+      "historic_vs_current_pixels": 81107
+    },
+    {
+      "key": "390-sing",
+      "route": "sing",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 102301,
+      "historic_vs_current_pixels": 102301
+    },
+    {
+      "key": "390-studio",
+      "route": "studio",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 138746,
+      "historic_vs_current_pixels": 138746
+    },
+    {
+      "key": "390-sys",
+      "route": "sys",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 60498,
+      "historic_vs_current_pixels": 60498
+    },
+    {
+      "key": "390-tasks",
+      "route": "tasks",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 61019,
+      "historic_vs_current_pixels": 61019
+    },
+    {
+      "key": "390-test",
+      "route": "test",
+      "control_classification": "restored_pitch_test_controls",
+      "control_differing_pixels": 82093,
+      "historic_vs_head_pixels": 64990,
+      "historic_vs_current_pixels": 138520
+    },
+    {
+      "key": "390-users",
+      "route": "users",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 61594,
+      "historic_vs_current_pixels": 61594
+    },
+    {
+      "key": "390-voice",
+      "route": "voice",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 91524,
+      "historic_vs_current_pixels": 91524
+    },
+    {
+      "key": "768-admin",
+      "route": "admin",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 33334,
+      "historic_vs_current_pixels": 33334
+    },
+    {
+      "key": "768-agents",
+      "route": "agents",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 27854,
+      "historic_vs_current_pixels": 27854
+    },
+    {
+      "key": "768-albums",
+      "route": "albums",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 121980,
+      "historic_vs_current_pixels": 121980
+    },
+    {
+      "key": "768-arrange",
+      "route": "arrange",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 162255,
+      "historic_vs_current_pixels": 162255
+    },
+    {
+      "key": "768-billing",
+      "route": "billing",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 27366,
+      "historic_vs_current_pixels": 27366
+    },
+    {
+      "key": "768-compose",
+      "route": "compose",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 191988,
+      "historic_vs_current_pixels": 191988
+    },
+    {
+      "key": "768-create",
+      "route": "create",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 200028,
+      "historic_vs_current_pixels": 200028
+    },
+    {
+      "key": "768-create-chat",
+      "route": "create-chat",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 236583,
+      "historic_vs_current_pixels": 236583
+    },
+    {
+      "key": "768-discover",
+      "route": "discover",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 80719,
+      "historic_vs_current_pixels": 80719
+    },
+    {
+      "key": "768-explore",
+      "route": "explore",
+      "control_classification": "no_pixel_change_at_locked_comparison",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 50310,
+      "historic_vs_current_pixels": 50310
+    },
+    {
+      "key": "768-favorites",
+      "route": "favorites",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 112448,
+      "historic_vs_current_pixels": 112448
+    },
+    {
+      "key": "768-gpu",
+      "route": "gpu",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 25117,
+      "historic_vs_current_pixels": 25117
+    },
+    {
+      "key": "768-history",
+      "route": "history",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 117739,
+      "historic_vs_current_pixels": 117739
+    },
+    {
+      "key": "768-home",
+      "route": "home",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 141962,
+      "historic_vs_current_pixels": 141962
+    },
+    {
+      "key": "768-home-compact",
+      "route": "home-compact",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 135411,
+      "historic_vs_current_pixels": 135411
+    },
+    {
+      "key": "768-landing",
+      "route": "landing",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 333171,
+      "historic_vs_current_pixels": 333171
+    },
+    {
+      "key": "768-library",
+      "route": "library",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 99947,
+      "historic_vs_current_pixels": 99947
+    },
+    {
+      "key": "768-lyrics",
+      "route": "lyrics",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 175098,
+      "historic_vs_current_pixels": 175098
+    },
+    {
+      "key": "768-member",
+      "route": "member",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 521353,
+      "historic_vs_current_pixels": 521353
+    },
+    {
+      "key": "768-models",
+      "route": "models",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 29846,
+      "historic_vs_current_pixels": 29846
+    },
+    {
+      "key": "768-plan",
+      "route": "plan",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 316150,
+      "historic_vs_current_pixels": 316150
+    },
+    {
+      "key": "768-player",
+      "route": "player",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 42353,
+      "historic_vs_current_pixels": 42353
+    },
+    {
+      "key": "768-player-night",
+      "route": "player-night",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 62199,
+      "historic_vs_current_pixels": 62199
+    },
+    {
+      "key": "768-playlist",
+      "route": "playlist",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 383507,
+      "historic_vs_current_pixels": 383507
+    },
+    {
+      "key": "768-profile",
+      "route": "profile",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 307083,
+      "historic_vs_current_pixels": 307083
+    },
+    {
+      "key": "768-projects",
+      "route": "projects",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 472170,
+      "historic_vs_current_pixels": 472170
+    },
+    {
+      "key": "768-recommend",
+      "route": "recommend",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 542188,
+      "historic_vs_current_pixels": 542188
+    },
+    {
+      "key": "768-report",
+      "route": "report",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 543179,
+      "historic_vs_current_pixels": 543179
+    },
+    {
+      "key": "768-rights",
+      "route": "rights",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 27683,
+      "historic_vs_current_pixels": 27683
+    },
+    {
+      "key": "768-search",
+      "route": "search",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 302668,
+      "historic_vs_current_pixels": 302668
+    },
+    {
+      "key": "768-sing",
+      "route": "sing",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 250764,
+      "historic_vs_current_pixels": 250764
+    },
+    {
+      "key": "768-studio",
+      "route": "studio",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 256578,
+      "historic_vs_current_pixels": 256578
+    },
+    {
+      "key": "768-sys",
+      "route": "sys",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 27676,
+      "historic_vs_current_pixels": 27676
+    },
+    {
+      "key": "768-tasks",
+      "route": "tasks",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 27386,
+      "historic_vs_current_pixels": 27386
+    },
+    {
+      "key": "768-test",
+      "route": "test",
+      "control_classification": "restored_pitch_test_controls",
+      "control_differing_pixels": 161871,
+      "historic_vs_head_pixels": 274042,
+      "historic_vs_current_pixels": 409545
+    },
+    {
+      "key": "768-users",
+      "route": "users",
+      "control_classification": "same_png",
+      "control_differing_pixels": 0,
+      "historic_vs_head_pixels": 25354,
+      "historic_vs_current_pixels": 25354
+    },
+    {
+      "key": "768-voice",
+      "route": "voice",
+      "control_classification": "server_audio_requirements_copy",
+      "control_differing_pixels": 563,
+      "historic_vs_head_pixels": 275678,
+      "historic_vs_current_pixels": 275547
+    }
+  ]
+}

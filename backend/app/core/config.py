@@ -70,6 +70,7 @@ class Settings(BaseSettings):
     TRUSTED_PROXY_IPS: list[str] = []
     # Redis 共享限流（可选）：配置后多实例共享；不可达时降级到进程内并记录
     REDIS_URL: str | None = None
+    MULTI_INSTANCE: bool = False
 
     # 数据库：PostgreSQL 为唯一真源
     DATABASE_URL: str = "postgresql+psycopg://postgres:postgres@127.0.0.1:5432/zhixian"
@@ -100,12 +101,17 @@ class Settings(BaseSettings):
     # 等待队列硬上限（P0-12）：排队中的请求超过该值直接拒绝，防止在途许可
     # 长时间被占时内存与连接被无界排队拖垮。
     AUDIO_ANALYSIS_QUEUE_MAX_DEPTH: int = 32
+    AUDIO_ANALYSIS_GLOBAL_CONCURRENCY: int = 4
+    AUDIO_ANALYSIS_HARD_TIMEOUT_SECONDS: float = 30.0
+    AUDIO_ANALYSIS_WORKER_MEMORY_MB: int = 384
+    AUDIO_SHUTDOWN_TIMEOUT_SECONDS: float = 5.0
     UPLOAD_DEDUP_WINDOW_SECONDS: int = 600
     RANGE_MIN_CONFIDENCE: float = 0.6
     RANGE_MIN_DURATION: float = 0.25
     RANGE_DEVIATION_TOLERANCE_CENTS: float = 50.0
     RANGE_MAX_DEVIATION_CENTS: float = 60.0
     MAX_REQUEST_BYTES: int = 21 * 1024 * 1024
+    UPLOAD_MAX_IN_FLIGHT: int = 4
 
     # 前端 / CORS / 安全响应头
     CORS_ORIGINS: list[str] = [
@@ -141,11 +147,17 @@ class Settings(BaseSettings):
             raise ValueError("ACCESS_TOKEN_EXPIRE_MINUTES 必须在 1~120 分钟之间")
         if self.REFRESH_TOKEN_EXPIRE_DAYS <= 0 or self.REFRESH_TOKEN_EXPIRE_DAYS > 30:
             raise ValueError("REFRESH_TOKEN_EXPIRE_DAYS 必须在 1~30 天之间")
+        if min(self.UPLOAD_MAX_IN_FLIGHT, self.AUDIO_ANALYSIS_GLOBAL_CONCURRENCY,
+               self.AUDIO_ANALYSIS_WORKER_MEMORY_MB, self.AUDIO_SHUTDOWN_TIMEOUT_SECONDS,
+               self.AUDIO_ANALYSIS_HARD_TIMEOUT_SECONDS) <= 0:
+            raise ValueError("音频资源上限必须为正数")
 
         if not self.is_production:
             return self
 
         errors: list[str] = []
+        if self.MULTI_INSTANCE and not self.REDIS_URL:
+            errors.append("多实例生产环境必须配置 REDIS_URL")
         secret = (self.SECRET_KEY or "").strip()
         if secret.lower() in WEAK_SECRETS or len(secret) < 32:
             errors.append("SECRET_KEY 生产环境必须为 >=32 位的随机字符串，且不得使用默认值")

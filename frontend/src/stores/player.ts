@@ -1,4 +1,5 @@
 import { ref } from 'vue'
+import { isCurrent, onSessionReset, snapshot } from '../api/session'
 import { tracks, lengths, np } from './catalog'
 import { toast } from './ui'
 
@@ -69,11 +70,15 @@ export async function toggle() {
     playing.value = false
     return
   }
+  const session = snapshot()
+  const source = localAudio.value
   try {
     await audio.play()
+    if (!isCurrent(session) || localAudio.value !== source) return
     playing.value = true
     playerOpen.value = true
   } catch {
+    if (!isCurrent(session) || localAudio.value !== source) return
     playing.value = false
     playerOpen.value = false
     toast('浏览器无法播放该音频格式。')
@@ -120,3 +125,16 @@ export function tone(midi: number) {
     toast('当前浏览器不支持音频参考音。')
   }
 }
+
+export function resetPlayer() {
+  dismissPlayer()
+  audio.removeAttribute('src')
+  audio.load()
+  if (localAudio.value) URL.revokeObjectURL(localAudio.value.url)
+  localAudio.value = null
+  duration.value = null
+  song.value = 0
+  loop.value = false
+  audio.loop = false
+}
+onSessionReset(resetPlayer)

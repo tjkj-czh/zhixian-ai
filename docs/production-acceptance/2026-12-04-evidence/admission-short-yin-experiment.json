@@ -1,0 +1,1884 @@
+{
+  "windowSamples": 1024,
+  "elapsedSeconds": 46.55,
+  "rows": [
+    {
+      "group": "synthetic",
+      "name": "sine",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "sine",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "sine",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "sine",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "sine",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "sine",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "sine",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "sine",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "harmonic_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "harmonic_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "harmonic_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "harmonic_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "harmonic_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "harmonic_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "harmonic_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "harmonic_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "glissando",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "noisy_voice",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "noisy_voice",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "noisy_voice",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "wav_24bit",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "wav_stereo",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "wav_8bit",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "wav_8khz",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "wav_48khz",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "synthetic",
+      "name": "wav_alaw",
+      "current": "wav_encoding_unsupported",
+      "candidate": "wav_encoding_unsupported"
+    },
+    {
+      "group": "synthetic",
+      "name": "wav_12bit",
+      "current": "wav_bitdepth_unsupported",
+      "candidate": "wav_bitdepth_unsupported"
+    },
+    {
+      "group": "synthetic",
+      "name": "wav_3channels",
+      "current": "wav_channels_unsupported",
+      "candidate": "wav_channels_unsupported"
+    },
+    {
+      "group": "synthetic",
+      "name": "wav_4khz",
+      "current": "wav_samplerate_unsupported",
+      "candidate": "wav_samplerate_unsupported"
+    },
+    {
+      "group": "synthetic",
+      "name": "wav_192khz",
+      "current": "wav_samplerate_unsupported",
+      "candidate": "wav_samplerate_unsupported"
+    },
+    {
+      "group": "synthetic",
+      "name": "wav_bad_align",
+      "current": "wav_header_invalid",
+      "candidate": "wav_header_invalid"
+    },
+    {
+      "group": "synthetic",
+      "name": "silence",
+      "current": "audio_silent",
+      "candidate": "audio_silent"
+    },
+    {
+      "group": "synthetic",
+      "name": "white_noise",
+      "current": "insufficient_voice",
+      "candidate": "insufficient_voice"
+    },
+    {
+      "group": "synthetic",
+      "name": "chord_music",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "synthetic",
+      "name": "duo_music",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "synthetic",
+      "name": "clipped",
+      "current": "audio_clipped",
+      "candidate": "audio_clipped"
+    },
+    {
+      "group": "synthetic",
+      "name": "too_short",
+      "current": "audio_too_short",
+      "candidate": "audio_too_short"
+    },
+    {
+      "group": "synthetic",
+      "name": "too_long",
+      "current": "audio_too_long",
+      "candidate": "audio_too_long"
+    },
+    {
+      "group": "synthetic",
+      "name": "corrupt",
+      "current": "wav_header_invalid",
+      "candidate": "wav_header_invalid"
+    },
+    {
+      "group": "synthetic",
+      "name": "empty",
+      "current": "empty_file",
+      "candidate": "empty_file"
+    },
+    {
+      "group": "synthetic",
+      "name": "oversize",
+      "current": "file_too_large",
+      "candidate": "file_too_large"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_arpeggios_lip_trill_i",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_arpeggios_lip_trill_u",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_long_trillo_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_long_trillo_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_scales_c_fast_forte_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f1_scales_c_fast_piano_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_arpeggios_lip_trill_e",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_arpeggios_lip_trill_i",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_long_trillo_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_long_trillo_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_scales_c_fast_forte_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f2_scales_c_fast_piano_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_arpeggios_c_fast_piano_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_arpeggios_f_fast_piano_e",
+      "current": "audio_too_short",
+      "candidate": "audio_too_short"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_arpeggios_f_fast_piano_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_dona_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_long_forte_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_long_forte_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_scales_c_fast_forte_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f3_scales_c_fast_forte_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_arpeggios_c_fast_piano_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_arpeggios_f_fast_forte_e",
+      "current": "audio_too_short",
+      "candidate": "audio_too_short"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_arpeggios_f_fast_piano_e",
+      "current": "audio_too_short",
+      "candidate": "audio_too_short"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_dona_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_long_trillo_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_long_trillo_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_scales_c_fast_piano_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f4_scales_c_fast_piano_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_arpeggios_c_fast_forte_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_arpeggios_c_fast_forte_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_arpeggios_f_fast_forte_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_long_forte_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_long_straight_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_scales_c_fast_piano_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f5_scales_f_fast_piano_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_arpeggios_belt_2_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_arpeggios_belt_2_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_arpeggios_belt_2_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_dona_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_long_trillo_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_long_trillo_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_scales_f_fast_forte_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f6_scales_f_fast_piano_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_ long_trillo_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_ long_trillo_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_arpeggios_lip_trill_i",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_arpeggios_lip_trill_o",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_arpeggios_lip_trill_u",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_scales_c_fast_forte_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f7_scales_c_fast_piano_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_arpeggios_lip_trill_o",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_arpeggios_lip_trill_u",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_long_trillo_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_long_trillo_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_scales_c_fast_piano_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f8_scales_f_fast_piano_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_arpeggios_belt_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_arpeggios_belt_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_arpeggios_belt_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_long_trillo_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_long_trillo_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_scales_c_fast_piano_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "f9_scales_f_fast_forte_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_arpeggios_lip_trill_i",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_arpeggios_lip_trill_o",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_caro_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_long_straight_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_long_straight_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_scales_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m10_scales_straight_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_arpeggios_lip_trill_o",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_arpeggios_lip_trill_u",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_dona_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_long_forte_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_long_trillo_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_scales_c_fast_forte_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m11_scales_c_fast_forte_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_arpeggios_straight_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_arpeggios_straight_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_long_straight_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_long_trillo_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_scales_c_fast_piano_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m1_scales_c_fast_piano_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_arpeggios_belt_a",
+      "current": "polyphonic_audio",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_arpeggios_belt_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_arpeggios_belt_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_long_trillo_e",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_long_trillo_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_scales_c_fast_forte_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m2_scales_c_fast_piano_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_arpeggios_f_fast_forte_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_arpeggios_f_fast_forte_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_arpeggios_f_fast_piano_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_dona_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_long_forte_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_long_trillo_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_scales_c_fast_forte_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m3_scales_c_fast_piano_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_arpeggios_c_fast_forte_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_arpeggios_c_fast_piano_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_arpeggios_f_fast_forte_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_dona_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_long_trillo_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_long_trillo_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_scales_f_fast_piano_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m4_scales_f_fast_piano_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_arpeggios_c_fast_forte_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_arpeggios_c_fast_forte_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_arpeggios_c_fast_forte_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_long_trillo_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_long_trillo_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_scales_belt_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m5_scales_belt_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_arpeggios_c_fast_forte_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_arpeggios_f_fast_forte_i",
+      "current": "audio_too_short",
+      "candidate": "audio_too_short"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_arpeggios_f_fast_forte_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_long_forte_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_long_trillo_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_scales_c_fast_forte_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m6_scales_c_fast_piano_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_arpeggios_lip_trill_e",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_arpeggios_lip_trill_o",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_arpeggios_lip_trill_u",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_long_trillo_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_long_trillo_u",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_scales_c_fast_piano_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m7_scales_c_fast_piano_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_arpeggios_f_fast_piano_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_arpeggios_f_fast_piano_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_arpeggios_f_fast_piano_o",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_dona_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_long_forte_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_long_trillo_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_scales_c_fast_piano_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m8_scales_c_fast_piano_u",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_arpeggios_lip_trill_e",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_arpeggios_lip_trill_i",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_arpeggios_lip_trill_u",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_dona_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_long_trillo_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_long_trillo_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_row_straight",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_row_vibrato",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_scales_c_fast_forte_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-200",
+      "name": "m9_scales_c_fast_forte_i",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f1_arpeggios_lip_trill_e",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f2_arpeggios_lip_trill_o",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f3_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f4_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f5_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f6_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f7_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f8_arpeggios_lip_trill_e",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "f9_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m10_arpeggios_lip_trill_e",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m11_arpeggios_lip_trill_e",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m1_arpeggios_lip_trill_e",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m2_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m3_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m4_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m5_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m6_arpeggios_lip_trill_a",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m7_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m8_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocalset-holdout",
+      "name": "m9_arpeggios_lip_trill_a",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "00_BN1-129-Eb_comp_mic",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "00_Jazz2-187-F#_comp_mic",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "01_BN1-129-Eb_comp_mic",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "01_Jazz2-187-F#_comp_mic",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "02_BN1-129-Eb_comp_mic",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "02_Jazz2-187-F#_comp_mic",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "03_BN1-129-Eb_comp_mic",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "03_Jazz2-187-F#_comp_mic",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "04_BN1-129-Eb_comp_mic",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "04_Jazz2-187-F#_comp_mic",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "05_BN1-129-Eb_comp_mic",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "guitarset-holdout",
+      "name": "05_Jazz2-187-F#_comp_mic",
+      "current": "polyphonic_audio",
+      "candidate": "polyphonic_audio"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_31",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_25",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_19",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_18",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_24",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_30",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_26",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_32",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_33",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_27",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_23",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_37",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_36",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_22",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_34",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_20",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_21",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_35",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_3",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_2",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_1",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_5",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_40",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_4",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_6",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_7",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_9",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_8",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_10",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_38",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_39",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_11",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_13",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_12",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_16",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_17",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_29",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_15",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_14",
+      "current": "accepted",
+      "candidate": "accepted"
+    },
+    {
+      "group": "vocadito",
+      "name": "vocadito_28",
+      "current": "accepted",
+      "candidate": "accepted"
+    }
+  ]
+}

@@ -1,115 +1,185 @@
-import axios, { AxiosError } from 'axios'
-import { clearSession, getToken, setToken, getUser, setUser } from './session'
+import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
+import {
+  acceptSession, clearSession, getToken, isCurrent, onSessionReset, snapshot, withSessionCookie,
+  type SessionSnapshot,
+} from './session'
+import type { AuthResult } from '../types'
 
 export class ApiError extends Error {
-  status: number
-  code: string
-
-  constructor(message: string, status = 0, code = 'unknown') {
+  constructor(message: string, public status = 0, public code = 'unknown') {
     super(message)
     this.name = 'ApiError'
-    this.status = status
-    this.code = code
   }
 }
 
-export const http = axios.create({
-  baseURL: '/api/v1',
-  timeout: 15000,
-  withCredentials: true,
+export function sessionChanged() {
+  return new ApiError('当前会话已更换', 0, 'session_changed')
+}
+
+const options = { baseURL: '/api/v1', timeout: 15000, withCredentials: true }
+export const authHttp = axios.create(options)
+export const http = axios.create(options)
+type RequestSnapshot = InternalAxiosRequestConfig & {
+  session?: SessionSnapshot
+  sentToken?: string | null
+  retried?: boolean
+}
+
+export function acceptAuth(data: AuthResult) {
+  if (!data.token || !data.user || !data.session_id) throw new ApiError('认证响应缺少会话信息', 500)
+  acceptSession(data.token, data.user, data.session_id)
+}
+
+type SessionNotice =
+  | { type: 'login'; data: AuthResult }
+  | { type: 'logout'; sessionId: string }
+type RefreshResult = { data: AuthResult; completedAt: number }
+type RefreshNotice =
+  | { type: 'refresh-query'; sessionId: string }
+  | { type: 'refreshed' | 'refresh-reply'; result: RefreshResult }
+
+const channel = typeof BroadcastChannel === 'function' && typeof window !== 'undefined'
+  ? new BroadcastChannel('zx-auth-v2') : null
+
+export function announceSession(message: SessionNotice) { channel?.postMessage(message) }
+export function onSessionNotice(listener: (message: SessionNotice) => void) {
+  channel?.addEventListener('message', ({ data }: MessageEvent<SessionNotice | RefreshNotice>) => {
+    if (data.type === 'login' || data.type === 'logout') listener(data)
+  })
+}
+
+let lastRefresh: RefreshResult | undefined
+let finishPeerWait: (() => void) | undefined
+onSessionReset(() => { lastRefresh = undefined; finishPeerWait?.() })
+
+function matchesSession(data: AuthResult, s: SessionSnapshot) {
+  return data.session_id === s.sessionId && data.user?.id === s.userId && data.user?.tenant_id === s.tenantId
+}
+
+function fresh(result: RefreshResult) {
+  return Date.now() < result.completedAt + (result.data.expires_in - 2) * 1000
+}
+
+channel?.addEventListener('message', ({ data: message }: MessageEvent<SessionNotice | RefreshNotice>) => {
+  if (message.type !== 'refresh-query' && message.type !== 'refreshed' && message.type !== 'refresh-reply') return
+  const session = snapshot()
+  if (message.type === 'refresh-query') {
+    if (message.sessionId === session.sessionId && lastRefresh && lastRefresh.data.token === getToken() && fresh(lastRefresh)) {
+      channel.postMessage({ type: 'refresh-reply', result: lastRefresh } satisfies RefreshNotice)
+    }
+    return
+  }
+  const { result } = message
+  if (!result || !fresh(result) || !matchesSession(result.data, session)
+      || (lastRefresh && lastRefresh.completedAt >= result.completedAt)) return
+  acceptAuth(result.data)
+  lastRefresh = result
+  finishPeerWait?.()
 })
 
-/** 请求发出时的 token 快照，避免迟到的 401 清理掉已经更新的会话。 */
-type SnapshotConfig = { __tokenAtRequest?: string; __retried?: boolean }
-
-http.interceptors.request.use((config) => {
-  // 单一会话真源：Access Token 由 session 模块统一提供（仅内存，P0-04）
-  const token = getToken()
-  if (token) config.headers.Authorization = 'Bearer ' + token
-  ;(config as SnapshotConfig).__tokenAtRequest = token || ''
-  return config
-})
-
-/* ===== 401 单飞刷新（P0-05）=====
-   - 并发 401 共享同一次 /auth/refresh 请求（刷新风暴防护）；
-   - 每个原始请求至多自动重试一次（__retried 标记），避免副作用请求重复执行；
-   - 刷新失败 → 清理会话 + 通知 AuthStore 展示失效提示（不虚假提示成功）。 */
-let refreshInFlight: Promise<string | null> | null = null
-
-const unauthorizedListeners: Array<() => void> = []
-export function onUnauthorized(listener: () => void) {
-  unauthorizedListeners.push(listener)
-  return () => {
-    const i = unauthorizedListeners.indexOf(listener)
-    if (i > -1) unauthorizedListeners.splice(i, 1)
-  }
-}
-function notifyUnauthorized() {
-  unauthorizedListeners.forEach((fn) => { try { fn() } catch { /* ignore */ } })
+function waitForPeerRefresh(sessionId: string) {
+  if (!channel) return Promise.resolve()
+  // A tab can acquire the cookie lock before the browser delivers the previous tab's message.
+  return new Promise<void>((resolve) => {
+    const timer = window.setTimeout(finish, 350)
+    function finish() {
+      window.clearTimeout(timer)
+      finishPeerWait = undefined
+      resolve()
+    }
+    finishPeerWait = finish
+    channel.postMessage({ type: 'refresh-query', sessionId } satisfies RefreshNotice)
+  })
 }
 
-async function doRefresh(): Promise<string | null> {
-  // HttpOnly Refresh Cookie 由浏览器自动携带（withCredentials）
-  const { data } = await axios.post('/api/v1/auth/refresh', null, { withCredentials: true })
-  const token: string | null = data?.token ?? data?.access_token ?? null
-  if (!token) throw new ApiError('刷新接口未返回令牌', 500)
-  setToken(token, data?.user !== undefined ? data.user : getUser())
-  if (data?.user) setUser(data.user)
-  return token
+let flight: { generation: number; promise: Promise<void> } | undefined
+const unauthorizedListeners = new Set<() => void>()
+export function onUnauthorized(listener: () => void) { unauthorizedListeners.add(listener) }
+
+function invalidate() {
+  clearSession()
+  unauthorizedListeners.forEach((listener) => listener())
 }
 
-function singleFlightRefresh(): Promise<string | null> {
-  if (!refreshInFlight) {
-    refreshInFlight = doRefresh().catch((e) => {
-      // 刷新失败：会话彻底失效（撤销 / 过期 / 停用 / 网络异常）
-      clearSession()
-      notifyUnauthorized()
-      throw e
-    }).finally(() => {
-      refreshInFlight = null
-    })
-  }
-  return refreshInFlight
+export async function refreshCookie(expectedSession?: string) {
+  const { data } = await authHttp.post<AuthResult>('/auth/refresh', null, {
+    headers: expectedSession ? { 'X-ZX-Session': expectedSession } : undefined,
+  })
+  return data
 }
 
-http.interceptors.response.use(
-  (res) => res,
-  async (err: AxiosError<{ detail?: string | { message?: string; code?: string } }>) => {
-    const status = err.response?.status ?? 0
-    const detail = err.response?.data?.detail
-    const message =
-      typeof detail === 'string'
-        ? detail
-        : detail?.message || (status === 401 ? '登录已失效，请重新登录' : err.message)
-    const code = typeof detail === 'object' && detail?.code ? detail.code : 'http_' + status
-    const config = err.config as SnapshotConfig | undefined
-
-    if (status === 401 && config && !config.__retried && !String((config as { url?: string }).url || '').includes('/auth/refresh')) {
-      config.__retried = true
-      const sent = config.__tokenAtRequest ?? ''
-      const current = getToken() || ''
-      // 只对「发出该请求时所用的会话」做刷新重试；若期间已重新登录（token 变化），
-      // 这条迟到 401 属于旧会话，不得触发刷新也不得抹掉新会话。
-      if (sent === current) {
-        try {
-          const fresh = await singleFlightRefresh()
-          if (fresh && fresh !== sent) {
-            ;(config as { headers: Record<string, string> }).headers.Authorization = 'Bearer ' + fresh
-            return http.request(config as never)
-          }
-        } catch {
-          return Promise.reject(new ApiError(message, 401, code))
-        }
+function refresh(s: SessionSnapshot, sentToken: string | null) {
+  if (flight?.generation === s.generation) return flight.promise
+  const promise = withSessionCookie(async () => {
+    if (!isCurrent(s)) throw sessionChanged()
+    if (sentToken !== getToken()) return
+    if (s.sessionId) await waitForPeerRefresh(s.sessionId)
+    if (!isCurrent(s)) throw sessionChanged()
+    if (sentToken !== getToken()) return
+    try {
+      const data = await refreshCookie(s.sessionId ?? undefined)
+      if (!isCurrent(s)) throw sessionChanged()
+      if (!matchesSession(data, s)) {
+        throw new ApiError('刷新凭证与当前会话不匹配', 401, 'session_mismatch')
       }
-      return Promise.reject(new ApiError(message, 401, code))
+      acceptAuth(data)
+      lastRefresh = { data, completedAt: Date.now() }
+      channel?.postMessage({ type: 'refreshed', result: lastRefresh } satisfies RefreshNotice)
+    } catch (error) {
+      const status = axios.isAxiosError(error) ? error.response?.status : (error as ApiError).status
+      if (isCurrent(s) && (status === 401 || status === 403 || status === 409)) invalidate()
+      throw error
     }
+  }).finally(() => {
+    if (flight?.promise === promise) flight = undefined
+  })
+  flight = { generation: s.generation, promise }
+  return promise
+}
 
-    if (status === 401) {
-      // 刷新接口自身 401 或已重试仍 401：只清理发出该请求时所用的会话
-      const sent = config?.__tokenAtRequest ?? ''
-      const current = getToken() || ''
-      if (sent === current) clearSession()
-    }
-    return Promise.reject(new ApiError(message, status, code))
-  },
-)
+// Synchronous interception binds the identity at the caller's invocation.
+http.interceptors.request.use((config: RequestSnapshot) => {
+  if (config.session && !isCurrent(config.session)) throw sessionChanged()
+  config.session ??= snapshot()
+  config.sentToken = getToken()
+  if (config.sentToken) config.headers.set('Authorization', 'Bearer ' + config.sentToken)
+  return config
+}, (error) => { throw error }, { synchronous: true })
+
+function apiError(error: AxiosError<{ detail?: unknown; error?: { message?: string; code?: string } }>) {
+  const status = error.response?.status ?? 0
+  const payload = error.response?.data
+  const detail = payload?.detail ?? payload?.error
+  const fields = detail as { message?: string; code?: string } | undefined
+  return new ApiError(typeof detail === 'string' ? detail : fields?.message || error.message,
+    status, fields?.code || 'http_' + status)
+}
+
+authHttp.interceptors.response.use(undefined, (error) => Promise.reject(apiError(error)))
+const invalidCodes = new Set(['session_not_found', 'session_revoked', 'session_expired', 'session_mismatch',
+  'user_not_found', 'tenant_mismatch', 'token_invalid', 'token_type_mismatch', 'account_disabled'])
+const safeMethods = new Set(['get', 'head', 'options'])
+http.interceptors.response.use((response) => {
+  const config = response.config as RequestSnapshot
+  if (config.session && !isCurrent(config.session)) throw sessionChanged()
+  return response
+}, async (error) => {
+  const config = error.config as RequestSnapshot | undefined
+  const s = config?.session
+  if (s && !isCurrent(s)) throw sessionChanged()
+  const failure = apiError(error)
+  if (!config || !s?.sessionId || !config.sentToken) throw failure
+  if (invalidCodes.has(failure.code) && (failure.status === 401 || failure.status === 403)) {
+    if (getToken() === config.sentToken) invalidate()
+    throw failure
+  }
+  if (failure.status !== 401 || failure.code !== 'token_expired' || config.retried) throw failure
+  config.retried = true
+  if (getToken() === config.sentToken) await refresh(s, config.sentToken)
+  if (!isCurrent(s)) throw sessionChanged()
+  // Leave writes to an explicit user retry, including multipart uploads.
+  if (!safeMethods.has(config.method ?? 'get')) {
+    throw new ApiError('会话已续期，请重新提交操作', 401, 'write_retry_required')
+  }
+  return http.request(config)
+})

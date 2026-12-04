@@ -1,0 +1,61 @@
+{
+  "dataset": "https://doi.org/10.5281/zenodo.5578807",
+  "license": "CC-BY-4.0",
+  "archive_md5": "dea40fd18f14d899643c4ba221b33a46",
+  "clips": 40,
+  "sample_rate_hz": 22050,
+  "window": 2048,
+  "hop": 512,
+  "pyin_version": "1.0.1",
+  "upload_rejections": {},
+  "models": {
+    "yin": {
+      "frames": 35051,
+      "reference_voiced_frames": 23248,
+      "voicing_recall": 0.9907949070887818,
+      "voicing_false_alarm": 0.28230110988731677,
+      "raw_pitch_accuracy_at_50_cents": 0.9176703372333104,
+      "raw_chroma_accuracy_at_50_cents": 0.9327684101858225,
+      "mean_absolute_cents_on_jointly_voiced_frames": 44.09971634386803,
+      "octave_error_rate_on_jointly_voiced_frames": 0.014934444733871668,
+      "clip_seconds_median": 0.13948864999929356,
+      "clip_seconds_p95": 0.2854941700011295
+    },
+    "pyin": {
+      "frames": 35051,
+      "reference_voiced_frames": 23248,
+      "voicing_recall": 0.9932037164487267,
+      "voicing_false_alarm": 0.4878420740489706,
+      "raw_pitch_accuracy_at_50_cents": 0.931047832071576,
+      "raw_chroma_accuracy_at_50_cents": 0.9329404679972471,
+      "mean_absolute_cents_on_jointly_voiced_frames": 17.560277000726824,
+      "octave_error_rate_on_jointly_voiced_frames": 0.0019055868341273279,
+      "clip_seconds_median": 0.6935651000003418,
+      "clip_seconds_p95": 1.3291396799998436
+    },
+    "crepe_tiny": {
+      "frames": 35051,
+      "reference_voiced_frames": 23248,
+      "voicing_recall": 0.9914401238816243,
+      "voicing_false_alarm": 0.3641447089722952,
+      "raw_pitch_accuracy_at_50_cents": 0.9756968341362698,
+      "raw_chroma_accuracy_at_50_cents": 0.9783637302133517,
+      "mean_absolute_cents_on_jointly_voiced_frames": 15.4513276031876,
+      "octave_error_rate_on_jointly_voiced_frames": 0.00268992147164736,
+      "clip_seconds_median": 4.288424049999776,
+      "clip_seconds_p95": 8.998591550000127
+    },
+    "rmvpe": {
+      "frames": 35051,
+      "reference_voiced_frames": 23248,
+      "voicing_recall": 0.998666551961459,
+      "voicing_false_alarm": 0.29263746505125815,
+      "raw_pitch_accuracy_at_50_cents": 0.9815037852718513,
+      "raw_chroma_accuracy_at_50_cents": 0.9827081899518239,
+      "mean_absolute_cents_on_jointly_voiced_frames": 8.738120650219578,
+      "octave_error_rate_on_jointly_voiced_frames": 0.0012060128354223199,
+      "clip_seconds_median": 2.4470127999993565,
+      "clip_seconds_p95": 4.845956825000576
+    }
+  }
+}

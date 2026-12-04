@@ -1,0 +1,37 @@
+{
+  "dataset": "https://doi.org/10.5281/zenodo.5578807",
+  "license": "CC-BY-4.0",
+  "archive_md5": "dea40fd18f14d899643c4ba221b33a46",
+  "clips": 40,
+  "sample_rate_hz": 22050,
+  "window": 2048,
+  "hop": 512,
+  "pyin_version": "1.0.1",
+  "upload_rejections": {},
+  "models": {
+    "yin": {
+      "frames": 35051,
+      "reference_voiced_frames": 23248,
+      "voicing_recall": 0.9907949070887818,
+      "voicing_false_alarm": 0.28230110988731677,
+      "raw_pitch_accuracy_at_50_cents": 0.9176703372333104,
+      "raw_chroma_accuracy_at_50_cents": 0.9327684101858225,
+      "mean_absolute_cents_on_jointly_voiced_frames": 44.09971634386803,
+      "octave_error_rate_on_jointly_voiced_frames": 0.014934444733871668,
+      "clip_seconds_median": 0.059310150000783324,
+      "clip_seconds_p95": 0.10558401000062069
+    },
+    "pyin": {
+      "frames": 35051,
+      "reference_voiced_frames": 23248,
+      "voicing_recall": 0.9932037164487267,
+      "voicing_false_alarm": 0.4878420740489706,
+      "raw_pitch_accuracy_at_50_cents": 0.931047832071576,
+      "raw_chroma_accuracy_at_50_cents": 0.9329404679972471,
+      "mean_absolute_cents_on_jointly_voiced_frames": 17.560277000726824,
+      "octave_error_rate_on_jointly_voiced_frames": 0.0019055868341273279,
+      "clip_seconds_median": 0.4171870999998646,
+      "clip_seconds_p95": 0.7735602400005517
+    }
+  }
+}

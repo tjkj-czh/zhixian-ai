@@ -10,7 +10,7 @@ const executablePath = process.env.ZX_CHROMIUM_PATH || undefined
 
 export default defineConfig({
   testDir: './e2e',
-  testMatch: 'smoke.spec.ts',
+  testMatch: ['smoke.spec.ts', 'voice.spec.ts'],
   outputDir: path.join(artifactRoot, 'results'),
   timeout: 45_000,
   expect: { timeout: 10_000 },
@@ -21,10 +21,13 @@ export default defineConfig({
     ['json', { outputFile: path.join(artifactRoot, 'report.json') }],
   ],
   use: {
-    baseURL: 'http://127.0.0.1:5180',
+    baseURL: process.env.ZX_E2E_URL || 'http://localhost:5000',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    launchOptions: executablePath ? { executablePath } : {},
+    launchOptions: {
+      executablePath,
+      args: ['--use-fake-ui-for-media-stream', '--no-proxy-server'],
+    },
   },
   projects: [
     {
@@ -44,10 +47,4 @@ export default defineConfig({
       },
     },
   ],
-  webServer: {
-    command: 'npm run dev',
-    url: 'http://127.0.0.1:5180',
-    reuseExistingServer: true,
-    timeout: 120_000,
-  },
 })

@@ -110,6 +110,14 @@ def test_alembic_backfills_legacy_database():
         with engine.begin() as conn:
             for table in NEW_TABLES:
                 conn.execute(text(f'DROP TABLE IF EXISTS "{table}" CASCADE'))
+            conn.exec_driver_sql("ALTER TABLE voice_profile ALTER COLUMN confidence SET NOT NULL")
+            conn.exec_driver_sql("INSERT INTO tenant (id, name, plan, created_at) VALUES ('old-t', 'Legacy', 'free', now())")
+            conn.exec_driver_sql("INSERT INTO sys_user (id, tenant_id, username, password_hash, role, is_active, created_at) "
+                                 "VALUES ('old-u', 'old-t', 'legacy_user', 'fixture', 'user', true, now())")
+            conn.exec_driver_sql("INSERT INTO voice_profile (id, tenant_id, user_id, name, profile_version, source, "
+                                 "min_midi, max_midi, features, data_quality, consent_scope, confidence, created_at) "
+                                 "VALUES ('old-p', 'old-t', 'old-u', 'Legacy voice', '1.0', 'upload', "
+                                 "48, 68, '{}', '{}', '{}', 0.9, now())")
         assert not (NEW_TABLES & set(inspect(engine).get_table_names()))
     finally:
         engine.dispose()
@@ -121,9 +129,36 @@ def test_alembic_backfills_legacy_database():
 
     engine = create_engine(_url(dbname))
     try:
+        from fastapi.testclient import TestClient
+        from sqlalchemy.orm import Session
+        from app.core.database import get_db
+        from app.core.readiness import schema_errors
+        from app.main import app
+
         with engine.connect() as conn:
+            assert schema_errors(conn) == []
             assert conn.execute(text("SELECT count(*) FROM sys_role")).scalar() >= 4
             assert conn.execute(text("SELECT count(*) FROM mem_level")).scalar() >= 3
+            assert conn.scalar(text("SELECT name FROM voice_profile WHERE id = 'old-p'")) == "Legacy voice"
+
+        def legacy_session():
+            with Session(engine) as db:
+                yield db
+
+        app.dependency_overrides[get_db] = legacy_session
+        try:
+            legacy = TestClient(app)
+            registered = legacy.post("/api/v1/auth/register", json={"username": "migrated_user", "password": "Acceptance!23"})
+            assert registered.status_code == 200
+            created = legacy.post("/api/v1/voice/range-test", json={"mode": "manual_assessment", "notes": [48, 60]},
+                                  headers={"Authorization": "Bearer " + registered.json()["token"]})
+            assert created.status_code == 200, created.text
+            assert created.json()["profile"]["confidence"] is None
+        finally:
+            app.dependency_overrides.pop(get_db, None)
+        with engine.connect() as conn:
+            assert conn.scalar(text("SELECT count(*) FROM voice_profile")) == 2
+            assert conn.scalar(text("SELECT confidence FROM voice_profile WHERE id = 'old-p'")) == 0.9
     finally:
         engine.dispose()
 

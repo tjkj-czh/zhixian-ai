@@ -1,0 +1,14 @@
+{
+  "python": "3.13.18",
+  "installSeconds": 23.046,
+  "pipCheckSeconds": 0.25,
+  "alembicSeconds": 1.27,
+  "resourceProbeSeconds": 0.076,
+  "ready": 200,
+  "upload": 200,
+  "uploadAnalysisVersion": "zx-pitch-2.0.1",
+  "workers": 2,
+  "shutdownSeconds": 0.615,
+  "elapsedSeconds": 28.138,
+  "exitCode": 0
+}

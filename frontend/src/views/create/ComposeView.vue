@@ -1,11 +1,11 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import ZIcon from '../../components/ZIcon.vue'
 import ZWorkbench from '../../components/ZWorkbench.vue'
 import ZProgress from '../../components/ZProgress.vue'
 import ZChips from '../../components/ZChips.vue'
 import ZField from '../../components/ZField.vue'
 import { createForm } from '../../stores/catalog'
-import { tone, ZX_TEST_NOTES, testIndex } from '../../stores/voiceLab'
+import { tone } from '../../lib/voiceAudio'
 import { useAuthStore } from '../../stores/auth'
 
 /** AI 作曲（引擎 compose() 的 Vue 原位移植，DOM 与类名逐字一致）。 */
@@ -23,8 +23,8 @@ const KEYS = Array.from({ length: 28 }, (_, i) => ({
 
 function playTone() {
   if (!auth.isLoggedIn) { auth.openAuthDialog('login'); return }
-  // 引擎 test-tone：tone(ZX_TEST_NOTES[min(testIndex,len-1)][0])
-  tone((ZX_TEST_NOTES[Math.min(testIndex.value, ZX_TEST_NOTES.length - 1)] || [48])[0])
+
+  void tone(48).catch(() => undefined)
 }
 function go(to: string) { location.hash = to }
 </script>

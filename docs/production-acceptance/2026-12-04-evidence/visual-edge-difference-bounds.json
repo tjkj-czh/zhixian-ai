@@ -1,0 +1,1838 @@
+{
+  "browser": "Microsoft Edge 90.0.818.66",
+  "rows": [
+    {
+      "key": "1366-admin",
+      "status": "DIFF",
+      "pixels": 2983,
+      "ratio": 0.284,
+      "route": "admin",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 314,
+        "top": 14,
+        "right": 1204,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1366-agents",
+      "status": "DIFF",
+      "pixels": 2983,
+      "ratio": 0.284,
+      "route": "agents",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 314,
+        "top": 14,
+        "right": 1204,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1366-albums",
+      "status": "IDENTICAL",
+      "route": "albums",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-arrange",
+      "status": "IDENTICAL",
+      "route": "arrange",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-billing",
+      "status": "DIFF",
+      "pixels": 2983,
+      "ratio": 0.284,
+      "route": "billing",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 314,
+        "top": 14,
+        "right": 1204,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1366-compose",
+      "status": "IDENTICAL",
+      "route": "compose",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-create-chat",
+      "status": "IDENTICAL",
+      "route": "create-chat",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-create",
+      "status": "IDENTICAL",
+      "route": "create",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-discover",
+      "status": "IDENTICAL",
+      "route": "discover",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-explore",
+      "status": "IDENTICAL",
+      "route": "explore",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-favorites",
+      "status": "IDENTICAL",
+      "route": "favorites",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-gpu",
+      "status": "DIFF",
+      "pixels": 2983,
+      "ratio": 0.284,
+      "route": "gpu",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 314,
+        "top": 14,
+        "right": 1204,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1366-history",
+      "status": "IDENTICAL",
+      "route": "history",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-home-compact",
+      "status": "IDENTICAL",
+      "route": "home-compact",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-home",
+      "status": "IDENTICAL",
+      "route": "home",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-landing",
+      "status": "IDENTICAL",
+      "route": "landing",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-library",
+      "status": "IDENTICAL",
+      "route": "library",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-lyrics",
+      "status": "IDENTICAL",
+      "route": "lyrics",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-member",
+      "status": "IDENTICAL",
+      "route": "member",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-models",
+      "status": "DIFF",
+      "pixels": 2983,
+      "ratio": 0.284,
+      "route": "models",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 314,
+        "top": 14,
+        "right": 1204,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1366-plan",
+      "status": "IDENTICAL",
+      "route": "plan",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-player-night",
+      "status": "IDENTICAL",
+      "route": "player-night",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-player",
+      "status": "IDENTICAL",
+      "route": "player",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-playlist",
+      "status": "IDENTICAL",
+      "route": "playlist",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-profile",
+      "status": "DIFF",
+      "pixels": 3655,
+      "ratio": 0.348,
+      "route": "profile",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 605,
+        "top": 180,
+        "right": 934,
+        "bottom": 229
+      }
+    },
+    {
+      "key": "1366-projects",
+      "status": "IDENTICAL",
+      "route": "projects",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-recommend",
+      "status": "IDENTICAL",
+      "route": "recommend",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-report",
+      "status": "IDENTICAL",
+      "route": "report",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-rights",
+      "status": "DIFF",
+      "pixels": 2983,
+      "ratio": 0.284,
+      "route": "rights",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 314,
+        "top": 14,
+        "right": 1204,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1366-search",
+      "status": "IDENTICAL",
+      "route": "search",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-sing",
+      "status": "IDENTICAL",
+      "route": "sing",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-studio",
+      "status": "IDENTICAL",
+      "route": "studio",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1366-sys",
+      "status": "DIFF",
+      "pixels": 2983,
+      "ratio": 0.284,
+      "route": "sys",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 314,
+        "top": 14,
+        "right": 1204,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1366-tasks",
+      "status": "DIFF",
+      "pixels": 2983,
+      "ratio": 0.284,
+      "route": "tasks",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 314,
+        "top": 14,
+        "right": 1204,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1366-test",
+      "status": "DIFF",
+      "pixels": 427448,
+      "ratio": 40.745,
+      "route": "test",
+      "classification": "restored_voice_workflow",
+      "difference_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 1365,
+        "bottom": 767
+      }
+    },
+    {
+      "key": "1366-users",
+      "status": "DIFF",
+      "pixels": 2983,
+      "ratio": 0.284,
+      "route": "users",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 314,
+        "top": 14,
+        "right": 1204,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1366-voice",
+      "status": "DIFF",
+      "pixels": 877,
+      "ratio": 0.084,
+      "route": "voice",
+      "classification": "restored_voice_workflow",
+      "difference_bounds": {
+        "left": 429,
+        "top": 695,
+        "right": 696,
+        "bottom": 704
+      }
+    },
+    {
+      "key": "1440-admin",
+      "status": "DIFF",
+      "pixels": 2981,
+      "ratio": 0.23,
+      "route": "admin",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 351,
+        "top": 14,
+        "right": 1275,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1440-agents",
+      "status": "DIFF",
+      "pixels": 2981,
+      "ratio": 0.23,
+      "route": "agents",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 351,
+        "top": 14,
+        "right": 1275,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1440-albums",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "albums",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-arrange",
+      "status": "IDENTICAL",
+      "route": "arrange",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-billing",
+      "status": "DIFF",
+      "pixels": 2981,
+      "ratio": 0.23,
+      "route": "billing",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 351,
+        "top": 14,
+        "right": 1275,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1440-compose",
+      "status": "IDENTICAL",
+      "route": "compose",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-create-chat",
+      "status": "IDENTICAL",
+      "route": "create-chat",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-create",
+      "status": "IDENTICAL",
+      "route": "create",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-discover",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "discover",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-explore",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "explore",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-favorites",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "favorites",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-gpu",
+      "status": "DIFF",
+      "pixels": 2981,
+      "ratio": 0.23,
+      "route": "gpu",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 351,
+        "top": 14,
+        "right": 1275,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1440-history",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "history",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-home-compact",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "home-compact",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-home",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "home",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-landing",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "landing",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-library",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "library",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-lyrics",
+      "status": "IDENTICAL",
+      "route": "lyrics",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-member",
+      "status": "IDENTICAL",
+      "route": "member",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-models",
+      "status": "DIFF",
+      "pixels": 2981,
+      "ratio": 0.23,
+      "route": "models",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 351,
+        "top": 14,
+        "right": 1275,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1440-plan",
+      "status": "IDENTICAL",
+      "route": "plan",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-player-night",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "player-night",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-player",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "player",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-playlist",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "playlist",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-profile",
+      "status": "DIFF",
+      "pixels": 3759,
+      "ratio": 0.29,
+      "route": "profile",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 638,
+        "top": 199,
+        "right": 984,
+        "bottom": 250
+      }
+    },
+    {
+      "key": "1440-projects",
+      "status": "IDENTICAL",
+      "route": "projects",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-recommend",
+      "status": "IDENTICAL",
+      "route": "recommend",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-report",
+      "status": "IDENTICAL",
+      "route": "report",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-rights",
+      "status": "DIFF",
+      "pixels": 2981,
+      "ratio": 0.23,
+      "route": "rights",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 351,
+        "top": 14,
+        "right": 1275,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1440-search",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "search",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-sing",
+      "status": "IDENTICAL",
+      "route": "sing",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-studio",
+      "status": "IDENTICAL",
+      "route": "studio",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1440-sys",
+      "status": "DIFF",
+      "pixels": 2981,
+      "ratio": 0.23,
+      "route": "sys",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 351,
+        "top": 14,
+        "right": 1275,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1440-tasks",
+      "status": "DIFF",
+      "pixels": 2981,
+      "ratio": 0.23,
+      "route": "tasks",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 351,
+        "top": 14,
+        "right": 1275,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1440-test",
+      "status": "DIFF",
+      "pixels": 551708,
+      "ratio": 42.57,
+      "route": "test",
+      "classification": "restored_voice_workflow",
+      "difference_bounds": {
+        "left": 14,
+        "top": 0,
+        "right": 1439,
+        "bottom": 869
+      }
+    },
+    {
+      "key": "1440-users",
+      "status": "DIFF",
+      "pixels": 2981,
+      "ratio": 0.23,
+      "route": "users",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 351,
+        "top": 14,
+        "right": 1275,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1440-voice",
+      "status": "DIFF",
+      "pixels": 862,
+      "ratio": 0.067,
+      "route": "voice",
+      "classification": "restored_voice_workflow",
+      "difference_bounds": {
+        "left": 452,
+        "top": 740,
+        "right": 734,
+        "bottom": 749
+      }
+    },
+    {
+      "key": "1920-admin",
+      "status": "DIFF",
+      "pixels": 2956,
+      "ratio": 0.143,
+      "route": "admin",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 591,
+        "top": 14,
+        "right": 1736,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1920-agents",
+      "status": "DIFF",
+      "pixels": 2956,
+      "ratio": 0.143,
+      "route": "agents",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 591,
+        "top": 14,
+        "right": 1736,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1920-albums",
+      "status": "IDENTICAL",
+      "route": "albums",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-arrange",
+      "status": "IDENTICAL",
+      "route": "arrange",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-billing",
+      "status": "DIFF",
+      "pixels": 2956,
+      "ratio": 0.143,
+      "route": "billing",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 591,
+        "top": 14,
+        "right": 1736,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1920-compose",
+      "status": "IDENTICAL",
+      "route": "compose",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-create-chat",
+      "status": "IDENTICAL",
+      "route": "create-chat",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-create",
+      "status": "IDENTICAL",
+      "route": "create",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-discover",
+      "status": "IDENTICAL",
+      "route": "discover",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-explore",
+      "status": "IDENTICAL",
+      "route": "explore",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-favorites",
+      "status": "IDENTICAL",
+      "route": "favorites",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-gpu",
+      "status": "DIFF",
+      "pixels": 2956,
+      "ratio": 0.143,
+      "route": "gpu",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 591,
+        "top": 14,
+        "right": 1736,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1920-history",
+      "status": "IDENTICAL",
+      "route": "history",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-home-compact",
+      "status": "IDENTICAL",
+      "route": "home-compact",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-home",
+      "status": "IDENTICAL",
+      "route": "home",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-landing",
+      "status": "IDENTICAL",
+      "route": "landing",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-library",
+      "status": "IDENTICAL",
+      "route": "library",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-lyrics",
+      "status": "IDENTICAL",
+      "route": "lyrics",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-member",
+      "status": "IDENTICAL",
+      "route": "member",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-models",
+      "status": "DIFF",
+      "pixels": 2956,
+      "ratio": 0.143,
+      "route": "models",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 591,
+        "top": 14,
+        "right": 1736,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1920-plan",
+      "status": "IDENTICAL",
+      "route": "plan",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-player-night",
+      "status": "IDENTICAL",
+      "route": "player-night",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-player",
+      "status": "IDENTICAL",
+      "route": "player",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-playlist",
+      "status": "IDENTICAL",
+      "route": "playlist",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-profile",
+      "status": "DIFF",
+      "pixels": 5346,
+      "ratio": 0.258,
+      "route": "profile",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 856,
+        "top": 248,
+        "right": 1303,
+        "bottom": 315
+      }
+    },
+    {
+      "key": "1920-projects",
+      "status": "IDENTICAL",
+      "route": "projects",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-recommend",
+      "status": "IDENTICAL",
+      "route": "recommend",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-report",
+      "status": "IDENTICAL",
+      "route": "report",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-rights",
+      "status": "DIFF",
+      "pixels": 2956,
+      "ratio": 0.143,
+      "route": "rights",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 591,
+        "top": 14,
+        "right": 1736,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1920-search",
+      "status": "IDENTICAL",
+      "route": "search",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-sing",
+      "status": "IDENTICAL",
+      "route": "sing",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-studio",
+      "status": "IDENTICAL",
+      "route": "studio",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "1920-sys",
+      "status": "DIFF",
+      "pixels": 2956,
+      "ratio": 0.143,
+      "route": "sys",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 591,
+        "top": 14,
+        "right": 1736,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1920-tasks",
+      "status": "DIFF",
+      "pixels": 2956,
+      "ratio": 0.143,
+      "route": "tasks",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 591,
+        "top": 14,
+        "right": 1736,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1920-test",
+      "status": "DIFF",
+      "pixels": 774842,
+      "ratio": 37.367,
+      "route": "test",
+      "classification": "restored_voice_workflow",
+      "difference_bounds": {
+        "left": 59,
+        "top": 0,
+        "right": 1919,
+        "bottom": 967
+      }
+    },
+    {
+      "key": "1920-users",
+      "status": "DIFF",
+      "pixels": 2956,
+      "ratio": 0.143,
+      "route": "users",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 591,
+        "top": 14,
+        "right": 1736,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "1920-voice",
+      "status": "DIFF",
+      "pixels": 1508,
+      "ratio": 0.073,
+      "route": "voice",
+      "classification": "restored_voice_workflow",
+      "difference_bounds": {
+        "left": 603,
+        "top": 904,
+        "right": 969,
+        "bottom": 917
+      }
+    },
+    {
+      "key": "390-admin",
+      "status": "DIFF",
+      "pixels": 54812,
+      "ratio": 16.652,
+      "route": "admin",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 0,
+        "top": 66,
+        "right": 389,
+        "bottom": 843
+      }
+    },
+    {
+      "key": "390-agents",
+      "status": "DIFF",
+      "pixels": 59225,
+      "ratio": 17.993,
+      "route": "agents",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 0,
+        "top": 66,
+        "right": 389,
+        "bottom": 843
+      }
+    },
+    {
+      "key": "390-albums",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "albums",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-arrange",
+      "status": "IDENTICAL",
+      "route": "arrange",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-billing",
+      "status": "DIFF",
+      "pixels": 57853,
+      "ratio": 17.576,
+      "route": "billing",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 0,
+        "top": 66,
+        "right": 389,
+        "bottom": 816
+      }
+    },
+    {
+      "key": "390-compose",
+      "status": "IDENTICAL",
+      "route": "compose",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-create-chat",
+      "status": "IDENTICAL",
+      "route": "create-chat",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-create",
+      "status": "IDENTICAL",
+      "route": "create",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-discover",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "discover",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-explore",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "explore",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-favorites",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "favorites",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-gpu",
+      "status": "DIFF",
+      "pixels": 56046,
+      "ratio": 17.027,
+      "route": "gpu",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 0,
+        "top": 66,
+        "right": 389,
+        "bottom": 770
+      }
+    },
+    {
+      "key": "390-history",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "history",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-home-compact",
+      "status": "DIFF",
+      "pixels": 114,
+      "ratio": 0.035,
+      "route": "home-compact",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 17,
+        "top": 791,
+        "right": 228,
+        "bottom": 800
+      }
+    },
+    {
+      "key": "390-home",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "home",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-landing",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "landing",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-library",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "library",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-lyrics",
+      "status": "IDENTICAL",
+      "route": "lyrics",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-member",
+      "status": "IDENTICAL",
+      "route": "member",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-models",
+      "status": "DIFF",
+      "pixels": 59546,
+      "ratio": 18.09,
+      "route": "models",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 0,
+        "top": 66,
+        "right": 389,
+        "bottom": 843
+      }
+    },
+    {
+      "key": "390-plan",
+      "status": "IDENTICAL",
+      "route": "plan",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-player-night",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "player-night",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-player",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "player",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-playlist",
+      "status": "DIFF",
+      "pixels": 0,
+      "ratio": 0,
+      "route": "playlist",
+      "classification": "zero_pixels",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-profile",
+      "status": "DIFF",
+      "pixels": 4089,
+      "ratio": 1.242,
+      "route": "profile",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 30,
+        "top": 226,
+        "right": 360,
+        "bottom": 274
+      }
+    },
+    {
+      "key": "390-projects",
+      "status": "IDENTICAL",
+      "route": "projects",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-recommend",
+      "status": "IDENTICAL",
+      "route": "recommend",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-report",
+      "status": "IDENTICAL",
+      "route": "report",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-rights",
+      "status": "DIFF",
+      "pixels": 58078,
+      "ratio": 17.644,
+      "route": "rights",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 0,
+        "top": 66,
+        "right": 389,
+        "bottom": 816
+      }
+    },
+    {
+      "key": "390-search",
+      "status": "IDENTICAL",
+      "route": "search",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-sing",
+      "status": "IDENTICAL",
+      "route": "sing",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-studio",
+      "status": "IDENTICAL",
+      "route": "studio",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "390-sys",
+      "status": "DIFF",
+      "pixels": 57431,
+      "ratio": 17.448,
+      "route": "sys",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 0,
+        "top": 66,
+        "right": 389,
+        "bottom": 816
+      }
+    },
+    {
+      "key": "390-tasks",
+      "status": "DIFF",
+      "pixels": 57878,
+      "ratio": 17.584,
+      "route": "tasks",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 0,
+        "top": 66,
+        "right": 389,
+        "bottom": 816
+      }
+    },
+    {
+      "key": "390-test",
+      "status": "DIFF",
+      "pixels": 140429,
+      "ratio": 42.663,
+      "route": "test",
+      "classification": "restored_voice_workflow",
+      "difference_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 389,
+        "bottom": 843
+      }
+    },
+    {
+      "key": "390-users",
+      "status": "DIFF",
+      "pixels": 58805,
+      "ratio": 17.865,
+      "route": "users",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 0,
+        "top": 66,
+        "right": 389,
+        "bottom": 816
+      }
+    },
+    {
+      "key": "390-voice",
+      "status": "IDENTICAL",
+      "route": "voice",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-admin",
+      "status": "DIFF",
+      "pixels": 211,
+      "ratio": 0.027,
+      "route": "admin",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 712,
+        "top": 14,
+        "right": 767,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "768-agents",
+      "status": "DIFF",
+      "pixels": 211,
+      "ratio": 0.027,
+      "route": "agents",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 712,
+        "top": 14,
+        "right": 767,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "768-albums",
+      "status": "IDENTICAL",
+      "route": "albums",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-arrange",
+      "status": "IDENTICAL",
+      "route": "arrange",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-billing",
+      "status": "DIFF",
+      "pixels": 211,
+      "ratio": 0.027,
+      "route": "billing",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 712,
+        "top": 14,
+        "right": 767,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "768-compose",
+      "status": "IDENTICAL",
+      "route": "compose",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-create-chat",
+      "status": "IDENTICAL",
+      "route": "create-chat",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-create",
+      "status": "IDENTICAL",
+      "route": "create",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-discover",
+      "status": "DIFF",
+      "pixels": 13,
+      "ratio": 0.002,
+      "route": "discover",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 23,
+        "top": 23,
+        "right": 52,
+        "bottom": 53
+      }
+    },
+    {
+      "key": "768-explore",
+      "status": "DIFF",
+      "pixels": 9,
+      "ratio": 0.001,
+      "route": "explore",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 23,
+        "top": 23,
+        "right": 50,
+        "bottom": 53
+      }
+    },
+    {
+      "key": "768-favorites",
+      "status": "IDENTICAL",
+      "route": "favorites",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-gpu",
+      "status": "DIFF",
+      "pixels": 211,
+      "ratio": 0.027,
+      "route": "gpu",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 712,
+        "top": 14,
+        "right": 767,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "768-history",
+      "status": "IDENTICAL",
+      "route": "history",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-home-compact",
+      "status": "DIFF",
+      "pixels": 11,
+      "ratio": 0.001,
+      "route": "home-compact",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 23,
+        "top": 23,
+        "right": 52,
+        "bottom": 53
+      }
+    },
+    {
+      "key": "768-home",
+      "status": "DIFF",
+      "pixels": 13,
+      "ratio": 0.002,
+      "route": "home",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 23,
+        "top": 23,
+        "right": 52,
+        "bottom": 53
+      }
+    },
+    {
+      "key": "768-landing",
+      "status": "DIFF",
+      "pixels": 13,
+      "ratio": 0.002,
+      "route": "landing",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 23,
+        "top": 23,
+        "right": 52,
+        "bottom": 53
+      }
+    },
+    {
+      "key": "768-library",
+      "status": "DIFF",
+      "pixels": 12,
+      "ratio": 0.002,
+      "route": "library",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 23,
+        "top": 23,
+        "right": 53,
+        "bottom": 53
+      }
+    },
+    {
+      "key": "768-lyrics",
+      "status": "IDENTICAL",
+      "route": "lyrics",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-member",
+      "status": "IDENTICAL",
+      "route": "member",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-models",
+      "status": "DIFF",
+      "pixels": 211,
+      "ratio": 0.027,
+      "route": "models",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 712,
+        "top": 14,
+        "right": 767,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "768-plan",
+      "status": "IDENTICAL",
+      "route": "plan",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-player-night",
+      "status": "DIFF",
+      "pixels": 13,
+      "ratio": 0.002,
+      "route": "player-night",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 23,
+        "top": 23,
+        "right": 52,
+        "bottom": 53
+      }
+    },
+    {
+      "key": "768-player",
+      "status": "DIFF",
+      "pixels": 11,
+      "ratio": 0.001,
+      "route": "player",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 23,
+        "top": 23,
+        "right": 49,
+        "bottom": 53
+      }
+    },
+    {
+      "key": "768-playlist",
+      "status": "IDENTICAL",
+      "route": "playlist",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-profile",
+      "status": "DIFF",
+      "pixels": 2467,
+      "ratio": 0.314,
+      "route": "profile",
+      "classification": "before_remediation_unchanged",
+      "difference_bounds": {
+        "left": 327,
+        "top": 212,
+        "right": 586,
+        "bottom": 251
+      }
+    },
+    {
+      "key": "768-projects",
+      "status": "IDENTICAL",
+      "route": "projects",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-recommend",
+      "status": "IDENTICAL",
+      "route": "recommend",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-report",
+      "status": "IDENTICAL",
+      "route": "report",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-rights",
+      "status": "DIFF",
+      "pixels": 211,
+      "ratio": 0.027,
+      "route": "rights",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 712,
+        "top": 14,
+        "right": 767,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "768-search",
+      "status": "DIFF",
+      "pixels": 12,
+      "ratio": 0.002,
+      "route": "search",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 23,
+        "top": 23,
+        "right": 52,
+        "bottom": 53
+      }
+    },
+    {
+      "key": "768-sing",
+      "status": "IDENTICAL",
+      "route": "sing",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-studio",
+      "status": "IDENTICAL",
+      "route": "studio",
+      "classification": "byte_identical",
+      "difference_bounds": null
+    },
+    {
+      "key": "768-sys",
+      "status": "DIFF",
+      "pixels": 211,
+      "ratio": 0.027,
+      "route": "sys",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 712,
+        "top": 14,
+        "right": 767,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "768-tasks",
+      "status": "DIFF",
+      "pixels": 211,
+      "ratio": 0.027,
+      "route": "tasks",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 712,
+        "top": 14,
+        "right": 767,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "768-test",
+      "status": "DIFF",
+      "pixels": 280193,
+      "ratio": 35.628,
+      "route": "test",
+      "classification": "restored_voice_workflow",
+      "difference_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 767,
+        "bottom": 812
+      }
+    },
+    {
+      "key": "768-users",
+      "status": "DIFF",
+      "pixels": 211,
+      "ratio": 0.027,
+      "route": "users",
+      "classification": "small_difference",
+      "difference_bounds": {
+        "left": 712,
+        "top": 14,
+        "right": 767,
+        "bottom": 57
+      }
+    },
+    {
+      "key": "768-voice",
+      "status": "DIFF",
+      "pixels": 499,
+      "ratio": 0.063,
+      "route": "voice",
+      "classification": "restored_voice_workflow",
+      "difference_bounds": {
+        "left": 241,
+        "top": 697,
+        "right": 452,
+        "bottom": 704
+      }
+    }
+  ],
+  "counts": {
+    "before_remediation_unchanged": 41,
+    "byte_identical": 92,
+    "restored_voice_workflow": 9,
+    "zero_pixels": 24,
+    "small_difference": 19
+  }
+}

@@ -9,6 +9,7 @@ export interface User {
 }
 
 export interface AuthResult {
+  session_id: string
   token: string
   token_type: string
   expires_in: number
@@ -23,7 +24,12 @@ export interface VoiceProfile {
   min_midi: number
   max_midi: number
   voice_type: string
-  confidence: number
+  confidence?: number | null
+  measurement_source?: string | null
+  algorithm_version?: string | null
+  comfort_min_midi?: number | null
+  comfort_max_midi?: number | null
+  data_quality?: Record<string, unknown>
   features: Record<string, any>
   consent_scope: Record<string, any>
   created_at: string
@@ -75,4 +81,20 @@ export interface Track {
   length: string
   cover: string
   sub?: string
+}
+
+export interface CreationHandoff {
+  voice_profile_id: string
+  profile_version: string
+  measurement_source: string | null
+  topic: string
+  recommended_style: string
+  bpm: number
+  key: string
+  mode: 'major' | 'minor'
+  min_midi: number
+  max_midi: number
+  comfortable_range: { min_midi: number | null; max_midi: number | null; min_note: string | null; max_note: string | null }
+  rule_score: number
+  basis: string[]
 }

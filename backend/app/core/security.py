@@ -12,7 +12,7 @@ import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
 
-from jose import JWTError, jwt
+import jwt
 from passlib.context import CryptContext
 
 from .config import settings
@@ -111,11 +111,11 @@ def decode_token(token: str, expected: TokenType = "access") -> dict[str, Any]:
             algorithms=[settings.JWT_ALGORITHM],
             audience=settings.JWT_AUDIENCE,
             issuer=settings.JWT_ISSUER,
-            options={"require_exp": True, "require_sub": True},
+            options={"require": ["exp", "sub", "sid", "tid"]},
         )
     except jwt.ExpiredSignatureError:
         raise TokenError("token_expired", "登录已过期，请重新登录")
-    except JWTError:
+    except jwt.InvalidTokenError:
         raise TokenError("token_invalid", "登录凭证无效")
     if payload.get("typ") != expected:
         raise TokenError("token_type_mismatch", "令牌类型不正确")

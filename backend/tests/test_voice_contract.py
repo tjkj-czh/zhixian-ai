@@ -94,7 +94,7 @@ def test_upload_profile_reports_measurement_metadata(client):
     p = resp.json()["profile"]
     f = p["features"]
     assert p["measurement_source"] == "uploaded_audio"
-    assert p["algorithm_version"] == "numpy-yin-1.0.0"
+    assert p["algorithm_version"] == "numpy-yin-1.1.0"
     assert p["data_quality"]["grade"] in {"good", "fair", "poor"}
     assert p["measured_at"] and p["assessed_at"]
     assert f["comfortable_range"]["method"]
@@ -191,6 +191,25 @@ def test_upload_rejects_silence_noise_and_polyphonic(client):
     music = _upload(client, token, _chord())
     assert music.status_code == 400
     assert "复调" in music.json()["detail"] or "器乐" in music.json()["detail"]
+
+
+def test_upload_accepts_weak_fundamental_with_consistent_harmonics(client):
+    import numpy as np
+    from scripts.benchmark_pitch import wav_bytes
+
+    sr = 22050
+    t = np.arange(4 * sr) / sr
+    phase = 2 * np.pi * 185 * t
+    signal = 0.005 * np.sin(phase) + 0.30 * np.sin(2 * phase) + 0.24 * np.sin(3 * phase)
+    _, token, _ = _register(client)
+    response = _upload(client, token, wav_bytes(signal))
+    assert response.status_code == 200, response.text
+    profile = response.json()["profile"]
+    assert profile["algorithm_version"] == "numpy-yin-1.1.0"
+    assert profile["features"]["analysis_version"] == "zx-pitch-2.0.2"
+    assert profile["features"]["median_midi"] == pytest.approx(54.0, abs=0.2)
+    assert profile["max_midi"] - profile["min_midi"] < 0.2
+    assert profile["comfort_max_midi"] - profile["comfort_min_midi"] < 0.2
 
 
 def test_upload_rejects_oversize_before_full_read(client, monkeypatch):
@@ -299,7 +318,7 @@ def test_recommend_is_explainable_and_not_probability(client):
     for key in ("voice_profile_id", "profile_version", "topic", "recommended_style",
                 "bpm", "key", "mode", "min_midi", "max_midi", "comfortable_range"):
         assert key in h
-    assert h["comfortable_range"]["min_note"]
+    assert h["comfortable_range"]["min_note"] is None
 
 
 def test_compose_accepts_handoff_and_rejects_stale_version(client):

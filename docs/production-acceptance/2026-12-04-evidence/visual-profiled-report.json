@@ -1,0 +1,137 @@
+{
+  "identical": 10,
+  "diff": 15,
+  "missing": 0,
+  "rows": [
+    {
+      "key": "1920-voice",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1920-test",
+      "status": "DIFF",
+      "pixels": 402197,
+      "ratio": 19.396
+    },
+    {
+      "key": "1920-report",
+      "status": "DIFF",
+      "pixels": 118926,
+      "ratio": 5.735
+    },
+    {
+      "key": "1920-recommend",
+      "status": "DIFF",
+      "pixels": 4689,
+      "ratio": 0.226
+    },
+    {
+      "key": "1920-create",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1440-voice",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1440-test",
+      "status": "DIFF",
+      "pixels": 290924,
+      "ratio": 22.448
+    },
+    {
+      "key": "1440-report",
+      "status": "DIFF",
+      "pixels": 67707,
+      "ratio": 5.224
+    },
+    {
+      "key": "1440-recommend",
+      "status": "DIFF",
+      "pixels": 2989,
+      "ratio": 0.231
+    },
+    {
+      "key": "1440-create",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1366-voice",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "1366-test",
+      "status": "DIFF",
+      "pixels": 236866,
+      "ratio": 22.578
+    },
+    {
+      "key": "1366-report",
+      "status": "DIFF",
+      "pixels": 73921,
+      "ratio": 7.046
+    },
+    {
+      "key": "1366-recommend",
+      "status": "DIFF",
+      "pixels": 2740,
+      "ratio": 0.261
+    },
+    {
+      "key": "1366-create",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "768-voice",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "768-test",
+      "status": "DIFF",
+      "pixels": 161871,
+      "ratio": 20.583
+    },
+    {
+      "key": "768-report",
+      "status": "DIFF",
+      "pixels": 37814,
+      "ratio": 4.808
+    },
+    {
+      "key": "768-recommend",
+      "status": "DIFF",
+      "pixels": 1813,
+      "ratio": 0.231
+    },
+    {
+      "key": "768-create",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "390-voice",
+      "status": "IDENTICAL"
+    },
+    {
+      "key": "390-test",
+      "status": "DIFF",
+      "pixels": 82093,
+      "ratio": 24.94
+    },
+    {
+      "key": "390-report",
+      "status": "DIFF",
+      "pixels": 38427,
+      "ratio": 11.674
+    },
+    {
+      "key": "390-recommend",
+      "status": "DIFF",
+      "pixels": 2883,
+      "ratio": 0.876
+    },
+    {
+      "key": "390-create",
+      "status": "IDENTICAL"
+    }
+  ]
+}
