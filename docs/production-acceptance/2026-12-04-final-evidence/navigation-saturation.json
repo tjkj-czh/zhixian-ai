@@ -1,0 +1,567 @@
+{
+  "aggregate": {
+    "serial": {
+      "count": 4,
+      "failures": 0,
+      "registerMsMax": 503.48159999999996,
+      "navigationMsMax": 81.02420000000006,
+      "readyMsMax": 172.60860000000002
+    },
+    "four-concurrent": {
+      "count": 4,
+      "failures": 0,
+      "registerMsMax": 259.2736,
+      "navigationMsMax": 68.71289999999999,
+      "readyMsMax": 91.7842999999998
+    },
+    "twelve-concurrent": {
+      "count": 12,
+      "failures": 0,
+      "registerMsMax": 741.1587999999997,
+      "navigationMsMax": 70.08060000000023,
+      "readyMsMax": 86.86380000000008
+    }
+  },
+  "rows": [
+    {
+      "cohort": "serial",
+      "device": "desktop",
+      "registerMs": 503.48159999999996,
+      "registerStatus": 200,
+      "navigationMs": 81.02420000000006,
+      "documentStatus": 200,
+      "readyMs": 172.60860000000002,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 15.799999997019768
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 12.700000002980232
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 40.5
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 25.399999998509884
+        }
+      ]
+    },
+    {
+      "cohort": "serial",
+      "device": "mobile",
+      "registerMs": 246.08130000000006,
+      "registerStatus": 200,
+      "navigationMs": 52.71129999999994,
+      "documentStatus": 200,
+      "readyMs": 69.20399999999995,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 12.5
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 13.299999997019768
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 18.299999997019768
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 12.5
+        }
+      ]
+    },
+    {
+      "cohort": "serial",
+      "device": "desktop",
+      "registerMs": 241.02750000000015,
+      "registerStatus": 200,
+      "navigationMs": 54.77170000000024,
+      "documentStatus": 200,
+      "readyMs": 70.68740000000025,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 12.399999998509884
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 14.700000002980232
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 14.300000004470348
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 18.600000001490116
+        }
+      ]
+    },
+    {
+      "cohort": "serial",
+      "device": "mobile",
+      "registerMs": 238.1541000000002,
+      "registerStatus": 200,
+      "navigationMs": 70.21540000000005,
+      "documentStatus": 200,
+      "readyMs": 87.88900000000012,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 25
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 25.100000001490116
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 31.600000001490116
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 24.899999998509884
+        }
+      ]
+    },
+    {
+      "cohort": "four-concurrent",
+      "device": "desktop",
+      "registerMs": 259.2736,
+      "registerStatus": 200,
+      "navigationMs": 59.014300000000276,
+      "documentStatus": 200,
+      "readyMs": 76.45340000000033,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 15.600000001490116
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 13.800000004470348
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 14.700000002980232
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 21.5
+        }
+      ]
+    },
+    {
+      "cohort": "four-concurrent",
+      "device": "mobile",
+      "registerMs": 259.13729999999987,
+      "registerStatus": 200,
+      "navigationMs": 54.96489999999994,
+      "documentStatus": 200,
+      "readyMs": 71.03139999999985,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 14
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 14.100000001490116
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 19.700000002980232
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 14.300000004470348
+        }
+      ]
+    },
+    {
+      "cohort": "four-concurrent",
+      "device": "desktop",
+      "registerMs": 253.61580000000004,
+      "registerStatus": 200,
+      "navigationMs": 56.963300000000345,
+      "documentStatus": 200,
+      "readyMs": 74.10720000000038,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 15.399999998509884
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 12.899999998509884
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 15.5
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 21.100000001490116
+        }
+      ]
+    },
+    {
+      "cohort": "four-concurrent",
+      "device": "mobile",
+      "registerMs": 257.8250000000003,
+      "registerStatus": 200,
+      "navigationMs": 68.71289999999999,
+      "documentStatus": 200,
+      "readyMs": 91.7842999999998,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 22.30000000447035
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 15.600000001490116
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 20.200000002980232
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 28.600000001490116
+        }
+      ]
+    },
+    {
+      "cohort": "twelve-concurrent",
+      "device": "desktop",
+      "registerMs": 662.4332000000004,
+      "registerStatus": 200,
+      "navigationMs": 57.003099999999904,
+      "documentStatus": 200,
+      "readyMs": 74.84950000000026,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 14.300000004470348
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 14.600000001490116
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 14.899999998509884
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 19.100000001490116
+        }
+      ]
+    },
+    {
+      "cohort": "twelve-concurrent",
+      "device": "mobile",
+      "registerMs": 679.5436999999997,
+      "registerStatus": 200,
+      "navigationMs": 53.6253999999999,
+      "documentStatus": 200,
+      "readyMs": 69.98059999999987,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 12.899999998509884
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 13
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 12.199999995529652
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 18
+        }
+      ]
+    },
+    {
+      "cohort": "twelve-concurrent",
+      "device": "desktop",
+      "registerMs": 703.3693999999996,
+      "registerStatus": 200,
+      "navigationMs": 56.39499999999953,
+      "documentStatus": 200,
+      "readyMs": 73.5586000000003,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 14.899999998509884
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 13.699999995529652
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 13.5
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 20.19999999552965
+        }
+      ]
+    },
+    {
+      "cohort": "twelve-concurrent",
+      "device": "mobile",
+      "registerMs": 707.5323999999996,
+      "registerStatus": 200,
+      "navigationMs": 62.02970000000005,
+      "documentStatus": 200,
+      "readyMs": 79.26500000000033,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 17.80000000447035
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 14.199999995529652
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 22.69999999552965
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 16.5
+        }
+      ]
+    },
+    {
+      "cohort": "twelve-concurrent",
+      "device": "desktop",
+      "registerMs": 696.0988000000002,
+      "registerStatus": 200,
+      "navigationMs": 58.69970000000012,
+      "documentStatus": 200,
+      "readyMs": 75.42270000000008,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 16
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 15.399999998509884
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 21.399999998509884
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 16.299999997019768
+        }
+      ]
+    },
+    {
+      "cohort": "twelve-concurrent",
+      "device": "mobile",
+      "registerMs": 724.9677999999994,
+      "registerStatus": 200,
+      "navigationMs": 70.08060000000023,
+      "documentStatus": 200,
+      "readyMs": 86.86380000000008,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 16.299999997019768
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 16.600000001490116
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 16.700000002980232
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 29.700000002980232
+        }
+      ]
+    },
+    {
+      "cohort": "twelve-concurrent",
+      "device": "desktop",
+      "registerMs": 738.7281999999996,
+      "registerStatus": 200,
+      "navigationMs": 57.51559999999972,
+      "documentStatus": 200,
+      "readyMs": 74.66370000000006,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 16.599999994039536
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 16.900000005960464
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 17.200000002980232
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 23.899999998509884
+        }
+      ]
+    },
+    {
+      "cohort": "twelve-concurrent",
+      "device": "mobile",
+      "registerMs": 708.9818000000005,
+      "registerStatus": 200,
+      "navigationMs": 56.91080000000056,
+      "documentStatus": 200,
+      "readyMs": 73.52540000000045,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 14.899999998509884
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 14
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 19.899999998509884
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 13.800000004470348
+        }
+      ]
+    },
+    {
+      "cohort": "twelve-concurrent",
+      "device": "desktop",
+      "registerMs": 728.9639000000002,
+      "registerStatus": 200,
+      "navigationMs": 56.62740000000031,
+      "documentStatus": 200,
+      "readyMs": 73.30230000000029,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 17.299999997019768
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 16.100000001490116
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 15.899999998509884
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 21.399999998509884
+        }
+      ]
+    },
+    {
+      "cohort": "twelve-concurrent",
+      "device": "mobile",
+      "registerMs": 729.1390000000006,
+      "registerStatus": 200,
+      "navigationMs": 54.98909999999978,
+      "documentStatus": 200,
+      "readyMs": 72.24339999999938,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 14.200000002980232
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 13.799999997019768
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 20.100000001490116
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 14
+        }
+      ]
+    },
+    {
+      "cohort": "twelve-concurrent",
+      "device": "desktop",
+      "registerMs": 741.1587999999997,
+      "registerStatus": 200,
+      "navigationMs": 56.1862000000001,
+      "documentStatus": 200,
+      "readyMs": 72.10019999999986,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 15.699999995529652
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 13
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 21.5
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 15.899999998509884
+        }
+      ]
+    },
+    {
+      "cohort": "twelve-concurrent",
+      "device": "mobile",
+      "registerMs": 689.0775000000003,
+      "registerStatus": 200,
+      "navigationMs": 60.96180000000004,
+      "documentStatus": 200,
+      "readyMs": 78.82660000000033,
+      "resources": [
+        {
+          "path": "/style.css",
+          "durationMs": 14.099999994039536
+        },
+        {
+          "path": "/login-modal.css",
+          "durationMs": 15.600000001490116
+        },
+        {
+          "path": "/login-modal.js",
+          "durationMs": 15.399999998509884
+        },
+        {
+          "path": "/assets/main-LtDS4dw0.js",
+          "durationMs": 21.700000002980232
+        }
+      ]
+    }
+  ]
+}

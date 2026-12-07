@@ -1,0 +1,632 @@
+[
+  {
+    "key": "01_-6dB",
+    "voice": "f4_arpeggios_c_fast_forte_o",
+    "guitar": "03_BN1-147-Gb_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "d6dc2df925e24e3c0954052dc87fe86fbf0b6130c5bab36e7a12ce3bc261a11b"
+  },
+  {
+    "key": "01_+0dB",
+    "voice": "f4_arpeggios_c_fast_forte_o",
+    "guitar": "03_BN1-147-Gb_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "8b6c4053e1bcade57d61ba0ab4281b570ab53197e1bd85a08869ae7ffefa12af"
+  },
+  {
+    "key": "01_+6dB",
+    "voice": "f4_arpeggios_c_fast_forte_o",
+    "guitar": "03_BN1-147-Gb_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "62deb4dbea2343a814bee3a0555e6e257f6dda8773a14aea9555350c44230300"
+  },
+  {
+    "key": "02_-6dB",
+    "voice": "f8_long_straight_o",
+    "guitar": "02_BN2-131-B_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "8cb33b25c69af418c5259f6b3ed15bd2f7cdf7b67414524535df0ae1d85bc976"
+  },
+  {
+    "key": "02_+0dB",
+    "voice": "f8_long_straight_o",
+    "guitar": "02_BN2-131-B_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "9d2c8b6a6b08ecfcb11df55cebf830a3890abf1149e1dda4b30b3ef506715e0d"
+  },
+  {
+    "key": "02_+6dB",
+    "voice": "f8_long_straight_o",
+    "guitar": "02_BN2-131-B_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "29d92588618ee3c9b2ead5b9d00efee5ee78fb2bd236308944ec50c14a72eda6"
+  },
+  {
+    "key": "03_-6dB",
+    "voice": "m10_long_messa_a",
+    "guitar": "00_BN2-131-B_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "c7e207ec8d5f34e2b6b6c934fecf73fa760ca1b4e4a9d6ff9ec501ead00e194b"
+  },
+  {
+    "key": "03_+0dB",
+    "voice": "m10_long_messa_a",
+    "guitar": "00_BN2-131-B_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "5ec71840ff600207f6adf78e93dce467d881bd89c8aa357aa98bca94d1a7e0d7"
+  },
+  {
+    "key": "03_+6dB",
+    "voice": "m10_long_messa_a",
+    "guitar": "00_BN2-131-B_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "c94cbf5e80169dc4302acd56f5b1ee6e64cffe8cbd89a240875a9caae6ad3161"
+  },
+  {
+    "key": "04_-6dB",
+    "voice": "m4_long_trillo_o",
+    "guitar": "02_Jazz3-150-C_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "bebb9e0f12e733f24c5dcc182f0503ff7d6bfee8f5b207e114d9713a5e0e0794"
+  },
+  {
+    "key": "04_+0dB",
+    "voice": "m4_long_trillo_o",
+    "guitar": "02_Jazz3-150-C_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "a7b2e21ce24c513716da05d9a1e623219d1483981eef7326394170b8331b459a"
+  },
+  {
+    "key": "04_+6dB",
+    "voice": "m4_long_trillo_o",
+    "guitar": "02_Jazz3-150-C_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "0533994b2ef64585b00d3ac27f7490534d26f0291c33347575970893db781d53"
+  },
+  {
+    "key": "05_-6dB",
+    "voice": "m7_long_forte_o",
+    "guitar": "01_Rock1-90-C#_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "f930cd361c06158032e1f011f8cee1b12be251697751cbd3a2beb8b46c80e62e"
+  },
+  {
+    "key": "05_+0dB",
+    "voice": "m7_long_forte_o",
+    "guitar": "01_Rock1-90-C#_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "a812d701152d0ccf359e97c181b3db6b317f9096db7f3a087737a23434fb3308"
+  },
+  {
+    "key": "05_+6dB",
+    "voice": "m7_long_forte_o",
+    "guitar": "01_Rock1-90-C#_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "238d06bf62ae3d0ca29888b30c9c475b7324928ed14b95c8cd61bd09ea16ea30"
+  },
+  {
+    "key": "06_-6dB",
+    "voice": "f1_arpeggios_c_slow_forte_e",
+    "guitar": "05_SS2-88-F_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "c6a5038a0de0068cee5948fb0cff5d45628ad3c85c9e76c737da9b060cfc2cb7"
+  },
+  {
+    "key": "06_+0dB",
+    "voice": "f1_arpeggios_c_slow_forte_e",
+    "guitar": "05_SS2-88-F_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "7a9099facb8be664fb52be099d1c5d6708df5e2293e3065f62e083d369181a4e"
+  },
+  {
+    "key": "06_+6dB",
+    "voice": "f1_arpeggios_c_slow_forte_e",
+    "guitar": "05_SS2-88-F_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "a2272370e389259db185133538f92ca7728918d4b30aa41de31855cfa7e87e42"
+  },
+  {
+    "key": "07_-6dB",
+    "voice": "f5_scales_f_slow_forte_o",
+    "guitar": "02_Rock2-142-D_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "cd8536a12a083e03abf05fa8d8ea7e4c47ad75a16f74d31718703b13e8ec021c"
+  },
+  {
+    "key": "07_+0dB",
+    "voice": "f5_scales_f_slow_forte_o",
+    "guitar": "02_Rock2-142-D_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "3302ed906550dd16d3442211da2200550498a18be0a4fad36e5990d42f907fdb"
+  },
+  {
+    "key": "07_+6dB",
+    "voice": "f5_scales_f_slow_forte_o",
+    "guitar": "02_Rock2-142-D_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "e8d4ecc208bc7558630311f812a034e8900cbcd5790fcd45aea9a6e7f998e0b9"
+  },
+  {
+    "key": "08_-6dB",
+    "voice": "f8_arpeggios_c_slow_piano_u",
+    "guitar": "01_Jazz2-110-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "978d28d80ed3a4e030ddbb07c577fcf108717ea0a307d479ee70839c85da7c59"
+  },
+  {
+    "key": "08_+0dB",
+    "voice": "f8_arpeggios_c_slow_piano_u",
+    "guitar": "01_Jazz2-110-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "7389a65c12747e4fdd79fdf7b923212ca47b749078d0c86505a19ccfd4f306d5"
+  },
+  {
+    "key": "08_+6dB",
+    "voice": "f8_arpeggios_c_slow_piano_u",
+    "guitar": "01_Jazz2-110-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "f1690e9a86f177c93c5e07de94777ba081890405b8b7e3ff034865b92b494966"
+  },
+  {
+    "key": "09_-6dB",
+    "voice": "m11_long_trill_u",
+    "guitar": "01_Funk2-119-G_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "7357f57a53b1dffb8774155d7cb3ac5a89a84157e06d0fb0da2100091d71228e"
+  },
+  {
+    "key": "09_+0dB",
+    "voice": "m11_long_trill_u",
+    "guitar": "01_Funk2-119-G_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "400e937b19a2d806cbfb9b4c1cf566f58027cf548ec955ed6f22d09507db5936"
+  },
+  {
+    "key": "09_+6dB",
+    "voice": "m11_long_trill_u",
+    "guitar": "01_Funk2-119-G_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "c693cef5611ad36afce2fc17167c3ba029ee0af4f16e379911bc7a76295d7d33"
+  },
+  {
+    "key": "10_-6dB",
+    "voice": "m4_long_messa_e",
+    "guitar": "02_SS3-98-C_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "ae9065bc71ae4334090d215c9de14db7688c649ad04cc46fc848fd1e67763b10"
+  },
+  {
+    "key": "10_+0dB",
+    "voice": "m4_long_messa_e",
+    "guitar": "02_SS3-98-C_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "8cdb19ac0ab6d18dbd4a17e57186501600349ec0c367f4caf9719a722ee0a0b7"
+  },
+  {
+    "key": "10_+6dB",
+    "voice": "m4_long_messa_e",
+    "guitar": "02_SS3-98-C_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "a3a3bba1473a5528fa2555cfc46965da98d5e6909dd2c63676af2e493648ba42"
+  },
+  {
+    "key": "11_-6dB",
+    "voice": "m7_scales_f_slow_piano_a",
+    "guitar": "02_SS3-84-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "0796d91bc0f20767c08da7a96a215038e6c620448cf3b0eea2aa41582d2a0a7f"
+  },
+  {
+    "key": "11_+0dB",
+    "voice": "m7_scales_f_slow_piano_a",
+    "guitar": "02_SS3-84-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "e675652ff9e60d34eefda7c96c39ea591d89c7e2f26b04ace46fee799e43fc3c"
+  },
+  {
+    "key": "11_+6dB",
+    "voice": "m7_scales_f_slow_piano_a",
+    "guitar": "02_SS3-84-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "681e1a94f2ab458bf9b6f1a1e8128754201cb032b55dbd7ccbab8d33027d5947"
+  },
+  {
+    "key": "12_-6dB",
+    "voice": "f2_scales_f_fast_forte_e",
+    "guitar": "01_SS2-88-F_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "26488ce0b091a9c231d5b22293ea27f616c63e0f7f64045a3d63f74959d5af01"
+  },
+  {
+    "key": "12_+0dB",
+    "voice": "f2_scales_f_fast_forte_e",
+    "guitar": "01_SS2-88-F_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "3f4d9aa3f97fb9f61799532ffcce30c4faa5063845ab55ec80c37d4fde11c006"
+  },
+  {
+    "key": "12_+6dB",
+    "voice": "f2_scales_f_fast_forte_e",
+    "guitar": "01_SS2-88-F_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "05776a50d8f7b55860792258ab92da842b595a490f0873e200ef8a948f8e1cad"
+  },
+  {
+    "key": "13_-6dB",
+    "voice": "f5_arpeggios_breathy_u",
+    "guitar": "01_BN3-119-G_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "b215e9f30c7907c07ce5206bb97ccb8bd91e400cbcaf2f229e6feb151cc4dd74"
+  },
+  {
+    "key": "13_+0dB",
+    "voice": "f5_arpeggios_breathy_u",
+    "guitar": "01_BN3-119-G_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "4153a6651be8442e8310b2e97702577d1126e5a249ece6cd602458f9508bb413"
+  },
+  {
+    "key": "13_+6dB",
+    "voice": "f5_arpeggios_breathy_u",
+    "guitar": "01_BN3-119-G_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "7899a8481573b4d31e38c6199b452a4da6341de3471561daab03b24c9ae36150"
+  },
+  {
+    "key": "14_-6dB",
+    "voice": "f9_scales_lip_trill_o",
+    "guitar": "01_Funk2-108-Eb_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "42c216ff161574d04b4a18b2ee5ca0acba1c525fa96679bc5dd0df3d72bc7b45"
+  },
+  {
+    "key": "14_+0dB",
+    "voice": "f9_scales_lip_trill_o",
+    "guitar": "01_Funk2-108-Eb_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "e2b55bfa0b8b2d2f6a075ee62593e1f3daca869b246f1af88e8a6ec17cdd21e1"
+  },
+  {
+    "key": "14_+6dB",
+    "voice": "f9_scales_lip_trill_o",
+    "guitar": "01_Funk2-108-Eb_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "a1f7057db3b2df8363775dbfe1da224e8fd87afe135f43ccddb66aafadadf98f"
+  },
+  {
+    "key": "15_-6dB",
+    "voice": "m11_arpeggios_breathy_a",
+    "guitar": "00_Jazz1-200-B_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "377536f1e2dbf4b7e28f5e843b7b8c129a0d30ec405eeaaf74cca9edf8c9b49b"
+  },
+  {
+    "key": "15_+0dB",
+    "voice": "m11_arpeggios_breathy_a",
+    "guitar": "00_Jazz1-200-B_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "516617dfb92b0db40a71a25abd4b5983917598999ff6a3089dea3809905e3146"
+  },
+  {
+    "key": "15_+6dB",
+    "voice": "m11_arpeggios_breathy_a",
+    "guitar": "00_Jazz1-200-B_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "6e29b3e6a717a12dc4a3421eed883305105511725c2b1e04c708a7be71eb7ee3"
+  },
+  {
+    "key": "16_-6dB",
+    "voice": "m4_scales_breathy_u",
+    "guitar": "01_Rock1-130-A_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "30308cb03ccf44528dd1f902ffffb1293372225efb637cb33804e4de5ea4d912"
+  },
+  {
+    "key": "16_+0dB",
+    "voice": "m4_scales_breathy_u",
+    "guitar": "01_Rock1-130-A_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "e1aea20cfa6f11ec8ac7af32554e3ce21aa0742570fa484166ab2ef89552aa45"
+  },
+  {
+    "key": "16_+6dB",
+    "voice": "m4_scales_breathy_u",
+    "guitar": "01_Rock1-130-A_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "61608bb42702d2c0cf5505f867a602e8f586fb5b3c7bf42a50c117e6a4ad8af7"
+  },
+  {
+    "key": "17_-6dB",
+    "voice": "m8_scales_straight_a",
+    "guitar": "04_Jazz3-150-C_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "ee5096cfbcb35f1f9382032c6457119f7f14e2079602d5d9b6829d2006e19438"
+  },
+  {
+    "key": "17_+0dB",
+    "voice": "m8_scales_straight_a",
+    "guitar": "04_Jazz3-150-C_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "61fba0c78035e1e119fac2e65a0cab3e88f07fffd2e3174a1dbf82d67bcc2444"
+  },
+  {
+    "key": "17_+6dB",
+    "voice": "m8_scales_straight_a",
+    "guitar": "04_Jazz3-150-C_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "0bbc0f9a3691811cf12e7692d378a62953f3f531292d3f0501e81c15c454091d"
+  },
+  {
+    "key": "18_-6dB",
+    "voice": "f2_arpeggios_belt_o",
+    "guitar": "00_Funk3-112-C#_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "1b5fc9c72ffc6f34cde982c3ff575fb9c836a78304dc08ce38ccd454b5028d71"
+  },
+  {
+    "key": "18_+0dB",
+    "voice": "f2_arpeggios_belt_o",
+    "guitar": "00_Funk3-112-C#_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "2c63a0ff7ec4078abedf6c8b4af48c98bbe710c89f4b34c15e579952cd8769eb"
+  },
+  {
+    "key": "18_+6dB",
+    "voice": "f2_arpeggios_belt_o",
+    "guitar": "00_Funk3-112-C#_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "04020325bee3482aaa87e68765064f1a380b0817491c57aa096b8efc9cf58ff9"
+  },
+  {
+    "key": "19_-6dB",
+    "voice": "f6_long_trill_i",
+    "guitar": "03_Funk3-98-A_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "d1bfe2550049094f1cd683df513bb31df313c1f5bf4abdb0989c899bf020a5f2"
+  },
+  {
+    "key": "19_+0dB",
+    "voice": "f6_long_trill_i",
+    "guitar": "03_Funk3-98-A_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "07ab789018c26c497794f700855194b079f73768615aa16ac19bcc5dbed80f16"
+  },
+  {
+    "key": "19_+6dB",
+    "voice": "f6_long_trill_i",
+    "guitar": "03_Funk3-98-A_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "1c27ae75a12db7b851d5f0fccece63359db084adcdc0cba80826bf937dcd4fc9"
+  },
+  {
+    "key": "20_-6dB",
+    "voice": "f9_scales_c_slow_piano_e",
+    "guitar": "00_Rock3-117-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "7e2ed8e540e02e0f3d8f8f114404aef917ca351e1707d2e10f673c1851a3943c"
+  },
+  {
+    "key": "20_+0dB",
+    "voice": "f9_scales_c_slow_piano_e",
+    "guitar": "00_Rock3-117-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "818d7fe0780f1bf6ff23ff6dd4dde499530887d31a2cc82f780332455c002c15"
+  },
+  {
+    "key": "20_+6dB",
+    "voice": "f9_scales_c_slow_piano_e",
+    "guitar": "00_Rock3-117-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "ac966a0c1c31ecbc25836ade65c00666faea1fb4273e8791199fa6a64c60b792"
+  },
+  {
+    "key": "21_-6dB",
+    "voice": "m11_arpeggios_vibrato_u",
+    "guitar": "02_Funk3-98-A_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "4662b71cac93529a25fe4f15122c0896ca00918c2e782a88adeaf4f88bfb7ee7"
+  },
+  {
+    "key": "21_+0dB",
+    "voice": "m11_arpeggios_vibrato_u",
+    "guitar": "02_Funk3-98-A_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "24641456a69dd2e29b0f46fa4f4403208cc1529bb62cef92e200914f267d4cfd"
+  },
+  {
+    "key": "21_+6dB",
+    "voice": "m11_arpeggios_vibrato_u",
+    "guitar": "02_Funk3-98-A_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "bc0e74f725654877dee08ceeea5d1c51c2043af42eb7dba60804499d80054c4c"
+  },
+  {
+    "key": "22_-6dB",
+    "voice": "m5_scales_breathy_e",
+    "guitar": "01_SS1-68-E_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "be7a3739ac1a7307156dc28d55072a3aec40dedb683ea3c7957f45bb8e2ed8b0"
+  },
+  {
+    "key": "22_+0dB",
+    "voice": "m5_scales_breathy_e",
+    "guitar": "01_SS1-68-E_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "6bc14ed770d82930559feaa68c17bb6a87e1b38a2e4b84da2685ec285aedba2d"
+  },
+  {
+    "key": "22_+6dB",
+    "voice": "m5_scales_breathy_e",
+    "guitar": "01_SS1-68-E_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "a058b2916071756a40c3e4ea0c44ab7adc2b912c965b2835f2718e3c86614f4e"
+  },
+  {
+    "key": "23_-6dB",
+    "voice": "m8_long_forte_o",
+    "guitar": "05_Jazz2-110-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "a99aac367e81c4c0ec07a2514f3d22701f95c6b56eaced14fd9106b95239ac24"
+  },
+  {
+    "key": "23_+0dB",
+    "voice": "m8_long_forte_o",
+    "guitar": "05_Jazz2-110-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "aa355faaa6f7fcaba9c5fd535261a86acc7eedb5b5292b3d94f2f3f747ad3516"
+  },
+  {
+    "key": "23_+6dB",
+    "voice": "m8_long_forte_o",
+    "guitar": "05_Jazz2-110-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "433c634d5c2b32d88e090d47550d7b29a104c373c273ae9b713fe3f76cc82b9e"
+  },
+  {
+    "key": "24_-6dB",
+    "voice": "f3_arpeggios_f_slow_piano_a",
+    "guitar": "03_Rock2-142-D_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "d168e8aa6e1beb5d2f42b370803072b7edd69a8eb2e901e68f5e1800224018d6"
+  },
+  {
+    "key": "24_+0dB",
+    "voice": "f3_arpeggios_f_slow_piano_a",
+    "guitar": "03_Rock2-142-D_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "86554ab4647b03780e448f12334734bab57459145cc6b337bbc51aba2d8f7b6a"
+  },
+  {
+    "key": "24_+6dB",
+    "voice": "f3_arpeggios_f_slow_piano_a",
+    "guitar": "03_Rock2-142-D_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "77a9288f902c95adaf74edbe997cb397b1a6f0982edff6ec56656713c6f4b019"
+  },
+  {
+    "key": "25_-6dB",
+    "voice": "f6_scales_f_fast_forte_o",
+    "guitar": "05_SS3-84-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "06c16a83d848e4620f6921dca7da197375e5cad6966e0c11c1b2eb680508783c"
+  },
+  {
+    "key": "25_+0dB",
+    "voice": "f6_scales_f_fast_forte_o",
+    "guitar": "05_SS3-84-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "f78408e922a6e71603f339aef1a00f0bb7293749500c4c6e461109759bb78f44"
+  },
+  {
+    "key": "25_+6dB",
+    "voice": "f6_scales_f_fast_forte_o",
+    "guitar": "05_SS3-84-Bb_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "1a5d5335018e8e1c00021f6d99e9d68aee6da7f30a4406fbe2ff6f36560149e4"
+  },
+  {
+    "key": "26_-6dB",
+    "voice": "f9_long_trill_a",
+    "guitar": "00_SS3-98-C_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "5f1830c4f5743767843d76a926358e447b2880f2cb8e3e83934b9831576199bb"
+  },
+  {
+    "key": "26_+0dB",
+    "voice": "f9_long_trill_a",
+    "guitar": "00_SS3-98-C_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "026a9df4003980c33437be1e7b829513e28fe2823875cec1e17ad9524e09e6fd"
+  },
+  {
+    "key": "26_+6dB",
+    "voice": "f9_long_trill_a",
+    "guitar": "00_SS3-98-C_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "2b512bbc5661b4d22b0b8a984b527f0d697a6157c0bb6647bcd5364d3b85be6f"
+  },
+  {
+    "key": "27_-6dB",
+    "voice": "m2_arpeggios_vibrato_a",
+    "guitar": "03_Funk2-119-G_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "2ccd7083830f43447ab8f2738d5a1d4cde694a745c5fbf64cab83e2aeacdd99b"
+  },
+  {
+    "key": "27_+0dB",
+    "voice": "m2_arpeggios_vibrato_a",
+    "guitar": "03_Funk2-119-G_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "4a57367269792f3380abfee38a5b2989a66f9ce2acc284e4c55fc360f30fbf29"
+  },
+  {
+    "key": "27_+6dB",
+    "voice": "m2_arpeggios_vibrato_a",
+    "guitar": "03_Funk2-119-G_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "2236397d23e22b2b9d382daf668ae5651baca6cffca424f398f0f28ba4427c2d"
+  },
+  {
+    "key": "28_-6dB",
+    "voice": "m5_scales_straight_e",
+    "guitar": "04_SS1-100-C#_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "3b6a2e680745de19271e041821980e77972709b32dba1e9fe902dc94366219fd"
+  },
+  {
+    "key": "28_+0dB",
+    "voice": "m5_scales_straight_e",
+    "guitar": "04_SS1-100-C#_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "e358f413a916ac7f9e6f80786c1420c79d1ee89c5fc9f6d9915e50395dcb6410"
+  },
+  {
+    "key": "28_+6dB",
+    "voice": "m5_scales_straight_e",
+    "guitar": "04_SS1-100-C#_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "2f39093e1b7d661f118be370e010d9b64474770693d635e3e963d19575144320"
+  },
+  {
+    "key": "29_-6dB",
+    "voice": "m9_arpeggios_breathy_e",
+    "guitar": "04_Jazz1-130-D_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "78f0d5c65a718de72ae586f2dcc1d9592dbfc3254e3fedb27c67f183ab2153b2"
+  },
+  {
+    "key": "29_+0dB",
+    "voice": "m9_arpeggios_breathy_e",
+    "guitar": "04_Jazz1-130-D_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "926147a8b5314cb9e591e43056889010a7c9abf612374a02f2ffd5307d995d13"
+  },
+  {
+    "key": "29_+6dB",
+    "voice": "m9_arpeggios_breathy_e",
+    "guitar": "04_Jazz1-130-D_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "d79d0119e9353065d48e00dedf0123b51c8d64eae0fe1b19fcfd7fef7c85f596"
+  },
+  {
+    "key": "30_-6dB",
+    "voice": "f3_long_straight_e",
+    "guitar": "04_Rock1-130-A_comp_mic.wav",
+    "guitar_relative_rms_db": -6,
+    "mix_sha256": "993470af85df6d1210840933c3ea83eea235c59d653bfea6286a3a3188b64bb5"
+  },
+  {
+    "key": "30_+0dB",
+    "voice": "f3_long_straight_e",
+    "guitar": "04_Rock1-130-A_comp_mic.wav",
+    "guitar_relative_rms_db": 0,
+    "mix_sha256": "add3f50c7ef0c208b8faf342ac441f3fcc0bbcecd5b577879597243d8740ae25"
+  },
+  {
+    "key": "30_+6dB",
+    "voice": "f3_long_straight_e",
+    "guitar": "04_Rock1-130-A_comp_mic.wav",
+    "guitar_relative_rms_db": 6,
+    "mix_sha256": "0ac695fcbd497d559c4c1adcd51f9f5835858b9ac7725b26cf6bcbe370119416"
+  }
+]

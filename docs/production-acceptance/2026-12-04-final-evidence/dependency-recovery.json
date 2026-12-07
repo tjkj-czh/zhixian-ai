@@ -1,0 +1,168 @@
+{
+  "cache": {
+    "before": {
+      "health": {
+        "status": 200,
+        "seconds": 0.00348880000092322,
+        "error": null,
+        "failed": null,
+        "profile_duration": null
+      },
+      "ready": {
+        "status": 200,
+        "seconds": 0.5018974999984493,
+        "error": null,
+        "failed": null,
+        "profile_duration": null
+      },
+      "login": {
+        "status": 200,
+        "seconds": 0.23819420000290847,
+        "error": null,
+        "failed": null,
+        "profile_duration": null
+      }
+    },
+    "during": {
+      "health": {
+        "status": 200,
+        "seconds": 0.004548499997326871,
+        "error": null,
+        "failed": null,
+        "profile_duration": null
+      },
+      "ready": {
+        "status": 503,
+        "seconds": 2.377047500001936,
+        "error": null,
+        "failed": [
+          "redis"
+        ],
+        "profile_duration": null
+      },
+      "login": {
+        "status": 503,
+        "seconds": 1.8552548000006936,
+        "error": "共享认证限流暂不可用",
+        "failed": null,
+        "profile_duration": null
+      }
+    },
+    "after": {
+      "health": {
+        "status": 200,
+        "seconds": 0.018642899998667417,
+        "error": null,
+        "failed": null,
+        "profile_duration": null
+      },
+      "ready": {
+        "status": 200,
+        "seconds": 0.4937127999983204,
+        "error": null,
+        "failed": null,
+        "profile_duration": null
+      },
+      "login": {
+        "status": 200,
+        "seconds": 0.24891489999936312,
+        "error": null,
+        "failed": null,
+        "profile_duration": null
+      }
+    },
+    "post_recovery_upload": {
+      "status": 200,
+      "seconds": 1.2089487000012014,
+      "error": null,
+      "failed": null,
+      "profile_duration": 5.0
+    }
+  },
+  "db": {
+    "before": {
+      "health": {
+        "status": 200,
+        "seconds": 0.003948300000047311,
+        "error": null,
+        "failed": null,
+        "profile_duration": null
+      },
+      "ready": {
+        "status": 200,
+        "seconds": 0.5143038000023807,
+        "error": null,
+        "failed": null,
+        "profile_duration": null
+      },
+      "login": {
+        "status": 200,
+        "seconds": 0.22921669999777805,
+        "error": null,
+        "failed": null,
+        "profile_duration": null
+      }
+    },
+    "during": {
+      "health": {
+        "status": 200,
+        "seconds": 0.006785800000216113,
+        "error": null,
+        "failed": null,
+        "profile_duration": null
+      },
+      "ready": {
+        "status": 503,
+        "seconds": 1.8786264000009396,
+        "error": null,
+        "failed": [
+          "postgresql"
+        ],
+        "profile_duration": null
+      },
+      "login": {
+        "status": 500,
+        "seconds": 3.7273904999965453,
+        "error": {
+          "code": "internal_error",
+          "message": "服务暂时不可用，请稍后重试",
+          "trace_id": "4a082550729e4873b7fffcb1443f1726",
+          "retryable": true,
+          "details": {}
+        },
+        "failed": null,
+        "profile_duration": null
+      }
+    },
+    "after": {
+      "health": {
+        "status": 200,
+        "seconds": 0.00470580000182963,
+        "error": null,
+        "failed": null,
+        "profile_duration": null
+      },
+      "ready": {
+        "status": 200,
+        "seconds": 0.5083636000017577,
+        "error": null,
+        "failed": null,
+        "profile_duration": null
+      },
+      "login": {
+        "status": 200,
+        "seconds": 0.2596679000016593,
+        "error": null,
+        "failed": null,
+        "profile_duration": null
+      }
+    },
+    "post_recovery_upload": {
+      "status": 200,
+      "seconds": 1.2973120999995444,
+      "error": null,
+      "failed": null,
+      "profile_duration": 5.0
+    }
+  }
+}

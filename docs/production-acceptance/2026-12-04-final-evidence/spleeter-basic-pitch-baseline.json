@@ -1,0 +1,2559 @@
+{
+  "counts": {
+    "vocalset_diagnostic": {
+      "solo": {
+        "samples": 100,
+        "accepted": 93
+      }
+    },
+    "guitarset_diagnostic": {
+      "guitar": {
+        "samples": 30,
+        "accepted": 11
+      }
+    },
+    "mixed_diagnostic": {
+      "accompanied": {
+        "samples": 90,
+        "accepted": 40
+      }
+    },
+    "adovoc_diagnostic": {
+      "solo": {
+        "samples": 48,
+        "accepted": 48
+      },
+      "polyphony": {
+        "samples": 2,
+        "accepted": 2
+      },
+      "accompanied": {
+        "samples": 5,
+        "accepted": 2
+      }
+    },
+    "commons_diagnostic": {
+      "polyphony": {
+        "samples": 2,
+        "accepted": 1
+      },
+      "solo": {
+        "samples": 2,
+        "accepted": 2
+      }
+    }
+  },
+  "rows": [
+    {
+      "file": "admission-input/0109.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f1_scales_breathy_i",
+      "sha256": "e730da1fb1ff2733446001448a6489c66e83cb266feb02c21c02ab5c8d6e148e",
+      "rejection_code": null,
+      "seconds": 0.21129529998870566
+    },
+    {
+      "file": "admission-input/0110.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f1_scales_c_slow_piano_i",
+      "sha256": "33fa2a6988cda420b3ff7f34f4044e7399f006f5fe417e9795dc6806dbfe150c",
+      "rejection_code": null,
+      "seconds": 0.08339339995291084
+    },
+    {
+      "file": "admission-input/0111.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f1_scales_f_fast_piano_o",
+      "sha256": "e589aa9e21826c576d5bad97c1ef3bf87164af86e9a501d1e5eb40ed5bb4e06e",
+      "rejection_code": null,
+      "seconds": 0.038012899982277304
+    },
+    {
+      "file": "admission-input/0112.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f1_long_messa_u",
+      "sha256": "36bceeeb4a5567d8be0c12a30cc8091c0c043515d420b3a3fe8e3b1d82da4ce6",
+      "rejection_code": null,
+      "seconds": 0.06299449998186901
+    },
+    {
+      "file": "admission-input/0113.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f1_arpeggios_c_slow_forte_e",
+      "sha256": "a8e3cf947801b73c9a1d58f10b37c6f58533073938c8ce07b9c57b9c962677da",
+      "rejection_code": null,
+      "seconds": 0.05225170002086088
+    },
+    {
+      "file": "admission-input/0114.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f2_arpeggios_f_slow_piano_u",
+      "sha256": "f83a6b116b9a266d42f3d70c099fd6188108718fe49c9c455505b7878a9d57dc",
+      "rejection_code": null,
+      "seconds": 0.04393419995903969
+    },
+    {
+      "file": "admission-input/0115.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f2_scales_f_fast_forte_e",
+      "sha256": "8e115c3720ecdf765c0dfe58b97f96c67f94b12ea1f84e9665320db14ab22fec",
+      "rejection_code": null,
+      "seconds": 0.028644600010011345
+    },
+    {
+      "file": "admission-input/0116.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f2_scales_f_fast_piano_o",
+      "sha256": "08e3ca9d243099de08b89af64673568d95fda23ec53c0ed8bc663c442fa1ddd9",
+      "rejection_code": null,
+      "seconds": 0.027286300028208643
+    },
+    {
+      "file": "admission-input/0117.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f2_arpeggios_belt_o",
+      "sha256": "e3877746950c4ae60414f47e76dbe391b18c44042e18bab3865306b07fc69719",
+      "rejection_code": null,
+      "seconds": 0.03977259999373928
+    },
+    {
+      "file": "admission-input/0118.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f2_scales_f_slow_forte_i",
+      "sha256": "7a206506703aa463585937b64fc41d755192540b1b1f90d9947054c7ef6dbb17",
+      "rejection_code": null,
+      "seconds": 0.07486569997854531
+    },
+    {
+      "file": "admission-input/0119.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f3_arpeggios_f_slow_piano_a",
+      "sha256": "14629a078db2eda1c1f0994a42ec3ad69759d755310ea677b73c95d614fcfca4",
+      "rejection_code": null,
+      "seconds": 0.06448139995336533
+    },
+    {
+      "file": "admission-input/0120.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f3_scales_breathy_a",
+      "sha256": "31ceaad9715e2a56c69b48087770dbb5e4ccb912d550f1c5f61dba5c3fc84c09",
+      "rejection_code": null,
+      "seconds": 0.06736709998222068
+    },
+    {
+      "file": "admission-input/0121.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f3_long_straight_e",
+      "sha256": "b019a2fc6b7eb10242efebd1212bc5771cd269a62722866d19b7eb6cd9a3e17b",
+      "rejection_code": null,
+      "seconds": 0.06373650004388765
+    },
+    {
+      "file": "admission-input/0122.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f3_long_trill_a",
+      "sha256": "6d00f822d1ae87341042776f05e7e8223f1e64d1b2bc3ec424975cc3be14f629",
+      "rejection_code": null,
+      "seconds": 0.05620330001693219
+    },
+    {
+      "file": "admission-input/0123.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f3_scales_f_fast_forte_a",
+      "sha256": "bc461941314d291b79a9b07702ac02097628de17c8557af73fc63d2fd62b4fa9",
+      "rejection_code": null,
+      "seconds": 0.027210000029299408
+    },
+    {
+      "file": "admission-input/0124.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f4_arpeggios_c_fast_piano_o",
+      "sha256": "aeace92b748ecd33fd45a41f5047d977fd7a6127c42dfb555c730a38569d0eba",
+      "rejection_code": null,
+      "seconds": 0.026932100008707494
+    },
+    {
+      "file": "admission-input/0125.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f4_arpeggios_vibrato_e",
+      "sha256": "4f01e708d2cd3aa6c8614d8bfdd8fedab2312bd227775550f1864cccc34d7e45",
+      "rejection_code": null,
+      "seconds": 0.0347743000020273
+    },
+    {
+      "file": "admission-input/0126.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f4_long_straight_u",
+      "sha256": "233bd9345d28c272ef1cdd39a4c10c09c27caf196b012eb9e01a308a79791fd3",
+      "rejection_code": null,
+      "seconds": 0.054766700020991266
+    },
+    {
+      "file": "admission-input/0127.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f4_scales_lip_trill_o",
+      "sha256": "ffdb70f3db62381de0c4489a6e682db30cba72410f5b9b0eeda1c8eecfba3b0f",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.03622770000947639
+    },
+    {
+      "file": "admission-input/0128.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f4_arpeggios_c_fast_forte_o",
+      "sha256": "0984595ef440392ca9fec053ade51e212c891033936fae20d63262486f1d4d72",
+      "rejection_code": null,
+      "seconds": 0.024346299993339926
+    },
+    {
+      "file": "admission-input/0129.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f5_scales_f_slow_piano_e",
+      "sha256": "08f5e113d0bf1426a5faf1edac2c8c39322c916899898d63012800b5ea459ff9",
+      "rejection_code": null,
+      "seconds": 0.04626620002090931
+    },
+    {
+      "file": "admission-input/0130.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f5_scales_f_slow_forte_o",
+      "sha256": "cb369e2d32067d89963f4c850cad56ba9758a2ccb810a7f644a2c94b5a4b224f",
+      "rejection_code": null,
+      "seconds": 0.053419799951370806
+    },
+    {
+      "file": "admission-input/0131.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f5_arpeggios_belt_u",
+      "sha256": "7d95dd578839a36853501fc0b4bcc1e14bfca1f6b49ba23dd9d09a935ee5ad71",
+      "rejection_code": null,
+      "seconds": 0.042635500023607165
+    },
+    {
+      "file": "admission-input/0132.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f5_arpeggios_breathy_u",
+      "sha256": "a1b866a4507bd9cdd04c38847d3242a7c7f3f7ba2d3b11a4a4d5d850e564ccbc",
+      "rejection_code": null,
+      "seconds": 0.03598689998034388
+    },
+    {
+      "file": "admission-input/0133.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f5_scales_lip_trill_o",
+      "sha256": "0b9480ca6175136f5f24f8808a2a654ba79573227b3c596bdf40a6f6c0064488",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.047824200009927154
+    },
+    {
+      "file": "admission-input/0134.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f6_long_trill_i",
+      "sha256": "f5bd328069586f2b000a0267ccc8bd9393007843baddcd9d3d31f9efed7c20cb",
+      "rejection_code": null,
+      "seconds": 0.04505449999123812
+    },
+    {
+      "file": "admission-input/0135.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f6_scales_belt_a",
+      "sha256": "db55c50c496534fc13982fd14bcb13e3dd8583bc69c8f492d06a83b7989ea735",
+      "rejection_code": null,
+      "seconds": 0.04454929998610169
+    },
+    {
+      "file": "admission-input/0136.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f6_scales_f_fast_forte_o",
+      "sha256": "4eed01e982f4fe56ccc4f102d3d7d9e9c46c92ea05a72ef588eb5f3729ab5575",
+      "rejection_code": null,
+      "seconds": 0.028030000044964254
+    },
+    {
+      "file": "admission-input/0137.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f6_scales_breathy_u",
+      "sha256": "65f5d77ab4f24f624e59f28c0afef141f64e419f0cb77f31938a71e9c07c89b8",
+      "rejection_code": null,
+      "seconds": 0.03516299999319017
+    },
+    {
+      "file": "admission-input/0138.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f6_long_forte_u",
+      "sha256": "e572fda708a08150ae5b6896ef169d81dac68541347cec3279ba4c2f0bc508a2",
+      "rejection_code": null,
+      "seconds": 0.030827299982775003
+    },
+    {
+      "file": "admission-input/0139.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f7_arpeggios_breathy_a",
+      "sha256": "76f99791ffc1077b179d4db5435b4a3b159551e34673767d0ef2c73203ab26d2",
+      "rejection_code": null,
+      "seconds": 0.03896470001200214
+    },
+    {
+      "file": "admission-input/0140.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f7_arpeggios_vibrato_u",
+      "sha256": "3343412a3b862e94db7b576535814c6f37124162a618745845ae273115400e79",
+      "rejection_code": null,
+      "seconds": 0.03611460002139211
+    },
+    {
+      "file": "admission-input/0141.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f7_scales_lip_trill_i",
+      "sha256": "e4aac0234a8e14692a35422f7cebcc2baa913b46ac9080e01eeffea5dfefb8e4",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.042111000046133995
+    },
+    {
+      "file": "admission-input/0142.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f7_scales_c_slow_piano_i",
+      "sha256": "f2a00dbb07f5d725db89de1a94af7332e9610d610d7990ea744d45fe9d8af4b4",
+      "rejection_code": null,
+      "seconds": 0.05471959995338693
+    },
+    {
+      "file": "admission-input/0143.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f7_long_messa_e",
+      "sha256": "0d6c28be9d5f85cb0943a1912e6a768f6324729f3d8be7ec0609527fcf9c2ae9",
+      "rejection_code": null,
+      "seconds": 0.036098400014452636
+    },
+    {
+      "file": "admission-input/0144.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f8_arpeggios_lip_trill_i",
+      "sha256": "d726a39759dd7970d6fbb217f425344dbfa1e78c2826a40549e312da60d40104",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04526590002933517
+    },
+    {
+      "file": "admission-input/0145.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f8_long_straight_o",
+      "sha256": "b6d43196be34dcd31116c16f7a48e97808b37962c970d47d8099c2268331b0d7",
+      "rejection_code": null,
+      "seconds": 0.054094000020995736
+    },
+    {
+      "file": "admission-input/0146.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f8_arpeggios_vibrato_o",
+      "sha256": "273875d5b75f871d0a44b374e6c445de5c6f958bef792d08c112289c96e6ac63",
+      "rejection_code": null,
+      "seconds": 0.05229200003668666
+    },
+    {
+      "file": "admission-input/0147.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f8_arpeggios_c_slow_piano_u",
+      "sha256": "df91f0ade0c2f442267afc67e00ed1dc1206d396741530be1555dc8403b3bf3d",
+      "rejection_code": null,
+      "seconds": 0.05446489999303594
+    },
+    {
+      "file": "admission-input/0148.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f8_scales_c_fast_forte_e",
+      "sha256": "a1219c9423c25e89fa877797e4c55fbee0a23f36e2289e42bc08d5eeba9c2f8b",
+      "rejection_code": null,
+      "seconds": 0.03036109998356551
+    },
+    {
+      "file": "admission-input/0149.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f9_scales_lip_trill_o",
+      "sha256": "232540df7b5e5374314099386e2f0b54c275d45729bdfe1c3b7c1d3903d5faba",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04871650005225092
+    },
+    {
+      "file": "admission-input/0150.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f9_arpeggios_breathy_e",
+      "sha256": "4a2ecdc76b504bd63437482ea011cf4f73edf6cab566a62bc806824795cfe88a",
+      "rejection_code": null,
+      "seconds": 0.036984800011850893
+    },
+    {
+      "file": "admission-input/0151.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f9_scales_c_slow_piano_e",
+      "sha256": "8096bcde91d9852ab23838af56e4926b3f7ac5d253d26814fb5a1a1f491c0085",
+      "rejection_code": null,
+      "seconds": 0.045881800004281104
+    },
+    {
+      "file": "admission-input/0152.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f9_long_messa_a",
+      "sha256": "a1016229da31a9c77f73d2026e81b638b8bf3ced4f47f0cb6e634903a7cec0a0",
+      "rejection_code": null,
+      "seconds": 0.04975800000829622
+    },
+    {
+      "file": "admission-input/0153.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "f9_long_trill_a",
+      "sha256": "f2948442d9acd36ef4d6955c83c80b31268266e3106d601cff1709e53e9ffcae",
+      "rejection_code": null,
+      "seconds": 0.046311100013554096
+    },
+    {
+      "file": "admission-input/0154.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m1_arpeggios_straight_u",
+      "sha256": "c9eaa2037dc3f623754793569bf2fd9ea399e36ebd7701b83cd019c254ed76d3",
+      "rejection_code": null,
+      "seconds": 0.05420710000908002
+    },
+    {
+      "file": "admission-input/0155.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m1_arpeggios_c_slow_piano_o",
+      "sha256": "14cb94125b590453a42a2014ef7a46cea9557de448801dad29b72a0461ffe5e5",
+      "rejection_code": null,
+      "seconds": 0.06939639995107427
+    },
+    {
+      "file": "admission-input/0156.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m1_arpeggios_belt_u",
+      "sha256": "a6afa2def979e61966d79f47d16c57137f8a6ba450e36c4f92d86027e70c5ef1",
+      "rejection_code": null,
+      "seconds": 0.06639620003988966
+    },
+    {
+      "file": "admission-input/0157.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m1_scales_c_fast_piano_a",
+      "sha256": "16029b9ede080f342a5b7719b2cbbdf5f68adf97a4cc40ec11025a549124074e",
+      "rejection_code": null,
+      "seconds": 0.028195999970193952
+    },
+    {
+      "file": "admission-input/0158.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m1_scales_lip_trill_a",
+      "sha256": "8057edddced4063c1757a087dc005d4e182558ff88177d36f3b975ee6b72979b",
+      "rejection_code": null,
+      "seconds": 0.04441679996671155
+    },
+    {
+      "file": "admission-input/0159.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m10_arpeggios_breathy_o",
+      "sha256": "4b1009055a407f4b71ee5b8775c43f53d3beee122289597c00c91d01a8d2fc0c",
+      "rejection_code": null,
+      "seconds": 0.029648899973835796
+    },
+    {
+      "file": "admission-input/0160.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m10_arpeggios_c_slow_piano_e",
+      "sha256": "3791f9e26bfffca2abf04597a3b16916d72639acdbc3de2cf6eb272f7161a609",
+      "rejection_code": null,
+      "seconds": 0.0468070000060834
+    },
+    {
+      "file": "admission-input/0161.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m10_long_straight_i",
+      "sha256": "b510289c7baff05dcea6c29cfdb01f3fd8f74222595efa571c507c14633cc658",
+      "rejection_code": null,
+      "seconds": 0.03872509999200702
+    },
+    {
+      "file": "admission-input/0162.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m10_long_messa_a",
+      "sha256": "62944e6f0687da921d4b9789016f24213922cddaee74697bb7ae4a982ff97996",
+      "rejection_code": null,
+      "seconds": 0.048972199962008744
+    },
+    {
+      "file": "admission-input/0163.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m10_arpeggios_lip_trill_u",
+      "sha256": "4c707c8c262dfc32b4bb5a1cf8ebf9a98a69a249044ba2945032c17b62bf78dd",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04526739998254925
+    },
+    {
+      "file": "admission-input/0164.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m11_long_trill_u",
+      "sha256": "9ed2b6642e73de35d19329b6ebbd57e10e3f482dcb9359700de2e5381f24d1e2",
+      "rejection_code": null,
+      "seconds": 0.03938540001399815
+    },
+    {
+      "file": "admission-input/0165.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m11_scales_f_fast_piano_u",
+      "sha256": "e984937fa4eb0c3aa5781eb0aefe21a99ed1771aff0dec96f7df5201cce09aa4",
+      "rejection_code": null,
+      "seconds": 0.028964700002688915
+    },
+    {
+      "file": "admission-input/0166.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m11_arpeggios_breathy_a",
+      "sha256": "a8e2dba86d99a82a3a22a074b288e9a18d721b5d25c823fdf08f75a2723a803d",
+      "rejection_code": null,
+      "seconds": 0.04071549995569512
+    },
+    {
+      "file": "admission-input/0167.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m11_arpeggios_belt_o",
+      "sha256": "9ba9bc24ca0ebfcac0bd8008fa8eaf18b8d63b90454dafbbd806e1d094b491dd",
+      "rejection_code": null,
+      "seconds": 0.044534999993629754
+    },
+    {
+      "file": "admission-input/0168.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m11_arpeggios_vibrato_u",
+      "sha256": "d4adae94f17e4dc79c4453105ce456b87ac4e03ffc23edac6abb0dd829e5c45b",
+      "rejection_code": null,
+      "seconds": 0.04759360000025481
+    },
+    {
+      "file": "admission-input/0169.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m2_arpeggios_c_slow_piano_e",
+      "sha256": "d59246b700913df0361cce913b441adb873b7ec7c1bd92f5c7bf605c8ade928c",
+      "rejection_code": null,
+      "seconds": 0.04507510003168136
+    },
+    {
+      "file": "admission-input/0170.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m2_arpeggios_vibrato_a",
+      "sha256": "0f90bb9522951a21bbf62ab42c0a84b793e74edd8fd8b2789f9e8afff1a97009",
+      "rejection_code": null,
+      "seconds": 0.052049499994609505
+    },
+    {
+      "file": "admission-input/0171.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m2_arpeggios_c_slow_forte_o",
+      "sha256": "ece3a6485c09fc2d88172e001ff5c008ba53fe22a1df5f8f2b7e3a6aa0fef5ee",
+      "rejection_code": null,
+      "seconds": 0.04474310000659898
+    },
+    {
+      "file": "admission-input/0172.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m2_arpeggios_straight_u",
+      "sha256": "00f38eed652a5330ed209b26da32b960759321e16ab26bbc1f960a011e8c88c5",
+      "rejection_code": null,
+      "seconds": 0.04673390003154054
+    },
+    {
+      "file": "admission-input/0173.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m2_scales_belt_o",
+      "sha256": "fe107922bc667835face57ac5453806c1c6fd696d7466fb2788c86c8a9eb9892",
+      "rejection_code": null,
+      "seconds": 0.042228000005707145
+    },
+    {
+      "file": "admission-input/0174.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m3_scales_belt_u",
+      "sha256": "25c591e2af761993ed3010b07121cd1e3e9e0bc4d0e8ef3937d445e13413788e",
+      "rejection_code": null,
+      "seconds": 0.03968159999931231
+    },
+    {
+      "file": "admission-input/0175.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m3_scales_f_fast_piano_e",
+      "sha256": "f5e5cb59e2a7a285543bee0c2f7679cb52ac4c5664e15f9bd58bee0a7a9e938b",
+      "rejection_code": null,
+      "seconds": 0.04000440001254901
+    },
+    {
+      "file": "admission-input/0176.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m3_arpeggios_breathy_e",
+      "sha256": "17d6be83aa1ea961aa62d7629547f15f310788c1f888adc35103d6d6c21e4f9d",
+      "rejection_code": "insufficient_voice",
+      "seconds": 0.010286999982781708
+    },
+    {
+      "file": "admission-input/0177.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m3_long_forte_i",
+      "sha256": "521d17a8ca7d63a5792aea30cffcdfb090daf6f0e871255d2655a7fdcdd3394c",
+      "rejection_code": null,
+      "seconds": 0.039444099995307624
+    },
+    {
+      "file": "admission-input/0178.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m3_arpeggios_vibrato_u",
+      "sha256": "707cc593f94112de0baa0cda21bce49f30372f1ac583b55f7ed9b27b6dfdf707",
+      "rejection_code": null,
+      "seconds": 0.048146999964956194
+    },
+    {
+      "file": "admission-input/0179.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m4_long_trillo_o",
+      "sha256": "e08f2ee4070a20909c57ac90820f2506924848fec2066c2038a83f54e7e2b1cb",
+      "rejection_code": null,
+      "seconds": 0.03409889998147264
+    },
+    {
+      "file": "admission-input/0180.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m4_arpeggios_vibrato_o",
+      "sha256": "95c961f2ca61d0333bc3babd4aa0b1bff1009a79f9f01db7813796a2d1697418",
+      "rejection_code": null,
+      "seconds": 0.04428650002228096
+    },
+    {
+      "file": "admission-input/0181.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m4_long_messa_e",
+      "sha256": "47d00342928d725d71fb8321d28b294246b2b527e3f415687f8d355748d1ec20",
+      "rejection_code": null,
+      "seconds": 0.04633869999088347
+    },
+    {
+      "file": "admission-input/0182.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m4_arpeggios_f_slow_piano_i",
+      "sha256": "6350a4367606719b52981e542ab6db3a6ebfe2603819cadf34b1dcc722bafb16",
+      "rejection_code": null,
+      "seconds": 0.03431800001999363
+    },
+    {
+      "file": "admission-input/0183.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m4_scales_breathy_u",
+      "sha256": "1a24e9a65030fbbd0f47d58b50b9c07a3e859281cb7d232ba03b9a52aea0ffdc",
+      "rejection_code": null,
+      "seconds": 0.0231942999525927
+    },
+    {
+      "file": "admission-input/0184.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m5_scales_belt_i",
+      "sha256": "c46cc58c78aae22eaadf70dfae479a69b02f074308daf95f72f2275b1af33194",
+      "rejection_code": null,
+      "seconds": 0.03023500001290813
+    },
+    {
+      "file": "admission-input/0185.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m5_scales_breathy_e",
+      "sha256": "4ca692f85d0188e0304ab12b87f12935a96514fe84762580fd6f67f2c9948933",
+      "rejection_code": null,
+      "seconds": 0.03737239999463782
+    },
+    {
+      "file": "admission-input/0186.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m5_arpeggios_c_fast_piano_a",
+      "sha256": "f1fed5b4d94af273dc2e89ba152aace166e13838c5b365ef75c7673d9ca5253e",
+      "rejection_code": null,
+      "seconds": 0.028761799971107394
+    },
+    {
+      "file": "admission-input/0187.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m5_scales_straight_e",
+      "sha256": "1022b73cb3fe743b83d53833b51161d29b426964be9db89b74a7facb059a109d",
+      "rejection_code": null,
+      "seconds": 0.03665939997881651
+    },
+    {
+      "file": "admission-input/0188.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m5_long_forte_a",
+      "sha256": "95597e3a387d40a304b6b356c7fba1af5a26aa3fcfc272e5c5935a8c98d429d1",
+      "rejection_code": null,
+      "seconds": 0.04689579998375848
+    },
+    {
+      "file": "admission-input/0189.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m6_scales_belt_u",
+      "sha256": "899f08dfdcef6c18d0f143e4d56d633cb3deede02e7269101636df15c2917e5a",
+      "rejection_code": null,
+      "seconds": 0.06174580001970753
+    },
+    {
+      "file": "admission-input/0190.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m6_arpeggios_vibrato_o",
+      "sha256": "13729b655bd65c4e9e9ae667f4f65ccf55e7051cda185768fdbca7c6049a9779",
+      "rejection_code": null,
+      "seconds": 0.05629649996990338
+    },
+    {
+      "file": "admission-input/0191.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m6_scales_f_fast_forte_a",
+      "sha256": "10ca7409668b5cb03ac3a4e7ee7252b50b152effb9782799ce389f026b80cd82",
+      "rejection_code": null,
+      "seconds": 0.029741100035607815
+    },
+    {
+      "file": "admission-input/0192.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m6_scales_f_slow_piano_o",
+      "sha256": "bef8609c696683829a00aba3d6d13f28e69eb4ee7b36e9aa9457604526ab886f",
+      "rejection_code": null,
+      "seconds": 0.07823410001583397
+    },
+    {
+      "file": "admission-input/0193.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m6_arpeggios_lip_trill_i",
+      "sha256": "926411f657a04361cdfd642c1628a90775bb91c6b2454507439935b54c020cc2",
+      "rejection_code": null,
+      "seconds": 0.04687100002774969
+    },
+    {
+      "file": "admission-input/0194.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m7_scales_f_fast_piano_u",
+      "sha256": "624b9ce843f5c44ab17de0f61944d9a1b3be8304000936be06ccfb4ce217ba06",
+      "rejection_code": null,
+      "seconds": 0.026075600006151944
+    },
+    {
+      "file": "admission-input/0195.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m7_scales_belt_e",
+      "sha256": "755ff5a8c4aea41c2217dea2b0bd9ed94b50b5c998de0f275e42b526063cea33",
+      "rejection_code": null,
+      "seconds": 0.04289879999123514
+    },
+    {
+      "file": "admission-input/0196.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m7_long_forte_o",
+      "sha256": "909764958f16c1e9a0504a0f346c7aa4cc169fdcf06792ca2e9f8ea1e1bc7ed9",
+      "rejection_code": null,
+      "seconds": 0.05146370001602918
+    },
+    {
+      "file": "admission-input/0197.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m7_scales_c_fast_forte_i",
+      "sha256": "a0276a8359b958286fefa8532f3544b74b9efb27c0c1e473eaaaa6446ca3f51e",
+      "rejection_code": null,
+      "seconds": 0.03393190004862845
+    },
+    {
+      "file": "admission-input/0198.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m7_scales_f_slow_piano_a",
+      "sha256": "41514758653fd59aad1d30303cfa0ef8796551311d1e7434c66764e5e6d2d94a",
+      "rejection_code": null,
+      "seconds": 0.0536522000329569
+    },
+    {
+      "file": "admission-input/0199.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m8_long_trillo_e",
+      "sha256": "d88352575f1713f723a28cc5af910ddab2b2a1a9a5da337a1ca0032deb6a60b9",
+      "rejection_code": null,
+      "seconds": 0.04205109999747947
+    },
+    {
+      "file": "admission-input/0200.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m8_scales_straight_a",
+      "sha256": "5c032847f57ef3a8b3cd57a8ea184dc3f9609f8929eeee74f2835fbf171dc6ee",
+      "rejection_code": null,
+      "seconds": 0.042933199962135404
+    },
+    {
+      "file": "admission-input/0201.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m8_long_trill_i",
+      "sha256": "4801bd5ab4913be2d8a343edeb26fa778950cdbe509eb4b8229d4182f127f3eb",
+      "rejection_code": null,
+      "seconds": 0.0420223000110127
+    },
+    {
+      "file": "admission-input/0202.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m8_long_forte_o",
+      "sha256": "e907127600e817e1f4b99c3ef46b42172a9d74dea17f872a935f00e25197e9f2",
+      "rejection_code": null,
+      "seconds": 0.04445210000267252
+    },
+    {
+      "file": "admission-input/0203.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m8_scales_vibrato_u",
+      "sha256": "876ec801b7fb90efe981581832397fc0034e87144c715cd33278163b73ffb90c",
+      "rejection_code": null,
+      "seconds": 0.045605799998156726
+    },
+    {
+      "file": "admission-input/0204.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m9_arpeggios_breathy_e",
+      "sha256": "488fda44fccf85b6ce2dd94e75926bae58ddc21a7649b19079b1583cef1c4b22",
+      "rejection_code": null,
+      "seconds": 0.03437140001915395
+    },
+    {
+      "file": "admission-input/0205.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m9_long_trill_i",
+      "sha256": "62dcb576c813a804f2f632d0008fd5a0651fe28716eb9e7412ae3da1bc8ddf38",
+      "rejection_code": null,
+      "seconds": 0.03940140001941472
+    },
+    {
+      "file": "admission-input/0206.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m9_scales_f_fast_forte_a",
+      "sha256": "3bbc4f652bd7bf13f016d036e641bf5c2a98f01a0662594db6432b7adf3fb9a1",
+      "rejection_code": null,
+      "seconds": 0.032868399983271956
+    },
+    {
+      "file": "admission-input/0207.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m9_long_forte_a",
+      "sha256": "a443a0a2704ae436c4273d8d34b1c740bbb40c82e3480bcaac9cc1185929e739",
+      "rejection_code": null,
+      "seconds": 0.042032400029711425
+    },
+    {
+      "file": "admission-input/0208.wav",
+      "label": "solo",
+      "split": "vocalset_diagnostic",
+      "source": "m9_scales_f_slow_piano_u",
+      "sha256": "2c201147596f869c16cab1b1f1dac23dabb148d9a43b346dae20c0fb6ad56a8e",
+      "rejection_code": null,
+      "seconds": 0.04810140002518892
+    },
+    {
+      "file": "admission-input/0209.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "03_BN1-147-Gb_comp_mic.wav",
+      "sha256": "3e5c46c368cd02ba7add7864e4f938e01f757dfea30b7cb6dc4457703a33bafa",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.09423919999971986
+    },
+    {
+      "file": "admission-input/0210.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "02_BN2-131-B_comp_mic.wav",
+      "sha256": "6478e7ade863d3b84ec26b443499979ee8db10a726d60ad0836e805f5349af83",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.1330928999814205
+    },
+    {
+      "file": "admission-input/0211.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "00_BN2-131-B_comp_mic.wav",
+      "sha256": "eff298aea64674e2976d1d80ab73612375fc7b59819867435fa295357de51146",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.1258213000255637
+    },
+    {
+      "file": "admission-input/0212.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "02_Jazz3-150-C_comp_mic.wav",
+      "sha256": "5ef9f8b09a777aebeead918428a939679c8c1cd952d0418d8082b4fc544f9ea7",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.11649980000220239
+    },
+    {
+      "file": "admission-input/0213.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "01_Rock1-90-C#_comp_mic.wav",
+      "sha256": "2dc712e3457bcde208ae59bf8fab8d7f0d7335368271dd211856a13323b50bee",
+      "rejection_code": null,
+      "seconds": 0.13383949996205047
+    },
+    {
+      "file": "admission-input/0214.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "05_SS2-88-F_comp_mic.wav",
+      "sha256": "c6e469ea28ec2b3def19d17c9498db09fd9a7b095ea44cea3313cf424e323220",
+      "rejection_code": null,
+      "seconds": 0.17870940000284463
+    },
+    {
+      "file": "admission-input/0215.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "02_Rock2-142-D_comp_mic.wav",
+      "sha256": "7dc2d6867e3fe588a3b595be64cf4787ae2d14610a45c1fdc493d5c78aef5f96",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.12073129997588694
+    },
+    {
+      "file": "admission-input/0216.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "01_Jazz2-110-Bb_comp_mic.wav",
+      "sha256": "58f53e19e2420391afba687c7a10f2d1c80a89cf0392821729549e629b9ba55a",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.14192540000658482
+    },
+    {
+      "file": "admission-input/0217.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "01_Funk2-119-G_comp_mic.wav",
+      "sha256": "4112ba7fb59f847ee302d49db9bc7c0cc1f246bf98cccbcb7d443c9df61499a6",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.1434921000036411
+    },
+    {
+      "file": "admission-input/0218.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "02_SS3-98-C_comp_mic.wav",
+      "sha256": "9306563753b3a65de235608a8c09032a7761bfdf137196be11c4f7af33d6c4c0",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.164800499973353
+    },
+    {
+      "file": "admission-input/0219.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "02_SS3-84-Bb_comp_mic.wav",
+      "sha256": "85de753f245d0dc14bf3ba1cb9285631f4a973b6e67d8872c581f773332cbe97",
+      "rejection_code": null,
+      "seconds": 0.17854980000993237
+    },
+    {
+      "file": "admission-input/0220.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "01_SS2-88-F_comp_mic.wav",
+      "sha256": "0e2f0a2b957f8a9224d06bfe5c446f7488266c7fb4cc82f3264fa1e5c1105a86",
+      "rejection_code": null,
+      "seconds": 0.151539699989371
+    },
+    {
+      "file": "admission-input/0221.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "01_BN3-119-G_comp_mic.wav",
+      "sha256": "fea30c0096900151e49c1593db6aa6cb7c4da1f71d5e5d2f040db34a87856889",
+      "rejection_code": null,
+      "seconds": 0.13698610005667433
+    },
+    {
+      "file": "admission-input/0222.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "01_Funk2-108-Eb_comp_mic.wav",
+      "sha256": "ed6170345637448e9d75996da516cfe7f7d5286d5a490eb333f576fc905b2918",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.15152040001703426
+    },
+    {
+      "file": "admission-input/0223.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "00_Jazz1-200-B_comp_mic.wav",
+      "sha256": "eb4be0b56d1100fc0b168a11c2f4dc6c7e5090a11847b3967e8b21ac2cd05252",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.06512759998440742
+    },
+    {
+      "file": "admission-input/0224.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "01_Rock1-130-A_comp_mic.wav",
+      "sha256": "1ead2a124768727b6ee3ddcfec2df7ad5f7087fa74ac0a49822d0028685f8731",
+      "rejection_code": null,
+      "seconds": 0.10483270004624501
+    },
+    {
+      "file": "admission-input/0225.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "04_Jazz3-150-C_comp_mic.wav",
+      "sha256": "2c6f27f7b7511f419dee0a1746822e8c72770004a8f32942bd6b1a353010d7cf",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.10949970001820475
+    },
+    {
+      "file": "admission-input/0226.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "00_Funk3-112-C#_comp_mic.wav",
+      "sha256": "88f2e5f66f62a87bc99f7679b38752ec24f6bb19e0ee68be3f1ab73f5bf1f471",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.15592849999666214
+    },
+    {
+      "file": "admission-input/0227.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "03_Funk3-98-A_comp_mic.wav",
+      "sha256": "947c8659277d30ebe602f836fa937db3c592f4a6d38ea9f8d6a050419933856b",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.14918930002022535
+    },
+    {
+      "file": "admission-input/0228.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "00_Rock3-117-Bb_comp_mic.wav",
+      "sha256": "fd88ab632cc5f7717ca9e500f674886f80e0224c42abebde1b01a604a7affebb",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.15522149996832013
+    },
+    {
+      "file": "admission-input/0229.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "02_Funk3-98-A_comp_mic.wav",
+      "sha256": "9fced33aa426bd1622a70f66d173c1689c0d5198e5664265c8e26c24cafa5d64",
+      "rejection_code": null,
+      "seconds": 0.14649489999283105
+    },
+    {
+      "file": "admission-input/0230.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "01_SS1-68-E_comp_mic.wav",
+      "sha256": "278b9058cde0102ad19c58e22415fc73788a85a074b765250fea1370a0ed25d5",
+      "rejection_code": null,
+      "seconds": 0.18391120003070682
+    },
+    {
+      "file": "admission-input/0231.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "05_Jazz2-110-Bb_comp_mic.wav",
+      "sha256": "0ff82f67a72707cfa4f263aac890baeb9a11f50d0e1487c8f187a2e614b6bd9d",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.13964589999523014
+    },
+    {
+      "file": "admission-input/0232.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "03_Rock2-142-D_comp_mic.wav",
+      "sha256": "0e5f71ad66419d6ba9bc3caafd4e7c2aab0573e40d6136459344c286e9abe80e",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.11762799997814
+    },
+    {
+      "file": "admission-input/0233.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "05_SS3-84-Bb_comp_mic.wav",
+      "sha256": "a687478848bc80c8d0441856fd251df72c048bc856820653ca2b0106717f87dd",
+      "rejection_code": null,
+      "seconds": 0.17853760003345087
+    },
+    {
+      "file": "admission-input/0234.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "00_SS3-98-C_comp_mic.wav",
+      "sha256": "7c039c4f555c6d8a8f277244db89213026f05fb8e3f50dace4ef1512a7c68d85",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.16988569998648018
+    },
+    {
+      "file": "admission-input/0235.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "03_Funk2-119-G_comp_mic.wav",
+      "sha256": "4983a9a6ab867425273b9348d301754b96a445f59907cb9c59d6a99dd74410f4",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.1280945999897085
+    },
+    {
+      "file": "admission-input/0236.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "04_SS1-100-C#_comp_mic.wav",
+      "sha256": "39b592e5ab79e457a7901e865b4320e04014903465acdebd64235b4f44416650",
+      "rejection_code": null,
+      "seconds": 0.12551399995572865
+    },
+    {
+      "file": "admission-input/0237.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "04_Jazz1-130-D_comp_mic.wav",
+      "sha256": "69a9b13b9b4206c7b05ababa7dc4f63027212596aa9d255cac9301487099c899",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.09829829999944195
+    },
+    {
+      "file": "admission-input/0238.wav",
+      "label": "guitar",
+      "split": "guitarset_diagnostic",
+      "source": "04_Rock1-130-A_comp_mic.wav",
+      "sha256": "139d6293709a89d256105fc65850129754de98b8d076e4eb1da8f706af80a26a",
+      "rejection_code": null,
+      "seconds": 0.10275040002306923
+    },
+    {
+      "file": "admission-input/0239.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "01_-6dB",
+      "sha256": "d6dc2df925e24e3c0954052dc87fe86fbf0b6130c5bab36e7a12ce3bc261a11b",
+      "rejection_code": null,
+      "seconds": 0.025472300010733306
+    },
+    {
+      "file": "admission-input/0240.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "01_+0dB",
+      "sha256": "8b6c4053e1bcade57d61ba0ab4281b570ab53197e1bd85a08869ae7ffefa12af",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.03128209995338693
+    },
+    {
+      "file": "admission-input/0241.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "01_+6dB",
+      "sha256": "62deb4dbea2343a814bee3a0555e6e257f6dda8773a14aea9555350c44230300",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.03139169997302815
+    },
+    {
+      "file": "admission-input/0242.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "02_-6dB",
+      "sha256": "8cb33b25c69af418c5259f6b3ed15bd2f7cdf7b67414524535df0ae1d85bc976",
+      "rejection_code": null,
+      "seconds": 0.05745770002249628
+    },
+    {
+      "file": "admission-input/0243.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "02_+0dB",
+      "sha256": "9d2c8b6a6b08ecfcb11df55cebf830a3890abf1149e1dda4b30b3ef506715e0d",
+      "rejection_code": null,
+      "seconds": 0.053636299970094115
+    },
+    {
+      "file": "admission-input/0244.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "02_+6dB",
+      "sha256": "29d92588618ee3c9b2ead5b9d00efee5ee78fb2bd236308944ec50c14a72eda6",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.06107200001133606
+    },
+    {
+      "file": "admission-input/0245.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "03_-6dB",
+      "sha256": "c7e207ec8d5f34e2b6b6c934fecf73fa760ca1b4e4a9d6ff9ec501ead00e194b",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.057730200001969934
+    },
+    {
+      "file": "admission-input/0246.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "03_+0dB",
+      "sha256": "5ec71840ff600207f6adf78e93dce467d881bd89c8aa357aa98bca94d1a7e0d7",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.05620719998842105
+    },
+    {
+      "file": "admission-input/0247.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "03_+6dB",
+      "sha256": "c94cbf5e80169dc4302acd56f5b1ee6e64cffe8cbd89a240875a9caae6ad3161",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.06164500000886619
+    },
+    {
+      "file": "admission-input/0248.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "04_-6dB",
+      "sha256": "bebb9e0f12e733f24c5dcc182f0503ff7d6bfee8f5b207e114d9713a5e0e0794",
+      "rejection_code": null,
+      "seconds": 0.03437429998302832
+    },
+    {
+      "file": "admission-input/0249.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "04_+0dB",
+      "sha256": "a7b2e21ce24c513716da05d9a1e623219d1483981eef7326394170b8331b459a",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.0418847999535501
+    },
+    {
+      "file": "admission-input/0250.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "04_+6dB",
+      "sha256": "0533994b2ef64585b00d3ac27f7490534d26f0291c33347575970893db781d53",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04181730002164841
+    },
+    {
+      "file": "admission-input/0251.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "05_-6dB",
+      "sha256": "f930cd361c06158032e1f011f8cee1b12be251697751cbd3a2beb8b46c80e62e",
+      "rejection_code": null,
+      "seconds": 0.04631970002083108
+    },
+    {
+      "file": "admission-input/0252.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "05_+0dB",
+      "sha256": "a812d701152d0ccf359e97c181b3db6b317f9096db7f3a087737a23434fb3308",
+      "rejection_code": null,
+      "seconds": 0.04558640002505854
+    },
+    {
+      "file": "admission-input/0253.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "05_+6dB",
+      "sha256": "238d06bf62ae3d0ca29888b30c9c475b7324928ed14b95c8cd61bd09ea16ea30",
+      "rejection_code": null,
+      "seconds": 0.052285300043877214
+    },
+    {
+      "file": "admission-input/0254.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "06_-6dB",
+      "sha256": "c6a5038a0de0068cee5948fb0cff5d45628ad3c85c9e76c737da9b060cfc2cb7",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04568069998640567
+    },
+    {
+      "file": "admission-input/0255.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "06_+0dB",
+      "sha256": "7a9099facb8be664fb52be099d1c5d6708df5e2293e3065f62e083d369181a4e",
+      "rejection_code": null,
+      "seconds": 0.037738699989859015
+    },
+    {
+      "file": "admission-input/0256.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "06_+6dB",
+      "sha256": "a2272370e389259db185133538f92ca7728918d4b30aa41de31855cfa7e87e42",
+      "rejection_code": null,
+      "seconds": 0.03859559999546036
+    },
+    {
+      "file": "admission-input/0257.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "07_-6dB",
+      "sha256": "cd8536a12a083e03abf05fa8d8ea7e4c47ad75a16f74d31718703b13e8ec021c",
+      "rejection_code": null,
+      "seconds": 0.0474448999739252
+    },
+    {
+      "file": "admission-input/0258.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "07_+0dB",
+      "sha256": "3302ed906550dd16d3442211da2200550498a18be0a4fad36e5990d42f907fdb",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.051157800015062094
+    },
+    {
+      "file": "admission-input/0259.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "07_+6dB",
+      "sha256": "e8d4ecc208bc7558630311f812a034e8900cbcd5790fcd45aea9a6e7f998e0b9",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.05826590000651777
+    },
+    {
+      "file": "admission-input/0260.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "08_-6dB",
+      "sha256": "978d28d80ed3a4e030ddbb07c577fcf108717ea0a307d479ee70839c85da7c59",
+      "rejection_code": null,
+      "seconds": 0.04604200000176206
+    },
+    {
+      "file": "admission-input/0261.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "08_+0dB",
+      "sha256": "7389a65c12747e4fdd79fdf7b923212ca47b749078d0c86505a19ccfd4f306d5",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.0517093000235036
+    },
+    {
+      "file": "admission-input/0262.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "08_+6dB",
+      "sha256": "f1690e9a86f177c93c5e07de94777ba081890405b8b7e3ff034865b92b494966",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.05244120000861585
+    },
+    {
+      "file": "admission-input/0263.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "09_-6dB",
+      "sha256": "7357f57a53b1dffb8774155d7cb3ac5a89a84157e06d0fb0da2100091d71228e",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04691629996523261
+    },
+    {
+      "file": "admission-input/0264.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "09_+0dB",
+      "sha256": "400e937b19a2d806cbfb9b4c1cf566f58027cf548ec955ed6f22d09507db5936",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.043872500013094395
+    },
+    {
+      "file": "admission-input/0265.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "09_+6dB",
+      "sha256": "c693cef5611ad36afce2fc17167c3ba029ee0af4f16e379911bc7a76295d7d33",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04529559996444732
+    },
+    {
+      "file": "admission-input/0266.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "10_-6dB",
+      "sha256": "ae9065bc71ae4334090d215c9de14db7688c649ad04cc46fc848fd1e67763b10",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.0604348000488244
+    },
+    {
+      "file": "admission-input/0267.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "10_+0dB",
+      "sha256": "8cdb19ac0ab6d18dbd4a17e57186501600349ec0c367f4caf9719a722ee0a0b7",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04976229998283088
+    },
+    {
+      "file": "admission-input/0268.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "10_+6dB",
+      "sha256": "a3a3bba1473a5528fa2555cfc46965da98d5e6909dd2c63676af2e493648ba42",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.05360770004335791
+    },
+    {
+      "file": "admission-input/0269.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "11_-6dB",
+      "sha256": "0796d91bc0f20767c08da7a96a215038e6c620448cf3b0eea2aa41582d2a0a7f",
+      "rejection_code": null,
+      "seconds": 0.05483430001186207
+    },
+    {
+      "file": "admission-input/0270.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "11_+0dB",
+      "sha256": "e675652ff9e60d34eefda7c96c39ea591d89c7e2f26b04ace46fee799e43fc3c",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.059568600030615926
+    },
+    {
+      "file": "admission-input/0271.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "11_+6dB",
+      "sha256": "681e1a94f2ab458bf9b6f1a1e8128754201cb032b55dbd7ccbab8d33027d5947",
+      "rejection_code": null,
+      "seconds": 0.06530299998121336
+    },
+    {
+      "file": "admission-input/0272.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "12_-6dB",
+      "sha256": "26488ce0b091a9c231d5b22293ea27f616c63e0f7f64045a3d63f74959d5af01",
+      "rejection_code": null,
+      "seconds": 0.04270729998825118
+    },
+    {
+      "file": "admission-input/0273.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "12_+0dB",
+      "sha256": "3f4d9aa3f97fb9f61799532ffcce30c4faa5063845ab55ec80c37d4fde11c006",
+      "rejection_code": null,
+      "seconds": 0.03704029996879399
+    },
+    {
+      "file": "admission-input/0274.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "12_+6dB",
+      "sha256": "05776a50d8f7b55860792258ab92da842b595a490f0873e200ef8a948f8e1cad",
+      "rejection_code": null,
+      "seconds": 0.036360899975989014
+    },
+    {
+      "file": "admission-input/0275.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "13_-6dB",
+      "sha256": "b215e9f30c7907c07ce5206bb97ccb8bd91e400cbcaf2f229e6feb151cc4dd74",
+      "rejection_code": null,
+      "seconds": 0.04187709995312616
+    },
+    {
+      "file": "admission-input/0276.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "13_+0dB",
+      "sha256": "4153a6651be8442e8310b2e97702577d1126e5a249ece6cd602458f9508bb413",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04778159997658804
+    },
+    {
+      "file": "admission-input/0277.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "13_+6dB",
+      "sha256": "7899a8481573b4d31e38c6199b452a4da6341de3471561daab03b24c9ae36150",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.05249439994804561
+    },
+    {
+      "file": "admission-input/0278.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "14_-6dB",
+      "sha256": "42c216ff161574d04b4a18b2ee5ca0acba1c525fa96679bc5dd0df3d72bc7b45",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.053538399981334805
+    },
+    {
+      "file": "admission-input/0279.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "14_+0dB",
+      "sha256": "e2b55bfa0b8b2d2f6a075ee62593e1f3daca869b246f1af88e8a6ec17cdd21e1",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.046720299986191094
+    },
+    {
+      "file": "admission-input/0280.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "14_+6dB",
+      "sha256": "a1f7057db3b2df8363775dbfe1da224e8fd87afe135f43ccddb66aafadadf98f",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04635320004308596
+    },
+    {
+      "file": "admission-input/0281.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "15_-6dB",
+      "sha256": "377536f1e2dbf4b7e28f5e843b7b8c129a0d30ec405eeaaf74cca9edf8c9b49b",
+      "rejection_code": null,
+      "seconds": 0.03830150002613664
+    },
+    {
+      "file": "admission-input/0282.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "15_+0dB",
+      "sha256": "516617dfb92b0db40a71a25abd4b5983917598999ff6a3089dea3809905e3146",
+      "rejection_code": null,
+      "seconds": 0.03878220001934096
+    },
+    {
+      "file": "admission-input/0283.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "15_+6dB",
+      "sha256": "6e29b3e6a717a12dc4a3421eed883305105511725c2b1e04c708a7be71eb7ee3",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04460690001724288
+    },
+    {
+      "file": "admission-input/0284.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "16_-6dB",
+      "sha256": "30308cb03ccf44528dd1f902ffffb1293372225efb637cb33804e4de5ea4d912",
+      "rejection_code": null,
+      "seconds": 0.052009499981068075
+    },
+    {
+      "file": "admission-input/0285.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "16_+0dB",
+      "sha256": "e1aea20cfa6f11ec8ac7af32554e3ce21aa0742570fa484166ab2ef89552aa45",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.046364500012714416
+    },
+    {
+      "file": "admission-input/0286.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "16_+6dB",
+      "sha256": "61608bb42702d2c0cf5505f867a602e8f586fb5b3c7bf42a50c117e6a4ad8af7",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.040589399985037744
+    },
+    {
+      "file": "admission-input/0287.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "17_-6dB",
+      "sha256": "ee5096cfbcb35f1f9382032c6457119f7f14e2079602d5d9b6829d2006e19438",
+      "rejection_code": null,
+      "seconds": 0.03921979997539893
+    },
+    {
+      "file": "admission-input/0288.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "17_+0dB",
+      "sha256": "61fba0c78035e1e119fac2e65a0cab3e88f07fffd2e3174a1dbf82d67bcc2444",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04657099995529279
+    },
+    {
+      "file": "admission-input/0289.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "17_+6dB",
+      "sha256": "0bbc0f9a3691811cf12e7692d378a62953f3f531292d3f0501e81c15c454091d",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04608919995371252
+    },
+    {
+      "file": "admission-input/0290.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "18_-6dB",
+      "sha256": "1b5fc9c72ffc6f34cde982c3ff575fb9c836a78304dc08ce38ccd454b5028d71",
+      "rejection_code": null,
+      "seconds": 0.035456899960990995
+    },
+    {
+      "file": "admission-input/0291.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "18_+0dB",
+      "sha256": "2c63a0ff7ec4078abedf6c8b4af48c98bbe710c89f4b34c15e579952cd8769eb",
+      "rejection_code": null,
+      "seconds": 0.033422700013034046
+    },
+    {
+      "file": "admission-input/0292.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "18_+6dB",
+      "sha256": "04020325bee3482aaa87e68765064f1a380b0817491c57aa096b8efc9cf58ff9",
+      "rejection_code": null,
+      "seconds": 0.03370020003058016
+    },
+    {
+      "file": "admission-input/0293.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "19_-6dB",
+      "sha256": "d1bfe2550049094f1cd683df513bb31df313c1f5bf4abdb0989c899bf020a5f2",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.03990450000856072
+    },
+    {
+      "file": "admission-input/0294.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "19_+0dB",
+      "sha256": "07ab789018c26c497794f700855194b079f73768615aa16ac19bcc5dbed80f16",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.040617400023620576
+    },
+    {
+      "file": "admission-input/0295.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "19_+6dB",
+      "sha256": "1c27ae75a12db7b851d5f0fccece63359db084adcdc0cba80826bf937dcd4fc9",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.03807250002864748
+    },
+    {
+      "file": "admission-input/0296.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "20_-6dB",
+      "sha256": "7e2ed8e540e02e0f3d8f8f114404aef917ca351e1707d2e10f673c1851a3943c",
+      "rejection_code": null,
+      "seconds": 0.05178320000413805
+    },
+    {
+      "file": "admission-input/0297.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "20_+0dB",
+      "sha256": "818d7fe0780f1bf6ff23ff6dd4dde499530887d31a2cc82f780332455c002c15",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.055280599975958467
+    },
+    {
+      "file": "admission-input/0298.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "20_+6dB",
+      "sha256": "ac966a0c1c31ecbc25836ade65c00666faea1fb4273e8791199fa6a64c60b792",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.05669040000066161
+    },
+    {
+      "file": "admission-input/0299.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "21_-6dB",
+      "sha256": "4662b71cac93529a25fe4f15122c0896ca00918c2e782a88adeaf4f88bfb7ee7",
+      "rejection_code": null,
+      "seconds": 0.04496410000137985
+    },
+    {
+      "file": "admission-input/0300.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "21_+0dB",
+      "sha256": "24641456a69dd2e29b0f46fa4f4403208cc1529bb62cef92e200914f267d4cfd",
+      "rejection_code": null,
+      "seconds": 0.042762700002640486
+    },
+    {
+      "file": "admission-input/0301.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "21_+6dB",
+      "sha256": "bc0e74f725654877dee08ceeea5d1c51c2043af42eb7dba60804499d80054c4c",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04766149999340996
+    },
+    {
+      "file": "admission-input/0302.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "22_-6dB",
+      "sha256": "be7a3739ac1a7307156dc28d55072a3aec40dedb683ea3c7957f45bb8e2ed8b0",
+      "rejection_code": null,
+      "seconds": 0.03442929999437183
+    },
+    {
+      "file": "admission-input/0303.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "22_+0dB",
+      "sha256": "6bc14ed770d82930559feaa68c17bb6a87e1b38a2e4b84da2685ec285aedba2d",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.04447049996815622
+    },
+    {
+      "file": "admission-input/0304.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "22_+6dB",
+      "sha256": "a058b2916071756a40c3e4ea0c44ab7adc2b912c965b2835f2718e3c86614f4e",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.0423770000343211
+    },
+    {
+      "file": "admission-input/0305.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "23_-6dB",
+      "sha256": "a99aac367e81c4c0ec07a2514f3d22701f95c6b56eaced14fd9106b95239ac24",
+      "rejection_code": null,
+      "seconds": 0.04353600001195446
+    },
+    {
+      "file": "admission-input/0306.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "23_+0dB",
+      "sha256": "aa355faaa6f7fcaba9c5fd535261a86acc7eedb5b5292b3d94f2f3f747ad3516",
+      "rejection_code": null,
+      "seconds": 0.04411670000990853
+    },
+    {
+      "file": "admission-input/0307.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "23_+6dB",
+      "sha256": "433c634d5c2b32d88e090d47550d7b29a104c373c273ae9b713fe3f76cc82b9e",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.05153880000580102
+    },
+    {
+      "file": "admission-input/0308.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "24_-6dB",
+      "sha256": "d168e8aa6e1beb5d2f42b370803072b7edd69a8eb2e901e68f5e1800224018d6",
+      "rejection_code": null,
+      "seconds": 0.04736959998263046
+    },
+    {
+      "file": "admission-input/0309.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "24_+0dB",
+      "sha256": "86554ab4647b03780e448f12334734bab57459145cc6b337bbc51aba2d8f7b6a",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.05453980003949255
+    },
+    {
+      "file": "admission-input/0310.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "24_+6dB",
+      "sha256": "77a9288f902c95adaf74edbe997cb397b1a6f0982edff6ec56656713c6f4b019",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.05768580001313239
+    },
+    {
+      "file": "admission-input/0311.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "25_-6dB",
+      "sha256": "06c16a83d848e4620f6921dca7da197375e5cad6966e0c11c1b2eb680508783c",
+      "rejection_code": null,
+      "seconds": 0.02599029999691993
+    },
+    {
+      "file": "admission-input/0312.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "25_+0dB",
+      "sha256": "f78408e922a6e71603f339aef1a00f0bb7293749500c4c6e461109759bb78f44",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.033693800040055066
+    },
+    {
+      "file": "admission-input/0313.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "25_+6dB",
+      "sha256": "1a5d5335018e8e1c00021f6d99e9d68aee6da7f30a4406fbe2ff6f36560149e4",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.03243040002416819
+    },
+    {
+      "file": "admission-input/0314.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "26_-6dB",
+      "sha256": "5f1830c4f5743767843d76a926358e447b2880f2cb8e3e83934b9831576199bb",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.050986999995075166
+    },
+    {
+      "file": "admission-input/0315.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "26_+0dB",
+      "sha256": "026a9df4003980c33437be1e7b829513e28fe2823875cec1e17ad9524e09e6fd",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.05399980000220239
+    },
+    {
+      "file": "admission-input/0316.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "26_+6dB",
+      "sha256": "2b512bbc5661b4d22b0b8a984b527f0d697a6157c0bb6647bcd5364d3b85be6f",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.059161400015000254
+    },
+    {
+      "file": "admission-input/0317.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "27_-6dB",
+      "sha256": "2ccd7083830f43447ab8f2738d5a1d4cde694a745c5fbf64cab83e2aeacdd99b",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.053648100001737475
+    },
+    {
+      "file": "admission-input/0318.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "27_+0dB",
+      "sha256": "4a57367269792f3380abfee38a5b2989a66f9ce2acc284e4c55fc360f30fbf29",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.06041990005178377
+    },
+    {
+      "file": "admission-input/0319.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "27_+6dB",
+      "sha256": "2236397d23e22b2b9d382daf668ae5651baca6cffca424f398f0f28ba4427c2d",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.049375200003851205
+    },
+    {
+      "file": "admission-input/0320.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "28_-6dB",
+      "sha256": "3b6a2e680745de19271e041821980e77972709b32dba1e9fe902dc94366219fd",
+      "rejection_code": null,
+      "seconds": 0.037119399989023805
+    },
+    {
+      "file": "admission-input/0321.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "28_+0dB",
+      "sha256": "e358f413a916ac7f9e6f80786c1420c79d1ee89c5fc9f6d9915e50395dcb6410",
+      "rejection_code": null,
+      "seconds": 0.034627300046849996
+    },
+    {
+      "file": "admission-input/0322.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "28_+6dB",
+      "sha256": "2f39093e1b7d661f118be370e010d9b64474770693d635e3e963d19575144320",
+      "rejection_code": null,
+      "seconds": 0.034177099994849414
+    },
+    {
+      "file": "admission-input/0323.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "29_-6dB",
+      "sha256": "78f0d5c65a718de72ae586f2dcc1d9592dbfc3254e3fedb27c67f183ab2153b2",
+      "rejection_code": null,
+      "seconds": 0.041408599994610995
+    },
+    {
+      "file": "admission-input/0324.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "29_+0dB",
+      "sha256": "926147a8b5314cb9e591e43056889010a7c9abf612374a02f2ffd5307d995d13",
+      "rejection_code": null,
+      "seconds": 0.03608930000336841
+    },
+    {
+      "file": "admission-input/0325.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "29_+6dB",
+      "sha256": "d79d0119e9353065d48e00dedf0123b51c8d64eae0fe1b19fcfd7fef7c85f596",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.045613499998580664
+    },
+    {
+      "file": "admission-input/0326.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "30_-6dB",
+      "sha256": "993470af85df6d1210840933c3ea83eea235c59d653bfea6286a3a3188b64bb5",
+      "rejection_code": null,
+      "seconds": 0.04427320003742352
+    },
+    {
+      "file": "admission-input/0327.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "30_+0dB",
+      "sha256": "add3f50c7ef0c208b8faf342ac441f3fcc0bbcecd5b577879597243d8740ae25",
+      "rejection_code": null,
+      "seconds": 0.04550700000254437
+    },
+    {
+      "file": "admission-input/0328.wav",
+      "label": "accompanied",
+      "split": "mixed_diagnostic",
+      "source": "30_+6dB",
+      "sha256": "0ac695fcbd497d559c4c1adcd51f9f5835858b9ac7725b26cf6bcbe370119416",
+      "rejection_code": null,
+      "seconds": 0.050306999997701496
+    },
+    {
+      "file": "admission-input/0329.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_alba_A.wav",
+      "sha256": "37d8b794d52126f5d6686f6cfc9c6ccdb866af09ece98cef6818a78cc2bf26ad",
+      "rejection_code": null,
+      "seconds": 0.025610300013795495
+    },
+    {
+      "file": "admission-input/0330.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_A.wav",
+      "sha256": "c6b43d0299a6bae3eaec76d087e8ef57696888c0eb97c772a18376f47915796a",
+      "rejection_code": null,
+      "seconds": 0.034364799968898296
+    },
+    {
+      "file": "admission-input/0331.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_E.wav",
+      "sha256": "4777804f96f2085b34d24a4da510a939ad0065deb09a6219042af492adb3c4e1",
+      "rejection_code": null,
+      "seconds": 0.030874299991410226
+    },
+    {
+      "file": "admission-input/0332.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_I.wav",
+      "sha256": "91c0ec38801a36262f0b447dbac221cec06450c23f1ca1665ae2552f6e4fa3ee",
+      "rejection_code": null,
+      "seconds": 0.02964690001681447
+    },
+    {
+      "file": "admission-input/0333.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_O.wav",
+      "sha256": "055c5252c371d29ff3574d81441a0e50c5b34fc36af688edfaefcfeb9b1bb5fb",
+      "rejection_code": null,
+      "seconds": 0.027228199993260205
+    },
+    {
+      "file": "admission-input/0334.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_U.wav",
+      "sha256": "3d97f50dca33396ae74980de508ae7100c84f9a252a3255575ac944a05915ba6",
+      "rejection_code": null,
+      "seconds": 0.029689100047107786
+    },
+    {
+      "file": "admission-input/0335.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_joaquin_A.wav",
+      "sha256": "22d1d69bab563e78bfc0613b032bcf40a1e12733c981e3e3184a080350dd88e3",
+      "rejection_code": null,
+      "seconds": 0.04183280002325773
+    },
+    {
+      "file": "admission-input/0336.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_joaquin_E.wav",
+      "sha256": "7d44d3223084454478517cc84228706e4a732f62ebf33753c61413808e664a62",
+      "rejection_code": null,
+      "seconds": 0.041300599987152964
+    },
+    {
+      "file": "admission-input/0337.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_joaquin_O.wav",
+      "sha256": "e7389e36476b99d70597509c37843ed0e9e70071342d3a7172e00702afceb231",
+      "rejection_code": null,
+      "seconds": 0.03473949996987358
+    },
+    {
+      "file": "admission-input/0338.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/ataque_soplado/AS_mono/AS_frase_alba.wav",
+      "sha256": "0d8611bd2cfcdbb66bf385901f10c0e4c6edebe8c6c33f6865103007f1b4fc7e",
+      "rejection_code": null,
+      "seconds": 0.02759620000142604
+    },
+    {
+      "file": "admission-input/0339.wav",
+      "label": "polyphony",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/ataque_soplado/AS_performance/AS_polifonia.wav",
+      "sha256": "39b357223ad538bc21aba5cb1deb147451723b82ad6d946a99fc30c3652760fb",
+      "rejection_code": null,
+      "seconds": 0.10263259999919683
+    },
+    {
+      "file": "admission-input/0340.wav",
+      "label": "polyphony",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/ataque_soplado/AS_performance/AS_polifonia2.wav",
+      "sha256": "a85b17b4b903a4ca8c0fee3cf44333cddc6e08dbcbe47ad59e7ad6e139e74aec",
+      "rejection_code": null,
+      "seconds": 0.09570980002172291
+    },
+    {
+      "file": "admission-input/0341.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/jipio/JP_mono/JP_alba_I.wav",
+      "sha256": "024826fc8b8db4a808811c8ea78dada7bacf5715fa2506514fa76574b205bedc",
+      "rejection_code": null,
+      "seconds": 0.024038299976382405
+    },
+    {
+      "file": "admission-input/0342.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/jipio/JP_mono/JP_demo_alba.wav",
+      "sha256": "8e88407d88f38cc2093b4d7100ef2279e3e4f0d7d952df25fc58da09141c3b46",
+      "rejection_code": null,
+      "seconds": 0.03973660001065582
+    },
+    {
+      "file": "admission-input/0343.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/jipio/JP_mono/JP_frase_aislado.wav",
+      "sha256": "3c3098c4aafe8ae8551cea5c6c99cc950c18ba2b6ff1cd2d154e5fe0cf3cd0df",
+      "rejection_code": null,
+      "seconds": 0.03570970002328977
+    },
+    {
+      "file": "admission-input/0344.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/jipio/JP_mono/JP_joaquin_E.wav",
+      "sha256": "e3a5f3cb8368688c57b2f998f9fba22aff1ef1b74edea2fd3469c58038bdf808",
+      "rejection_code": null,
+      "seconds": 0.020979000022634864
+    },
+    {
+      "file": "admission-input/0345.wav",
+      "label": "accompanied",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/jipio/JP_performance/JP_alba2_acc.wav",
+      "sha256": "78b0cc507c92481604e574a369269b1ba09641a2e4d5e437bf4b404b8818585c",
+      "rejection_code": null,
+      "seconds": 0.0901816000114195
+    },
+    {
+      "file": "admission-input/0346.wav",
+      "label": "accompanied",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/jipio/JP_performance/JP_alba_acc.wav",
+      "sha256": "f191221c9f6e9a654caef9e62bffcfff51bf5b3abaa45941574f1b836af1fd60",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.08987730002263561
+    },
+    {
+      "file": "admission-input/0347.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_alba_A.wav",
+      "sha256": "813305ef5cec590cadfe7bacbdcfd54d9d3b20dfc69437ea67a5867e853c78b5",
+      "rejection_code": null,
+      "seconds": 0.043395199987571687
+    },
+    {
+      "file": "admission-input/0348.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_alba_E.wav",
+      "sha256": "bcf80f42062d99371115c0a8f3f6b2ce625dab151772a800e800e105e25da7b9",
+      "rejection_code": null,
+      "seconds": 0.036851299984846264
+    },
+    {
+      "file": "admission-input/0349.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_alba_I.wav",
+      "sha256": "7cf954c504fc4cb66fd0e46703737bc9a602df02818b5e39f65a0af5018e5631",
+      "rejection_code": null,
+      "seconds": 0.03320770000573248
+    },
+    {
+      "file": "admission-input/0350.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_alba_U.wav",
+      "sha256": "8eff943f1d683891d2058d3cb764b0a76eefa54bb2a6f37f3d52f0a135e55b67",
+      "rejection_code": null,
+      "seconds": 0.04098320001503453
+    },
+    {
+      "file": "admission-input/0351.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_cris_A.wav",
+      "sha256": "89c219a98e49a5e84bb5026eac7aa04f00b91f1450f11c05c1f16a2834368f1d",
+      "rejection_code": null,
+      "seconds": 0.041273700015153736
+    },
+    {
+      "file": "admission-input/0352.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_cris_E.wav",
+      "sha256": "723767bfa709ac54c44e224394a563714174d09c6585ac5fa29c43f30bc4220e",
+      "rejection_code": null,
+      "seconds": 0.03336600004695356
+    },
+    {
+      "file": "admission-input/0353.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_cris_I.wav",
+      "sha256": "ba8fb66bb634a0419fd8bece37759f8e99ce1e62e54d9c7d54313711a5b011e6",
+      "rejection_code": null,
+      "seconds": 0.038043699983973056
+    },
+    {
+      "file": "admission-input/0354.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_cris_O.wav",
+      "sha256": "869b24eecf9b1020344ddb52255d85ad701fe0c470538acba4d7059a8e0c95b3",
+      "rejection_code": null,
+      "seconds": 0.03135619999375194
+    },
+    {
+      "file": "admission-input/0355.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_cris_U.wav",
+      "sha256": "850ac2577d6ea7430797d6c3def3fa0d1d5f3135ce6e3423746a6ef3856f5600",
+      "rejection_code": null,
+      "seconds": 0.03224109997972846
+    },
+    {
+      "file": "admission-input/0356.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_joaquin_A.wav",
+      "sha256": "2ccf0d276373e5b573913aae0a7e942b155d44c5a02caa935b30358786fccc50",
+      "rejection_code": null,
+      "seconds": 0.0485427999519743
+    },
+    {
+      "file": "admission-input/0357.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_joaquin_E.wav",
+      "sha256": "f26174084969a3531df6577c3b72b83eea241569b8be47488f8d4ffabbb3cca2",
+      "rejection_code": null,
+      "seconds": 0.04551620001439005
+    },
+    {
+      "file": "admission-input/0358.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_joaquin_I.wav",
+      "sha256": "74757e3cd23eb273ab68fa4ad0ccb67aa8689f7e50b609391d3c98eb6ccd14a9",
+      "rejection_code": null,
+      "seconds": 0.04480560001684353
+    },
+    {
+      "file": "admission-input/0359.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_joaquin_O.wav",
+      "sha256": "371c3f4e7c9a7aaee695c5ec330c19013a451228700faf4fe83d0dda9a737ffc",
+      "rejection_code": null,
+      "seconds": 0.03600019996520132
+    },
+    {
+      "file": "admission-input/0360.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_joaquin_U.wav",
+      "sha256": "1cff5171fe84936c4b188e9f3727354cf4c6e60c41a41e913af576f59fca7345",
+      "rejection_code": null,
+      "seconds": 0.036165400000754744
+    },
+    {
+      "file": "admission-input/0361.wav",
+      "label": "accompanied",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_inferior/MI_performance/MI_alba_acc.wav",
+      "sha256": "f7df96c1cdcec4a219d03fe38a9000bfc241ae7fa23ff522890e18021abafa45",
+      "rejection_code": null,
+      "seconds": 0.07327600003918633
+    },
+    {
+      "file": "admission-input/0362.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_demo_alba.wav",
+      "sha256": "9caf380116d17c13de54472723cbfd136e9a1e6ac976bd854116b26b4e2167c9",
+      "rejection_code": null,
+      "seconds": 0.027489100000821054
+    },
+    {
+      "file": "admission-input/0363.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_alba_A.wav",
+      "sha256": "95491a8b96f1d3d003e6fe16cc9dd4fb60c0b55987a9e5535aaf7bcd4f782bb6",
+      "rejection_code": null,
+      "seconds": 0.03857659996720031
+    },
+    {
+      "file": "admission-input/0364.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_alba_E.wav",
+      "sha256": "bbb483a4141c626756201cc75340952963109ec872fddc39d30fb4b75560a106",
+      "rejection_code": null,
+      "seconds": 0.053683799982536584
+    },
+    {
+      "file": "admission-input/0365.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_alba_I.wav",
+      "sha256": "b651ea5fbc2aa21ccd699efdd1aedef97e2c7f96b70382cfdc39d2f4d3f72a12",
+      "rejection_code": null,
+      "seconds": 0.04102230002172291
+    },
+    {
+      "file": "admission-input/0366.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_alba_I_asc.wav",
+      "sha256": "33e62f8c12da7fe14fb922b8652e4bcccebc0385ab0b450208890a0d0838e45a",
+      "rejection_code": null,
+      "seconds": 0.02777260000584647
+    },
+    {
+      "file": "admission-input/0367.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_alba_I_desc.wav",
+      "sha256": "14c12c157efb6f259f92d8094fad7668917c292f12cdce030d52bd11bba01f6b",
+      "rejection_code": null,
+      "seconds": 0.0313235999783501
+    },
+    {
+      "file": "admission-input/0368.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_alba_O.wav",
+      "sha256": "4742080be8ed6c567d8180df1f22b84da6ca08d37b91e73f963360f2c6c99127",
+      "rejection_code": null,
+      "seconds": 0.03784409997751936
+    },
+    {
+      "file": "admission-input/0369.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_alba_U.wav",
+      "sha256": "820ec679a0c3e161a1e5d703af3d7b4659c06b2f0ed3e086a3d5e925400026cc",
+      "rejection_code": null,
+      "seconds": 0.03859169996576384
+    },
+    {
+      "file": "admission-input/0370.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_cris_A.wav",
+      "sha256": "edbb29b295a19016a4621468df0fc2e76b7db05d783a9dd348e20775f799d6e1",
+      "rejection_code": null,
+      "seconds": 0.042796699970494956
+    },
+    {
+      "file": "admission-input/0371.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_cris_E.wav",
+      "sha256": "dba94a4602b7501289c75fed6d6df7eb442225f781853d7efb3c24d673ff223c",
+      "rejection_code": null,
+      "seconds": 0.036228799959644675
+    },
+    {
+      "file": "admission-input/0372.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_cris_I.wav",
+      "sha256": "50b2b978193939edb7146d22017e93422a369c30e0446fe05fa4404dea127c3d",
+      "rejection_code": null,
+      "seconds": 0.03444760001730174
+    },
+    {
+      "file": "admission-input/0373.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_cris_O.wav",
+      "sha256": "a8081e5e3289b3f9ab19d1e33ec355c471e6f6133810a04647dc831b8763c847",
+      "rejection_code": null,
+      "seconds": 0.03937860002042726
+    },
+    {
+      "file": "admission-input/0374.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_cris_U.wav",
+      "sha256": "1add48f634488a6924be1d6fef5d07ab8d77a9335d162094702b5a4d96a1bca2",
+      "rejection_code": null,
+      "seconds": 0.03719890001229942
+    },
+    {
+      "file": "admission-input/0375.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_joaquin_A.wav",
+      "sha256": "d5fc4e09791885263bf042b9ea2710da6c4b08afa9fe82add3ef252b553c285a",
+      "rejection_code": null,
+      "seconds": 0.03385429998161271
+    },
+    {
+      "file": "admission-input/0376.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_joaquin_E.wav",
+      "sha256": "8d57750ed2776d596f944410169cb524b2950aa62f008cf531a6a42c337332e4",
+      "rejection_code": null,
+      "seconds": 0.031046500022057444
+    },
+    {
+      "file": "admission-input/0377.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_joaquin_I.wav",
+      "sha256": "1739219fb29183df574e2894aecfe12e049eeedce20c9ddca3d81236be18d0ce",
+      "rejection_code": null,
+      "seconds": 0.03906509996159002
+    },
+    {
+      "file": "admission-input/0378.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_joaquin_O.wav",
+      "sha256": "0bfb72876ae08847c8e558a9f084a9fbf7d6fb5e54343e4029b12b09e8519232",
+      "rejection_code": null,
+      "seconds": 0.03119819995481521
+    },
+    {
+      "file": "admission-input/0379.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_joaquin_U.wav",
+      "sha256": "d0842704b9c2c0aaf828e43321987e0b48f37e5c403298db9f188462bc99e8d8",
+      "rejection_code": null,
+      "seconds": 0.029347000003326684
+    },
+    {
+      "file": "admission-input/0380.wav",
+      "label": "accompanied",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/mordente_superior/MS_performance/MS_alba_acc.wav",
+      "sha256": "a2870887b71bb9f29143de0b90e2f5dec53ff44f16524a60eb7c98d26dc50d82",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.17103080003289506
+    },
+    {
+      "file": "admission-input/0381.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/vibrato_marcado/VM_mono/VM_demo_alba.wav",
+      "sha256": "7445b57d040910e20ea000e83c3a0c80564686d4e34a2883b0dd06bc40e15c3f",
+      "rejection_code": null,
+      "seconds": 0.05020100000547245
+    },
+    {
+      "file": "admission-input/0382.wav",
+      "label": "solo",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/vibrato_marcado/VM_mono/VM_frase_iso_alba.wav",
+      "sha256": "ab097e3cfcd3389c1c9f1a9589b01bbfb6a92a2abb0fa425d270d2b1b0ba4b51",
+      "rejection_code": null,
+      "seconds": 0.028365899983327836
+    },
+    {
+      "file": "admission-input/0383.wav",
+      "label": "accompanied",
+      "split": "adovoc_diagnostic",
+      "source": "AdoVoc Pro/vibrato_marcado/VM_performance/VM_alba_acc.wav",
+      "sha256": "5b201cde033667ee7e688a9347f70a3a09ef4eb6a30251dd355ec5731a43fdb4",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.07412170001771301
+    },
+    {
+      "file": "admission-input/0384.wav",
+      "label": "polyphony",
+      "split": "commons_diagnostic",
+      "source": "https://commons.wikimedia.org/wiki/File:Bright_College_Years.oga",
+      "sha256": "bdae5bee5e9934f72b3e9aa2d9add0cb8d65fdb74f8495694eebba3433e04aa9",
+      "rejection_code": null,
+      "seconds": 0.07728179998230189
+    },
+    {
+      "file": "admission-input/0385.wav",
+      "label": "polyphony",
+      "split": "commons_diagnostic",
+      "source": "https://commons.wikimedia.org/wiki/File:Eternal_Father_-_U.S._Navy_Band.ogg",
+      "sha256": "8fe9b62241d2342705ac9fae91e8480a1c4bad5a2700c980c190c5467607dd38",
+      "rejection_code": "polyphonic_audio",
+      "seconds": 0.08851859997957945
+    },
+    {
+      "file": "admission-input/0386.wav",
+      "label": "solo",
+      "split": "commons_diagnostic",
+      "source": "https://commons.wikimedia.org/wiki/File:Singin%27_in_the_Rain.mp3",
+      "sha256": "2f6e916357af92b09eed4dc92d87c8f427e4ec44695a616734dfc843dcab2509",
+      "rejection_code": null,
+      "seconds": 0.07313079998129979
+    },
+    {
+      "file": "admission-input/0387.wav",
+      "label": "solo",
+      "split": "commons_diagnostic",
+      "source": "https://commons.wikimedia.org/wiki/File:Wa_Defrecheux_Ley%C3%AEz_m%27_plorer.ogg",
+      "sha256": "8343095d147f86f6e537ee3b66a9fb4f19570398b3c6e42df517ba1591f241ec",
+      "rejection_code": null,
+      "seconds": 0.07029750000219792
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "dataset": "https://doi.org/10.5281/zenodo.3383118",
+  "results": [
+    {
+      "file": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_alba_A.wav",
+      "seconds": 3.04,
+      "sha256": "37d8b794d52126f5d6686f6cfc9c6ccdb866af09ece98cef6818a78cc2bf26ad",
+      "request": {
+        "status": 200,
+        "seconds": 1.2505607999992208,
+        "error": null,
+        "failed": null,
+        "profile_duration": 3.04
+      }
+    },
+    {
+      "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_demo_alba.wav",
+      "seconds": 3.32,
+      "sha256": "9caf380116d17c13de54472723cbfd136e9a1e6ac976bd854116b26b4e2167c9",
+      "request": {
+        "status": 200,
+        "seconds": 1.2479711999985739,
+        "error": null,
+        "failed": null,
+        "profile_duration": 3.32
+      }
+    },
+    {
+      "file": "AdoVoc Pro/jipio/JP_mono/JP_frase_aislado.wav",
+      "seconds": 3.4,
+      "sha256": "3c3098c4aafe8ae8551cea5c6c99cc950c18ba2b6ff1cd2d154e5fe0cf3cd0df",
+      "request": {
+        "status": 200,
+        "seconds": 1.2277457999989565,
+        "error": null,
+        "failed": null,
+        "profile_duration": 3.4
+      }
+    },
+    {
+      "file": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_joaquin_E.wav",
+      "seconds": 5.08,
+      "sha256": "7d44d3223084454478517cc84228706e4a732f62ebf33753c61413808e664a62",
+      "request": {
+        "status": 200,
+        "seconds": 1.2941792999990867,
+        "error": null,
+        "failed": null,
+        "profile_duration": 5.08
+      }
+    },
+    {
+      "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_cris_A.wav",
+      "seconds": 5.24,
+      "sha256": "89c219a98e49a5e84bb5026eac7aa04f00b91f1450f11c05c1f16a2834368f1d",
+      "request": {
+        "status": 200,
+        "seconds": 1.2318030999995244,
+        "error": null,
+        "failed": null,
+        "profile_duration": 5.24
+      }
+    },
+    {
+      "file": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_joaquin_O.wav",
+      "seconds": 5.36,
+      "sha256": "e7389e36476b99d70597509c37843ed0e9e70071342d3a7172e00702afceb231",
+      "request": {
+        "status": 200,
+        "seconds": 1.199236500000552,
+        "error": null,
+        "failed": null,
+        "profile_duration": 5.36
+      }
+    },
+    {
+      "file": "AdoVoc Pro/vibrato_marcado/VM_mono/VM_demo_alba.wav",
+      "seconds": 10.36,
+      "sha256": "7445b57d040910e20ea000e83c3a0c80564686d4e34a2883b0dd06bc40e15c3f",
+      "request": {
+        "status": 200,
+        "seconds": 1.29441190000216,
+        "error": null,
+        "failed": null,
+        "profile_duration": 10.36
+      }
+    }
+  ]
+}

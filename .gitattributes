@@ -1,0 +1,3 @@
+# Materialize both locked stylesheets with their original baseline bytes.
+/frontend/public/style.css text eol=crlf
+/frontend/public/login-modal.css text eol=lf

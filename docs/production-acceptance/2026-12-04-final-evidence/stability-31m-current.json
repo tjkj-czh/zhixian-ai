@@ -1,0 +1,64 @@
+{
+  "concurrency": 2,
+  "batch_interval_seconds": 4,
+  "workload": "5-second unique WAV uploads with deletion",
+  "seconds": 1860.0011928999993,
+  "requests": 930,
+  "business_successes": 930,
+  "expected_overload_rejections": 0,
+  "upload_status_counts": {
+    "200": 930
+  },
+  "upload_error_counts": {},
+  "delete_status_counts": {
+    "200": 930
+  },
+  "readiness_status_counts": {
+    "200": 465
+  },
+  "median_upload_seconds": 1.234188649999851,
+  "p95_upload_seconds": 1.4429344999989553,
+  "peak_upload_seconds": 2.3613854000032006,
+  "workload_start_utc_seconds_precision": "2026-12-04T17:42:04+08:00",
+  "unexpected_upload_responses": 0,
+  "upload_delete_and_readiness_complete": true,
+  "resource_hardware_limits": {
+    "cpu_cores": 4,
+    "memory_bytes": 2147483648
+  },
+  "resources": {
+    "observer_start_utc": "2026-12-04T17:41:40.711958+08:00",
+    "observer_end_utc": "2026-12-04T18:13:54.851167+08:00",
+    "observer_seconds": 1934.1392090320587,
+    "workload_covered": true,
+    "sample_count_during_workload": 1860,
+    "sample_gap_seconds_max": 1.002239465713501,
+    "container_cpu_mean_cores": 0.6050707007792827,
+    "container_cpu_peak_interval_cores": 2.8308844273395652,
+    "container_cpu_throttle_count_delta": 0,
+    "container_memory_first_bytes": 525484032,
+    "container_memory_last_bytes": 551718912,
+    "container_memory_peak_bytes": 696881152,
+    "api_worker_rss_peak_bytes": 305745920,
+    "observed_api_worker_counts": [
+      2
+    ],
+    "peak_db_clients_excluding_observer": 12,
+    "peak_db_active_connections": 2,
+    "peak_db_idle_in_transaction": 7,
+    "peak_global_analysis_slots": 3,
+    "peak_analysis_child_processes": 3,
+    "peak_zombies": 0,
+    "final_global_analysis_slots": 0,
+    "final_analysis_child_processes": 0,
+    "final_db_idle_in_transaction": 0,
+    "minimum_sample_interval_seconds": 0.9980685710906982
+  },
+  "stability-31m-requests_gzip_sha256": "f2f2a8a7822b653c92713aa5543c44e5a712b32c47ad3425afbf4521d26fa061",
+  "stability-31m-telemetry_gzip_sha256": "121c6737e13e831c36854f4037aca6ca76499397cc8671032630c364ad6e7836",
+  "container_access_log": {
+    "extra_successful_uploads_outside_soak_client": 10,
+    "upload_200": 940,
+    "overlapping_playwright_report": "zx-final-current-production"
+  }
+}

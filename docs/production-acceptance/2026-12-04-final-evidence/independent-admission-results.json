@@ -1,0 +1,142 @@
+{
+  "voices": {
+    "accepted": 93,
+    "rejected": 7,
+    "rejection_codes": {
+      "polyphonic_audio": 6,
+      "insufficient_voice": 1
+    },
+    "rejected_samples": {
+      "f4_scales_lip_trill_o": "polyphonic_audio",
+      "f5_scales_lip_trill_o": "polyphonic_audio",
+      "f7_scales_lip_trill_i": "polyphonic_audio",
+      "f8_arpeggios_lip_trill_i": "polyphonic_audio",
+      "f9_scales_lip_trill_o": "polyphonic_audio",
+      "m10_arpeggios_lip_trill_u": "polyphonic_audio",
+      "m3_arpeggios_breathy_e": "insufficient_voice"
+    }
+  },
+  "guitar": {
+    "rejected": 19,
+    "accepted": 11,
+    "rejection_codes": {
+      "polyphonic_audio": 19
+    },
+    "rejected_samples": {
+      "03_BN1-147-Gb_comp_mic.wav": "polyphonic_audio",
+      "02_BN2-131-B_comp_mic.wav": "polyphonic_audio",
+      "00_BN2-131-B_comp_mic.wav": "polyphonic_audio",
+      "02_Jazz3-150-C_comp_mic.wav": "polyphonic_audio",
+      "02_Rock2-142-D_comp_mic.wav": "polyphonic_audio",
+      "01_Jazz2-110-Bb_comp_mic.wav": "polyphonic_audio",
+      "01_Funk2-119-G_comp_mic.wav": "polyphonic_audio",
+      "02_SS3-98-C_comp_mic.wav": "polyphonic_audio",
+      "01_Funk2-108-Eb_comp_mic.wav": "polyphonic_audio",
+      "00_Jazz1-200-B_comp_mic.wav": "polyphonic_audio",
+      "04_Jazz3-150-C_comp_mic.wav": "polyphonic_audio",
+      "00_Funk3-112-C#_comp_mic.wav": "polyphonic_audio",
+      "03_Funk3-98-A_comp_mic.wav": "polyphonic_audio",
+      "00_Rock3-117-Bb_comp_mic.wav": "polyphonic_audio",
+      "05_Jazz2-110-Bb_comp_mic.wav": "polyphonic_audio",
+      "03_Rock2-142-D_comp_mic.wav": "polyphonic_audio",
+      "00_SS3-98-C_comp_mic.wav": "polyphonic_audio",
+      "03_Funk2-119-G_comp_mic.wav": "polyphonic_audio",
+      "04_Jazz1-130-D_comp_mic.wav": "polyphonic_audio"
+    }
+  },
+  "mixtures": {
+    "-6": {
+      "accepted": 22,
+      "rejected": 8,
+      "rejection_codes": {
+        "polyphonic_audio": 8
+      },
+      "rejected_samples": {
+        "03_-6dB": "polyphonic_audio",
+        "06_-6dB": "polyphonic_audio",
+        "09_-6dB": "polyphonic_audio",
+        "10_-6dB": "polyphonic_audio",
+        "14_-6dB": "polyphonic_audio",
+        "19_-6dB": "polyphonic_audio",
+        "26_-6dB": "polyphonic_audio",
+        "27_-6dB": "polyphonic_audio"
+      }
+    },
+    "0": {
+      "rejected": 19,
+      "accepted": 11,
+      "rejection_codes": {
+        "polyphonic_audio": 19
+      },
+      "rejected_samples": {
+        "01_+0dB": "polyphonic_audio",
+        "03_+0dB": "polyphonic_audio",
+        "04_+0dB": "polyphonic_audio",
+        "07_+0dB": "polyphonic_audio",
+        "08_+0dB": "polyphonic_audio",
+        "09_+0dB": "polyphonic_audio",
+        "10_+0dB": "polyphonic_audio",
+        "11_+0dB": "polyphonic_audio",
+        "13_+0dB": "polyphonic_audio",
+        "14_+0dB": "polyphonic_audio",
+        "16_+0dB": "polyphonic_audio",
+        "17_+0dB": "polyphonic_audio",
+        "19_+0dB": "polyphonic_audio",
+        "20_+0dB": "polyphonic_audio",
+        "22_+0dB": "polyphonic_audio",
+        "24_+0dB": "polyphonic_audio",
+        "25_+0dB": "polyphonic_audio",
+        "26_+0dB": "polyphonic_audio",
+        "27_+0dB": "polyphonic_audio"
+      }
+    },
+    "6": {
+      "rejected": 23,
+      "accepted": 7,
+      "rejection_codes": {
+        "polyphonic_audio": 23
+      },
+      "rejected_samples": {
+        "01_+6dB": "polyphonic_audio",
+        "02_+6dB": "polyphonic_audio",
+        "03_+6dB": "polyphonic_audio",
+        "04_+6dB": "polyphonic_audio",
+        "07_+6dB": "polyphonic_audio",
+        "08_+6dB": "polyphonic_audio",
+        "09_+6dB": "polyphonic_audio",
+        "10_+6dB": "polyphonic_audio",
+        "13_+6dB": "polyphonic_audio",
+        "14_+6dB": "polyphonic_audio",
+        "15_+6dB": "polyphonic_audio",
+        "16_+6dB": "polyphonic_audio",
+        "17_+6dB": "polyphonic_audio",
+        "19_+6dB": "polyphonic_audio",
+        "20_+6dB": "polyphonic_audio",
+        "21_+6dB": "polyphonic_audio",
+        "22_+6dB": "polyphonic_audio",
+        "23_+6dB": "polyphonic_audio",
+        "24_+6dB": "polyphonic_audio",
+        "25_+6dB": "polyphonic_audio",
+        "26_+6dB": "polyphonic_audio",
+        "27_+6dB": "polyphonic_audio",
+        "29_+6dB": "polyphonic_audio"
+      }
+    }
+  },
+  "quality_controls": {
+    "rejected": 5,
+    "rejection_codes": {
+      "audio_silent": 1,
+      "audio_clipped": 1,
+      "insufficient_voice": 2,
+      "audio_too_short": 1
+    },
+    "rejected_samples": {
+      "silence": "audio_silent",
+      "clipping": "audio_clipped",
+      "pink_like_noise": "insufficient_voice",
+      "white_noise": "insufficient_voice",
+      "too_short": "audio_too_short"
+    }
+  }
+}

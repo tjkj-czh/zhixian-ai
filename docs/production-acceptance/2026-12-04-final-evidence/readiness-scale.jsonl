@@ -1,0 +1,4 @@
+{"inserted_rows":0,"request_latency":{"health": {"statuses": {"200": 25}, "median_s": 0.002311699998244876, "p95_s": 0.002944200001365971}, "ready": {"statuses": {"200": 25}, "median_s": 0.13612710000234074, "p95_s": 0.15349069999865605}}}
+{"inserted_rows":10000,"request_latency":{"health": {"statuses": {"200": 25}, "median_s": 0.0022064000004320405, "p95_s": 0.002954600000521168}, "ready": {"statuses": {"200": 25}, "median_s": 0.14708479999899282, "p95_s": 0.20448620000024675}}}
+{"inserted_rows":100000,"request_latency":{"health": {"statuses": {"200": 25}, "median_s": 0.0017764000003808178, "p95_s": 0.0022659999995084945}, "ready": {"statuses": {"200": 25}, "median_s": 0.24462430000130553, "p95_s": 0.26319800000055693}}}
+{"inserted_rows":300000,"request_latency":{"health": {"statuses": {"200": 25}, "median_s": 0.0034434000008332077, "p95_s": 0.006115400003182003}, "ready": {"statuses": {"200": 25}, "median_s": 0.4914339999995718, "p95_s": 0.5319529000007606}}}

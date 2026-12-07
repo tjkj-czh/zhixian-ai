@@ -1,0 +1,522 @@
+{
+  "versions": {
+    "spleeter": "2.4.2",
+    "basic-pitch": "0.4.0",
+    "tensorflow": "2.12.1",
+    "onnxruntime": "1.23.2"
+  },
+  "models": {
+    "spleeter_2stems_sha256": {
+      "model.data-00000-of-00001": "7747f9fd2c782306dbec1504360fbb645a097a48446f23486c3ff9c89bc11788",
+      "model.index": "55661a09f79c86071fc7077b44b4cf1f01b6d82bbbb83ed94cb68a2f9944e378",
+      "model.meta": "6e1f6d86a22bb452a58cb20e3de87b416f8a79e626ca223e20f763ab2d21ec95"
+    },
+    "basic_pitch_onnx_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec"
+  },
+  "comparison": {
+    "stems": {
+      "instrument": {
+        "samples": 14,
+        "accepted": 0
+      }
+    },
+    "notes": {
+      "instrument": {
+        "samples": 14,
+        "accepted": 14
+      }
+    },
+    "combined": {
+      "instrument": {
+        "samples": 14,
+        "accepted": 13
+      }
+    },
+    "vocal_presence": {
+      "instrument": {
+        "samples": 14,
+        "accepted": 0
+      }
+    },
+    "single_part": {
+      "instrument": {
+        "samples": 14,
+        "accepted": 14
+      }
+    },
+    "staged": {
+      "instrument": {
+        "samples": 14,
+        "accepted": 0
+      }
+    }
+  },
+  "elapsed_seconds": 86.20668215499609,
+  "peak_rss_kib": 1169352,
+  "rows": [
+    {
+      "file": "tinysol-diagnostic/7.wav",
+      "source": "Brass/Bass_Tuba/ordinario/BTb-ord-C#2-pp-N-N.wav",
+      "split": "tinysol_external",
+      "label": "instrument",
+      "sha256": "7ad80222ebb56a4088423f049d9f0359f8312e0d3ad5be109db82523d3c1c9df",
+      "instrument": "Bass Tuba",
+      "fold": 2,
+      "dataset_row": 7,
+      "duration_seconds": 3.181655328798186,
+      "stem_seconds": 0.23252135299844667,
+      "note_seconds": 0.07191724199219607,
+      "evidence": {
+        "backing_energy_share": 0.9999998211860657,
+        "backing_share_p75": 0.9999999403953552,
+        "vocal_active_share": 0.0,
+        "note_coverage": 0.9635036496350365,
+        "non_octave_overlap": 0.0
+      }
+    },
+    {
+      "file": "tinysol-diagnostic/210.wav",
+      "source": "Brass/Horn/ordinario/Hn-ord-A#2-ff-N-N.wav",
+      "split": "tinysol_external",
+      "label": "instrument",
+      "sha256": "fedd94ac808c34e8039f92e80b372925944b447a89f4e4bd211a44485ae6752d",
+      "instrument": "French Horn",
+      "fold": 2,
+      "dataset_row": 210,
+      "duration_seconds": 6.228934240362812,
+      "stem_seconds": 0.28952526100329123,
+      "note_seconds": 0.09520208899630234,
+      "evidence": {
+        "backing_energy_share": 1.0,
+        "backing_share_p75": 1.0,
+        "vocal_active_share": 0.0,
+        "note_coverage": 0.9813432835820896,
+        "non_octave_overlap": 0.07604562737642585
+      }
+    },
+    {
+      "file": "tinysol-diagnostic/420.wav",
+      "source": "Brass/Trumpet_C/ordinario/TpC-ord-A#5-mf-N-N.wav",
+      "split": "tinysol_external",
+      "label": "instrument",
+      "sha256": "9ba1a6dd98bd81794b9bd11b68ff1235956aa20e4d38ee9cad8b62e5772b68f9",
+      "instrument": "Trumpet in C",
+      "fold": 4,
+      "dataset_row": 420,
+      "duration_seconds": 6.178344671201814,
+      "stem_seconds": 0.2828875339764636,
+      "note_seconds": 0.09592322501703165,
+      "evidence": {
+        "backing_energy_share": 0.9999999403953552,
+        "backing_share_p75": 1.0,
+        "vocal_active_share": 0.0,
+        "note_coverage": 0.9774436090225563,
+        "non_octave_overlap": 0.0
+      }
+    },
+    {
+      "file": "tinysol-diagnostic/630.wav",
+      "source": "Keyboards/Accordion/ordinario/Acc-ord-F7-pp-alt2-N.wav",
+      "split": "tinysol_external",
+      "label": "instrument",
+      "sha256": "51cafaa2b517f9092553b180decf5856bca856c713deb7677de2855c0e18be63",
+      "instrument": "Accordion",
+      "fold": 2,
+      "dataset_row": 630,
+      "duration_seconds": 6.460249433106576,
+      "stem_seconds": 0.28555276498082094,
+      "note_seconds": 0.11544528699596412,
+      "evidence": {
+        "backing_energy_share": 0.9999855756759644,
+        "backing_share_p75": 0.9999977946281433,
+        "vocal_active_share": 0.0,
+        "note_coverage": 0.0,
+        "non_octave_overlap": 0.0
+      }
+    },
+    {
+      "file": "tinysol-diagnostic/840.wav",
+      "source": "Keyboards/Accordion/ordinario/Acc-ord-C#5-mf-alt4-N.wav",
+      "split": "tinysol_external",
+      "label": "instrument",
+      "sha256": "0f621356637bca33ec56a547abf63c234e4ecf889be475d8f083a2a41418b572",
+      "instrument": "Accordion",
+      "fold": 1,
+      "dataset_row": 840,
+      "duration_seconds": 5.7935827664399095,
+      "stem_seconds": 0.2770289460022468,
+      "note_seconds": 0.09490757499588653,
+      "evidence": {
+        "backing_energy_share": 0.9999998807907104,
+        "backing_share_p75": 0.9999998807907104,
+        "vocal_active_share": 0.0,
+        "note_coverage": 0.792,
+        "non_octave_overlap": 0.0
+      }
+    },
+    {
+      "file": "tinysol-diagnostic/1050.wav",
+      "source": "Keyboards/Accordion/ordinario/Acc-ord-A#4-ff-alt1-N.wav",
+      "split": "tinysol_external",
+      "label": "instrument",
+      "sha256": "6134388264eccd094ee7f8dd1a78a7b2ef6519fee07c2f32df4d23c5cf64845d",
+      "instrument": "Accordion",
+      "fold": 1,
+      "dataset_row": 1050,
+      "duration_seconds": 5.577460317460318,
+      "stem_seconds": 0.2768329359823838,
+      "note_seconds": 0.09319819099619053,
+      "evidence": {
+        "backing_energy_share": 0.9474508166313171,
+        "backing_share_p75": 0.9999997019767761,
+        "vocal_active_share": 0.15384615384615385,
+        "note_coverage": 0.7125,
+        "non_octave_overlap": 0.0
+      }
+    },
+    {
+      "file": "tinysol-diagnostic/1260.wav",
+      "source": "Strings/Violoncello/ordinario/Vc-ord-C#3-mf-3c-N.wav",
+      "split": "tinysol_external",
+      "label": "instrument",
+      "sha256": "b6f90c455c6e3a47a229ee8a5998bb3c9469229c7b28bc2fa7c732f790ad02df",
+      "instrument": "Cello",
+      "fold": 1,
+      "dataset_row": 1260,
+      "duration_seconds": 7.9006349206349205,
+      "stem_seconds": 0.3140966710052453,
+      "note_seconds": 0.11915226900600828,
+      "evidence": {
+        "backing_energy_share": 0.9991104006767273,
+        "backing_share_p75": 0.9999496191740036,
+        "vocal_active_share": 0.0,
+        "note_coverage": 0.9205882352941176,
+        "non_octave_overlap": 0.0
+      }
+    },
+    {
+      "file": "tinysol-diagnostic/1470.wav",
+      "source": "Strings/Contrabass/ordinario/Cb-ord-G#2-pp-2c-N.wav",
+      "split": "tinysol_external",
+      "label": "instrument",
+      "sha256": "4be332b170968a89e2e5156eee4c06b086945c17ff3ebac182bc1120c9c51523",
+      "instrument": "Contrabass",
+      "fold": 0,
+      "dataset_row": 1470,
+      "duration_seconds": 6.914716553287982,
+      "stem_seconds": 0.29419669101480395,
+      "note_seconds": 0.11574580101296306,
+      "evidence": {
+        "backing_energy_share": 0.9999700784683228,
+        "backing_share_p75": 1.0,
+        "vocal_active_share": 0.0,
+        "note_coverage": 0.8859060402684564,
+        "non_octave_overlap": 0.0
+      }
+    },
+    {
+      "file": "tinysol-diagnostic/1680.wav",
+      "source": "Strings/Contrabass/ordinario/Cb-ord-A2-ff-2c-N.wav",
+      "split": "tinysol_external",
+      "label": "instrument",
+      "sha256": "bf3d426382f683067ffd890b56d105290ed1dc45d53ebb2c8dcb18b515c643a6",
+      "instrument": "Contrabass",
+      "fold": 2,
+      "dataset_row": 1680,
+      "duration_seconds": 5.236009070294784,
+      "stem_seconds": 0.2644768269965425,
+      "note_seconds": 0.09341210100683384,
+      "evidence": {
+        "backing_energy_share": 0.9998257756233215,
+        "backing_share_p75": 0.9999912232160568,
+        "vocal_active_share": 0.0,
+        "note_coverage": 0.9022222222222223,
+        "non_octave_overlap": 0.0
+      }
+    },
+    {
+      "file": "tinysol-diagnostic/1890.wav",
+      "source": "Strings/Viola/ordinario/Va-ord-A4-mf-2c-N.wav",
+      "split": "tinysol_external",
+      "label": "instrument",
+      "sha256": "91fd8d17f3b8d54f8c392d5a81e3278433b6a41c6551fe08d23068c4563074d6",
+      "instrument": "Viola",
+      "fold": 1,
+      "dataset_row": 1890,
+      "duration_seconds": 7.551043083900227,
+      "stem_seconds": 0.3072632350085769,
+      "note_seconds": 0.11700976302381605,
+      "evidence": {
+        "backing_energy_share": 0.9442872405052185,
+        "backing_share_p75": 0.9849820137023926,
+        "vocal_active_share": 0.145985401459854,
+        "note_coverage": 0.9261538461538461,
+        "non_octave_overlap": 0.0
+      }
+    },
+    {
+      "file": "tinysol-diagnostic/2100.wav",
+      "source": "Strings/Violin/ordinario/Vn-ord-F5-pp-2c-N.wav",
+      "split": "tinysol_external",
+      "label": "instrument",
+      "sha256": "90163a71332cc67bdb67f78492793f61dad6e80c9fb06b14089d916eb245737c",
+      "instrument": "Violin",
+      "fold": 2,
+      "dataset_row": 2100,
+      "duration_seconds": 7.631179138321995,
+      "stem_seconds": 0.3093757379974704,
+      "note_seconds": 0.11713816900737584,
+      "evidence": {
+        "backing_energy_share": 0.9616166353225708,
+        "backing_share_p75": 0.9998179972171783,
+        "vocal_active_share": 0.0,
+        "note_coverage": 0.8297872340425532,
+        "non_octave_overlap": 0.0
+      }
+    },
+    {
+      "file": "tinysol-diagnostic/2313.wav",
+      "source": "Strings/Violin/ordinario/Vn-ord-C#6-ff-1c-N.wav",
+      "split": "tinysol_external",
+      "label": "instrument",
+      "sha256": "ff1856978ea9628aafe129c9ea8c6c4df3d0104a39948165f72f6093f440b82b",
+      "instrument": "Violin",
+      "fold": 4,
+      "dataset_row": 2313,
+      "duration_seconds": 8.080816326530613,
+      "stem_seconds": 0.32973884197417647,
+      "note_seconds": 0.13764818001072854,
+      "evidence": {
+        "backing_energy_share": 0.9288609623908997,
+        "backing_share_p75": 0.999789297580719,
+        "vocal_active_share": 0.20588235294117646,
+        "note_coverage": 0.0,
+        "non_octave_overlap": 0.0
+      }
+    },
+    {
+      "file": "tinysol-diagnostic/2522.wav",
+      "source": "Winds/Bassoon/ordinario/Bn-ord-C2-ff-N-N.wav",
+      "split": "tinysol_external",
+      "label": "instrument",
+      "sha256": "5cbc34116a4eda1bc3d80e5b3e5928b771775d1b2aaaa8c8b76d4c01f8df2021",
+      "instrument": "Bassoon",
+      "fold": 0,
+      "dataset_row": 2522,
+      "duration_seconds": 6.025328798185941,
+      "stem_seconds": 0.2805233179824427,
+      "note_seconds": 0.10689366501173936,
+      "evidence": {
+        "backing_energy_share": 1.0,
+        "backing_share_p75": 1.0,
+        "vocal_active_share": 0.0,
+        "note_coverage": 0.9884169884169884,
+        "non_octave_overlap": 0.0
+      }
+    },
+    {
+      "file": "tinysol-diagnostic/2730.wav",
+      "source": "Winds/Flute/ordinario/Fl-ord-C#4-mf-N-N.wav",
+      "split": "tinysol_external",
+      "label": "instrument",
+      "sha256": "d25bc8816a296ab033c82aafbef81cd2f8667f0ec501455fa69466e93b7da597",
+      "instrument": "Flute",
+      "fold": 2,
+      "dataset_row": 2730,
+      "duration_seconds": 6.127324263038549,
+      "stem_seconds": 0.297259542014217,
+      "note_seconds": 0.09485357199446298,
+      "evidence": {
+        "backing_energy_share": 0.9999996423721313,
+        "backing_share_p75": 0.9999998211860657,
+        "vocal_active_share": 0.0,
+        "note_coverage": 0.9886363636363636,
+        "non_octave_overlap": 0.0
+      }
+    }
+  ],
+  "dataset": "https://doi.org/10.5281/zenodo.3685367",
+  "license": "CC BY 4.0",
+  "sample_scope": "14 isolated single notes, 10 instruments, TinySOL, source selected before evaluating",
+  "baseline": {
+    "counts": {
+      "tinysol_external": {
+        "instrument": {
+          "samples": 14,
+          "accepted": 10
+        }
+      }
+    },
+    "rows": [
+      {
+        "file": "tinysol-diagnostic/7.wav",
+        "source": "Brass/Bass_Tuba/ordinario/BTb-ord-C#2-pp-N-N.wav",
+        "split": "tinysol_external",
+        "label": "instrument",
+        "sha256": "7ad80222ebb56a4088423f049d9f0359f8312e0d3ad5be109db82523d3c1c9df",
+        "instrument": "Bass Tuba",
+        "fold": 2,
+        "dataset_row": 7,
+        "rejection_code": "insufficient_voice",
+        "seconds": 0.12079860002268106
+      },
+      {
+        "file": "tinysol-diagnostic/210.wav",
+        "source": "Brass/Horn/ordinario/Hn-ord-A#2-ff-N-N.wav",
+        "split": "tinysol_external",
+        "label": "instrument",
+        "sha256": "fedd94ac808c34e8039f92e80b372925944b447a89f4e4bd211a44485ae6752d",
+        "instrument": "French Horn",
+        "fold": 2,
+        "dataset_row": 210,
+        "rejection_code": null,
+        "seconds": 0.14174529997399077
+      },
+      {
+        "file": "tinysol-diagnostic/420.wav",
+        "source": "Brass/Trumpet_C/ordinario/TpC-ord-A#5-mf-N-N.wav",
+        "split": "tinysol_external",
+        "label": "instrument",
+        "sha256": "9ba1a6dd98bd81794b9bd11b68ff1235956aa20e4d38ee9cad8b62e5772b68f9",
+        "instrument": "Trumpet in C",
+        "fold": 4,
+        "dataset_row": 420,
+        "rejection_code": null,
+        "seconds": 0.036405299964826554
+      },
+      {
+        "file": "tinysol-diagnostic/630.wav",
+        "source": "Keyboards/Accordion/ordinario/Acc-ord-F7-pp-alt2-N.wav",
+        "split": "tinysol_external",
+        "label": "instrument",
+        "sha256": "51cafaa2b517f9092553b180decf5856bca856c713deb7677de2855c0e18be63",
+        "instrument": "Accordion",
+        "fold": 2,
+        "dataset_row": 630,
+        "rejection_code": "insufficient_voice",
+        "seconds": 0.010415100026875734
+      },
+      {
+        "file": "tinysol-diagnostic/840.wav",
+        "source": "Keyboards/Accordion/ordinario/Acc-ord-C#5-mf-alt4-N.wav",
+        "split": "tinysol_external",
+        "label": "instrument",
+        "sha256": "0f621356637bca33ec56a547abf63c234e4ecf889be475d8f083a2a41418b572",
+        "instrument": "Accordion",
+        "fold": 1,
+        "dataset_row": 840,
+        "rejection_code": null,
+        "seconds": 0.03192669997224584
+      },
+      {
+        "file": "tinysol-diagnostic/1050.wav",
+        "source": "Keyboards/Accordion/ordinario/Acc-ord-A#4-ff-alt1-N.wav",
+        "split": "tinysol_external",
+        "label": "instrument",
+        "sha256": "6134388264eccd094ee7f8dd1a78a7b2ef6519fee07c2f32df4d23c5cf64845d",
+        "instrument": "Accordion",
+        "fold": 1,
+        "dataset_row": 1050,
+        "rejection_code": null,
+        "seconds": 0.031647900003008544
+      },
+      {
+        "file": "tinysol-diagnostic/1260.wav",
+        "source": "Strings/Violoncello/ordinario/Vc-ord-C#3-mf-3c-N.wav",
+        "split": "tinysol_external",
+        "label": "instrument",
+        "sha256": "b6f90c455c6e3a47a229ee8a5998bb3c9469229c7b28bc2fa7c732f790ad02df",
+        "instrument": "Cello",
+        "fold": 1,
+        "dataset_row": 1260,
+        "rejection_code": null,
+        "seconds": 0.04301119997398928
+      },
+      {
+        "file": "tinysol-diagnostic/1470.wav",
+        "source": "Strings/Contrabass/ordinario/Cb-ord-G#2-pp-2c-N.wav",
+        "split": "tinysol_external",
+        "label": "instrument",
+        "sha256": "4be332b170968a89e2e5156eee4c06b086945c17ff3ebac182bc1120c9c51523",
+        "instrument": "Contrabass",
+        "fold": 0,
+        "dataset_row": 1470,
+        "rejection_code": null,
+        "seconds": 0.036659999983385205
+      },
+      {
+        "file": "tinysol-diagnostic/1680.wav",
+        "source": "Strings/Contrabass/ordinario/Cb-ord-A2-ff-2c-N.wav",
+        "split": "tinysol_external",
+        "label": "instrument",
+        "sha256": "bf3d426382f683067ffd890b56d105290ed1dc45d53ebb2c8dcb18b515c643a6",
+        "instrument": "Contrabass",
+        "fold": 2,
+        "dataset_row": 1680,
+        "rejection_code": null,
+        "seconds": 0.03865510004106909
+      },
+      {
+        "file": "tinysol-diagnostic/1890.wav",
+        "source": "Strings/Viola/ordinario/Va-ord-A4-mf-2c-N.wav",
+        "split": "tinysol_external",
+        "label": "instrument",
+        "sha256": "91fd8d17f3b8d54f8c392d5a81e3278433b6a41c6551fe08d23068c4563074d6",
+        "instrument": "Viola",
+        "fold": 1,
+        "dataset_row": 1890,
+        "rejection_code": null,
+        "seconds": 0.047747100004926324
+      },
+      {
+        "file": "tinysol-diagnostic/2100.wav",
+        "source": "Strings/Violin/ordinario/Vn-ord-F5-pp-2c-N.wav",
+        "split": "tinysol_external",
+        "label": "instrument",
+        "sha256": "90163a71332cc67bdb67f78492793f61dad6e80c9fb06b14089d916eb245737c",
+        "instrument": "Violin",
+        "fold": 2,
+        "dataset_row": 2100,
+        "rejection_code": "insufficient_voice",
+        "seconds": 0.01102739997440949
+      },
+      {
+        "file": "tinysol-diagnostic/2313.wav",
+        "source": "Strings/Violin/ordinario/Vn-ord-C#6-ff-1c-N.wav",
+        "split": "tinysol_external",
+        "label": "instrument",
+        "sha256": "ff1856978ea9628aafe129c9ea8c6c4df3d0104a39948165f72f6093f440b82b",
+        "instrument": "Violin",
+        "fold": 4,
+        "dataset_row": 2313,
+        "rejection_code": "insufficient_voice",
+        "seconds": 0.030862899962812662
+      },
+      {
+        "file": "tinysol-diagnostic/2522.wav",
+        "source": "Winds/Bassoon/ordinario/Bn-ord-C2-ff-N-N.wav",
+        "split": "tinysol_external",
+        "label": "instrument",
+        "sha256": "5cbc34116a4eda1bc3d80e5b3e5928b771775d1b2aaaa8c8b76d4c01f8df2021",
+        "instrument": "Bassoon",
+        "fold": 0,
+        "dataset_row": 2522,
+        "rejection_code": null,
+        "seconds": 0.047454999992623925
+      },
+      {
+        "file": "tinysol-diagnostic/2730.wav",
+        "source": "Winds/Flute/ordinario/Fl-ord-C#4-mf-N-N.wav",
+        "split": "tinysol_external",
+        "label": "instrument",
+        "sha256": "d25bc8816a296ab033c82aafbef81cd2f8667f0ec501455fa69466e93b7da597",
+        "instrument": "Flute",
+        "fold": 2,
+        "dataset_row": 2730,
+        "rejection_code": null,
+        "seconds": 0.03880650002975017
+      }
+    ]
+  },
+  "staged_comparison_context": "Post hoc diagnostic on the same TinySOL excerpts, with the original development data."
+}

@@ -1,0 +1,113 @@
+{
+  "dataset": "https://doi.org/10.5281/zenodo.5578807",
+  "results": [
+    {
+      "file": "Audio/vocadito_20.wav",
+      "seconds": 8.713492063492064,
+      "sha256": "feb3c31e77b7779bdfb302c7819644535804f22a90a8e21f63c393d667ec5181",
+      "request": {
+        "status": 200,
+        "seconds": 1.1901542999985395,
+        "error": null,
+        "failed": null,
+        "profile_duration": 8.713
+      }
+    },
+    {
+      "file": "Audio/vocadito_10.wav",
+      "seconds": 9.097823129251701,
+      "sha256": "0978bde1c130ae26a9cfcd90012f12fdaf9877bbe45cf21c5237ba7ac9b8703b",
+      "request": {
+        "status": 200,
+        "seconds": 1.221558899997035,
+        "error": null,
+        "failed": null,
+        "profile_duration": 9.098
+      }
+    },
+    {
+      "file": "Audio/vocadito_14.wav",
+      "seconds": 12.1978231292517,
+      "sha256": "a41e814df6ee5840f0beaea5da2ab3ad6b38be62b169da08962a722bcc06cdd1",
+      "request": {
+        "status": 200,
+        "seconds": 1.3702241999999387,
+        "error": null,
+        "failed": null,
+        "profile_duration": 12.198
+      }
+    },
+    {
+      "file": "Audio/vocadito_23.wav",
+      "seconds": 18.037823129251702,
+      "sha256": "3cade4af7d869e3175e3684075782a23f6af936942a8684bfbb4fdbe3a4f10e7",
+      "request": {
+        "status": 200,
+        "seconds": 1.2270644000018365,
+        "error": null,
+        "failed": null,
+        "profile_duration": 18.038
+      }
+    },
+    {
+      "file": "Audio/vocadito_22.wav",
+      "seconds": 18.333492063492063,
+      "sha256": "6629d0ecd7acddd1ce2877d00bc7ef80dc01fdd20f3225b9c2ed907da12f989e",
+      "request": {
+        "status": 200,
+        "seconds": 1.3146721000011894,
+        "error": null,
+        "failed": null,
+        "profile_duration": 18.333
+      }
+    },
+    {
+      "file": "Audio/vocadito_4.wav",
+      "seconds": 18.456009070294783,
+      "sha256": "fc07b202eb609c975d1549be5320db116a49be1bd1fc6904e70e31cd7e44ec23",
+      "request": {
+        "status": 200,
+        "seconds": 1.296518199997081,
+        "error": null,
+        "failed": null,
+        "profile_duration": 18.456
+      }
+    },
+    {
+      "file": "Audio/vocadito_39.wav",
+      "seconds": 31.68,
+      "sha256": "23badef22642b2e00b676cf3b998d2f2d2d1ee9949888dcd6f038b0b6621b9db",
+      "request": {
+        "status": 200,
+        "seconds": 1.3136016999997082,
+        "error": null,
+        "failed": null,
+        "profile_duration": 31.68
+      }
+    },
+    {
+      "file": "Audio/vocadito_1.wav",
+      "seconds": 33.21224489795918,
+      "sha256": "b509768315efad8120183b48e01d6090f1649d5bcc691241940dc7a100274ab8",
+      "request": {
+        "status": 200,
+        "seconds": 1.3790686000029382,
+        "error": null,
+        "failed": null,
+        "profile_duration": 33.212
+      }
+    },
+    {
+      "file": "Audio/vocadito_2.wav",
+      "seconds": 35.208004535147396,
+      "sha256": "8dcc99c3b08a9a5800b793e3d65cccfb4464961f15cf8ccde25bd4c8b853d519",
+      "request": {
+        "status": 200,
+        "seconds": 1.4177732000025571,
+        "error": null,
+        "failed": null,
+        "profile_duration": 35.208
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"users": 300134}
+{"baseline": {"query_count": 72, "seconds_p50": 0.4736264389994176, "seconds_max": 0.6279307810000319}, "batched": {"query_count": 10, "seconds_p50": 0.44360791700091795, "seconds_max": 0.5053979869990144}}
+{"invalid_username_both_detected": ["1 historic usernames violate normalization"]}

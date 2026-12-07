@@ -1,0 +1,2638 @@
+{
+  "model": "https://huggingface.co/audiomagic/yamnet-onnx/tree/f25b741c2f0bdc6d7e6db24b5fddda23347dbafd",
+  "weight_sha256": "d3835ffbbd4a1bb3e777f0ca217b5007907f5171dd5d17c4236b95b2af8f908e",
+  "model_bytes": 16093355,
+  "ort": "1.32.0",
+  "cpu_threads": 2,
+  "peak_working_set_bytes": 396341248,
+  "observations": [
+    {
+      "category": "vocalset-development",
+      "file": "f1_arpeggios_lip_trill_a.wav",
+      "duration": 6.376,
+      "singing_p80": 0.00028403400210663676,
+      "guitar_p80": 0.0011218904983252287,
+      "speech_p80": 0.012432480230927467,
+      "seconds": 0.03355150000061258
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f1_arpeggios_lip_trill_i.wav",
+      "duration": 6.895,
+      "singing_p80": 0.0007788538932800293,
+      "guitar_p80": 0.002543425653129816,
+      "speech_p80": 0.03240623325109482,
+      "seconds": 0.014012899999215733
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f1_arpeggios_lip_trill_u.wav",
+      "duration": 6.451,
+      "singing_p80": 0.00019543766393326223,
+      "guitar_p80": 0.00020754337310791016,
+      "speech_p80": 0.0047585489228367805,
+      "seconds": 0.011495899998408277
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f1_dona_straight.wav",
+      "duration": 20.14,
+      "singing_p80": 0.28362900018692017,
+      "guitar_p80": 0.0007253289222717285,
+      "speech_p80": 0.03674870729446411,
+      "seconds": 0.04334279999966384
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f1_long_trillo_o.wav",
+      "duration": 9.768,
+      "singing_p80": 0.11737201362848282,
+      "guitar_p80": 0.004046642687171698,
+      "speech_p80": 0.09585101902484894,
+      "seconds": 0.019911700001102872
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f1_long_trillo_u.wav",
+      "duration": 9.768,
+      "singing_p80": 0.1633279025554657,
+      "guitar_p80": 0.0032560168765485287,
+      "speech_p80": 0.05497753620147705,
+      "seconds": 0.018120199998520548
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f1_row_straight.wav",
+      "duration": 14.155,
+      "singing_p80": 0.2010614275932312,
+      "guitar_p80": 0.0016615272033959627,
+      "speech_p80": 0.18198485672473907,
+      "seconds": 0.02469840000048862
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f1_row_vibrato.wav",
+      "duration": 14.918,
+      "singing_p80": 0.05891209840774536,
+      "guitar_p80": 0.0006648898124694824,
+      "speech_p80": 0.864168107509613,
+      "seconds": 0.026048800002172356
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f1_scales_c_fast_forte_a.wav",
+      "duration": 3.725,
+      "singing_p80": 0.39545077085494995,
+      "guitar_p80": 0.001746833324432373,
+      "speech_p80": 0.016955148428678513,
+      "seconds": 0.006875099999888334
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f1_scales_c_fast_piano_o.wav",
+      "duration": 3.814,
+      "singing_p80": 0.2799506187438965,
+      "guitar_p80": 0.002193623688071966,
+      "speech_p80": 0.03324364498257637,
+      "seconds": 0.006588699998246739
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f2_arpeggios_lip_trill_a.wav",
+      "duration": 5.254,
+      "singing_p80": 0.00020694136037491262,
+      "guitar_p80": 0.0018392741912975907,
+      "speech_p80": 0.00710031995549798,
+      "seconds": 0.00898589999997057
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f2_arpeggios_lip_trill_e.wav",
+      "duration": 4.965,
+      "singing_p80": 0.0006069898372516036,
+      "guitar_p80": 0.0018758655060082674,
+      "speech_p80": 0.03621266037225723,
+      "seconds": 0.008851999999023974
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f2_arpeggios_lip_trill_i.wav",
+      "duration": 5.11,
+      "singing_p80": 0.0020662308670580387,
+      "guitar_p80": 0.0074942586943507195,
+      "speech_p80": 0.025492269545793533,
+      "seconds": 0.008805199999187607
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f2_dona_straight.wav",
+      "duration": 17.735,
+      "singing_p80": 0.18498685956001282,
+      "guitar_p80": 0.0004482865333557129,
+      "speech_p80": 0.011678099632263184,
+      "seconds": 0.03148329999748967
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f2_long_trillo_o.wav",
+      "duration": 8.227,
+      "singing_p80": 0.1166866347193718,
+      "guitar_p80": 0.0026901899836957455,
+      "speech_p80": 0.17601235210895538,
+      "seconds": 0.017712599998048972
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f2_long_trillo_u.wav",
+      "duration": 7.365,
+      "singing_p80": 0.13466894626617432,
+      "guitar_p80": 0.00487518310546875,
+      "speech_p80": 0.4521175026893616,
+      "seconds": 0.014270600000600098
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f2_row_straight.wav",
+      "duration": 14.936,
+      "singing_p80": 0.1500210464000702,
+      "guitar_p80": 0.0005662739276885986,
+      "speech_p80": 0.11637184023857117,
+      "seconds": 0.027075699999841163
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f2_row_vibrato.wav",
+      "duration": 17.337,
+      "singing_p80": 0.19104447960853577,
+      "guitar_p80": 0.0042510926723480225,
+      "speech_p80": 0.5395243763923645,
+      "seconds": 0.030370600001333514
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f2_scales_c_fast_forte_i.wav",
+      "duration": 3.615,
+      "singing_p80": 0.17487497627735138,
+      "guitar_p80": 0.0007082283264026046,
+      "speech_p80": 0.06319505721330643,
+      "seconds": 0.006630500000028405
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f2_scales_c_fast_piano_o.wav",
+      "duration": 3.583,
+      "singing_p80": 0.1710202395915985,
+      "guitar_p80": 0.0022024214267730713,
+      "speech_p80": 0.09433646500110626,
+      "seconds": 0.006645999997999752
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f3_arpeggios_c_fast_piano_a.wav",
+      "duration": 3.028,
+      "singing_p80": 0.13795721530914307,
+      "guitar_p80": 0.0008008778095245361,
+      "speech_p80": 0.025074630975723267,
+      "seconds": 0.0057520999980624765
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f3_arpeggios_f_fast_piano_e.wav",
+      "duration": 2.949,
+      "singing_p80": 0.567465603351593,
+      "guitar_p80": 0.0010712742805480957,
+      "speech_p80": 0.029254227876663208,
+      "seconds": 0.00587949999680859
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f3_arpeggios_f_fast_piano_u.wav",
+      "duration": 3.002,
+      "singing_p80": 0.8396915197372437,
+      "guitar_p80": 0.0025264620780944824,
+      "speech_p80": 0.018155336380004883,
+      "seconds": 0.005672200000844896
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f3_dona_vibrato.wav",
+      "duration": 20.252,
+      "singing_p80": 0.29846975207328796,
+      "guitar_p80": 0.0016360580921173096,
+      "speech_p80": 0.02859777770936489,
+      "seconds": 0.03426240000044345
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f3_long_forte_a.wav",
+      "duration": 7.84,
+      "singing_p80": 0.14916399121284485,
+      "guitar_p80": 0.004739224910736084,
+      "speech_p80": 0.04484379291534424,
+      "seconds": 0.014416800000617513
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f3_long_forte_e.wav",
+      "duration": 8.471,
+      "singing_p80": 0.10606955736875534,
+      "guitar_p80": 0.008618975058197975,
+      "speech_p80": 0.03114418312907219,
+      "seconds": 0.014172200000757584
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f3_row_straight.wav",
+      "duration": 14.209,
+      "singing_p80": 0.15084412693977356,
+      "guitar_p80": 0.0009581565973348916,
+      "speech_p80": 0.17896768450737,
+      "seconds": 0.023537500001111766
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f3_row_vibrato.wav",
+      "duration": 12.22,
+      "singing_p80": 0.20582544803619385,
+      "guitar_p80": 0.0013414382701739669,
+      "speech_p80": 0.14933350682258606,
+      "seconds": 0.020536800002446398
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f3_scales_c_fast_forte_a.wav",
+      "duration": 3.433,
+      "singing_p80": 0.22495830059051514,
+      "guitar_p80": 0.0005063057178631425,
+      "speech_p80": 0.021912168711423874,
+      "seconds": 0.006385499997122679
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f3_scales_c_fast_forte_o.wav",
+      "duration": 3.374,
+      "singing_p80": 0.22057616710662842,
+      "guitar_p80": 0.0020242929458618164,
+      "speech_p80": 0.019772201776504517,
+      "seconds": 0.0056953999992401805
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f4_arpeggios_c_fast_piano_u.wav",
+      "duration": 3.048,
+      "singing_p80": 0.347007691860199,
+      "guitar_p80": 0.0044622719287872314,
+      "speech_p80": 0.02350863814353943,
+      "seconds": 0.005624699999316363
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f4_arpeggios_f_fast_forte_e.wav",
+      "duration": 2.949,
+      "singing_p80": 0.5925498604774475,
+      "guitar_p80": 0.0038740932941436768,
+      "speech_p80": 0.026623159646987915,
+      "seconds": 0.005503000000317115
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f4_arpeggios_f_fast_piano_e.wav",
+      "duration": 2.949,
+      "singing_p80": 0.317068874835968,
+      "guitar_p80": 0.003110945224761963,
+      "speech_p80": 0.02275562286376953,
+      "seconds": 0.005585999999311753
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f4_dona_vibrato.wav",
+      "duration": 19.368,
+      "singing_p80": 0.1665884554386139,
+      "guitar_p80": 0.0014247298240661621,
+      "speech_p80": 0.019822662696242332,
+      "seconds": 0.033617999997659354
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f4_long_trillo_o.wav",
+      "duration": 9.007,
+      "singing_p80": 0.12861931324005127,
+      "guitar_p80": 0.0006466090562753379,
+      "speech_p80": 0.01699826680123806,
+      "seconds": 0.015146999998250976
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f4_long_trillo_u.wav",
+      "duration": 9.628,
+      "singing_p80": 0.23937110602855682,
+      "guitar_p80": 0.0015826106537133455,
+      "speech_p80": 0.024642527103424072,
+      "seconds": 0.01717120000103023
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f4_row_straight.wav",
+      "duration": 10.305,
+      "singing_p80": 0.174245685338974,
+      "guitar_p80": 0.0006340146064758301,
+      "speech_p80": 0.10089066624641418,
+      "seconds": 0.01790900000196416
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f4_row_vibrato.wav",
+      "duration": 10.179,
+      "singing_p80": 0.17180564999580383,
+      "guitar_p80": 0.0019218623638153076,
+      "speech_p80": 0.7229298949241638,
+      "seconds": 0.017344500000035623
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f4_scales_c_fast_piano_o.wav",
+      "duration": 3.273,
+      "singing_p80": 0.46263426542282104,
+      "guitar_p80": 0.006131619215011597,
+      "speech_p80": 0.013821005821228027,
+      "seconds": 0.0056358000001637265
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f4_scales_c_fast_piano_u.wav",
+      "duration": 3.529,
+      "singing_p80": 0.4839930832386017,
+      "guitar_p80": 0.0033089101780205965,
+      "speech_p80": 0.007367628626525402,
+      "seconds": 0.006483700002718251
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f5_arpeggios_c_fast_forte_i.wav",
+      "duration": 3.068,
+      "singing_p80": 0.0005992650985717773,
+      "guitar_p80": 8.437037467956543e-05,
+      "speech_p80": 0.9330580234527588,
+      "seconds": 0.005593699999735691
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f5_arpeggios_c_fast_forte_u.wav",
+      "duration": 3.068,
+      "singing_p80": 0.003090798854827881,
+      "guitar_p80": 0.0002487301826477051,
+      "speech_p80": 0.7069704532623291,
+      "seconds": 0.005616800001007505
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f5_arpeggios_f_fast_forte_i.wav",
+      "duration": 3.068,
+      "singing_p80": 0.00046434998512268066,
+      "guitar_p80": 1.1056661605834961e-05,
+      "speech_p80": 0.9819037914276123,
+      "seconds": 0.005225299999437993
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f5_dona_straight.wav",
+      "duration": 21.688,
+      "singing_p80": 0.23448185622692108,
+      "guitar_p80": 0.0009063720935955644,
+      "speech_p80": 0.012887334451079369,
+      "seconds": 0.03801880000173696
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f5_long_forte_a.wav",
+      "duration": 13.566,
+      "singing_p80": 0.34929463267326355,
+      "guitar_p80": 0.013472681865096092,
+      "speech_p80": 0.038828879594802856,
+      "seconds": 0.02307940000173403
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f5_long_straight_a.wav",
+      "duration": 12.813,
+      "singing_p80": 0.05399957299232483,
+      "guitar_p80": 0.0011280477046966553,
+      "speech_p80": 0.014791280031204224,
+      "seconds": 0.021077399997011526
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f5_row_straight.wav",
+      "duration": 17.117,
+      "singing_p80": 0.16778402030467987,
+      "guitar_p80": 0.0009918153518810868,
+      "speech_p80": 0.023016255348920822,
+      "seconds": 0.028604700000869343
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f5_row_vibrato.wav",
+      "duration": 17.835,
+      "singing_p80": 0.11452899128198624,
+      "guitar_p80": 0.0018407941097393632,
+      "speech_p80": 0.6206148862838745,
+      "seconds": 0.031077200001163874
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f5_scales_c_fast_piano_e.wav",
+      "duration": 3.238,
+      "singing_p80": 0.2930893898010254,
+      "guitar_p80": 0.009237408638000488,
+      "speech_p80": 0.041335880756378174,
+      "seconds": 0.00593509999816888
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f5_scales_f_fast_piano_i.wav",
+      "duration": 3.343,
+      "singing_p80": 0.08694913983345032,
+      "guitar_p80": 0.012438833713531494,
+      "speech_p80": 0.18770372867584229,
+      "seconds": 0.0058886000006168615
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f6_arpeggios_belt_2_e.wav",
+      "duration": 6.719,
+      "singing_p80": 0.4601181149482727,
+      "guitar_p80": 0.00391386728733778,
+      "speech_p80": 0.036091167479753494,
+      "seconds": 0.011397700000088662
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f6_arpeggios_belt_2_i.wav",
+      "duration": 6.608,
+      "singing_p80": 0.28304508328437805,
+      "guitar_p80": 0.0040935636498034,
+      "speech_p80": 0.06199145317077637,
+      "seconds": 0.011882700000569457
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f6_arpeggios_belt_2_o.wav",
+      "duration": 7.016,
+      "singing_p80": 0.17406043410301208,
+      "guitar_p80": 0.00023101568513084203,
+      "speech_p80": 0.07604227215051651,
+      "seconds": 0.01203180000084103
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f6_dona_vibrato.wav",
+      "duration": 19.348,
+      "singing_p80": 0.2843857705593109,
+      "guitar_p80": 0.004143458791077137,
+      "speech_p80": 0.02607600763440132,
+      "seconds": 0.03257750000193482
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f6_long_trillo_i.wav",
+      "duration": 6.234,
+      "singing_p80": 0.1441241204738617,
+      "guitar_p80": 0.00607991823926568,
+      "speech_p80": 0.007819771766662598,
+      "seconds": 0.010431699996843236
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f6_long_trillo_u.wav",
+      "duration": 6.189,
+      "singing_p80": 0.28688010573387146,
+      "guitar_p80": 0.0033870101906359196,
+      "speech_p80": 0.006929069757461548,
+      "seconds": 0.010300300000380957
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f6_row_straight.wav",
+      "duration": 11.604,
+      "singing_p80": 0.22576051950454712,
+      "guitar_p80": 0.0017187535995617509,
+      "speech_p80": 0.18145856261253357,
+      "seconds": 0.019648099998448743
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f6_row_vibrato.wav",
+      "duration": 13.106,
+      "singing_p80": 0.18549825251102448,
+      "guitar_p80": 0.0013993025058880448,
+      "speech_p80": 0.2751947343349457,
+      "seconds": 0.021891000000323402
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f6_scales_f_fast_forte_a.wav",
+      "duration": 3.546,
+      "singing_p80": 0.22791147232055664,
+      "guitar_p80": 0.0050241886638104916,
+      "speech_p80": 0.013577884063124657,
+      "seconds": 0.006519099999422906
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f6_scales_f_fast_piano_a.wav",
+      "duration": 3.471,
+      "singing_p80": 0.5056062340736389,
+      "guitar_p80": 0.0031086981762200594,
+      "speech_p80": 0.014446151442825794,
+      "seconds": 0.006536300003062934
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f7_ long_trillo_o.wav",
+      "duration": 5.745,
+      "singing_p80": 0.18272164463996887,
+      "guitar_p80": 0.002908170223236084,
+      "speech_p80": 0.05329984426498413,
+      "seconds": 0.009439899997232715
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f7_ long_trillo_u.wav",
+      "duration": 5.787,
+      "singing_p80": 0.1967833936214447,
+      "guitar_p80": 0.0031612813472747803,
+      "speech_p80": 0.36830610036849976,
+      "seconds": 0.010404900000139605
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f7_arpeggios_lip_trill_i.wav",
+      "duration": 5.193,
+      "singing_p80": 0.0010795772541314363,
+      "guitar_p80": 0.0003611147403717041,
+      "speech_p80": 0.01972305215895176,
+      "seconds": 0.00888199999826611
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f7_arpeggios_lip_trill_o.wav",
+      "duration": 5.234,
+      "singing_p80": 0.0031714080832898617,
+      "guitar_p80": 0.0003777444362640381,
+      "speech_p80": 0.02734195627272129,
+      "seconds": 0.008919699997932184
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f7_arpeggios_lip_trill_u.wav",
+      "duration": 4.657,
+      "singing_p80": 0.02074878290295601,
+      "guitar_p80": 0.0005577802658081055,
+      "speech_p80": 0.02751675248146057,
+      "seconds": 0.008345300000655698
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f7_dona_straight.wav",
+      "duration": 21.041,
+      "singing_p80": 0.21404457092285156,
+      "guitar_p80": 0.0005599081632681191,
+      "speech_p80": 0.007780641317367554,
+      "seconds": 0.03512620000037714
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f7_row_straight.wav",
+      "duration": 13.524,
+      "singing_p80": 0.18510626256465912,
+      "guitar_p80": 0.001956385327503085,
+      "speech_p80": 0.046761710196733475,
+      "seconds": 0.02302659999986645
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f7_row_vibrato.wav",
+      "duration": 14.259,
+      "singing_p80": 0.17525821924209595,
+      "guitar_p80": 0.004591709468513727,
+      "speech_p80": 0.5709667205810547,
+      "seconds": 0.023467099999834318
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f7_scales_c_fast_forte_u.wav",
+      "duration": 3.467,
+      "singing_p80": 0.3008899390697479,
+      "guitar_p80": 0.0016002297634258866,
+      "speech_p80": 0.018583428114652634,
+      "seconds": 0.006557699998666067
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f7_scales_c_fast_piano_e.wav",
+      "duration": 3.418,
+      "singing_p80": 0.3459545969963074,
+      "guitar_p80": 0.006336086895316839,
+      "speech_p80": 0.03298788145184517,
+      "seconds": 0.006990599998971447
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f8_arpeggios_lip_trill_a.wav",
+      "duration": 6.849,
+      "singing_p80": 0.00033757687197066844,
+      "guitar_p80": 0.0036212920676916838,
+      "speech_p80": 0.008163017220795155,
+      "seconds": 0.012069399999745656
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f8_arpeggios_lip_trill_o.wav",
+      "duration": 6.421,
+      "singing_p80": 0.00024037359980866313,
+      "guitar_p80": 0.0010080098873004317,
+      "speech_p80": 0.007760494947433472,
+      "seconds": 0.011241699998208787
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f8_arpeggios_lip_trill_u.wav",
+      "duration": 6.772,
+      "singing_p80": 0.00037180184153839946,
+      "guitar_p80": 0.0036103548482060432,
+      "speech_p80": 0.016438031569123268,
+      "seconds": 0.011743399998522364
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f8_dona_straight.wav",
+      "duration": 20.849,
+      "singing_p80": 0.22077536582946777,
+      "guitar_p80": 0.0005803346866741776,
+      "speech_p80": 0.008902013301849365,
+      "seconds": 0.034824800000933465
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f8_long_trillo_i.wav",
+      "duration": 6.585,
+      "singing_p80": 0.4445064663887024,
+      "guitar_p80": 0.002232849597930908,
+      "speech_p80": 0.03163459897041321,
+      "seconds": 0.01112700000157929
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f8_long_trillo_u.wav",
+      "duration": 6.701,
+      "singing_p80": 0.26460567116737366,
+      "guitar_p80": 0.0007879376644268632,
+      "speech_p80": 0.01317065954208374,
+      "seconds": 0.011237899998377543
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f8_row_straight.wav",
+      "duration": 18.349,
+      "singing_p80": 0.15083499252796173,
+      "guitar_p80": 0.0015931070083752275,
+      "speech_p80": 0.0150851309299469,
+      "seconds": 0.030908000000636093
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f8_row_vibrato.wav",
+      "duration": 17.368,
+      "singing_p80": 0.15910372138023376,
+      "guitar_p80": 0.0019305944442749023,
+      "speech_p80": 0.10966086387634277,
+      "seconds": 0.02905290000126115
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f8_scales_c_fast_piano_i.wav",
+      "duration": 4.228,
+      "singing_p80": 0.6824654340744019,
+      "guitar_p80": 0.005933427717536688,
+      "speech_p80": 0.005666667129844427,
+      "seconds": 0.0072236000014527235
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f8_scales_f_fast_piano_u.wav",
+      "duration": 4.585,
+      "singing_p80": 0.36840420961380005,
+      "guitar_p80": 0.003837800119072199,
+      "speech_p80": 0.019945304840803146,
+      "seconds": 0.007925900001282571
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f9_arpeggios_belt_a.wav",
+      "duration": 4.296,
+      "singing_p80": 0.22644257545471191,
+      "guitar_p80": 0.0008237898582592607,
+      "speech_p80": 0.020168012008070946,
+      "seconds": 0.007101499999407679
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f9_arpeggios_belt_e.wav",
+      "duration": 4.699,
+      "singing_p80": 0.22131676971912384,
+      "guitar_p80": 0.0012340486282482743,
+      "speech_p80": 0.07852628827095032,
+      "seconds": 0.01166459999876679
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f9_arpeggios_belt_u.wav",
+      "duration": 4.67,
+      "singing_p80": 0.2800024151802063,
+      "guitar_p80": 0.0008107662433758378,
+      "speech_p80": 0.03156762197613716,
+      "seconds": 0.008674000000610249
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f9_dona_straight.wav",
+      "duration": 19.697,
+      "singing_p80": 0.17594408988952637,
+      "guitar_p80": 0.0008326172828674316,
+      "speech_p80": 0.009501278400421143,
+      "seconds": 0.033201799997186754
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f9_long_trillo_e.wav",
+      "duration": 5.68,
+      "singing_p80": 0.09646826982498169,
+      "guitar_p80": 0.002602905035018921,
+      "speech_p80": 0.030040204524993896,
+      "seconds": 0.009543399999529356
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f9_long_trillo_o.wav",
+      "duration": 5.139,
+      "singing_p80": 0.09671632945537567,
+      "guitar_p80": 0.0036562085151672363,
+      "speech_p80": 0.04628682881593704,
+      "seconds": 0.008934400000725873
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f9_row_straight.wav",
+      "duration": 12.642,
+      "singing_p80": 0.2176063060760498,
+      "guitar_p80": 0.011669546365737915,
+      "speech_p80": 0.013228952884674072,
+      "seconds": 0.021524100000533508
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f9_row_vibrato.wav",
+      "duration": 13.636,
+      "singing_p80": 0.18055200576782227,
+      "guitar_p80": 0.0021699010394513607,
+      "speech_p80": 0.24911387264728546,
+      "seconds": 0.022855599996546516
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f9_scales_c_fast_piano_a.wav",
+      "duration": 3.71,
+      "singing_p80": 0.23345284163951874,
+      "guitar_p80": 0.0030018866527825594,
+      "speech_p80": 0.017223287373781204,
+      "seconds": 0.006480399999418296
+    },
+    {
+      "category": "vocalset-development",
+      "file": "f9_scales_f_fast_forte_a.wav",
+      "duration": 3.531,
+      "singing_p80": 0.3342607021331787,
+      "guitar_p80": 0.0036010146141052246,
+      "speech_p80": 0.017974864691495895,
+      "seconds": 0.006460700002207886
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m10_arpeggios_lip_trill_a.wav",
+      "duration": 5.12,
+      "singing_p80": 0.0005676925065927207,
+      "guitar_p80": 0.003412103746086359,
+      "speech_p80": 0.03080770932137966,
+      "seconds": 0.008781399999861605
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m10_arpeggios_lip_trill_i.wav",
+      "duration": 5.204,
+      "singing_p80": 6.448626663768664e-05,
+      "guitar_p80": 0.0016703068977221847,
+      "speech_p80": 0.01558233518153429,
+      "seconds": 0.008837499997753184
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m10_arpeggios_lip_trill_o.wav",
+      "duration": 5.247,
+      "singing_p80": 0.00033951402292586863,
+      "guitar_p80": 0.00039305686368606985,
+      "speech_p80": 0.03066139854490757,
+      "seconds": 0.008731300000363262
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m10_caro_straight.wav",
+      "duration": 32.662,
+      "singing_p80": 0.09394431859254837,
+      "guitar_p80": 0.0013505697716027498,
+      "speech_p80": 0.28226616978645325,
+      "seconds": 0.05902549999882467
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m10_dona_straight.wav",
+      "duration": 18.935,
+      "singing_p80": 0.09001904726028442,
+      "guitar_p80": 0.0008745610830374062,
+      "speech_p80": 0.07503746449947357,
+      "seconds": 0.03196070000194595
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m10_long_straight_o.wav",
+      "duration": 6.926,
+      "singing_p80": 0.12945257127285004,
+      "guitar_p80": 0.0006703019025735557,
+      "speech_p80": 0.08046628534793854,
+      "seconds": 0.012281900002562907
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m10_long_straight_u.wav",
+      "duration": 7.042,
+      "singing_p80": 0.13621804118156433,
+      "guitar_p80": 0.0010389148956164718,
+      "speech_p80": 0.06959854811429977,
+      "seconds": 0.012075499998900341
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m10_row_straight.wav",
+      "duration": 12.643,
+      "singing_p80": 0.017617732286453247,
+      "guitar_p80": 0.0035932064056396484,
+      "speech_p80": 0.9282829761505127,
+      "seconds": 0.021312599998054793
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m10_scales_lip_trill_a.wav",
+      "duration": 5.746,
+      "singing_p80": 0.0009715259075164795,
+      "guitar_p80": 0.001267164945602417,
+      "speech_p80": 0.019839078187942505,
+      "seconds": 0.011331400000926806
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m10_scales_straight_u.wav",
+      "duration": 10.002,
+      "singing_p80": 0.3852746784687042,
+      "guitar_p80": 0.0027856887318193913,
+      "speech_p80": 0.03918387368321419,
+      "seconds": 0.02185290000124951
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m11_arpeggios_lip_trill_a.wav",
+      "duration": 5.662,
+      "singing_p80": 0.0007483065128326416,
+      "guitar_p80": 0.0009721219539642334,
+      "speech_p80": 0.02235206961631775,
+      "seconds": 0.009650500000134343
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m11_arpeggios_lip_trill_o.wav",
+      "duration": 4.912,
+      "singing_p80": 0.0005306184175424278,
+      "guitar_p80": 9.354353096568957e-05,
+      "speech_p80": 0.026359034702181816,
+      "seconds": 0.008675799999764422
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m11_arpeggios_lip_trill_u.wav",
+      "duration": 4.762,
+      "singing_p80": 0.0018470942741259933,
+      "guitar_p80": 0.0005549192428588867,
+      "speech_p80": 0.02307417429983616,
+      "seconds": 0.007907200000772718
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m11_dona_straight.wav",
+      "duration": 21.383,
+      "singing_p80": 0.08955076336860657,
+      "guitar_p80": 0.0005021631950512528,
+      "speech_p80": 0.3075522780418396,
+      "seconds": 0.0368720000005851
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m11_dona_vibrato.wav",
+      "duration": 22.491,
+      "singing_p80": 0.09795704483985901,
+      "guitar_p80": 0.0018749237060546875,
+      "speech_p80": 0.1910877525806427,
+      "seconds": 0.03940570000122534
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m11_long_forte_e.wav",
+      "duration": 7.268,
+      "singing_p80": 0.113056980073452,
+      "guitar_p80": 0.0019955516327172518,
+      "speech_p80": 0.5174551010131836,
+      "seconds": 0.012727799999993294
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m11_long_trillo_e.wav",
+      "duration": 7.269,
+      "singing_p80": 0.03149257227778435,
+      "guitar_p80": 0.0005080283153802156,
+      "speech_p80": 0.9442201256752014,
+      "seconds": 0.012919799999508541
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m11_row_straight.wav",
+      "duration": 15.064,
+      "singing_p80": 0.015180051326751709,
+      "guitar_p80": 0.0004037618637084961,
+      "speech_p80": 0.8371438980102539,
+      "seconds": 0.02678329999980633
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m11_scales_c_fast_forte_i.wav",
+      "duration": 3.805,
+      "singing_p80": 0.09430009126663208,
+      "guitar_p80": 0.01207503117620945,
+      "speech_p80": 0.4697151482105255,
+      "seconds": 0.0069741999977850355
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m11_scales_c_fast_forte_o.wav",
+      "duration": 3.639,
+      "singing_p80": 0.11741399765014648,
+      "guitar_p80": 0.0023799301125109196,
+      "speech_p80": 0.017606515437364578,
+      "seconds": 0.006903999998030486
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m1_arpeggios_lip_trill_a.wav",
+      "duration": 10.129,
+      "singing_p80": 0.0006735622882843018,
+      "guitar_p80": 0.0018697679042816162,
+      "speech_p80": 0.01842823624610901,
+      "seconds": 0.018473300002369797
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m1_arpeggios_straight_e.wav",
+      "duration": 10.48,
+      "singing_p80": 0.051089465618133545,
+      "guitar_p80": 0.0025430917739868164,
+      "speech_p80": 0.044506460428237915,
+      "seconds": 0.021974000002956018
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m1_arpeggios_straight_o.wav",
+      "duration": 10.553,
+      "singing_p80": 0.024828463792800903,
+      "guitar_p80": 0.00013396143913269043,
+      "speech_p80": 0.01745644211769104,
+      "seconds": 0.019890999999915948
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m1_dona_straight.wav",
+      "duration": 22.957,
+      "singing_p80": 0.034140050411224365,
+      "guitar_p80": 0.0006726205465383828,
+      "speech_p80": 0.05638200044631958,
+      "seconds": 0.04320039999947767
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m1_long_straight_u.wav",
+      "duration": 9.457,
+      "singing_p80": 0.1687283217906952,
+      "guitar_p80": 0.009050244465470314,
+      "speech_p80": 0.011736566200852394,
+      "seconds": 0.015827600000193343
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m1_long_trillo_u.wav",
+      "duration": 9.37,
+      "singing_p80": 0.7339317798614502,
+      "guitar_p80": 0.006064796354621649,
+      "speech_p80": 0.03819508105516434,
+      "seconds": 0.015839499999856343
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m1_row_straight.wav",
+      "duration": 15.143,
+      "singing_p80": 0.004870951175689697,
+      "guitar_p80": 0.0004901885986328125,
+      "speech_p80": 0.3960881233215332,
+      "seconds": 0.025484999998298008
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m1_row_vibrato.wav",
+      "duration": 15.342,
+      "singing_p80": 0.004086524248123169,
+      "guitar_p80": 0.0003432333469390869,
+      "speech_p80": 0.9280829429626465,
+      "seconds": 0.02555900000152178
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m1_scales_c_fast_piano_i.wav",
+      "duration": 3.765,
+      "singing_p80": 0.11835727840662003,
+      "guitar_p80": 0.004058665130287409,
+      "speech_p80": 0.16319377720355988,
+      "seconds": 0.008148000000801403
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m1_scales_c_fast_piano_o.wav",
+      "duration": 3.81,
+      "singing_p80": 0.10366934537887573,
+      "guitar_p80": 0.003459429834038019,
+      "speech_p80": 0.030227284878492355,
+      "seconds": 0.010593200000585057
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m2_arpeggios_belt_a.wav",
+      "duration": 5.452,
+      "singing_p80": 0.034736037254333496,
+      "guitar_p80": 0.00040224194526672363,
+      "speech_p80": 0.040535926818847656,
+      "seconds": 0.009698199999547796
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m2_arpeggios_belt_e.wav",
+      "duration": 5.089,
+      "singing_p80": 0.030226755887269974,
+      "guitar_p80": 0.0005087017780169845,
+      "speech_p80": 0.6252251863479614,
+      "seconds": 0.00888640000266605
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m2_arpeggios_belt_u.wav",
+      "duration": 5.452,
+      "singing_p80": 0.0615290105342865,
+      "guitar_p80": 0.0004138350486755371,
+      "speech_p80": 0.0573173463344574,
+      "seconds": 0.009600099998351652
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m2_dona_straight.wav",
+      "duration": 21.884,
+      "singing_p80": 0.04802047088742256,
+      "guitar_p80": 0.00044007302494719625,
+      "speech_p80": 0.2132752537727356,
+      "seconds": 0.038655000000289874
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m2_long_trillo_e.wav",
+      "duration": 7.209,
+      "singing_p80": 0.01102561317384243,
+      "guitar_p80": 0.001195973134599626,
+      "speech_p80": 0.18935641646385193,
+      "seconds": 0.011934699999983422
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m2_long_trillo_o.wav",
+      "duration": 7.478,
+      "singing_p80": 0.03827743977308273,
+      "guitar_p80": 0.0005589306238107383,
+      "speech_p80": 0.6300283670425415,
+      "seconds": 0.012584200001583667
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m2_row_straight.wav",
+      "duration": 18.057,
+      "singing_p80": 0.0036054314114153385,
+      "guitar_p80": 0.000197356945136562,
+      "speech_p80": 0.9563197493553162,
+      "seconds": 0.029857500001526205
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m2_row_vibrato.wav",
+      "duration": 13.944,
+      "singing_p80": 0.001574784517288208,
+      "guitar_p80": 0.0003028392675332725,
+      "speech_p80": 0.9636546969413757,
+      "seconds": 0.023987399999896297
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m2_scales_c_fast_forte_a.wav",
+      "duration": 3.437,
+      "singing_p80": 0.1086547002196312,
+      "guitar_p80": 0.0009763836860656738,
+      "speech_p80": 0.34122681617736816,
+      "seconds": 0.006487999999080785
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m2_scales_c_fast_piano_a.wav",
+      "duration": 3.363,
+      "singing_p80": 0.16180738806724548,
+      "guitar_p80": 0.0015166699886322021,
+      "speech_p80": 0.009808331727981567,
+      "seconds": 0.007071500000165543
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m3_arpeggios_f_fast_forte_a.wav",
+      "duration": 3.058,
+      "singing_p80": 0.1226741373538971,
+      "guitar_p80": 0.0029408931732177734,
+      "speech_p80": 0.0701991617679596,
+      "seconds": 0.006073200001992518
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m3_arpeggios_f_fast_forte_u.wav",
+      "duration": 3.155,
+      "singing_p80": 0.10898849368095398,
+      "guitar_p80": 0.0010932385921478271,
+      "speech_p80": 0.011685937643051147,
+      "seconds": 0.006672699997579912
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m3_arpeggios_f_fast_piano_a.wav",
+      "duration": 3.142,
+      "singing_p80": 0.29219740629196167,
+      "guitar_p80": 0.002436697483062744,
+      "speech_p80": 0.026794016361236572,
+      "seconds": 0.006708799999614712
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m3_dona_vibrato.wav",
+      "duration": 20.536,
+      "singing_p80": 0.06055847927927971,
+      "guitar_p80": 0.0007395267602987587,
+      "speech_p80": 0.24024143815040588,
+      "seconds": 0.041947400000935886
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m3_long_forte_e.wav",
+      "duration": 6.897,
+      "singing_p80": 0.15868626534938812,
+      "guitar_p80": 0.005809509661048651,
+      "speech_p80": 0.06555043160915375,
+      "seconds": 0.01309190000029048
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m3_long_trillo_u.wav",
+      "duration": 6.859,
+      "singing_p80": 0.1582571417093277,
+      "guitar_p80": 0.002722114324569702,
+      "speech_p80": 0.09079480916261673,
+      "seconds": 0.01233670000146958
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m3_row_straight.wav",
+      "duration": 14.121,
+      "singing_p80": 0.007324862293899059,
+      "guitar_p80": 0.00041068793507292867,
+      "speech_p80": 0.9075303077697754,
+      "seconds": 0.02428639999925508
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m3_row_vibrato.wav",
+      "duration": 14.023,
+      "singing_p80": 0.003117042826488614,
+      "guitar_p80": 0.001392793608829379,
+      "speech_p80": 0.9873219728469849,
+      "seconds": 0.02551849999872502
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m3_scales_c_fast_forte_o.wav",
+      "duration": 3.629,
+      "singing_p80": 0.07774984836578369,
+      "guitar_p80": 0.0011166452895849943,
+      "speech_p80": 0.10602273046970367,
+      "seconds": 0.006574700000783196
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m3_scales_c_fast_piano_o.wav",
+      "duration": 3.876,
+      "singing_p80": 0.18900687992572784,
+      "guitar_p80": 0.001890206360258162,
+      "speech_p80": 0.05638889595866203,
+      "seconds": 0.007571099999040598
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m4_arpeggios_c_fast_forte_u.wav",
+      "duration": 3.029,
+      "singing_p80": 0.08417990803718567,
+      "guitar_p80": 0.0005099177360534668,
+      "speech_p80": 0.0675782859325409,
+      "seconds": 0.005781500000011874
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m4_arpeggios_c_fast_piano_o.wav",
+      "duration": 3.024,
+      "singing_p80": 0.020190149545669556,
+      "guitar_p80": 0.0008649230003356934,
+      "speech_p80": 0.05897247791290283,
+      "seconds": 0.005836199998157099
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m4_arpeggios_f_fast_forte_u.wav",
+      "duration": 3.375,
+      "singing_p80": 0.09689949452877045,
+      "guitar_p80": 0.0009593784925527871,
+      "speech_p80": 0.043531280010938644,
+      "seconds": 0.006795000001147855
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m4_dona_straight.wav",
+      "duration": 15.998,
+      "singing_p80": 0.04058320075273514,
+      "guitar_p80": 0.0009146630764007568,
+      "speech_p80": 0.23088762164115906,
+      "seconds": 0.027834900000016205
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m4_dona_vibrato.wav",
+      "duration": 17.859,
+      "singing_p80": 0.05218310281634331,
+      "guitar_p80": 0.0009920239681378007,
+      "speech_p80": 0.2833368182182312,
+      "seconds": 0.03322690000277362
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m4_long_trillo_i.wav",
+      "duration": 6.378,
+      "singing_p80": 0.3077392578125,
+      "guitar_p80": 0.0015936791896820068,
+      "speech_p80": 0.5604619979858398,
+      "seconds": 0.012790600001608254
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m4_long_trillo_u.wav",
+      "duration": 5.92,
+      "singing_p80": 0.24885189533233643,
+      "guitar_p80": 0.001264470862224698,
+      "speech_p80": 0.3838813006877899,
+      "seconds": 0.010759900000266498
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m4_row_straight.wav",
+      "duration": 12.202,
+      "singing_p80": 0.006864315364509821,
+      "guitar_p80": 0.002012145472690463,
+      "speech_p80": 0.9517921209335327,
+      "seconds": 0.024145199997292366
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m4_scales_f_fast_piano_e.wav",
+      "duration": 4.127,
+      "singing_p80": 0.4675089418888092,
+      "guitar_p80": 0.009563416242599487,
+      "speech_p80": 0.020657341927289963,
+      "seconds": 0.0076212999993003905
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m4_scales_f_fast_piano_i.wav",
+      "duration": 4.244,
+      "singing_p80": 0.37551385164260864,
+      "guitar_p80": 0.0023965775035321712,
+      "speech_p80": 0.05217115208506584,
+      "seconds": 0.007446300001902273
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m5_arpeggios_c_fast_forte_a.wav",
+      "duration": 3.398,
+      "singing_p80": 0.007095825858414173,
+      "guitar_p80": 0.0008852005121298134,
+      "speech_p80": 0.6733794808387756,
+      "seconds": 0.00652059999993071
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m5_arpeggios_c_fast_forte_e.wav",
+      "duration": 3.251,
+      "singing_p80": 0.0010206401348114014,
+      "guitar_p80": 4.0411949157714844e-05,
+      "speech_p80": 0.929163932800293,
+      "seconds": 0.005805500000860775
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m5_arpeggios_c_fast_forte_o.wav",
+      "duration": 3.507,
+      "singing_p80": 0.01514629740267992,
+      "guitar_p80": 0.0008167028427124023,
+      "speech_p80": 0.6711065769195557,
+      "seconds": 0.006531800001539523
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m5_dona_straight.wav",
+      "duration": 17.994,
+      "singing_p80": 0.04007594659924507,
+      "guitar_p80": 0.0007446229574270546,
+      "speech_p80": 0.28022074699401855,
+      "seconds": 0.030482300000585383
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m5_long_trillo_i.wav",
+      "duration": 6.814,
+      "singing_p80": 0.10529597103595734,
+      "guitar_p80": 0.001263564801774919,
+      "speech_p80": 0.743007481098175,
+      "seconds": 0.011908899999980349
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m5_long_trillo_u.wav",
+      "duration": 6.026,
+      "singing_p80": 0.4432188868522644,
+      "guitar_p80": 0.001411873148754239,
+      "speech_p80": 0.05117812752723694,
+      "seconds": 0.01033129999996163
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m5_row_straight.wav",
+      "duration": 11.881,
+      "singing_p80": 0.00013829469389747828,
+      "guitar_p80": 7.655024819541723e-05,
+      "speech_p80": 0.9967466592788696,
+      "seconds": 0.019797600001766114
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m5_row_vibrato.wav",
+      "duration": 12.754,
+      "singing_p80": 0.0008480250835418701,
+      "guitar_p80": 0.0001602768898010254,
+      "speech_p80": 0.9700698256492615,
+      "seconds": 0.021413399997982197
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m5_scales_belt_e.wav",
+      "duration": 5.389,
+      "singing_p80": 0.033676862716674805,
+      "guitar_p80": 0.0007375776767730713,
+      "speech_p80": 0.10576459765434265,
+      "seconds": 0.010167299999011448
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m5_scales_belt_o.wav",
+      "duration": 5.253,
+      "singing_p80": 0.09688334167003632,
+      "guitar_p80": 0.002957987831905484,
+      "speech_p80": 0.06406517326831818,
+      "seconds": 0.008799399998679291
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m6_arpeggios_c_fast_forte_u.wav",
+      "duration": 3.015,
+      "singing_p80": 0.02672913670539856,
+      "guitar_p80": 0.013436049222946167,
+      "speech_p80": 0.5519461631774902,
+      "seconds": 0.005884800000785617
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m6_arpeggios_f_fast_forte_i.wav",
+      "duration": 2.958,
+      "singing_p80": 0.006564527750015259,
+      "guitar_p80": 0.002184838056564331,
+      "speech_p80": 0.8190057277679443,
+      "seconds": 0.005820900001708651
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m6_arpeggios_f_fast_forte_o.wav",
+      "duration": 3.015,
+      "singing_p80": 0.0006203353404998779,
+      "guitar_p80": 0.00027427077293395996,
+      "speech_p80": 0.9272247552871704,
+      "seconds": 0.005595799997536233
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m6_dona_straight.wav",
+      "duration": 16.916,
+      "singing_p80": 0.02542581595480442,
+      "guitar_p80": 0.00024127363576553762,
+      "speech_p80": 0.18431928753852844,
+      "seconds": 0.028768199998012278
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m6_long_forte_o.wav",
+      "duration": 10.438,
+      "singing_p80": 0.30919286608695984,
+      "guitar_p80": 0.0014045536518096924,
+      "speech_p80": 0.03648489713668823,
+      "seconds": 0.018707199997152202
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m6_long_trillo_a.wav",
+      "duration": 10.23,
+      "singing_p80": 0.10578721761703491,
+      "guitar_p80": 0.002053886651992798,
+      "speech_p80": 0.11034855246543884,
+      "seconds": 0.01848469999822555
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m6_row_straight.wav",
+      "duration": 16.637,
+      "singing_p80": 0.009976590052247047,
+      "guitar_p80": 0.0013359903823584318,
+      "speech_p80": 0.5385044813156128,
+      "seconds": 0.028001899998344015
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m6_row_vibrato.wav",
+      "duration": 18.172,
+      "singing_p80": 0.015784859657287598,
+      "guitar_p80": 0.0008311569690704346,
+      "speech_p80": 0.97426438331604,
+      "seconds": 0.030544699999154545
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m6_scales_c_fast_forte_o.wav",
+      "duration": 3.246,
+      "singing_p80": 0.12906372547149658,
+      "guitar_p80": 0.0017528831958770752,
+      "speech_p80": 0.023424744606018066,
+      "seconds": 0.0058360999973956496
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m6_scales_c_fast_piano_u.wav",
+      "duration": 3.277,
+      "singing_p80": 0.8935632705688477,
+      "guitar_p80": 0.0016495287418365479,
+      "speech_p80": 0.03340864181518555,
+      "seconds": 0.0058902000018861145
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m7_arpeggios_lip_trill_e.wav",
+      "duration": 5.133,
+      "singing_p80": 0.000989890075288713,
+      "guitar_p80": 0.0002099633275065571,
+      "speech_p80": 0.06537465751171112,
+      "seconds": 0.008894399998098379
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m7_arpeggios_lip_trill_o.wav",
+      "duration": 4.867,
+      "singing_p80": 0.0009490906959399581,
+      "guitar_p80": 0.00021004080190323293,
+      "speech_p80": 0.00894023198634386,
+      "seconds": 0.008914800000638934
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m7_arpeggios_lip_trill_u.wav",
+      "duration": 5.209,
+      "singing_p80": 0.0002427279978292063,
+      "guitar_p80": 6.03795051574707e-05,
+      "speech_p80": 0.010985118336975574,
+      "seconds": 0.009325600000011036
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m7_dona_straight.wav",
+      "duration": 22.69,
+      "singing_p80": 0.0573987141251564,
+      "guitar_p80": 0.0006935119745321572,
+      "speech_p80": 0.0496932752430439,
+      "seconds": 0.04125059999933001
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m7_long_trillo_o.wav",
+      "duration": 8.079,
+      "singing_p80": 0.07013165950775146,
+      "guitar_p80": 0.0015967786312103271,
+      "speech_p80": 0.07121291756629944,
+      "seconds": 0.013647499999933643
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m7_long_trillo_u.wav",
+      "duration": 7.976,
+      "singing_p80": 0.032041579484939575,
+      "guitar_p80": 0.000573277473449707,
+      "speech_p80": 0.12992745637893677,
+      "seconds": 0.013770500001555774
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m7_row_straight.wav",
+      "duration": 13.716,
+      "singing_p80": 0.0027616084553301334,
+      "guitar_p80": 9.512901306152344e-05,
+      "speech_p80": 0.9405480623245239,
+      "seconds": 0.025338100000226405
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m7_row_vibrato.wav",
+      "duration": 15.066,
+      "singing_p80": 0.0042000412940979,
+      "guitar_p80": 0.00017708539962768555,
+      "speech_p80": 0.9851989150047302,
+      "seconds": 0.025467999999818858
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m7_scales_c_fast_piano_i.wav",
+      "duration": 3.029,
+      "singing_p80": 0.22401854395866394,
+      "guitar_p80": 0.020735561847686768,
+      "speech_p80": 0.5312334299087524,
+      "seconds": 0.005731000001105713
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m7_scales_c_fast_piano_u.wav",
+      "duration": 3.029,
+      "singing_p80": 0.8590429425239563,
+      "guitar_p80": 0.001450657844543457,
+      "speech_p80": 0.06248795986175537,
+      "seconds": 0.005568200002016965
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m8_arpeggios_f_fast_piano_a.wav",
+      "duration": 3.195,
+      "singing_p80": 0.004768550395965576,
+      "guitar_p80": 8.347630500793457e-05,
+      "speech_p80": 0.056538283824920654,
+      "seconds": 0.0071054000000003725
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m8_arpeggios_f_fast_piano_e.wav",
+      "duration": 3.266,
+      "singing_p80": 0.008662760257720947,
+      "guitar_p80": 0.0004945099353790283,
+      "speech_p80": 0.5676829814910889,
+      "seconds": 0.006054800000129035
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m8_arpeggios_f_fast_piano_o.wav",
+      "duration": 3.266,
+      "singing_p80": 0.03987458348274231,
+      "guitar_p80": 0.0025177597999572754,
+      "speech_p80": 0.09242114424705505,
+      "seconds": 0.005595099999482045
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m8_dona_straight.wav",
+      "duration": 22.547,
+      "singing_p80": 0.05111801624298096,
+      "guitar_p80": 0.0011583566665649414,
+      "speech_p80": 0.25923001766204834,
+      "seconds": 0.03808660000140662
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m8_dona_vibrato.wav",
+      "duration": 23.006,
+      "singing_p80": 0.05109535530209541,
+      "guitar_p80": 0.0003837108670268208,
+      "speech_p80": 0.34960415959358215,
+      "seconds": 0.03840889999992214
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m8_long_forte_u.wav",
+      "duration": 8.394,
+      "singing_p80": 0.17857100069522858,
+      "guitar_p80": 0.0023161054123193026,
+      "speech_p80": 0.05088037997484207,
+      "seconds": 0.015363499998784391
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m8_long_trillo_u.wav",
+      "duration": 6.759,
+      "singing_p80": 0.3623589873313904,
+      "guitar_p80": 0.0016010820399969816,
+      "speech_p80": 0.12474130094051361,
+      "seconds": 0.011961499996687053
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m8_row_vibrato.wav",
+      "duration": 14.198,
+      "singing_p80": 0.0022737085819244385,
+      "guitar_p80": 0.0004382312181405723,
+      "speech_p80": 0.9884597659111023,
+      "seconds": 0.024094299998978386
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m8_scales_c_fast_piano_a.wav",
+      "duration": 3.732,
+      "singing_p80": 0.1904943883419037,
+      "guitar_p80": 0.0022438287269324064,
+      "speech_p80": 0.05237426608800888,
+      "seconds": 0.006478800001787022
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m8_scales_c_fast_piano_u.wav",
+      "duration": 3.844,
+      "singing_p80": 0.3235045373439789,
+      "guitar_p80": 0.00944366492331028,
+      "speech_p80": 0.027171004563570023,
+      "seconds": 0.006690300000627758
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m9_arpeggios_lip_trill_e.wav",
+      "duration": 4.93,
+      "singing_p80": 0.003127455711364746,
+      "guitar_p80": 0.0033916353713721037,
+      "speech_p80": 0.02769496478140354,
+      "seconds": 0.008624900001450442
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m9_arpeggios_lip_trill_i.wav",
+      "duration": 4.776,
+      "singing_p80": 0.01314388494938612,
+      "guitar_p80": 0.0018866598838940263,
+      "speech_p80": 0.025391142815351486,
+      "seconds": 0.008449499997368548
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m9_arpeggios_lip_trill_u.wav",
+      "duration": 4.837,
+      "singing_p80": 0.0280363317579031,
+      "guitar_p80": 0.0034991323482245207,
+      "speech_p80": 0.02329409122467041,
+      "seconds": 0.010217099999863422
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m9_dona_straight.wav",
+      "duration": 21.752,
+      "singing_p80": 0.1645977795124054,
+      "guitar_p80": 0.0018253445159643888,
+      "speech_p80": 0.040289413183927536,
+      "seconds": 0.04592630000115605
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m9_long_trillo_e.wav",
+      "duration": 5.241,
+      "singing_p80": 0.38519778847694397,
+      "guitar_p80": 0.004171323962509632,
+      "speech_p80": 0.05400680750608444,
+      "seconds": 0.012401800002407981
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m9_long_trillo_i.wav",
+      "duration": 5.879,
+      "singing_p80": 0.2117043137550354,
+      "guitar_p80": 0.0046149552799761295,
+      "speech_p80": 0.031174128875136375,
+      "seconds": 0.012185600000520935
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m9_row_straight.wav",
+      "duration": 13.663,
+      "singing_p80": 0.2696684002876282,
+      "guitar_p80": 0.0023408413399010897,
+      "speech_p80": 0.033107101917266846,
+      "seconds": 0.03092069999911473
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m9_row_vibrato.wav",
+      "duration": 13.446,
+      "singing_p80": 0.17986145615577698,
+      "guitar_p80": 0.0016039967304095626,
+      "speech_p80": 0.2026265561580658,
+      "seconds": 0.0228811000015412
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m9_scales_c_fast_forte_a.wav",
+      "duration": 3.658,
+      "singing_p80": 0.22495882213115692,
+      "guitar_p80": 0.0027579725719988346,
+      "speech_p80": 0.03815888240933418,
+      "seconds": 0.006560300000273855
+    },
+    {
+      "category": "vocalset-development",
+      "file": "m9_scales_c_fast_forte_i.wav",
+      "duration": 3.633,
+      "singing_p80": 0.18507488071918488,
+      "guitar_p80": 0.004368257708847523,
+      "speech_p80": 0.06968086212873459,
+      "seconds": 0.006537900000694208
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_1.wav",
+      "duration": 33.212,
+      "singing_p80": 0.0022758066188544035,
+      "guitar_p80": 5.4520369303645566e-05,
+      "speech_p80": 0.9574601054191589,
+      "seconds": 0.056539500001235865
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_10.wav",
+      "duration": 9.098,
+      "singing_p80": 0.00014631747035309672,
+      "guitar_p80": 0.00019222497940063477,
+      "speech_p80": 0.9980522394180298,
+      "seconds": 0.015195200001471676
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_11.wav",
+      "duration": 12.984,
+      "singing_p80": 0.07976624369621277,
+      "guitar_p80": 0.0003653407038655132,
+      "speech_p80": 0.8745838403701782,
+      "seconds": 0.022430000000895234
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_12.wav",
+      "duration": 15.153,
+      "singing_p80": 0.1314258873462677,
+      "guitar_p80": 0.0008839666843414307,
+      "speech_p80": 0.34537070989608765,
+      "seconds": 0.030983399999968242
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_13.wav",
+      "duration": 22.36,
+      "singing_p80": 0.0001354217529296875,
+      "guitar_p80": 0.00021004676818847656,
+      "speech_p80": 0.9893956184387207,
+      "seconds": 0.042915699999866774
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_14.wav",
+      "duration": 12.198,
+      "singing_p80": 0.026714462786912918,
+      "guitar_p80": 0.0006611645221710205,
+      "speech_p80": 0.9681174755096436,
+      "seconds": 0.020448999999644002
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_15.wav",
+      "duration": 20.28,
+      "singing_p80": 0.13034296035766602,
+      "guitar_p80": 0.0006410122150555253,
+      "speech_p80": 0.9685313105583191,
+      "seconds": 0.03398440000091796
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_16.wav",
+      "duration": 17.277,
+      "singing_p80": 0.09078915417194366,
+      "guitar_p80": 0.0004897356266155839,
+      "speech_p80": 0.8631517887115479,
+      "seconds": 0.02853569999933825
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_17.wav",
+      "duration": 23.568,
+      "singing_p80": 0.34509462118148804,
+      "guitar_p80": 0.002399242017418146,
+      "speech_p80": 0.09374760091304779,
+      "seconds": 0.03990770000018529
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_18.wav",
+      "duration": 29.139,
+      "singing_p80": 0.00024065375328063965,
+      "guitar_p80": 0.00011708140664268285,
+      "speech_p80": 0.9845422506332397,
+      "seconds": 0.048705599998356774
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_19.wav",
+      "duration": 30.494,
+      "singing_p80": 0.001629304839298129,
+      "guitar_p80": 0.0002105236053466797,
+      "speech_p80": 0.9973104000091553,
+      "seconds": 0.0510126000008313
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_2.wav",
+      "duration": 35.208,
+      "singing_p80": 0.4300675392150879,
+      "guitar_p80": 0.003504329826682806,
+      "speech_p80": 0.04699449986219406,
+      "seconds": 0.06379229999947711
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_20.wav",
+      "duration": 8.713,
+      "singing_p80": 0.0015716493362560868,
+      "guitar_p80": 6.108880188548937e-05,
+      "speech_p80": 0.9983810186386108,
+      "seconds": 0.015016599998489255
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_21.wav",
+      "duration": 22.0,
+      "singing_p80": 0.0011323749786242843,
+      "guitar_p80": 0.0005371153238229454,
+      "speech_p80": 0.9987473487854004,
+      "seconds": 0.03687250000075437
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_22.wav",
+      "duration": 18.334,
+      "singing_p80": 0.0001322329044342041,
+      "guitar_p80": 1.950859950738959e-05,
+      "speech_p80": 0.9994051456451416,
+      "seconds": 0.030513699999573873
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_23.wav",
+      "duration": 18.038,
+      "singing_p80": 1.290440559387207e-05,
+      "guitar_p80": 0.0001136243372457102,
+      "speech_p80": 0.9994770288467407,
+      "seconds": 0.03415039999890723
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_24.wav",
+      "duration": 14.758,
+      "singing_p80": 0.0774320513010025,
+      "guitar_p80": 0.000499510788358748,
+      "speech_p80": 0.9593413472175598,
+      "seconds": 0.030193300000973977
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_25.wav",
+      "duration": 14.658,
+      "singing_p80": 0.10378716886043549,
+      "guitar_p80": 0.0009812712669372559,
+      "speech_p80": 0.8598416447639465,
+      "seconds": 0.028664800000115065
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_26.wav",
+      "duration": 12.858,
+      "singing_p80": 6.765127182006836e-06,
+      "guitar_p80": 7.256865501403809e-05,
+      "speech_p80": 0.9987207651138306,
+      "seconds": 0.03209879999849363
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_27.wav",
+      "duration": 14.018,
+      "singing_p80": 0.09875202924013138,
+      "guitar_p80": 0.001766800880432129,
+      "speech_p80": 0.9725248217582703,
+      "seconds": 0.028506700000434648
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_28.wav",
+      "duration": 12.898,
+      "singing_p80": 7.987022399902344e-06,
+      "guitar_p80": 0.00040581822395324707,
+      "speech_p80": 0.9992098808288574,
+      "seconds": 0.025425899999390822
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_29.wav",
+      "duration": 14.893,
+      "singing_p80": 0.07945522665977478,
+      "guitar_p80": 0.0003220200596842915,
+      "speech_p80": 0.8899338841438293,
+      "seconds": 0.024363500000617933
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_3.wav",
+      "duration": 21.736,
+      "singing_p80": 0.010710453614592552,
+      "guitar_p80": 0.00045990347280167043,
+      "speech_p80": 0.9780348539352417,
+      "seconds": 0.03840259999924456
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_30.wav",
+      "duration": 13.018,
+      "singing_p80": 0.00017804504022933543,
+      "guitar_p80": 2.372860944888089e-05,
+      "speech_p80": 0.9990149736404419,
+      "seconds": 0.0219714999984717
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_31.wav",
+      "duration": 14.034,
+      "singing_p80": 0.00919184647500515,
+      "guitar_p80": 0.0002480745315551758,
+      "speech_p80": 0.9968131184577942,
+      "seconds": 0.02349359999789158
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_32.wav",
+      "duration": 25.034,
+      "singing_p80": 0.034259289503097534,
+      "guitar_p80": 0.0002904832363128662,
+      "speech_p80": 0.9921067953109741,
+      "seconds": 0.04253769999922952
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_33.wav",
+      "duration": 30.0,
+      "singing_p80": 0.00037788748159073293,
+      "guitar_p80": 0.0004096031188964844,
+      "speech_p80": 0.995176374912262,
+      "seconds": 0.04986039999857894
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_34.wav",
+      "duration": 24.854,
+      "singing_p80": 0.0016954541206359863,
+      "guitar_p80": 0.0008167028427124023,
+      "speech_p80": 0.9945435523986816,
+      "seconds": 0.04131010000128299
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_35.wav",
+      "duration": 13.8,
+      "singing_p80": 0.0015211820136755705,
+      "guitar_p80": 0.0005714297294616699,
+      "speech_p80": 0.9831889271736145,
+      "seconds": 0.022899100000358885
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_36.wav",
+      "duration": 23.278,
+      "singing_p80": 0.00020234585099387914,
+      "guitar_p80": 0.00018257499323226511,
+      "speech_p80": 0.9985010027885437,
+      "seconds": 0.039076000000932254
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_37.wav",
+      "duration": 38.736,
+      "singing_p80": 0.14752326905727386,
+      "guitar_p80": 0.001498615718446672,
+      "speech_p80": 0.07839492708444595,
+      "seconds": 0.06614849999823491
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_38.wav",
+      "duration": 27.84,
+      "singing_p80": 0.012376529164612293,
+      "guitar_p80": 0.00012053250975441188,
+      "speech_p80": 0.9985755085945129,
+      "seconds": 0.04599430000234861
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_39.wav",
+      "duration": 31.68,
+      "singing_p80": 0.11631876230239868,
+      "guitar_p80": 0.0007748842472210526,
+      "speech_p80": 0.9310038089752197,
+      "seconds": 0.05270190000010189
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_4.wav",
+      "duration": 18.456,
+      "singing_p80": 0.0007117271306924522,
+      "guitar_p80": 3.116130756097846e-05,
+      "speech_p80": 0.9967648386955261,
+      "seconds": 0.031073699999979
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_40.wav",
+      "duration": 18.578,
+      "singing_p80": 0.14233800768852234,
+      "guitar_p80": 0.001562315272167325,
+      "speech_p80": 0.9062864780426025,
+      "seconds": 0.03133940000043367
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_5.wav",
+      "duration": 23.232,
+      "singing_p80": 0.003038209630176425,
+      "guitar_p80": 2.4461745852022432e-05,
+      "speech_p80": 0.9985151290893555,
+      "seconds": 0.03905940000186092
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_6.wav",
+      "duration": 23.832,
+      "singing_p80": 0.11632178723812103,
+      "guitar_p80": 0.0006575882434844971,
+      "speech_p80": 0.8244803547859192,
+      "seconds": 0.040048700000625104
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_7.wav",
+      "duration": 19.467,
+      "singing_p80": 0.17253750562667847,
+      "guitar_p80": 0.0006118834135122597,
+      "speech_p80": 0.341277539730072,
+      "seconds": 0.03229529999953229
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_8.wav",
+      "duration": 17.042,
+      "singing_p80": 0.0011948347091674805,
+      "guitar_p80": 0.00034755468368530273,
+      "speech_p80": 0.9852034449577332,
+      "seconds": 0.03220019999935175
+    },
+    {
+      "category": "vocadito-development",
+      "file": "Audio/vocadito_9.wav",
+      "duration": 20.375,
+      "singing_p80": 0.03391709923744202,
+      "guitar_p80": 0.0005695998552255332,
+      "speech_p80": 0.9132304191589355,
+      "seconds": 0.03376310000021476
+    },
+    {
+      "category": "guitar-development",
+      "file": "00_BN1-129-Eb_comp_mic.wav",
+      "duration": 22.324,
+      "singing_p80": 0.0016360878944396973,
+      "guitar_p80": 0.6130258440971375,
+      "speech_p80": 0.0004437863826751709,
+      "seconds": 0.037000499996793224
+    },
+    {
+      "category": "guitar-development",
+      "file": "00_Jazz2-187-F#_comp_mic.wav",
+      "duration": 20.532,
+      "singing_p80": 0.0025409222580492496,
+      "guitar_p80": 0.1536087840795517,
+      "speech_p80": 0.00034099220647476614,
+      "seconds": 0.034196000000520144
+    },
+    {
+      "category": "guitar-development",
+      "file": "01_BN1-129-Eb_comp_mic.wav",
+      "duration": 22.324,
+      "singing_p80": 0.001618504524230957,
+      "guitar_p80": 0.3796667754650116,
+      "speech_p80": 0.0002738535404205322,
+      "seconds": 0.03780380000171135
+    },
+    {
+      "category": "guitar-development",
+      "file": "01_Jazz2-187-F#_comp_mic.wav",
+      "duration": 20.532,
+      "singing_p80": 0.0026442050002515316,
+      "guitar_p80": 0.12392354011535645,
+      "speech_p80": 0.00044542551040649414,
+      "seconds": 0.03790640000079293
+    },
+    {
+      "category": "guitar-development",
+      "file": "02_BN1-129-Eb_comp_mic.wav",
+      "duration": 22.324,
+      "singing_p80": 0.0011818110942840576,
+      "guitar_p80": 0.4806053340435028,
+      "speech_p80": 0.00011184811592102051,
+      "seconds": 0.0501799999983632
+    },
+    {
+      "category": "guitar-development",
+      "file": "02_Jazz2-187-F#_comp_mic.wav",
+      "duration": 20.532,
+      "singing_p80": 0.0013812422985211015,
+      "guitar_p80": 0.3759889304637909,
+      "speech_p80": 0.0002475857618264854,
+      "seconds": 0.033820800003013574
+    },
+    {
+      "category": "guitar-development",
+      "file": "03_BN1-129-Eb_comp_mic.wav",
+      "duration": 22.324,
+      "singing_p80": 0.0024479925632476807,
+      "guitar_p80": 0.5686252117156982,
+      "speech_p80": 0.00033020973205566406,
+      "seconds": 0.03694550000000163
+    },
+    {
+      "category": "guitar-development",
+      "file": "03_Jazz2-187-F#_comp_mic.wav",
+      "duration": 20.532,
+      "singing_p80": 0.0030245184898376465,
+      "guitar_p80": 0.6481996178627014,
+      "speech_p80": 0.0005610823864117265,
+      "seconds": 0.033381899997039
+    },
+    {
+      "category": "guitar-development",
+      "file": "04_BN1-129-Eb_comp_mic.wav",
+      "duration": 22.324,
+      "singing_p80": 0.003172457218170166,
+      "guitar_p80": 0.5087745785713196,
+      "speech_p80": 0.00031700730323791504,
+      "seconds": 0.0416999000008218
+    },
+    {
+      "category": "guitar-development",
+      "file": "04_Jazz2-187-F#_comp_mic.wav",
+      "duration": 20.532,
+      "singing_p80": 0.002138453768566251,
+      "guitar_p80": 0.5255821943283081,
+      "speech_p80": 0.0006461500888690352,
+      "seconds": 0.0333887999986473
+    },
+    {
+      "category": "guitar-development",
+      "file": "05_BN1-129-Eb_comp_mic.wav",
+      "duration": 22.324,
+      "singing_p80": 0.0017800331115722656,
+      "guitar_p80": 0.5064823031425476,
+      "speech_p80": 0.000629723072052002,
+      "seconds": 0.03679460000057588
+    },
+    {
+      "category": "guitar-development",
+      "file": "05_Jazz2-187-F#_comp_mic.wav",
+      "duration": 20.532,
+      "singing_p80": 0.0030314147006720304,
+      "guitar_p80": 0.17127321660518646,
+      "speech_p80": 0.00015122890181373805,
+      "seconds": 0.03395930000260705
+    },
+    {
+      "category": "speech-development",
+      "file": "real_join_A.wav",
+      "duration": 8.74,
+      "singing_p80": 1.3887881777918665e-06,
+      "guitar_p80": 1.0532140549912583e-05,
+      "speech_p80": 0.999815046787262,
+      "seconds": 0.015023100000689737
+    },
+    {
+      "category": "speech-development",
+      "file": "real_join_B.wav",
+      "duration": 7.42,
+      "singing_p80": 3.9339064983323624e-07,
+      "guitar_p80": 1.150369598690304e-06,
+      "speech_p80": 0.9998204708099365,
+      "seconds": 0.0125837000014144
+    },
+    {
+      "category": "speech-development",
+      "file": "real_join_C.wav",
+      "duration": 5.65,
+      "singing_p80": 4.470348358154297e-07,
+      "guitar_p80": 3.427267074584961e-05,
+      "speech_p80": 0.9997459650039673,
+      "seconds": 0.009520100000372622
+    },
+    {
+      "category": "speech-development",
+      "file": "real_join_D.wav",
+      "duration": 5.82,
+      "singing_p80": 1.0728835775353218e-07,
+      "guitar_p80": 1.0073184967041016e-05,
+      "speech_p80": 0.9999641180038452,
+      "seconds": 0.010442000002512941
+    },
+    {
+      "category": "mixed-development",
+      "file": "00_BN1-129-Eb_comp_mic.wav:f1_arpeggios_lip_trill_a.wav:-6dB",
+      "duration": 6.376,
+      "singing_p80": 0.0013711571227759123,
+      "guitar_p80": 0.005950856022536755,
+      "speech_p80": 0.010124946013092995,
+      "seconds": 0.011131499999464722
+    },
+    {
+      "category": "mixed-development",
+      "file": "00_BN1-129-Eb_comp_mic.wav:f1_arpeggios_lip_trill_a.wav:0dB",
+      "duration": 6.376,
+      "singing_p80": 0.0008316755411215127,
+      "guitar_p80": 0.05907884240150452,
+      "speech_p80": 0.006256097462028265,
+      "seconds": 0.010870400001294911
+    },
+    {
+      "category": "mixed-development",
+      "file": "00_BN1-129-Eb_comp_mic.wav:f1_arpeggios_lip_trill_a.wav:6dB",
+      "duration": 6.376,
+      "singing_p80": 0.002532273530960083,
+      "guitar_p80": 0.11711166799068451,
+      "speech_p80": 0.0016643762355670333,
+      "seconds": 0.010977300000377
+    },
+    {
+      "category": "mixed-development",
+      "file": "00_Jazz2-187-F#_comp_mic.wav:f2_dona_straight.wav:-6dB",
+      "duration": 17.735,
+      "singing_p80": 0.0641014575958252,
+      "guitar_p80": 0.03187134861946106,
+      "speech_p80": 0.0006784200668334961,
+      "seconds": 0.0289928999991389
+    },
+    {
+      "category": "mixed-development",
+      "file": "00_Jazz2-187-F#_comp_mic.wav:f2_dona_straight.wav:0dB",
+      "duration": 17.735,
+      "singing_p80": 0.051323771476745605,
+      "guitar_p80": 0.03924286365509033,
+      "speech_p80": 0.00033855438232421875,
+      "seconds": 0.03444859999945038
+    },
+    {
+      "category": "mixed-development",
+      "file": "00_Jazz2-187-F#_comp_mic.wav:f2_dona_straight.wav:6dB",
+      "duration": 17.735,
+      "singing_p80": 0.043931931257247925,
+      "guitar_p80": 0.052488505840301514,
+      "speech_p80": 0.00023630261421203613,
+      "seconds": 0.02914740000051097
+    },
+    {
+      "category": "mixed-development",
+      "file": "01_BN1-129-Eb_comp_mic.wav:f3_row_straight.wav:-6dB",
+      "duration": 14.209,
+      "singing_p80": 0.050276875495910645,
+      "guitar_p80": 0.051196176558732986,
+      "speech_p80": 0.0009469926590099931,
+      "seconds": 0.023540599999250844
+    },
+    {
+      "category": "mixed-development",
+      "file": "01_BN1-129-Eb_comp_mic.wav:f3_row_straight.wav:0dB",
+      "duration": 14.209,
+      "singing_p80": 0.03601466864347458,
+      "guitar_p80": 0.09871098399162292,
+      "speech_p80": 0.0005907356971874833,
+      "seconds": 0.023169800002506236
+    },
+    {
+      "category": "mixed-development",
+      "file": "01_BN1-129-Eb_comp_mic.wav:f3_row_straight.wav:6dB",
+      "duration": 14.209,
+      "singing_p80": 0.024027157574892044,
+      "guitar_p80": 0.2984914481639862,
+      "speech_p80": 0.0003586590173654258,
+      "seconds": 0.023279799999727402
+    },
+    {
+      "category": "mixed-development",
+      "file": "01_Jazz2-187-F#_comp_mic.wav:f4_scales_c_fast_piano_u.wav:-6dB",
+      "duration": 3.529,
+      "singing_p80": 0.025514334440231323,
+      "guitar_p80": 0.02846042439341545,
+      "speech_p80": 0.0018542468314990401,
+      "seconds": 0.006478899998910492
+    },
+    {
+      "category": "mixed-development",
+      "file": "01_Jazz2-187-F#_comp_mic.wav:f4_scales_c_fast_piano_u.wav:0dB",
+      "duration": 3.529,
+      "singing_p80": 0.013144892640411854,
+      "guitar_p80": 0.02041664719581604,
+      "speech_p80": 0.001040989183820784,
+      "seconds": 0.0064351999972132035
+    },
+    {
+      "category": "mixed-development",
+      "file": "01_Jazz2-187-F#_comp_mic.wav:f4_scales_c_fast_piano_u.wav:6dB",
+      "duration": 3.529,
+      "singing_p80": 0.01828327216207981,
+      "guitar_p80": 0.0335550531744957,
+      "speech_p80": 0.0004903852823190391,
+      "seconds": 0.006287600001087412
+    },
+    {
+      "category": "mixed-development",
+      "file": "02_BN1-129-Eb_comp_mic.wav:f6_arpeggios_belt_2_o.wav:-6dB",
+      "duration": 7.016,
+      "singing_p80": 0.10551518946886063,
+      "guitar_p80": 0.02049073576927185,
+      "speech_p80": 0.0017967462772503495,
+      "seconds": 0.01199129999804427
+    },
+    {
+      "category": "mixed-development",
+      "file": "02_BN1-129-Eb_comp_mic.wav:f6_arpeggios_belt_2_o.wav:0dB",
+      "duration": 7.016,
+      "singing_p80": 0.08748176693916321,
+      "guitar_p80": 0.04497799277305603,
+      "speech_p80": 0.0005117416149005294,
+      "seconds": 0.012503200003266102
+    },
+    {
+      "category": "mixed-development",
+      "file": "02_BN1-129-Eb_comp_mic.wav:f6_arpeggios_belt_2_o.wav:6dB",
+      "duration": 7.016,
+      "singing_p80": 0.059806905686855316,
+      "guitar_p80": 0.11947787553071976,
+      "speech_p80": 0.00013724566088058054,
+      "seconds": 0.018575000001874287
+    },
+    {
+      "category": "mixed-development",
+      "file": "02_Jazz2-187-F#_comp_mic.wav:f7_dona_straight.wav:-6dB",
+      "duration": 20.532,
+      "singing_p80": 0.037869732826948166,
+      "guitar_p80": 0.018996547907590866,
+      "speech_p80": 0.0003980398178100586,
+      "seconds": 0.03418569999848842
+    },
+    {
+      "category": "mixed-development",
+      "file": "02_Jazz2-187-F#_comp_mic.wav:f7_dona_straight.wav:0dB",
+      "duration": 20.532,
+      "singing_p80": 0.02075790800154209,
+      "guitar_p80": 0.05756772682070732,
+      "speech_p80": 0.000373411166947335,
+      "seconds": 0.033561799999006325
+    },
+    {
+      "category": "mixed-development",
+      "file": "02_Jazz2-187-F#_comp_mic.wav:f7_dona_straight.wav:6dB",
+      "duration": 20.532,
+      "singing_p80": 0.013515109196305275,
+      "guitar_p80": 0.13819216191768646,
+      "speech_p80": 0.00036473869113251567,
+      "seconds": 0.03350460000001476
+    },
+    {
+      "category": "mixed-development",
+      "file": "03_BN1-129-Eb_comp_mic.wav:f8_scales_c_fast_piano_i.wav:-6dB",
+      "duration": 4.228,
+      "singing_p80": 0.10564874112606049,
+      "guitar_p80": 0.02170688472688198,
+      "speech_p80": 0.00045799612416885793,
+      "seconds": 0.007133099999919068
+    },
+    {
+      "category": "mixed-development",
+      "file": "03_BN1-129-Eb_comp_mic.wav:f8_scales_c_fast_piano_i.wav:0dB",
+      "duration": 4.228,
+      "singing_p80": 0.08754980564117432,
+      "guitar_p80": 0.0584331750869751,
+      "speech_p80": 0.0003997206804342568,
+      "seconds": 0.00713010000254144
+    },
+    {
+      "category": "mixed-development",
+      "file": "03_BN1-129-Eb_comp_mic.wav:f8_scales_c_fast_piano_i.wav:6dB",
+      "duration": 4.228,
+      "singing_p80": 0.05310264974832535,
+      "guitar_p80": 0.14018386602401733,
+      "speech_p80": 0.000227874523261562,
+      "seconds": 0.008587100001022918
+    },
+    {
+      "category": "mixed-development",
+      "file": "03_Jazz2-187-F#_comp_mic.wav:m10_arpeggios_lip_trill_i.wav:-6dB",
+      "duration": 5.204,
+      "singing_p80": 0.0007240056875161827,
+      "guitar_p80": 0.0032167970202863216,
+      "speech_p80": 0.005472809076309204,
+      "seconds": 0.009890400000585942
+    },
+    {
+      "category": "mixed-development",
+      "file": "03_Jazz2-187-F#_comp_mic.wav:m10_arpeggios_lip_trill_i.wav:0dB",
+      "duration": 5.204,
+      "singing_p80": 0.0014608741039410233,
+      "guitar_p80": 0.01860959455370903,
+      "speech_p80": 0.0018829584587365389,
+      "seconds": 0.008557099998142803
+    },
+    {
+      "category": "mixed-development",
+      "file": "03_Jazz2-187-F#_comp_mic.wav:m10_arpeggios_lip_trill_i.wav:6dB",
+      "duration": 5.204,
+      "singing_p80": 0.002553057624027133,
+      "guitar_p80": 0.3223898410797119,
+      "speech_p80": 0.0004506707191467285,
+      "seconds": 0.008712999999261228
+    },
+    {
+      "category": "mixed-development",
+      "file": "04_BN1-129-Eb_comp_mic.wav:m11_dona_vibrato.wav:-6dB",
+      "duration": 22.324,
+      "singing_p80": 0.06811943650245667,
+      "guitar_p80": 0.0469641387462616,
+      "speech_p80": 0.0019246935844421387,
+      "seconds": 0.036934399999154266
+    },
+    {
+      "category": "mixed-development",
+      "file": "04_BN1-129-Eb_comp_mic.wav:m11_dona_vibrato.wav:0dB",
+      "duration": 22.324,
+      "singing_p80": 0.06743752956390381,
+      "guitar_p80": 0.06991386413574219,
+      "speech_p80": 0.0008932948112487793,
+      "seconds": 0.03700539999772445
+    },
+    {
+      "category": "mixed-development",
+      "file": "04_BN1-129-Eb_comp_mic.wav:m11_dona_vibrato.wav:6dB",
+      "duration": 22.324,
+      "singing_p80": 0.07330822944641113,
+      "guitar_p80": 0.12322291731834412,
+      "speech_p80": 0.0004373490810394287,
+      "seconds": 0.036707300001580734
+    },
+    {
+      "category": "mixed-development",
+      "file": "04_Jazz2-187-F#_comp_mic.wav:m1_row_vibrato.wav:-6dB",
+      "duration": 15.342,
+      "singing_p80": 0.018886476755142212,
+      "guitar_p80": 0.029182851314544678,
+      "speech_p80": 0.06511873006820679,
+      "seconds": 0.028374900000926573
+    },
+    {
+      "category": "mixed-development",
+      "file": "04_Jazz2-187-F#_comp_mic.wav:m1_row_vibrato.wav:0dB",
+      "duration": 15.342,
+      "singing_p80": 0.026461899280548096,
+      "guitar_p80": 0.07690063118934631,
+      "speech_p80": 0.014364957809448242,
+      "seconds": 0.032105799997225404
+    },
+    {
+      "category": "mixed-development",
+      "file": "04_Jazz2-187-F#_comp_mic.wav:m1_row_vibrato.wav:6dB",
+      "duration": 15.342,
+      "singing_p80": 0.029747843742370605,
+      "guitar_p80": 0.08694779872894287,
+      "speech_p80": 0.0049092769622802734,
+      "seconds": 0.025289900000643684
+    },
+    {
+      "category": "mixed-development",
+      "file": "05_BN1-129-Eb_comp_mic.wav:m3_arpeggios_f_fast_forte_a.wav:-6dB",
+      "duration": 3.058,
+      "singing_p80": 0.05430847406387329,
+      "guitar_p80": 0.058797359466552734,
+      "speech_p80": 0.015241473913192749,
+      "seconds": 0.005729999997129198
+    },
+    {
+      "category": "mixed-development",
+      "file": "05_BN1-129-Eb_comp_mic.wav:m3_arpeggios_f_fast_forte_a.wav:0dB",
+      "duration": 3.058,
+      "singing_p80": 0.06407386064529419,
+      "guitar_p80": 0.06892380118370056,
+      "speech_p80": 0.006990879774093628,
+      "seconds": 0.005664899999828776
+    },
+    {
+      "category": "mixed-development",
+      "file": "05_BN1-129-Eb_comp_mic.wav:m3_arpeggios_f_fast_forte_a.wav:6dB",
+      "duration": 3.058,
+      "singing_p80": 0.06300565600395203,
+      "guitar_p80": 0.09099721908569336,
+      "speech_p80": 0.0014227032661437988,
+      "seconds": 0.0055012000011629425
+    },
+    {
+      "category": "mixed-development",
+      "file": "05_Jazz2-187-F#_comp_mic.wav:m4_dona_straight.wav:-6dB",
+      "duration": 15.998,
+      "singing_p80": 0.020811568945646286,
+      "guitar_p80": 0.03007413074374199,
+      "speech_p80": 0.002764624310657382,
+      "seconds": 0.026711999998951796
+    },
+    {
+      "category": "mixed-development",
+      "file": "05_Jazz2-187-F#_comp_mic.wav:m4_dona_straight.wav:0dB",
+      "duration": 15.998,
+      "singing_p80": 0.017821896821260452,
+      "guitar_p80": 0.03592879697680473,
+      "speech_p80": 0.0011515319347381592,
+      "seconds": 0.029710200000408804
+    },
+    {
+      "category": "mixed-development",
+      "file": "05_Jazz2-187-F#_comp_mic.wav:m4_dona_straight.wav:6dB",
+      "duration": 15.998,
+      "singing_p80": 0.01435177307575941,
+      "guitar_p80": 0.058352332562208176,
+      "speech_p80": 0.0008201479795388877,
+      "seconds": 0.028861200000392273
+    }
+  ]
+}

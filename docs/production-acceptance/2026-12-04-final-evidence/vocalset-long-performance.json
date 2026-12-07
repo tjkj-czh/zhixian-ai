@@ -1,0 +1,49 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.1442513",
+  "results": [
+    {
+      "name": "FULL/female5/excerpts/vibrato/f5_caro_vibrato.wav",
+      "source_duration_seconds": 48.102448979591834,
+      "trimmed_seconds": null,
+      "candidate_bytes": 4242680,
+      "audio_sha256": "e180daef389554fd4b8d46ab143c92a18bf45220dd2e4645f4d3efa1a4fb2736",
+      "status": 200,
+      "seconds": 1.4171804999969027,
+      "server_duration": 48.102,
+      "error": null
+    },
+    {
+      "name": "FULL/male1/excerpts/straight/m1_caro_straight.wav",
+      "source_duration_seconds": 47.519614512471655,
+      "trimmed_seconds": null,
+      "candidate_bytes": 4191274,
+      "audio_sha256": "b898b3d1f6108e103408b85ff967c3ab8da2c5c301cf1bbadae3413608faf720",
+      "status": 200,
+      "seconds": 1.3863832000024559,
+      "server_duration": 47.52,
+      "error": null
+    },
+    {
+      "name": "FULL/male8/excerpts/vibrato/m9_caro_vibrato.wav",
+      "source_duration_seconds": 47.33473922902494,
+      "trimmed_seconds": null,
+      "candidate_bytes": 4174968,
+      "audio_sha256": "9f76ce9771cdaffc088352127e3b7c0f5d6cb12c2bdce61c24a256ba42a5e06a",
+      "status": 200,
+      "seconds": 1.4464983000034408,
+      "server_duration": 47.335,
+      "error": null
+    },
+    {
+      "name": "FULL/female6/excerpts/vibrato/f6_caro_vibrato.wav",
+      "source_duration_seconds": 46.29399092970522,
+      "trimmed_seconds": null,
+      "candidate_bytes": 4083174,
+      "audio_sha256": "818b809c587467438885317404b280e209a2e4b3f290ac4e464d64736ffcdcc9",
+      "status": 200,
+      "seconds": 1.4632606999985,
+      "server_duration": 46.294,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "scope": "exploratory score distributions; no threshold tuned or production metrics claimed",
+  "model": "HTDemucs 4.0.1",
+  "device": "CUDA",
+  "sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+  "size_bytes": 84141911,
+  "peak_vram_bytes": 941043712,
+  "observations": [
+    {
+      "label": "solo",
+      "track": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_alba_A.wav",
+      "seconds": 3.04,
+      "stem_db": -48.971028827750125,
+      "vocal_peak": 0.3657608926296234,
+      "latency_seconds": 1.6865778999999748
+    },
+    {
+      "label": "solo",
+      "track": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_A.wav",
+      "seconds": 4.52,
+      "stem_db": -48.60023407745536,
+      "vocal_peak": 0.2602449059486389,
+      "latency_seconds": 0.12457790000189561
+    },
+    {
+      "label": "solo",
+      "track": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_E.wav",
+      "seconds": 3.88,
+      "stem_db": -48.64624915820322,
+      "vocal_peak": 0.23013103008270264,
+      "latency_seconds": 0.12455720000434667
+    },
+    {
+      "label": "solo",
+      "track": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_I.wav",
+      "seconds": 3.96,
+      "stem_db": -45.56263561351339,
+      "vocal_peak": 0.20456232130527496,
+      "latency_seconds": 0.12563629999931436
+    },
+    {
+      "label": "solo",
+      "track": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_O.wav",
+      "seconds": 3.76,
+      "stem_db": -49.140683242763856,
+      "vocal_peak": 0.2591482996940613,
+      "latency_seconds": 0.12716930000169668
+    },
+    {
+      "label": "solo",
+      "track": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_U.wav",
+      "seconds": 3.76,
+      "stem_db": -48.97006197902541,
+      "vocal_peak": 0.16139103472232819,
+      "latency_seconds": 0.125684699996782
+    },
+    {
+      "label": "solo",
+      "track": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_joaquin_A.wav",
+      "seconds": 5.4,
+      "stem_db": -48.32695882221081,
+      "vocal_peak": 0.26547861099243164,
+      "latency_seconds": 0.12584069999866188
+    },
+    {
+      "label": "solo",
+      "track": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_joaquin_E.wav",
+      "seconds": 5.08,
+      "stem_db": -47.00658462090743,
+      "vocal_peak": 0.2640905976295471,
+      "latency_seconds": 0.12496599999576574
+    },
+    {
+      "label": "solo",
+      "track": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_joaquin_O.wav",
+      "seconds": 5.36,
+      "stem_db": -49.23991773033383,
+      "vocal_peak": 0.2573491334915161,
+      "latency_seconds": 0.1253013000023202
+    },
+    {
+      "label": "solo",
+      "track": "AdoVoc Pro/ataque_soplado/AS_mono/AS_frase_alba.wav",
+      "seconds": 3.84,
+      "stem_db": -48.89700235841577,
+      "vocal_peak": 0.7063390612602234,
+      "latency_seconds": 0.12531870000384515
+    },
+    {
+      "label": "mix",
+      "track": "AdoVoc Pro/ataque_soplado/AS_performance/AS_polifonia.wav",
+      "seconds": 22.0,
+      "stem_db": -39.69980548477575,
+      "vocal_peak": 0.733982264995575,
+      "latency_seconds": 0.4893563000005088
+    },
+    {
+      "label": "mix",
+      "track": "AdoVoc Pro/ataque_soplado/AS_performance/AS_polifonia2.wav",
+      "seconds": 19.28,
+      "stem_db": -48.88878832242072,
+      "vocal_peak": 0.5619413256645203,
+      "latency_seconds": 0.4846259000041755
+    },
+    {
+      "label": "solo",
+      "track": "AdoVoc Pro/jipio/JP_mono/JP_alba_I.wav",
+      "seconds": 3.88,
+      "stem_db": -41.077766970633725,
+      "vocal_peak": 0.35186824202537537,
+      "latency_seconds": 0.12479549999989104
+    },
+    {
+      "label": "solo",
+      "track": "AdoVoc Pro/jipio/JP_mono/JP_demo_alba.wav",
+      "seconds": 4.64,
+      "stem_db": -47.82378738497445,
+      "vocal_peak": 0.6251718997955322,
+      "latency_seconds": 0.12481030000344617
+    },
+    {
+      "label": "mix",
+      "track": "AdoVoc Pro/jipio/JP_performance/JP_alba2_acc.wav",
+      "seconds": 19.48,
+      "stem_db": -10.660645091921676,
+      "vocal_peak": 1.0333586931228638,
+      "latency_seconds": 0.48520759999519214
+    },
+    {
+      "label": "mix",
+      "track": "AdoVoc Pro/jipio/JP_performance/JP_alba_acc.wav",
+      "seconds": 17.52,
+      "stem_db": -5.2041890891158,
+      "vocal_peak": 1.0337061882019043,
+      "latency_seconds": 0.3661854999954812
+    },
+    {
+      "label": "mix",
+      "track": "AdoVoc Pro/mordente_inferior/MI_performance/MI_alba_acc.wav",
+      "seconds": 14.88,
+      "stem_db": -2.5806125590446993,
+      "vocal_peak": 0.6236050128936768,
+      "latency_seconds": 0.3664777000012691
+    },
+    {
+      "label": "mix",
+      "track": "AdoVoc Pro/mordente_superior/MS_performance/MS_alba_acc.wav",
+      "seconds": 37.56,
+      "stem_db": -3.7565095887713476,
+      "vocal_peak": 0.14587990939617157,
+      "latency_seconds": 0.8473298000026261
+    },
+    {
+      "label": "mix",
+      "track": "AdoVoc Pro/vibrato_marcado/VM_performance/VM_alba_acc.wav",
+      "seconds": 14.08,
+      "stem_db": 1.2950963364682595,
+      "vocal_peak": 1.0087101459503174,
+      "latency_seconds": 0.3677659000022686
+    },
+    {
+      "label": "guitar",
+      "track": "00_BN2-131-B_comp_mic.wav",
+      "seconds": 29.30639455782313,
+      "stem_db": 52.963012533247394,
+      "vocal_peak": 0.0015263156965374947,
+      "latency_seconds": 0.7303130000000237
+    },
+    {
+      "label": "guitar",
+      "track": "00_Funk3-112-C#_comp_mic.wav",
+      "seconds": 34.284399092970524,
+      "stem_db": 54.31029732877989,
+      "vocal_peak": 0.002466017147526145,
+      "latency_seconds": 0.72793079999974
+    },
+    {
+      "label": "guitar",
+      "track": "00_Jazz1-200-B_comp_mic.wav",
+      "seconds": 14.4,
+      "stem_db": 53.67351034318958,
+      "vocal_peak": 0.001390563091263175,
+      "latency_seconds": 0.36858049999864306
+    },
+    {
+      "label": "guitar",
+      "track": "00_Rock3-117-Bb_comp_mic.wav",
+      "seconds": 32.81639455782313,
+      "stem_db": 53.53785974968008,
+      "vocal_peak": 0.002921725157648325,
+      "latency_seconds": 0.7269301999986055
+    },
+    {
+      "label": "guitar",
+      "track": "00_SS3-98-C_comp_mic.wav",
+      "seconds": 39.17879818594104,
+      "stem_db": 55.691827351922996,
+      "vocal_peak": 0.0016998817445710301,
+      "latency_seconds": 0.8506672000003164
+    },
+    {
+      "label": "guitar",
+      "track": "01_BN3-119-G_comp_mic.wav",
+      "seconds": 32.26319727891156,
+      "stem_db": 54.021178837527046,
+      "vocal_peak": 0.0008746554958634079,
+      "latency_seconds": 0.7279508999999962
+    },
+    {
+      "label": "guitar",
+      "track": "01_Funk2-108-Eb_comp_mic.wav",
+      "seconds": 35.54839002267574,
+      "stem_db": 55.125961814689,
+      "vocal_peak": 0.0018459289567545056,
+      "latency_seconds": 0.8562703999996302
+    },
+    {
+      "label": "guitar",
+      "track": "01_Funk2-119-G_comp_mic.wav",
+      "seconds": 32.26319727891156,
+      "stem_db": 52.12167572760262,
+      "vocal_peak": 0.0034107037354260683,
+      "latency_seconds": 0.7313013999955729
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "workflow": ".github/workflows/ci.yml",
+    "sha": "9e8e83a206cc307bd3f08687cd0b123ccf1b9dd4",
+    "status": "completed",
+    "conclusion": "failure",
+    "url": "https://github.com/tjkj-czh/zhixian-ai/actions/runs/47294296812",
+    "observed_failure_steps": [
+      "Vitest frontend unit tests",
+      "Source and Git history credential scan"
+    ]
+  },
+  {
+    "workflow": ".github/workflows/stage3-voice.yml",
+    "sha": "9e8e83a206cc307bd3f08687cd0b123ccf1b9dd4",
+    "status": "completed",
+    "conclusion": "failure",
+    "url": "https://github.com/tjkj-czh/zhixian-ai/actions/runs/47294296557",
+    "observed_failure_steps": [
+      "Validate the production build includes Voice Lab"
+    ]
+  }
+]

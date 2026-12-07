@@ -1,0 +1,922 @@
+{
+  "method": "Current production WAV analysis, compare reported clip min/max to annotated positive F0 5th/95th percentiles. This is not physiological vocal range.",
+  "technique_breakdown": {
+    "belt": {
+      "clips": 10,
+      "frames": 3510,
+      "reference_voiced_frames": 3202,
+      "voicing_recall": 0.9778263585259213,
+      "voicing_false_alarm": 0.012987012987012988,
+      "raw_pitch_accuracy_at_50_cents": 0.9003747657713929,
+      "raw_chroma_accuracy_at_50_cents": 0.9300437226733291,
+      "mean_absolute_cents_on_jointly_voiced_frames": 75.45839490933,
+      "octave_error_rate_on_jointly_voiced_frames": 0.030022357074417118
+    },
+    "breathy": {
+      "clips": 12,
+      "frames": 3823,
+      "reference_voiced_frames": 3509,
+      "voicing_recall": 0.7067540609860359,
+      "voicing_false_alarm": 0.01592356687898089,
+      "raw_pitch_accuracy_at_50_cents": 0.6426332288401254,
+      "raw_chroma_accuracy_at_50_cents": 0.6432031917925335,
+      "mean_absolute_cents_on_jointly_voiced_frames": 40.75859953261094,
+      "octave_error_rate_on_jointly_voiced_frames": 0.0008064516129032258
+    },
+    "fast_forte": {
+      "clips": 8,
+      "frames": 1399,
+      "reference_voiced_frames": 1187,
+      "voicing_recall": 0.95787700084246,
+      "voicing_false_alarm": 0.02830188679245283,
+      "raw_pitch_accuracy_at_50_cents": 0.7194608256107835,
+      "raw_chroma_accuracy_at_50_cents": 0.7363100252737995,
+      "mean_absolute_cents_on_jointly_voiced_frames": 158.06673300117066,
+      "octave_error_rate_on_jointly_voiced_frames": 0.0158311345646438
+    },
+    "fast_piano": {
+      "clips": 8,
+      "frames": 1450,
+      "reference_voiced_frames": 1262,
+      "voicing_recall": 0.8637083993660856,
+      "voicing_false_alarm": 0.0,
+      "raw_pitch_accuracy_at_50_cents": 0.7630744849445324,
+      "raw_chroma_accuracy_at_50_cents": 0.7757527733755943,
+      "mean_absolute_cents_on_jointly_voiced_frames": 40.646012957176715,
+      "octave_error_rate_on_jointly_voiced_frames": 0.014678899082568808
+    },
+    "forte": {
+      "clips": 6,
+      "frames": 2174,
+      "reference_voiced_frames": 1986,
+      "voicing_recall": 0.9023162134944612,
+      "voicing_false_alarm": 0.12234042553191489,
+      "raw_pitch_accuracy_at_50_cents": 0.6455186304128903,
+      "raw_chroma_accuracy_at_50_cents": 0.7754279959718026,
+      "mean_absolute_cents_on_jointly_voiced_frames": 278.0251917447865,
+      "octave_error_rate_on_jointly_voiced_frames": 0.13337053571428573
+    },
+    "lip_trill": {
+      "clips": 8,
+      "frames": 2411,
+      "reference_voiced_frames": 2174,
+      "voicing_recall": 0.8564857405703772,
+      "voicing_false_alarm": 0.0,
+      "raw_pitch_accuracy_at_50_cents": 0.733670653173873,
+      "raw_chroma_accuracy_at_50_cents": 0.7359705611775529,
+      "mean_absolute_cents_on_jointly_voiced_frames": 30.385576376530576,
+      "octave_error_rate_on_jointly_voiced_frames": 0.0026852846401718583
+    },
+    "messa": {
+      "clips": 5,
+      "frames": 2232,
+      "reference_voiced_frames": 1824,
+      "voicing_recall": 0.8256578947368421,
+      "voicing_false_alarm": 0.12990196078431374,
+      "raw_pitch_accuracy_at_50_cents": 0.7691885964912281,
+      "raw_chroma_accuracy_at_50_cents": 0.7774122807017544,
+      "mean_absolute_cents_on_jointly_voiced_frames": 34.25668399124216,
+      "octave_error_rate_on_jointly_voiced_frames": 0.0099601593625498
+    },
+    "slow_forte": {
+      "clips": 4,
+      "frames": 1706,
+      "reference_voiced_frames": 1473,
+      "voicing_recall": 0.9891378139850645,
+      "voicing_false_alarm": 0.0,
+      "raw_pitch_accuracy_at_50_cents": 0.978275627970129,
+      "raw_chroma_accuracy_at_50_cents": 0.9796334012219959,
+      "mean_absolute_cents_on_jointly_voiced_frames": 11.030540673341278,
+      "octave_error_rate_on_jointly_voiced_frames": 0.0013726835964310226
+    },
+    "slow_piano": {
+      "clips": 14,
+      "frames": 6585,
+      "reference_voiced_frames": 5996,
+      "voicing_recall": 0.9136090727151435,
+      "voicing_false_alarm": 0.003395585738539898,
+      "raw_pitch_accuracy_at_50_cents": 0.8175450300200133,
+      "raw_chroma_accuracy_at_50_cents": 0.821714476317545,
+      "mean_absolute_cents_on_jointly_voiced_frames": 47.491760641804504,
+      "octave_error_rate_on_jointly_voiced_frames": 0.0045637093829864915
+    },
+    "straight": {
+      "clips": 8,
+      "frames": 3361,
+      "reference_voiced_frames": 2918,
+      "voicing_recall": 0.9345442083618917,
+      "voicing_false_alarm": 0.002257336343115124,
+      "raw_pitch_accuracy_at_50_cents": 0.9136394790952708,
+      "raw_chroma_accuracy_at_50_cents": 0.9146675805346127,
+      "mean_absolute_cents_on_jointly_voiced_frames": 15.179129919327172,
+      "octave_error_rate_on_jointly_voiced_frames": 0.0011001100110011
+    },
+    "trill": {
+      "clips": 6,
+      "frames": 2129,
+      "reference_voiced_frames": 1880,
+      "voicing_recall": 0.9468085106382979,
+      "voicing_false_alarm": 0.08835341365461848,
+      "raw_pitch_accuracy_at_50_cents": 0.725531914893617,
+      "raw_chroma_accuracy_at_50_cents": 0.7473404255319149,
+      "mean_absolute_cents_on_jointly_voiced_frames": 138.56310483181468,
+      "octave_error_rate_on_jointly_voiced_frames": 0.023033707865168538
+    },
+    "trillo": {
+      "clips": 2,
+      "frames": 664,
+      "reference_voiced_frames": 523,
+      "voicing_recall": 0.9311663479923518,
+      "voicing_false_alarm": 0.014184397163120567,
+      "raw_pitch_accuracy_at_50_cents": 0.8374760994263862,
+      "raw_chroma_accuracy_at_50_cents": 0.8451242829827916,
+      "mean_absolute_cents_on_jointly_voiced_frames": 33.06824248750255,
+      "octave_error_rate_on_jointly_voiced_frames": 0.008213552361396304
+    },
+    "vibrato": {
+      "clips": 9,
+      "frames": 3422,
+      "reference_voiced_frames": 3164,
+      "voicing_recall": 0.9753476611883691,
+      "voicing_false_alarm": 0.007751937984496124,
+      "raw_pitch_accuracy_at_50_cents": 0.861567635903919,
+      "raw_chroma_accuracy_at_50_cents": 0.8922250316055625,
+      "mean_absolute_cents_on_jointly_voiced_frames": 85.02674317314138,
+      "octave_error_rate_on_jointly_voiced_frames": 0.031432274789371356
+    }
+  },
+  "bounds": {
+    "accepted_with_reference": 93,
+    "lower_abs_error_p50_semitones": 0.06000037259251911,
+    "upper_abs_error_p50_semitones": 0.08999997468228571,
+    "lower_abs_error_p95_semitones": 1.009000224296213,
+    "upper_abs_error_p95_semitones": 9.532000033182133,
+    "observations": {
+      "f1_scales_breathy_i": {
+        "measured_min_midi": 68.75,
+        "measured_max_midi": 74.06,
+        "reference_p05_midi": 60.700000045563,
+        "reference_p95_midi": 73.90000009994134,
+        "lower_error_semitones": 8.049999954436998,
+        "upper_error_semitones": 0.15999990005866493
+      },
+      "f1_scales_c_slow_piano_i": {
+        "measured_min_midi": 60.03,
+        "measured_max_midi": 73.64,
+        "reference_p05_midi": 59.89999980526032,
+        "reference_p95_midi": 73.59999997897933,
+        "lower_error_semitones": 0.1300001947396794,
+        "upper_error_semitones": 0.040000021020674126
+      },
+      "f1_scales_f_fast_piano_o": {
+        "measured_min_midi": 64.6,
+        "measured_max_midi": 78.89,
+        "reference_p05_midi": 64.73999995509482,
+        "reference_p95_midi": 78.8200000601499,
+        "lower_error_semitones": -0.13999995509482233,
+        "upper_error_semitones": 0.06999993985010633
+      },
+      "f1_long_messa_u": {
+        "measured_min_midi": 59.15,
+        "measured_max_midi": 77.82,
+        "reference_p05_midi": 59.10000006570582,
+        "reference_p95_midi": 77.80000003300034,
+        "lower_error_semitones": 0.049999934294177706,
+        "upper_error_semitones": 0.019999966999648677
+      },
+      "f1_arpeggios_c_slow_forte_e": {
+        "measured_min_midi": 59.21,
+        "measured_max_midi": 72.82,
+        "reference_p05_midi": 59.16499982499251,
+        "reference_p95_midi": 72.83499988826854,
+        "lower_error_semitones": 0.04500017500748754,
+        "upper_error_semitones": -0.014999888268548034
+      },
+      "f2_arpeggios_f_slow_piano_u": {
+        "measured_min_midi": 65.58,
+        "measured_max_midi": 78.35,
+        "reference_p05_midi": 65.59000006957086,
+        "reference_p95_midi": 78.29999994020106,
+        "lower_error_semitones": -0.010000069570864412,
+        "upper_error_semitones": 0.05000005979893274
+      },
+      "f2_scales_f_fast_forte_e": {
+        "measured_min_midi": 64.35,
+        "measured_max_midi": 79.14,
+        "reference_p05_midi": 64.32000024450286,
+        "reference_p95_midi": 79.12000005620511,
+        "lower_error_semitones": 0.029999755497129854,
+        "upper_error_semitones": 0.01999994379488612
+      },
+      "f2_scales_f_fast_piano_o": {
+        "measured_min_midi": 64.54,
+        "measured_max_midi": 78.29,
+        "reference_p05_midi": 64.49999991888197,
+        "reference_p95_midi": 78.2350000896287,
+        "lower_error_semitones": 0.040000081118037656,
+        "upper_error_semitones": 0.05499991037130769
+      },
+      "f2_arpeggios_belt_o": {
+        "measured_min_midi": 60.56,
+        "measured_max_midi": 80.35,
+        "reference_p05_midi": 60.59999994018019,
+        "reference_p95_midi": 72.89999990593901,
+        "lower_error_semitones": -0.03999994018018782,
+        "upper_error_semitones": 7.450000094060982
+      },
+      "f2_scales_f_slow_forte_i": {
+        "measured_min_midi": 66.44,
+        "measured_max_midi": 79.96,
+        "reference_p05_midi": 66.45000001718253,
+        "reference_p95_midi": 79.85000000379671,
+        "lower_error_semitones": -0.010000017182534293,
+        "upper_error_semitones": 0.10999999620328538
+      },
+      "f3_arpeggios_f_slow_piano_a": {
+        "measured_min_midi": 64.29,
+        "measured_max_midi": 77.45,
+        "reference_p05_midi": 64.3000002520916,
+        "reference_p95_midi": 77.50000001382044,
+        "lower_error_semitones": -0.010000252091600714,
+        "upper_error_semitones": -0.05000001382043706
+      },
+      "f3_scales_breathy_a": {
+        "measured_min_midi": 60.09,
+        "measured_max_midi": 74.63,
+        "reference_p05_midi": 60.10000021170064,
+        "reference_p95_midi": 74.60500008074732,
+        "lower_error_semitones": -0.010000211700635475,
+        "upper_error_semitones": 0.024999919252678637
+      },
+      "f3_long_straight_e": {
+        "measured_min_midi": 60.48,
+        "measured_max_midi": 77.63,
+        "reference_p05_midi": 60.500000030406866,
+        "reference_p95_midi": 77.60000007576537,
+        "lower_error_semitones": -0.020000030406869485,
+        "upper_error_semitones": 0.02999992423463027
+      },
+      "f3_long_trill_a": {
+        "measured_min_midi": 60.24,
+        "measured_max_midi": 78.94,
+        "reference_p05_midi": 60.14000018097061,
+        "reference_p95_midi": 78.96000000232442,
+        "lower_error_semitones": 0.09999981902939226,
+        "upper_error_semitones": -0.020000002324422894
+      },
+      "f3_scales_f_fast_forte_a": {
+        "measured_min_midi": 64.46,
+        "measured_max_midi": 78.23,
+        "reference_p05_midi": 64.60000012158288,
+        "reference_p95_midi": 78.19999996214732,
+        "lower_error_semitones": -0.14000012158288655,
+        "upper_error_semitones": 0.030000037852687456
+      },
+      "f4_arpeggios_c_fast_piano_o": {
+        "measured_min_midi": 60.47,
+        "measured_max_midi": 72.94,
+        "reference_p05_midi": 60.11000020232447,
+        "reference_p95_midi": 72.8799999121624,
+        "lower_error_semitones": 0.3599997976755276,
+        "upper_error_semitones": 0.060000087837593696
+      },
+      "f4_arpeggios_vibrato_e": {
+        "measured_min_midi": 59.34,
+        "measured_max_midi": 72.33,
+        "reference_p05_midi": 59.40000013020563,
+        "reference_p95_midi": 72.40000012883476,
+        "lower_error_semitones": -0.06000013020562989,
+        "upper_error_semitones": -0.07000012883476359
+      },
+      "f4_long_straight_u": {
+        "measured_min_midi": 59.99,
+        "measured_max_midi": 77.34,
+        "reference_p05_midi": 60.000000310969746,
+        "reference_p95_midi": 77.40000002922227,
+        "lower_error_semitones": -0.010000310969743964,
+        "upper_error_semitones": -0.060000029222265994
+      },
+      "f4_scales_lip_trill_o": {
+        "rejected": "polyphonic_audio"
+      },
+      "f4_arpeggios_c_fast_forte_o": {
+        "measured_min_midi": 59.41,
+        "measured_max_midi": 72.77,
+        "reference_p05_midi": 59.34500026140025,
+        "reference_p95_midi": 72.61999999129017,
+        "lower_error_semitones": 0.06499973859974517,
+        "upper_error_semitones": 0.15000000870982433
+      },
+      "f5_scales_f_slow_piano_e": {
+        "measured_min_midi": 64.61,
+        "measured_max_midi": 78.81,
+        "reference_p05_midi": 64.60000012158288,
+        "reference_p95_midi": 78.80000002759725,
+        "lower_error_semitones": 0.009999878417119135,
+        "upper_error_semitones": 0.009999972402752633
+      },
+      "f5_scales_f_slow_forte_o": {
+        "measured_min_midi": 64.89,
+        "measured_max_midi": 79.04,
+        "reference_p05_midi": 64.90000025782757,
+        "reference_p95_midi": 78.99999995664139,
+        "lower_error_semitones": -0.010000257827570636,
+        "upper_error_semitones": 0.04000004335861718
+      },
+      "f5_arpeggios_belt_u": {
+        "measured_min_midi": 59.68,
+        "measured_max_midi": 72.35,
+        "reference_p05_midi": 59.7000003579557,
+        "reference_p95_midi": 72.38000010790327,
+        "lower_error_semitones": -0.020000357955701986,
+        "upper_error_semitones": -0.030000107903276785
+      },
+      "f5_arpeggios_breathy_u": {
+        "measured_min_midi": 60.06,
+        "measured_max_midi": 72.2,
+        "reference_p05_midi": 59.89999980526032,
+        "reference_p95_midi": 72.09999988274524,
+        "lower_error_semitones": 0.16000019473968052,
+        "upper_error_semitones": 0.10000011725476554
+      },
+      "f5_scales_lip_trill_o": {
+        "rejected": "polyphonic_audio"
+      },
+      "f6_long_trill_i": {
+        "measured_min_midi": 59.29,
+        "measured_max_midi": 77.71,
+        "reference_p05_midi": 59.10000006570582,
+        "reference_p95_midi": 78.10000006523046,
+        "lower_error_semitones": 0.18999993429417827,
+        "upper_error_semitones": -0.39000006523046693
+      },
+      "f6_scales_belt_a": {
+        "measured_min_midi": 59.86,
+        "measured_max_midi": 72.83,
+        "reference_p05_midi": 59.800000041343225,
+        "reference_p95_midi": 72.87499993044028,
+        "lower_error_semitones": 0.059999958656774766,
+        "upper_error_semitones": -0.04499993044028372
+      },
+      "f6_scales_f_fast_forte_o": {
+        "measured_min_midi": 64.62,
+        "measured_max_midi": 78.93,
+        "reference_p05_midi": 64.44500008127824,
+        "reference_p95_midi": 78.85500005138569,
+        "lower_error_semitones": 0.1749999187217668,
+        "upper_error_semitones": 0.07499994861431958
+      },
+      "f6_scales_breathy_u": {
+        "measured_min_midi": 60.28,
+        "measured_max_midi": 74.08,
+        "reference_p05_midi": 60.30000002417728,
+        "reference_p95_midi": 73.96000009380597,
+        "lower_error_semitones": -0.02000002417727842,
+        "upper_error_semitones": 0.11999990619402467
+      },
+      "f6_long_forte_u": {
+        "measured_min_midi": 70.82,
+        "measured_max_midi": 77.68,
+        "reference_p05_midi": 60.10000021170064,
+        "reference_p95_midi": 77.68000001561572,
+        "lower_error_semitones": 10.719999788299354,
+        "upper_error_semitones": -1.5615711390637443e-08
+      },
+      "f7_arpeggios_breathy_a": {
+        "measured_min_midi": 59.96,
+        "measured_max_midi": 72.02,
+        "reference_p05_midi": 59.89999980526032,
+        "reference_p95_midi": 71.99999998010873,
+        "lower_error_semitones": 0.0600001947396791,
+        "upper_error_semitones": 0.020000019891270426
+      },
+      "f7_arpeggios_vibrato_u": {
+        "measured_min_midi": 60.27,
+        "measured_max_midi": 72.69,
+        "reference_p05_midi": 60.200000134875566,
+        "reference_p95_midi": 72.700000045563,
+        "lower_error_semitones": 0.06999986512443712,
+        "upper_error_semitones": -0.010000045563003823
+      },
+      "f7_scales_lip_trill_i": {
+        "rejected": "polyphonic_audio"
+      },
+      "f7_scales_c_slow_piano_i": {
+        "measured_min_midi": 60.5,
+        "measured_max_midi": 73.66,
+        "reference_p05_midi": 60.500000030406866,
+        "reference_p95_midi": 73.59999997897933,
+        "lower_error_semitones": -3.040686635813472e-08,
+        "upper_error_semitones": 0.06000002102067015
+      },
+      "f7_long_messa_e": {
+        "measured_min_midi": 60.14,
+        "measured_max_midi": 77.46,
+        "reference_p05_midi": 60.10000021170064,
+        "reference_p95_midi": 77.50000001382044,
+        "lower_error_semitones": 0.03999978829936168,
+        "upper_error_semitones": -0.040000013820446156
+      },
+      "f8_arpeggios_lip_trill_i": {
+        "rejected": "polyphonic_audio"
+      },
+      "f8_long_straight_o": {
+        "measured_min_midi": 60.22,
+        "measured_max_midi": 77.41,
+        "reference_p05_midi": 60.200000134875566,
+        "reference_p95_midi": 77.40000002922227,
+        "lower_error_semitones": 0.01999986512443286,
+        "upper_error_semitones": 0.009999970777727185
+      },
+      "f8_arpeggios_vibrato_o": {
+        "measured_min_midi": 59.04,
+        "measured_max_midi": 71.97,
+        "reference_p05_midi": 58.99999995596845,
+        "reference_p95_midi": 71.90000013803801,
+        "lower_error_semitones": 0.040000044031550885,
+        "upper_error_semitones": 0.06999986196198904
+      },
+      "f8_arpeggios_c_slow_piano_u": {
+        "measured_min_midi": 59.24,
+        "measured_max_midi": 71.81,
+        "reference_p05_midi": 59.199999695377656,
+        "reference_p95_midi": 71.72000002531772,
+        "lower_error_semitones": 0.04000030462234605,
+        "upper_error_semitones": 0.08999997468228571
+      },
+      "f8_scales_c_fast_forte_e": {
+        "measured_min_midi": 59.26,
+        "measured_max_midi": 72.94,
+        "reference_p05_midi": 59.199999695377656,
+        "reference_p95_midi": 72.86999989778342,
+        "lower_error_semitones": 0.06000030462234207,
+        "upper_error_semitones": 0.07000010221658215
+      },
+      "f9_scales_lip_trill_o": {
+        "rejected": "polyphonic_audio"
+      },
+      "f9_arpeggios_breathy_e": {
+        "measured_min_midi": 59.92,
+        "measured_max_midi": 72.28,
+        "reference_p05_midi": 59.800000041343225,
+        "reference_p95_midi": 72.30000002417728,
+        "lower_error_semitones": 0.11999995865677704,
+        "upper_error_semitones": -0.02000002417727842
+      },
+      "f9_scales_c_slow_piano_e": {
+        "measured_min_midi": 61.71,
+        "measured_max_midi": 74.41,
+        "reference_p05_midi": 60.10000021170064,
+        "reference_p95_midi": 74.0700000117365,
+        "lower_error_semitones": 1.609999788299362,
+        "upper_error_semitones": 0.3399999882635001
+      },
+      "f9_long_messa_a": {
+        "measured_min_midi": 60.09,
+        "measured_max_midi": 78.48,
+        "reference_p05_midi": 60.000000310969746,
+        "reference_p95_midi": 78.29999994020106,
+        "lower_error_semitones": 0.08999968903025746,
+        "upper_error_semitones": 0.1800000597989424
+      },
+      "f9_long_trill_a": {
+        "measured_min_midi": 60.28,
+        "measured_max_midi": 79.92,
+        "reference_p05_midi": 60.200000134875566,
+        "reference_p95_midi": 79.2999999779338,
+        "lower_error_semitones": 0.07999986512443513,
+        "upper_error_semitones": 0.6200000220662076
+      },
+      "m1_arpeggios_straight_u": {
+        "measured_min_midi": 47.4,
+        "measured_max_midi": 59.83,
+        "reference_p05_midi": 47.320000321034165,
+        "reference_p95_midi": 59.800000041343225,
+        "lower_error_semitones": 0.07999967896583371,
+        "upper_error_semitones": 0.02999995865677363
+      },
+      "m1_arpeggios_c_slow_piano_o": {
+        "measured_min_midi": 46.67,
+        "measured_max_midi": 59.75,
+        "reference_p05_midi": 46.69999993751104,
+        "reference_p95_midi": 59.60000005886637,
+        "lower_error_semitones": -0.029999937511036023,
+        "upper_error_semitones": 0.14999994113362902
+      },
+      "m1_arpeggios_belt_u": {
+        "measured_min_midi": 47.05,
+        "measured_max_midi": 59.46,
+        "reference_p05_midi": 47.09500075745305,
+        "reference_p95_midi": 59.405000112416474,
+        "lower_error_semitones": -0.0450007574530531,
+        "upper_error_semitones": 0.05499988758352714
+      },
+      "m1_scales_c_fast_piano_a": {
+        "measured_min_midi": 45.78,
+        "measured_max_midi": 61.37,
+        "reference_p05_midi": 45.869999637382705,
+        "reference_p95_midi": 61.095000156866014,
+        "lower_error_semitones": -0.08999963738270367,
+        "upper_error_semitones": 0.2749998431339833
+      },
+      "m1_scales_lip_trill_a": {
+        "measured_min_midi": 46.65,
+        "measured_max_midi": 61.65,
+        "reference_p05_midi": 46.69999993751104,
+        "reference_p95_midi": 60.92499996563046,
+        "lower_error_semitones": -0.04999993751103915,
+        "upper_error_semitones": 0.7250000343695362
+      },
+      "m10_arpeggios_breathy_o": {
+        "measured_min_midi": 46.76,
+        "measured_max_midi": 59.66,
+        "reference_p05_midi": 46.69999993751104,
+        "reference_p95_midi": 59.7000003579557,
+        "lower_error_semitones": 0.06000006248896028,
+        "upper_error_semitones": -0.04000035795570511
+      },
+      "m10_arpeggios_c_slow_piano_e": {
+        "measured_min_midi": 46.38,
+        "measured_max_midi": 60.07,
+        "reference_p05_midi": 45.89999940907025,
+        "reference_p95_midi": 59.800000041343225,
+        "lower_error_semitones": 0.48000059092975533,
+        "upper_error_semitones": 0.2699999586567756
+      },
+      "m10_long_straight_i": {
+        "measured_min_midi": 47.62,
+        "measured_max_midi": 65.44,
+        "reference_p05_midi": 47.7000003579557,
+        "reference_p95_midi": 65.39999978701783,
+        "lower_error_semitones": -0.08000035795570426,
+        "upper_error_semitones": 0.040000212982164385
+      },
+      "m10_long_messa_a": {
+        "measured_min_midi": 46.98,
+        "measured_max_midi": 66.54,
+        "reference_p05_midi": 47.3000003687413,
+        "reference_p95_midi": 65.97999988299468,
+        "lower_error_semitones": -0.32000036874130444,
+        "upper_error_semitones": 0.5600001170053304
+      },
+      "m10_arpeggios_lip_trill_u": {
+        "rejected": "polyphonic_audio"
+      },
+      "m11_long_trill_u": {
+        "measured_min_midi": 47.21,
+        "measured_max_midi": 67.29,
+        "reference_p05_midi": 47.35000024947347,
+        "reference_p95_midi": 67.19999984507022,
+        "lower_error_semitones": -0.14000024947346645,
+        "upper_error_semitones": 0.09000015492978264
+      },
+      "m11_scales_f_fast_piano_u": {
+        "measured_min_midi": 52.45,
+        "measured_max_midi": 67.31,
+        "reference_p05_midi": 52.27999974062469,
+        "reference_p95_midi": 67.30000019496342,
+        "lower_error_semitones": 0.17000025937531404,
+        "upper_error_semitones": 0.009999805036585485
+      },
+      "m11_arpeggios_breathy_a": {
+        "measured_min_midi": 47.04,
+        "measured_max_midi": 59.82,
+        "reference_p05_midi": 47.00000065703853,
+        "reference_p95_midi": 59.800000041343225,
+        "lower_error_semitones": 0.03999934296147245,
+        "upper_error_semitones": 0.019999958656775618
+      },
+      "m11_arpeggios_belt_o": {
+        "measured_min_midi": 47.57,
+        "measured_max_midi": 60.49,
+        "reference_p05_midi": 47.60000073605542,
+        "reference_p95_midi": 60.39999980553061,
+        "lower_error_semitones": -0.03000073605542042,
+        "upper_error_semitones": 0.09000019446938978
+      },
+      "m11_arpeggios_vibrato_u": {
+        "measured_min_midi": 47.45,
+        "measured_max_midi": 66.69,
+        "reference_p05_midi": 47.5000004555345,
+        "reference_p95_midi": 59.97500018454239,
+        "lower_error_semitones": -0.05000045553449439,
+        "upper_error_semitones": 6.71499981545761
+      },
+      "m2_arpeggios_c_slow_piano_e": {
+        "measured_min_midi": 47.89,
+        "measured_max_midi": 60.5,
+        "reference_p05_midi": 47.900000470815684,
+        "reference_p95_midi": 60.500000030406866,
+        "lower_error_semitones": -0.010000470815683116,
+        "upper_error_semitones": -3.040686635813472e-08
+      },
+      "m2_arpeggios_vibrato_a": {
+        "measured_min_midi": 47.22,
+        "measured_max_midi": 60.47,
+        "reference_p05_midi": 46.920000617742474,
+        "reference_p95_midi": 60.200000134875566,
+        "lower_error_semitones": 0.29999938225752487,
+        "upper_error_semitones": 0.26999986512443286
+      },
+      "m2_arpeggios_c_slow_forte_o": {
+        "measured_min_midi": 48.09,
+        "measured_max_midi": 60.28,
+        "reference_p05_midi": 48.09999955378983,
+        "reference_p95_midi": 60.30000002417728,
+        "lower_error_semitones": -0.0099995537898252,
+        "upper_error_semitones": -0.02000002417727842
+      },
+      "m2_arpeggios_straight_u": {
+        "measured_min_midi": 48.68,
+        "measured_max_midi": 60.91,
+        "reference_p05_midi": 48.700000045563,
+        "reference_p95_midi": 60.90000022003932,
+        "lower_error_semitones": -0.020000045563001834,
+        "upper_error_semitones": 0.009999779960679689
+      },
+      "m2_scales_belt_o": {
+        "measured_min_midi": 48.3,
+        "measured_max_midi": 61.9,
+        "reference_p05_midi": 48.09999955378983,
+        "reference_p95_midi": 61.75999981607399,
+        "lower_error_semitones": 0.20000044621016855,
+        "upper_error_semitones": 0.14000018392600566
+      },
+      "m3_scales_belt_u": {
+        "measured_min_midi": 47.0,
+        "measured_max_midi": 72.48,
+        "reference_p05_midi": 46.900000607918464,
+        "reference_p95_midi": 60.64000003901637,
+        "lower_error_semitones": 0.09999939208153563,
+        "upper_error_semitones": 11.839999960983633
+      },
+      "m3_scales_f_fast_piano_e": {
+        "measured_min_midi": 51.63,
+        "measured_max_midi": 67.88,
+        "reference_p05_midi": 51.70000038571625,
+        "reference_p95_midi": 65.37000000034355,
+        "lower_error_semitones": -0.07000038571624856,
+        "upper_error_semitones": 2.5099999996564435
+      },
+      "m3_arpeggios_breathy_e": {
+        "rejected": "insufficient_voice"
+      },
+      "m3_long_forte_i": {
+        "measured_min_midi": 46.92,
+        "measured_max_midi": 65.3,
+        "reference_p05_midi": 46.900000607918464,
+        "reference_p95_midi": 65.29999983473576,
+        "lower_error_semitones": 0.019999392081537337,
+        "upper_error_semitones": 1.6526423962659464e-07
+      },
+      "m3_arpeggios_vibrato_u": {
+        "measured_min_midi": 47.11,
+        "measured_max_midi": 67.16,
+        "reference_p05_midi": 47.10000076273803,
+        "reference_p95_midi": 59.580000001977595,
+        "lower_error_semitones": 0.009999237261972382,
+        "upper_error_semitones": 7.5799999980224015
+      },
+      "m4_long_trillo_o": {
+        "measured_min_midi": 47.61,
+        "measured_max_midi": 65.42,
+        "reference_p05_midi": 47.67000037259252,
+        "reference_p95_midi": 65.39999978701783,
+        "lower_error_semitones": -0.06000037259251911,
+        "upper_error_semitones": 0.020000212982168364
+      },
+      "m4_arpeggios_vibrato_o": {
+        "measured_min_midi": 46.85,
+        "measured_max_midi": 69.82,
+        "reference_p05_midi": 46.79999972660244,
+        "reference_p95_midi": 60.075000236517916,
+        "lower_error_semitones": 0.050000273397564854,
+        "upper_error_semitones": 9.744999763482078
+      },
+      "m4_long_messa_e": {
+        "measured_min_midi": 46.97,
+        "measured_max_midi": 65.46,
+        "reference_p05_midi": 46.98500064967052,
+        "reference_p95_midi": 65.50000001382044,
+        "lower_error_semitones": -0.01500064967051884,
+        "upper_error_semitones": -0.040000013820446156
+      },
+      "m4_arpeggios_f_slow_piano_i": {
+        "measured_min_midi": 53.8,
+        "measured_max_midi": 65.8,
+        "reference_p05_midi": 52.19999975950247,
+        "reference_p95_midi": 65.29999983473576,
+        "lower_error_semitones": 1.600000240497529,
+        "upper_error_semitones": 0.5000001652642396
+      },
+      "m4_scales_breathy_u": {
+        "measured_min_midi": 58.66,
+        "measured_max_midi": 61.88,
+        "reference_p05_midi": 47.900000470815684,
+        "reference_p95_midi": 60.730000034905316,
+        "lower_error_semitones": 10.759999529184313,
+        "upper_error_semitones": 1.1499999650946862
+      },
+      "m5_scales_belt_i": {
+        "measured_min_midi": 47.6,
+        "measured_max_midi": 62.46,
+        "reference_p05_midi": 47.5000004555345,
+        "reference_p95_midi": 62.26000013591036,
+        "lower_error_semitones": 0.09999954446550419,
+        "upper_error_semitones": 0.19999986408964077
+      },
+      "m5_scales_breathy_e": {
+        "measured_min_midi": 47.08,
+        "measured_max_midi": 61.56,
+        "reference_p05_midi": 47.24500037955098,
+        "reference_p95_midi": 61.51999995643513,
+        "lower_error_semitones": -0.1650003795509818,
+        "upper_error_semitones": 0.04000004356487352
+      },
+      "m5_arpeggios_c_fast_piano_a": {
+        "measured_min_midi": 47.45,
+        "measured_max_midi": 59.85,
+        "reference_p05_midi": 47.10000076273803,
+        "reference_p95_midi": 59.56000007313422,
+        "lower_error_semitones": 0.3499992372619758,
+        "upper_error_semitones": 0.28999992686578224
+      },
+      "m5_scales_straight_e": {
+        "measured_min_midi": 47.32,
+        "measured_max_midi": 61.43,
+        "reference_p05_midi": 47.42500021153785,
+        "reference_p95_midi": 61.30000012138562,
+        "lower_error_semitones": -0.105000211537849,
+        "upper_error_semitones": 0.12999987861437745
+      },
+      "m5_long_forte_a": {
+        "measured_min_midi": 47.45,
+        "measured_max_midi": 74.79,
+        "reference_p05_midi": 47.20000038839527,
+        "reference_p95_midi": 65.39999978701783,
+        "lower_error_semitones": 0.2499996116047356,
+        "upper_error_semitones": 9.390000212982173
+      },
+      "m6_scales_belt_u": {
+        "measured_min_midi": 49.25,
+        "measured_max_midi": 63.54,
+        "reference_p05_midi": 49.200000122849616,
+        "reference_p95_midi": 62.65999993244708,
+        "lower_error_semitones": 0.04999987715038401,
+        "upper_error_semitones": 0.8800000675529205
+      },
+      "m6_arpeggios_vibrato_o": {
+        "measured_min_midi": 47.48,
+        "measured_max_midi": 60.49,
+        "reference_p05_midi": 47.42500021153785,
+        "reference_p95_midi": 60.30000002417728,
+        "lower_error_semitones": 0.05499978846214759,
+        "upper_error_semitones": 0.18999997582272243
+      },
+      "m6_scales_f_fast_forte_a": {
+        "measured_min_midi": 53.1,
+        "measured_max_midi": 66.6,
+        "reference_p05_midi": 53.00000042469291,
+        "reference_p95_midi": 66.46500002652854,
+        "lower_error_semitones": 0.0999995753070948,
+        "upper_error_semitones": 0.13499997347145154
+      },
+      "m6_scales_f_slow_piano_o": {
+        "measured_min_midi": 54.28,
+        "measured_max_midi": 67.92,
+        "reference_p05_midi": 54.30000040007083,
+        "reference_p95_midi": 67.90000006141088,
+        "lower_error_semitones": -0.020000400070827595,
+        "upper_error_semitones": 0.01999993858912319
+      },
+      "m6_arpeggios_lip_trill_i": {
+        "measured_min_midi": 48.2,
+        "measured_max_midi": 60.67,
+        "reference_p05_midi": 48.18999948805761,
+        "reference_p95_midi": 60.700000045563,
+        "lower_error_semitones": 0.010000511942394041,
+        "upper_error_semitones": -0.030000045562999844
+      },
+      "m7_scales_f_fast_piano_u": {
+        "measured_min_midi": 51.89,
+        "measured_max_midi": 66.94,
+        "reference_p05_midi": 51.8999999003192,
+        "reference_p95_midi": 66.92000009217209,
+        "lower_error_semitones": -0.00999990031920106,
+        "upper_error_semitones": 0.01999990782790917
+      },
+      "m7_scales_belt_e": {
+        "measured_min_midi": 47.57,
+        "measured_max_midi": 61.46,
+        "reference_p05_midi": 47.40000013020563,
+        "reference_p95_midi": 61.16500003930592,
+        "lower_error_semitones": 0.169999869794367,
+        "upper_error_semitones": 0.29499996069407786
+      },
+      "m7_long_forte_o": {
+        "measured_min_midi": 47.24,
+        "measured_max_midi": 77.45,
+        "reference_p05_midi": 47.40000013020563,
+        "reference_p95_midi": 65.39999978701783,
+        "lower_error_semitones": -0.1600001302056313,
+        "upper_error_semitones": 12.05000021298217
+      },
+      "m7_scales_c_fast_forte_i": {
+        "measured_min_midi": 46.85,
+        "measured_max_midi": 61.36,
+        "reference_p05_midi": 46.97000066210531,
+        "reference_p95_midi": 60.930000028476826,
+        "lower_error_semitones": -0.12000066210531202,
+        "upper_error_semitones": 0.4299999715231735
+      },
+      "m7_scales_f_slow_piano_a": {
+        "measured_min_midi": 51.59,
+        "measured_max_midi": 66.14,
+        "reference_p05_midi": 51.799999920141495,
+        "reference_p95_midi": 66.02999993075342,
+        "lower_error_semitones": -0.2099999201414917,
+        "upper_error_semitones": 0.11000006924658123
+      },
+      "m8_long_trillo_e": {
+        "measured_min_midi": 46.76,
+        "measured_max_midi": 65.17,
+        "reference_p05_midi": 46.79999972660244,
+        "reference_p95_midi": 65.0799999859135,
+        "lower_error_semitones": -0.03999972660243856,
+        "upper_error_semitones": 0.09000001408649894
+      },
+      "m8_scales_straight_a": {
+        "measured_min_midi": 47.68,
+        "measured_max_midi": 61.82,
+        "reference_p05_midi": 47.7000003579557,
+        "reference_p95_midi": 61.63999983820211,
+        "lower_error_semitones": -0.020000357955701986,
+        "upper_error_semitones": 0.18000016179789213
+      },
+      "m8_long_trill_i": {
+        "measured_min_midi": 48.24,
+        "measured_max_midi": 67.87,
+        "reference_p05_midi": 48.400000452138904,
+        "reference_p95_midi": 67.8850000757543,
+        "lower_error_semitones": -0.16000045213890246,
+        "upper_error_semitones": -0.015000075754301179
+      },
+      "m8_long_forte_o": {
+        "measured_min_midi": 47.57,
+        "measured_max_midi": 72.64,
+        "reference_p05_midi": 47.60000073605542,
+        "reference_p95_midi": 65.79999979632787,
+        "lower_error_semitones": -0.03000073605542042,
+        "upper_error_semitones": 6.840000203672133
+      },
+      "m8_scales_vibrato_u": {
+        "measured_min_midi": 48.08,
+        "measured_max_midi": 71.95,
+        "reference_p05_midi": 47.9999996492477,
+        "reference_p95_midi": 61.36000018596287,
+        "lower_error_semitones": 0.08000035075230016,
+        "upper_error_semitones": 10.589999814037135
+      },
+      "m9_arpeggios_breathy_e": {
+        "measured_min_midi": 59.58,
+        "measured_max_midi": 71.95,
+        "reference_p05_midi": 59.40000013020563,
+        "reference_p95_midi": 71.80000004134322,
+        "lower_error_semitones": 0.179999869794365,
+        "upper_error_semitones": 0.14999995865677818
+      },
+      "m9_long_trill_i": {
+        "measured_min_midi": 59.23,
+        "measured_max_midi": 73.06,
+        "reference_p05_midi": 58.89999990278713,
+        "reference_p95_midi": 73.30000012138562,
+        "lower_error_semitones": 0.33000009721286716,
+        "upper_error_semitones": -0.24000012138562
+      },
+      "m9_scales_f_fast_forte_a": {
+        "measured_min_midi": 51.59,
+        "measured_max_midi": 67.05,
+        "reference_p05_midi": 50.974999786504654,
+        "reference_p95_midi": 66.52500013193517,
+        "lower_error_semitones": 0.6150002134953496,
+        "upper_error_semitones": 0.5249998680648247
+      },
+      "m9_long_forte_a": {
+        "measured_min_midi": 59.38,
+        "measured_max_midi": 83.59,
+        "reference_p05_midi": 59.199999695377656,
+        "reference_p95_midi": 72.20000013487557,
+        "lower_error_semitones": 0.18000030462234662,
+        "upper_error_semitones": 11.389999865124437
+      },
+      "m9_scales_f_slow_piano_u": {
+        "measured_min_midi": 52.27,
+        "measured_max_midi": 66.21,
+        "reference_p05_midi": 52.36500004676298,
+        "reference_p95_midi": 65.43499986639874,
+        "lower_error_semitones": -0.09500004676297635,
+        "upper_error_semitones": 0.7750001336012531
+      }
+    }
+  }
+}

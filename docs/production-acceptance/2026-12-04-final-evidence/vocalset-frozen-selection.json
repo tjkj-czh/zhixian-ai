@@ -1,0 +1,902 @@
+[
+  {
+    "name": "f1_scales_breathy_i",
+    "singer": "f1",
+    "technique": "breathy",
+    "audio_member": "FULL/female1/scales/breathy/f1_scales_breathy_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/breathy/f1_scales_breathy_i.csv",
+    "audio_zip_crc32": 3535116280,
+    "label_zip_crc32": 3833291770
+  },
+  {
+    "name": "f1_scales_c_slow_piano_i",
+    "singer": "f1",
+    "technique": "slow_piano",
+    "audio_member": "FULL/female1/scales/slow_piano/f1_scales_c_slow_piano_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_piano/f1_scales_c_slow_piano_i.csv",
+    "audio_zip_crc32": 2546454371,
+    "label_zip_crc32": 816518296
+  },
+  {
+    "name": "f1_scales_f_fast_piano_o",
+    "singer": "f1",
+    "technique": "fast_piano",
+    "audio_member": "FULL/female1/scales/fast_piano/f1_scales_f_fast_piano_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f1_scales_f_fast_piano_o.csv",
+    "audio_zip_crc32": 4016127642,
+    "label_zip_crc32": 207937594
+  },
+  {
+    "name": "f1_long_messa_u",
+    "singer": "f1",
+    "technique": "messa",
+    "audio_member": "FULL/female1/long_tones/messa/f1_long_messa_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/messa/f1_long_messa_u.csv",
+    "audio_zip_crc32": 1313729268,
+    "label_zip_crc32": 2148509522
+  },
+  {
+    "name": "f1_arpeggios_c_slow_forte_e",
+    "singer": "f1",
+    "technique": "slow_forte",
+    "audio_member": "FULL/female1/arpeggios/slow_forte/f1_arpeggios_c_slow_forte_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_forte/f1_arpeggios_c_slow_forte_e.csv",
+    "audio_zip_crc32": 1102783788,
+    "label_zip_crc32": 89738319
+  },
+  {
+    "name": "f2_arpeggios_f_slow_piano_u",
+    "singer": "f2",
+    "technique": "slow_piano",
+    "audio_member": "FULL/female2/arpeggios/slow_piano/f2_arpeggios_f_slow_piano_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_piano/f2_arpeggios_f_slow_piano_u.csv",
+    "audio_zip_crc32": 3683936062,
+    "label_zip_crc32": 1344274760
+  },
+  {
+    "name": "f2_scales_f_fast_forte_e",
+    "singer": "f2",
+    "technique": "fast_forte",
+    "audio_member": "FULL/female2/scales/fast_forte/f2_scales_f_fast_forte_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f2_scales_f_fast_forte_e.csv",
+    "audio_zip_crc32": 3713090611,
+    "label_zip_crc32": 4289704902
+  },
+  {
+    "name": "f2_scales_f_fast_piano_o",
+    "singer": "f2",
+    "technique": "fast_piano",
+    "audio_member": "FULL/female2/scales/fast_piano/f2_scales_f_fast_piano_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f2_scales_f_fast_piano_o.csv",
+    "audio_zip_crc32": 3480249898,
+    "label_zip_crc32": 3821469822
+  },
+  {
+    "name": "f2_arpeggios_belt_o",
+    "singer": "f2",
+    "technique": "belt",
+    "audio_member": "FULL/female2/arpeggios/belt/f2_arpeggios_belt_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/f2_arpeggios_belt_o.csv",
+    "audio_zip_crc32": 3537876842,
+    "label_zip_crc32": 880463931
+  },
+  {
+    "name": "f2_scales_f_slow_forte_i",
+    "singer": "f2",
+    "technique": "slow_forte",
+    "audio_member": "FULL/female2/scales/slow_forte/f2_scales_f_slow_forte_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_forte/f2_scales_f_slow_forte_i.csv",
+    "audio_zip_crc32": 1694320908,
+    "label_zip_crc32": 1052182455
+  },
+  {
+    "name": "f3_arpeggios_f_slow_piano_a",
+    "singer": "f3",
+    "technique": "slow_piano",
+    "audio_member": "FULL/female3/arpeggios/slow_piano/f3_arpeggios_f_slow_piano_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_piano/f3_arpeggios_f_slow_piano_a.csv",
+    "audio_zip_crc32": 949817275,
+    "label_zip_crc32": 1662318056
+  },
+  {
+    "name": "f3_scales_breathy_a",
+    "singer": "f3",
+    "technique": "breathy",
+    "audio_member": "FULL/female3/scales/breathy/f3_scales_breathy_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/breathy/f3_scales_breathy_a.csv",
+    "audio_zip_crc32": 2251147328,
+    "label_zip_crc32": 2716826141
+  },
+  {
+    "name": "f3_long_straight_e",
+    "singer": "f3",
+    "technique": "straight",
+    "audio_member": "FULL/female3/long_tones/straight/f3_long_straight_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f3_long_straight_e.csv",
+    "audio_zip_crc32": 2185458394,
+    "label_zip_crc32": 3879283390
+  },
+  {
+    "name": "f3_long_trill_a",
+    "singer": "f3",
+    "technique": "trill",
+    "audio_member": "FULL/female3/long_tones/trill/f3_long_trill_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trill/f3_long_trill_a.csv",
+    "audio_zip_crc32": 1844520605,
+    "label_zip_crc32": 4133146356
+  },
+  {
+    "name": "f3_scales_f_fast_forte_a",
+    "singer": "f3",
+    "technique": "fast_forte",
+    "audio_member": "FULL/female3/scales/fast_forte/f3_scales_f_fast_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f3_scales_f_fast_forte_a.csv",
+    "audio_zip_crc32": 456714017,
+    "label_zip_crc32": 837657153
+  },
+  {
+    "name": "f4_arpeggios_c_fast_piano_o",
+    "singer": "f4",
+    "technique": "fast_piano",
+    "audio_member": "FULL/female4/arpeggios/fast_piano/f4_arpeggios_c_fast_piano_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/f4_arpeggios_c_fast_piano_o.csv",
+    "audio_zip_crc32": 246370372,
+    "label_zip_crc32": 3325858441
+  },
+  {
+    "name": "f4_arpeggios_vibrato_e",
+    "singer": "f4",
+    "technique": "vibrato",
+    "audio_member": "FULL/female4/arpeggios/vibrato/f4_arpeggios_vibrato_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f4_arpeggios_vibrato_e.csv",
+    "audio_zip_crc32": 3045743556,
+    "label_zip_crc32": 3345781260
+  },
+  {
+    "name": "f4_long_straight_u",
+    "singer": "f4",
+    "technique": "straight",
+    "audio_member": "FULL/female4/long_tones/straight/f4_long_straight_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f4_long_straight_u.csv",
+    "audio_zip_crc32": 973702522,
+    "label_zip_crc32": 938869596
+  },
+  {
+    "name": "f4_scales_lip_trill_o",
+    "singer": "f4",
+    "technique": "lip_trill",
+    "audio_member": "FULL/female4/scales/lip_trill/f4_scales_lip_trill_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f4_scales_lip_trill_o.csv",
+    "audio_zip_crc32": 71701549,
+    "label_zip_crc32": 2672181150
+  },
+  {
+    "name": "f4_arpeggios_c_fast_forte_o",
+    "singer": "f4",
+    "technique": "fast_forte",
+    "audio_member": "FULL/female4/arpeggios/fast_forte/f4_arpeggios_c_fast_forte_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f4_arpeggios_c_fast_forte_o.csv",
+    "audio_zip_crc32": 3730567262,
+    "label_zip_crc32": 4255346690
+  },
+  {
+    "name": "f5_scales_f_slow_piano_e",
+    "singer": "f5",
+    "technique": "slow_piano",
+    "audio_member": "FULL/female5/scales/slow_piano/f5_scales_f_slow_piano_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_piano/f5_scales_f_slow_piano_e.csv",
+    "audio_zip_crc32": 3705791008,
+    "label_zip_crc32": 311990867
+  },
+  {
+    "name": "f5_scales_f_slow_forte_o",
+    "singer": "f5",
+    "technique": "slow_forte",
+    "audio_member": "FULL/female5/scales/slow_forte/f5_scales_f_slow_forte_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_forte/f5_scales_f_slow_forte_o.csv",
+    "audio_zip_crc32": 1605248944,
+    "label_zip_crc32": 406353085
+  },
+  {
+    "name": "f5_arpeggios_belt_u",
+    "singer": "f5",
+    "technique": "belt",
+    "audio_member": "FULL/female5/arpeggios/belt/f5_arpeggios_belt_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/f5_arpeggios_belt_u.csv",
+    "audio_zip_crc32": 963381973,
+    "label_zip_crc32": 3092556338
+  },
+  {
+    "name": "f5_arpeggios_breathy_u",
+    "singer": "f5",
+    "technique": "breathy",
+    "audio_member": "FULL/female5/arpeggios/breathy/f5_arpeggios_breathy_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/breathy/f5_arpeggios_breathy_u.csv",
+    "audio_zip_crc32": 244409418,
+    "label_zip_crc32": 366865970
+  },
+  {
+    "name": "f5_scales_lip_trill_o",
+    "singer": "f5",
+    "technique": "lip_trill",
+    "audio_member": "FULL/female5/scales/lip_trill/f5_scales_lip_trill_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f5_scales_lip_trill_o.csv",
+    "audio_zip_crc32": 1926602135,
+    "label_zip_crc32": 1526855834
+  },
+  {
+    "name": "f6_long_trill_i",
+    "singer": "f6",
+    "technique": "trill",
+    "audio_member": "FULL/female6/long_tones/trill/f6_long_trill_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trill/f6_long_trill_i.csv",
+    "audio_zip_crc32": 745467606,
+    "label_zip_crc32": 3279750784
+  },
+  {
+    "name": "f6_scales_belt_a",
+    "singer": "f6",
+    "technique": "belt",
+    "audio_member": "FULL/female6/scales/belt/f6_scales_belt_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/f6_scales_belt_a.csv",
+    "audio_zip_crc32": 3656349284,
+    "label_zip_crc32": 3033000048
+  },
+  {
+    "name": "f6_scales_f_fast_forte_o",
+    "singer": "f6",
+    "technique": "fast_forte",
+    "audio_member": "FULL/female6/scales/fast_forte/f6_scales_f_fast_forte_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f6_scales_f_fast_forte_o.csv",
+    "audio_zip_crc32": 2372257393,
+    "label_zip_crc32": 227541068
+  },
+  {
+    "name": "f6_scales_breathy_u",
+    "singer": "f6",
+    "technique": "breathy",
+    "audio_member": "FULL/female6/scales/breathy/f6_scales_breathy_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/breathy/f6_scales_breathy_u.csv",
+    "audio_zip_crc32": 3396394688,
+    "label_zip_crc32": 392064819
+  },
+  {
+    "name": "f6_long_forte_u",
+    "singer": "f6",
+    "technique": "forte",
+    "audio_member": "FULL/female6/long_tones/forte/f6_long_forte_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/forte/f6_long_forte_u.csv",
+    "audio_zip_crc32": 487602728,
+    "label_zip_crc32": 3600599184
+  },
+  {
+    "name": "f7_arpeggios_breathy_a",
+    "singer": "f7",
+    "technique": "breathy",
+    "audio_member": "FULL/female7/arpeggios/breathy/f7_arpeggios_breathy_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/breathy/f7_arpeggios_breathy_a.csv",
+    "audio_zip_crc32": 1198623427,
+    "label_zip_crc32": 1770986158
+  },
+  {
+    "name": "f7_arpeggios_vibrato_u",
+    "singer": "f7",
+    "technique": "vibrato",
+    "audio_member": "FULL/female7/arpeggios/vibrato/f7_arpeggios_vibrato_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f7_arpeggios_vibrato_u.csv",
+    "audio_zip_crc32": 1580367721,
+    "label_zip_crc32": 2731871814
+  },
+  {
+    "name": "f7_scales_lip_trill_i",
+    "singer": "f7",
+    "technique": "lip_trill",
+    "audio_member": "FULL/female7/scales/lip_trill/f7_scales_lip_trill_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f7_scales_lip_trill_i.csv",
+    "audio_zip_crc32": 2694453704,
+    "label_zip_crc32": 4244468243
+  },
+  {
+    "name": "f7_scales_c_slow_piano_i",
+    "singer": "f7",
+    "technique": "slow_piano",
+    "audio_member": "FULL/female7/scales/slow_piano/f7_scales_c_slow_piano_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_piano/f7_scales_c_slow_piano_i.csv",
+    "audio_zip_crc32": 1438673399,
+    "label_zip_crc32": 1386446768
+  },
+  {
+    "name": "f7_long_messa_e",
+    "singer": "f7",
+    "technique": "messa",
+    "audio_member": "FULL/female7/long_tones/messa/f7_long_messa_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/messa/f7_long_messa_e.csv",
+    "audio_zip_crc32": 179724900,
+    "label_zip_crc32": 2305833466
+  },
+  {
+    "name": "f8_arpeggios_lip_trill_i",
+    "singer": "f8",
+    "technique": "lip_trill",
+    "audio_member": "FULL/female8/arpeggios/lip_trill/f8_arpeggios_lip_trill_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f8_arpeggios_lip_trill_i.csv",
+    "audio_zip_crc32": 975919902,
+    "label_zip_crc32": 764744031
+  },
+  {
+    "name": "f8_long_straight_o",
+    "singer": "f8",
+    "technique": "straight",
+    "audio_member": "FULL/female8/long_tones/straight/f8_long_straight_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/f8_long_straight_o.csv",
+    "audio_zip_crc32": 1526233544,
+    "label_zip_crc32": 2500896729
+  },
+  {
+    "name": "f8_arpeggios_vibrato_o",
+    "singer": "f8",
+    "technique": "vibrato",
+    "audio_member": "FULL/female8/arpeggios/vibrato/f8_arpeggios_vibrato_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/f8_arpeggios_vibrato_o.csv",
+    "audio_zip_crc32": 22905622,
+    "label_zip_crc32": 4089244077
+  },
+  {
+    "name": "f8_arpeggios_c_slow_piano_u",
+    "singer": "f8",
+    "technique": "slow_piano",
+    "audio_member": "FULL/female8/arpeggios/slow_piano/f8_arpeggios_c_slow_piano_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_piano/f8_arpeggios_c_slow_piano_u.csv",
+    "audio_zip_crc32": 2831855647,
+    "label_zip_crc32": 3221475726
+  },
+  {
+    "name": "f8_scales_c_fast_forte_e",
+    "singer": "f8",
+    "technique": "fast_forte",
+    "audio_member": "FULL/female8/scales/fast_forte/f8_scales_c_fast_forte_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/f8_scales_c_fast_forte_e.csv",
+    "audio_zip_crc32": 2901209683,
+    "label_zip_crc32": 2229924515
+  },
+  {
+    "name": "f9_scales_lip_trill_o",
+    "singer": "f9",
+    "technique": "lip_trill",
+    "audio_member": "FULL/female9/scales/lip_trill/f9_scales_lip_trill_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/f9_scales_lip_trill_o.csv",
+    "audio_zip_crc32": 2382468143,
+    "label_zip_crc32": 2247699471
+  },
+  {
+    "name": "f9_arpeggios_breathy_e",
+    "singer": "f9",
+    "technique": "breathy",
+    "audio_member": "FULL/female9/arpeggios/breathy/f9_arpeggios_breathy_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/breathy/f9_arpeggios_breathy_e.csv",
+    "audio_zip_crc32": 2332191684,
+    "label_zip_crc32": 2202039640
+  },
+  {
+    "name": "f9_scales_c_slow_piano_e",
+    "singer": "f9",
+    "technique": "slow_piano",
+    "audio_member": "FULL/female9/scales/slow_piano/f9_scales_c_slow_piano_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_piano/f9_scales_c_slow_piano_e.csv",
+    "audio_zip_crc32": 3032645253,
+    "label_zip_crc32": 3879674092
+  },
+  {
+    "name": "f9_long_messa_a",
+    "singer": "f9",
+    "technique": "messa",
+    "audio_member": "FULL/female9/long_tones/messa/f9_long_messa_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/messa/f9_long_messa_a.csv",
+    "audio_zip_crc32": 3299606690,
+    "label_zip_crc32": 810282222
+  },
+  {
+    "name": "f9_long_trill_a",
+    "singer": "f9",
+    "technique": "trill",
+    "audio_member": "FULL/female9/long_tones/trill/f9_long_trill_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trill/f9_long_trill_a.csv",
+    "audio_zip_crc32": 1393593844,
+    "label_zip_crc32": 1124962869
+  },
+  {
+    "name": "m1_arpeggios_straight_u",
+    "singer": "m1",
+    "technique": "straight",
+    "audio_member": "FULL/male1/arpeggios/straight/m1_arpeggios_straight_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m1_arpeggios_straight_u.csv",
+    "audio_zip_crc32": 4015606781,
+    "label_zip_crc32": 56122430
+  },
+  {
+    "name": "m1_arpeggios_c_slow_piano_o",
+    "singer": "m1",
+    "technique": "slow_piano",
+    "audio_member": "FULL/male1/arpeggios/slow_piano/m1_arpeggios_c_slow_piano_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_piano/m1_arpeggios_c_slow_piano_o.csv",
+    "audio_zip_crc32": 2689603926,
+    "label_zip_crc32": 2361198988
+  },
+  {
+    "name": "m1_arpeggios_belt_u",
+    "singer": "m1",
+    "technique": "belt",
+    "audio_member": "FULL/male1/arpeggios/belt/m1_arpeggios_belt_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/m1_arpeggios_belt_u.csv",
+    "audio_zip_crc32": 2060125119,
+    "label_zip_crc32": 1698559258
+  },
+  {
+    "name": "m1_scales_c_fast_piano_a",
+    "singer": "m1",
+    "technique": "fast_piano",
+    "audio_member": "FULL/male1/scales/fast_piano/m1_scales_c_fast_piano_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m1_scales_c_fast_piano_a.csv",
+    "audio_zip_crc32": 1687413740,
+    "label_zip_crc32": 1992178380
+  },
+  {
+    "name": "m1_scales_lip_trill_a",
+    "singer": "m1",
+    "technique": "lip_trill",
+    "audio_member": "FULL/male1/scales/lip_trill/m1_scales_lip_trill_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m1_scales_lip_trill_a.csv",
+    "audio_zip_crc32": 3743790488,
+    "label_zip_crc32": 3212989559
+  },
+  {
+    "name": "m10_arpeggios_breathy_o",
+    "singer": "m10",
+    "technique": "breathy",
+    "audio_member": "FULL/male10/arpeggios/breathy/m10_arpeggios_breathy_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/breathy/m10_arpeggios_breathy_o.csv",
+    "audio_zip_crc32": 1132347629,
+    "label_zip_crc32": 3053663766
+  },
+  {
+    "name": "m10_arpeggios_c_slow_piano_e",
+    "singer": "m10",
+    "technique": "slow_piano",
+    "audio_member": "FULL/male10/arpeggios/slow_piano/m10_arpeggios_c_slow_piano_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_piano/m10_arpeggios_c_slow_piano_e.csv",
+    "audio_zip_crc32": 1659139163,
+    "label_zip_crc32": 250698506
+  },
+  {
+    "name": "m10_long_straight_i",
+    "singer": "m10",
+    "technique": "straight",
+    "audio_member": "FULL/male10/long_tones/straight/m10_long_straight_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m10_long_straight_i.csv",
+    "audio_zip_crc32": 1153902935,
+    "label_zip_crc32": 2797740268
+  },
+  {
+    "name": "m10_long_messa_a",
+    "singer": "m10",
+    "technique": "messa",
+    "audio_member": "FULL/male10/long_tones/messa/m10_long_messa_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/messa/m10_long_messa_a.csv",
+    "audio_zip_crc32": 3457391872,
+    "label_zip_crc32": 2615583914
+  },
+  {
+    "name": "m10_arpeggios_lip_trill_u",
+    "singer": "m10",
+    "technique": "lip_trill",
+    "audio_member": "FULL/male10/arpeggios/lip_trill/m10_arpeggios_lip_trill_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m10_arpeggios_lip_trill_u.csv",
+    "audio_zip_crc32": 2627369555,
+    "label_zip_crc32": 3813579454
+  },
+  {
+    "name": "m11_long_trill_u",
+    "singer": "m11",
+    "technique": "trill",
+    "audio_member": "FULL/male11/long_tones/trill/m11_long_trill_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trill/m11_long_trill_u.csv",
+    "audio_zip_crc32": 3045528070,
+    "label_zip_crc32": 45356119
+  },
+  {
+    "name": "m11_scales_f_fast_piano_u",
+    "singer": "m11",
+    "technique": "fast_piano",
+    "audio_member": "FULL/male11/scales/fast_piano/m11_scales_f_fast_piano_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m11_scales_f_fast_piano_u.csv",
+    "audio_zip_crc32": 4014486513,
+    "label_zip_crc32": 1428856499
+  },
+  {
+    "name": "m11_arpeggios_breathy_a",
+    "singer": "m11",
+    "technique": "breathy",
+    "audio_member": "FULL/male11/arpeggios/breathy/m11_arpeggios_breathy_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/breathy/m11_arpeggios_breathy_a.csv",
+    "audio_zip_crc32": 3491550637,
+    "label_zip_crc32": 2258799527
+  },
+  {
+    "name": "m11_arpeggios_belt_o",
+    "singer": "m11",
+    "technique": "belt",
+    "audio_member": "FULL/male11/arpeggios/belt/m11_arpeggios_belt_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/m11_arpeggios_belt_o.csv",
+    "audio_zip_crc32": 4261476686,
+    "label_zip_crc32": 3482015913
+  },
+  {
+    "name": "m11_arpeggios_vibrato_u",
+    "singer": "m11",
+    "technique": "vibrato",
+    "audio_member": "FULL/male11/arpeggios/vibrato/m11_arpeggios_vibrato_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m11_arpeggios_vibrato_u.csv",
+    "audio_zip_crc32": 1068327744,
+    "label_zip_crc32": 361693013
+  },
+  {
+    "name": "m2_arpeggios_c_slow_piano_e",
+    "singer": "m2",
+    "technique": "slow_piano",
+    "audio_member": "FULL/male2/arpeggios/slow_piano/m2_arpeggios_c_slow_piano_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_piano/m2_arpeggios_c_slow_piano_e.csv",
+    "audio_zip_crc32": 70756335,
+    "label_zip_crc32": 2403307370
+  },
+  {
+    "name": "m2_arpeggios_vibrato_a",
+    "singer": "m2",
+    "technique": "vibrato",
+    "audio_member": "FULL/male2/arpeggios/vibrato/m2_arpeggios_vibrato_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m2_arpeggios_vibrato_a.csv",
+    "audio_zip_crc32": 2640756387,
+    "label_zip_crc32": 4040059850
+  },
+  {
+    "name": "m2_arpeggios_c_slow_forte_o",
+    "singer": "m2",
+    "technique": "slow_forte",
+    "audio_member": "FULL/male2/arpeggios/slow_forte/m2_arpeggios_c_slow_forte_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_forte/m2_arpeggios_c_slow_forte_o.csv",
+    "audio_zip_crc32": 3250737420,
+    "label_zip_crc32": 4233672851
+  },
+  {
+    "name": "m2_arpeggios_straight_u",
+    "singer": "m2",
+    "technique": "straight",
+    "audio_member": "FULL/male2/arpeggios/straight/m2_arpeggios_straight_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m2_arpeggios_straight_u.csv",
+    "audio_zip_crc32": 428053301,
+    "label_zip_crc32": 3107269030
+  },
+  {
+    "name": "m2_scales_belt_o",
+    "singer": "m2",
+    "technique": "belt",
+    "audio_member": "FULL/male2/scales/belt/m2_scales_belt_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/m2_scales_belt_o.csv",
+    "audio_zip_crc32": 3326892124,
+    "label_zip_crc32": 4253427699
+  },
+  {
+    "name": "m3_scales_belt_u",
+    "singer": "m3",
+    "technique": "belt",
+    "audio_member": "FULL/male3/scales/belt/m3_scales_belt_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/m3_scales_belt_u.csv",
+    "audio_zip_crc32": 2186406924,
+    "label_zip_crc32": 1587048412
+  },
+  {
+    "name": "m3_scales_f_fast_piano_e",
+    "singer": "m3",
+    "technique": "fast_piano",
+    "audio_member": "FULL/male3/scales/fast_piano/m3_scales_f_fast_piano_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m3_scales_f_fast_piano_e.csv",
+    "audio_zip_crc32": 1266930304,
+    "label_zip_crc32": 1368009039
+  },
+  {
+    "name": "m3_arpeggios_breathy_e",
+    "singer": "m3",
+    "technique": "breathy",
+    "audio_member": "FULL/male3/arpeggios/breathy/m3_arpeggios_breathy_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/breathy/m3_arpeggios_breathy_e.csv",
+    "audio_zip_crc32": 466319868,
+    "label_zip_crc32": 2740357108
+  },
+  {
+    "name": "m3_long_forte_i",
+    "singer": "m3",
+    "technique": "forte",
+    "audio_member": "FULL/male3/long_tones/forte/m3_long_forte_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/forte/m3_long_forte_i.csv",
+    "audio_zip_crc32": 874412026,
+    "label_zip_crc32": 1425093020
+  },
+  {
+    "name": "m3_arpeggios_vibrato_u",
+    "singer": "m3",
+    "technique": "vibrato",
+    "audio_member": "FULL/male3/arpeggios/vibrato/m3_arpeggios_vibrato_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m3_arpeggios_vibrato_u.csv",
+    "audio_zip_crc32": 1898986919,
+    "label_zip_crc32": 4093958686
+  },
+  {
+    "name": "m4_long_trillo_o",
+    "singer": "m4",
+    "technique": "trillo",
+    "audio_member": "FULL/male4/long_tones/trillo/m4_long_trillo_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m4_long_trillo_o.csv",
+    "audio_zip_crc32": 2264683591,
+    "label_zip_crc32": 3643697862
+  },
+  {
+    "name": "m4_arpeggios_vibrato_o",
+    "singer": "m4",
+    "technique": "vibrato",
+    "audio_member": "FULL/male4/arpeggios/vibrato/m4_arpeggios_vibrato_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m4_arpeggios_vibrato_o.csv",
+    "audio_zip_crc32": 2235561742,
+    "label_zip_crc32": 2876218427
+  },
+  {
+    "name": "m4_long_messa_e",
+    "singer": "m4",
+    "technique": "messa",
+    "audio_member": "FULL/male4/long_tones/messa/m4_long_messa_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/messa/m4_long_messa_e.csv",
+    "audio_zip_crc32": 1136682774,
+    "label_zip_crc32": 3430687916
+  },
+  {
+    "name": "m4_arpeggios_f_slow_piano_i",
+    "singer": "m4",
+    "technique": "slow_piano",
+    "audio_member": "FULL/male4/arpeggios/slow_piano/m4_arpeggios_f_slow_piano_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_piano/m4_arpeggios_f_slow_piano_i.csv",
+    "audio_zip_crc32": 996886740,
+    "label_zip_crc32": 478005410
+  },
+  {
+    "name": "m4_scales_breathy_u",
+    "singer": "m4",
+    "technique": "breathy",
+    "audio_member": "FULL/male4/scales/breathy/m4_scales_breathy_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/breathy/m4_scales_breathy_u.csv",
+    "audio_zip_crc32": 4107098246,
+    "label_zip_crc32": 1562060736
+  },
+  {
+    "name": "m5_scales_belt_i",
+    "singer": "m5",
+    "technique": "belt",
+    "audio_member": "FULL/male5/scales/belt/m5_scales_belt_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/m5_scales_belt_i.csv",
+    "audio_zip_crc32": 4080323129,
+    "label_zip_crc32": 695001872
+  },
+  {
+    "name": "m5_scales_breathy_e",
+    "singer": "m5",
+    "technique": "breathy",
+    "audio_member": "FULL/male5/scales/breathy/m5_scales_breathy_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/breathy/m5_scales_breathy_e.csv",
+    "audio_zip_crc32": 3114725671,
+    "label_zip_crc32": 2052430351
+  },
+  {
+    "name": "m5_arpeggios_c_fast_piano_a",
+    "singer": "m5",
+    "technique": "fast_piano",
+    "audio_member": "FULL/male5/arpeggios/fast_piano/m5_arpeggios_c_fast_piano_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m5_arpeggios_c_fast_piano_a.csv",
+    "audio_zip_crc32": 3674697742,
+    "label_zip_crc32": 3503393402
+  },
+  {
+    "name": "m5_scales_straight_e",
+    "singer": "m5",
+    "technique": "straight",
+    "audio_member": "FULL/male5/scales/straight/m5_scales_straight_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m5_scales_straight_e.csv",
+    "audio_zip_crc32": 13921526,
+    "label_zip_crc32": 2740376177
+  },
+  {
+    "name": "m5_long_forte_a",
+    "singer": "m5",
+    "technique": "forte",
+    "audio_member": "FULL/male5/long_tones/forte/m5_long_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/forte/m5_long_forte_a.csv",
+    "audio_zip_crc32": 1072869886,
+    "label_zip_crc32": 2781793876
+  },
+  {
+    "name": "m6_scales_belt_u",
+    "singer": "m6",
+    "technique": "belt",
+    "audio_member": "FULL/male6/scales/belt/m6_scales_belt_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/m6_scales_belt_u.csv",
+    "audio_zip_crc32": 2678392549,
+    "label_zip_crc32": 3354815465
+  },
+  {
+    "name": "m6_arpeggios_vibrato_o",
+    "singer": "m6",
+    "technique": "vibrato",
+    "audio_member": "FULL/male6/arpeggios/vibrato/m6_arpeggios_vibrato_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m6_arpeggios_vibrato_o.csv",
+    "audio_zip_crc32": 1642759184,
+    "label_zip_crc32": 3831727351
+  },
+  {
+    "name": "m6_scales_f_fast_forte_a",
+    "singer": "m6",
+    "technique": "fast_forte",
+    "audio_member": "FULL/male6/scales/fast_forte/m6_scales_f_fast_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m6_scales_f_fast_forte_a.csv",
+    "audio_zip_crc32": 3888697945,
+    "label_zip_crc32": 2915676165
+  },
+  {
+    "name": "m6_scales_f_slow_piano_o",
+    "singer": "m6",
+    "technique": "slow_piano",
+    "audio_member": "FULL/male6/scales/slow_piano/m6_scales_f_slow_piano_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_piano/m6_scales_f_slow_piano_o.csv",
+    "audio_zip_crc32": 728293968,
+    "label_zip_crc32": 1767759921
+  },
+  {
+    "name": "m6_arpeggios_lip_trill_i",
+    "singer": "m6",
+    "technique": "lip_trill",
+    "audio_member": "FULL/male6/arpeggios/lip_trill/m6_arpeggios_lip_trill_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/lip_trill/m6_arpeggios_lip_trill_i.csv",
+    "audio_zip_crc32": 1520599941,
+    "label_zip_crc32": 247517397
+  },
+  {
+    "name": "m7_scales_f_fast_piano_u",
+    "singer": "m7",
+    "technique": "fast_piano",
+    "audio_member": "FULL/male7/scales/fast_piano/m7_scales_f_fast_piano_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_piano/m7_scales_f_fast_piano_u.csv",
+    "audio_zip_crc32": 2369441022,
+    "label_zip_crc32": 367364645
+  },
+  {
+    "name": "m7_scales_belt_e",
+    "singer": "m7",
+    "technique": "belt",
+    "audio_member": "FULL/male7/scales/belt/m7_scales_belt_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/belt/m7_scales_belt_e.csv",
+    "audio_zip_crc32": 3895981634,
+    "label_zip_crc32": 2539053393
+  },
+  {
+    "name": "m7_long_forte_o",
+    "singer": "m7",
+    "technique": "forte",
+    "audio_member": "FULL/male7/long_tones/forte/m7_long_forte_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/forte/m7_long_forte_o.csv",
+    "audio_zip_crc32": 3700145970,
+    "label_zip_crc32": 1367220659
+  },
+  {
+    "name": "m7_scales_c_fast_forte_i",
+    "singer": "m7",
+    "technique": "fast_forte",
+    "audio_member": "FULL/male7/scales/fast_forte/m7_scales_c_fast_forte_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m7_scales_c_fast_forte_i.csv",
+    "audio_zip_crc32": 3323805898,
+    "label_zip_crc32": 2097500875
+  },
+  {
+    "name": "m7_scales_f_slow_piano_a",
+    "singer": "m7",
+    "technique": "slow_piano",
+    "audio_member": "FULL/male7/scales/slow_piano/m7_scales_f_slow_piano_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_piano/m7_scales_f_slow_piano_a.csv",
+    "audio_zip_crc32": 4229640839,
+    "label_zip_crc32": 3049365967
+  },
+  {
+    "name": "m8_long_trillo_e",
+    "singer": "m8",
+    "technique": "trillo",
+    "audio_member": "FULL/male8/long_tones/trillo/m8_long_trillo_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trillo/m8_long_trillo_e.csv",
+    "audio_zip_crc32": 2324846556,
+    "label_zip_crc32": 2590896343
+  },
+  {
+    "name": "m8_scales_straight_a",
+    "singer": "m8",
+    "technique": "straight",
+    "audio_member": "FULL/male8/scales/straight/m8_scales_straight_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/straight/m8_scales_straight_a.csv",
+    "audio_zip_crc32": 3194464646,
+    "label_zip_crc32": 3457578564
+  },
+  {
+    "name": "m8_long_trill_i",
+    "singer": "m8",
+    "technique": "trill",
+    "audio_member": "FULL/male8/long_tones/trill/m8_long_trill_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trill/m8_long_trill_i.csv",
+    "audio_zip_crc32": 224812415,
+    "label_zip_crc32": 1215686397
+  },
+  {
+    "name": "m8_long_forte_o",
+    "singer": "m8",
+    "technique": "forte",
+    "audio_member": "FULL/male8/long_tones/forte/m8_long_forte_o.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/forte/m8_long_forte_o.csv",
+    "audio_zip_crc32": 2210862227,
+    "label_zip_crc32": 357100505
+  },
+  {
+    "name": "m8_scales_vibrato_u",
+    "singer": "m8",
+    "technique": "vibrato",
+    "audio_member": "FULL/male8/scales/vibrato/m8_scales_vibrato_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/vibrato/m8_scales_vibrato_u.csv",
+    "audio_zip_crc32": 402901002,
+    "label_zip_crc32": 3640417694
+  },
+  {
+    "name": "m9_arpeggios_breathy_e",
+    "singer": "m9",
+    "technique": "breathy",
+    "audio_member": "FULL/male9/arpeggios/breathy/m9_arpeggios_breathy_e.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/breathy/m9_arpeggios_breathy_e.csv",
+    "audio_zip_crc32": 1651304321,
+    "label_zip_crc32": 2886807144
+  },
+  {
+    "name": "m9_long_trill_i",
+    "singer": "m9",
+    "technique": "trill",
+    "audio_member": "FULL/male9/long_tones/trill/m9_long_trill_i.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/trill/m9_long_trill_i.csv",
+    "audio_zip_crc32": 3247914637,
+    "label_zip_crc32": 2554135576
+  },
+  {
+    "name": "m9_scales_f_fast_forte_a",
+    "singer": "m9",
+    "technique": "fast_forte",
+    "audio_member": "FULL/male9/scales/fast_forte/m9_scales_f_fast_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/fast_forte/m9_scales_f_fast_forte_a.csv",
+    "audio_zip_crc32": 3893795926,
+    "label_zip_crc32": 814105312
+  },
+  {
+    "name": "m9_long_forte_a",
+    "singer": "m9",
+    "technique": "forte",
+    "audio_member": "FULL/male9/long_tones/forte/m9_long_forte_a.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/forte/m9_long_forte_a.csv",
+    "audio_zip_crc32": 494002955,
+    "label_zip_crc32": 225623246
+  },
+  {
+    "name": "m9_scales_f_slow_piano_u",
+    "singer": "m9",
+    "technique": "slow_piano",
+    "audio_member": "FULL/male9/scales/slow_piano/m9_scales_f_slow_piano_u.wav",
+    "f0_member": "Annotated VocalSet/raw 1/csv/slow_piano/m9_scales_f_slow_piano_u.csv",
+    "audio_zip_crc32": 2132838649,
+    "label_zip_crc32": 3663509454
+  }
+]

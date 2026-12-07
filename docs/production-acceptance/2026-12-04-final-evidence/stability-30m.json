@@ -1,0 +1,22 @@
+{
+  "concurrency": 2,
+  "batch_interval_seconds": 4,
+  "workload": "5-second unique WAV uploads with deletion",
+  "seconds": 1863.0405861000036,
+  "requests": 596,
+  "business_successes": 596,
+  "expected_overload_rejections": 0,
+  "upload_status_counts": {
+    "200": 596
+  },
+  "upload_error_counts": {},
+  "delete_status_counts": {
+    "200": 596
+  },
+  "readiness_status_counts": {
+    "200": 298
+  },
+  "median_upload_seconds": 3.2278881999991427,
+  "p95_upload_seconds": 3.5691496999970695,
+  "peak_upload_seconds": 4.488948499998514
+}

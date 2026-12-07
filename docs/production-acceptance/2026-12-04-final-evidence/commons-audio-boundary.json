@@ -1,0 +1,79 @@
+{
+  "source": "https://commons.wikimedia.org/wiki/File:Wa_prindoz_vosse_bordon_Simon.ogg",
+  "performer": "Lucyin",
+  "license": "CC BY-SA 4.0",
+  "source_sha1": "a0697e8e01a184f8736678adce64840d59715549",
+  "excerpt": "Uninterrupted excerpt from source offset 1.2 s, decoded to mono PCM at 22050 Hz",
+  "results": [
+    {
+      "requested_duration_seconds": 2.95,
+      "status": 400,
+      "upload_seconds": 1.2569219000070007,
+      "analyzed_duration_seconds": null,
+      "error": "\u97f3\u9891\u592a\u77ed\uff083.0 \u79d2\uff09\uff0c\u81f3\u5c11\u9700\u8981 3 \u79d2",
+      "bytes": 130140,
+      "sha256": "4636f041531c4ef311aa3a5418a25687597e199c7942e89d1399471b1c388f32",
+      "profile_cleanup_status": null
+    },
+    {
+      "requested_duration_seconds": 3.05,
+      "status": 200,
+      "upload_seconds": 1.2217594999965513,
+      "analyzed_duration_seconds": 3.05,
+      "error": null,
+      "bytes": 134550,
+      "sha256": "be2935f71786ef76d64530cb6e409cc4571a01fe5263706a3b60390a07135655",
+      "profile_cleanup_status": 200
+    },
+    {
+      "requested_duration_seconds": 15,
+      "status": 200,
+      "upload_seconds": 1.2549625000028755,
+      "analyzed_duration_seconds": 15.0,
+      "error": null,
+      "bytes": 661544,
+      "sha256": "86a195b78448ee73e8b871cded2d0c2c1c9c256a31fd57bca48716c316cc3ace",
+      "profile_cleanup_status": 200
+    },
+    {
+      "requested_duration_seconds": 30,
+      "status": 200,
+      "upload_seconds": 1.3495761000012862,
+      "analyzed_duration_seconds": 30.0,
+      "error": null,
+      "bytes": 1323044,
+      "sha256": "ab5415c3d4e89ac77205a8e257a1ba5b2d6c9a4f1b28619d131ca48a0a029d71",
+      "profile_cleanup_status": 200
+    },
+    {
+      "requested_duration_seconds": 49.5,
+      "status": 200,
+      "upload_seconds": 1.3769680000041262,
+      "analyzed_duration_seconds": 49.5,
+      "error": null,
+      "bytes": 2182994,
+      "sha256": "3f63a28967d2c30a40484bb060b0dd8e2492f159f88df98fb3d8a349a6ddc699",
+      "profile_cleanup_status": 200
+    },
+    {
+      "requested_duration_seconds": 59.9,
+      "status": 200,
+      "upload_seconds": 1.3602123000018764,
+      "analyzed_duration_seconds": 59.9,
+      "error": null,
+      "bytes": 2641634,
+      "sha256": "bf67b543d7c7e8cbf5fbc805c41141f486e265e195ba78add44e172db07ff514",
+      "profile_cleanup_status": 200
+    },
+    {
+      "requested_duration_seconds": 60.2,
+      "status": 400,
+      "upload_seconds": 1.1815213999943808,
+      "analyzed_duration_seconds": null,
+      "error": "\u97f3\u9891\u8fc7\u957f\uff0860.2 \u79d2\uff09\uff0c\u6700\u957f\u652f\u6301 60 \u79d2",
+      "bytes": 2654864,
+      "sha256": "ab3222bc0f6090aa948e41f72cd1e8d8de75eb8901d3c3f4e66bc8e2193b1945",
+      "profile_cleanup_status": null
+    }
+  ]
+}

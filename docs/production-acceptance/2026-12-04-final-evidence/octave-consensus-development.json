@@ -1,0 +1,178 @@
+{
+  "purpose": "development only, VocalSet has pYIN-assisted reference labels",
+  "clips": 200,
+  "development_manifest_sha256": "a9ef946385a6836c0054b68f5609db6c9864603f6e4e7676396e5b700bcb92e2",
+  "method": "Correct upward YIN octave where Praat cross-correlation strength is at least 0.9 and the octave relation is consistent across adjacent frames.",
+  "frame_rate_hz": 22050,
+  "window_samples": 2048,
+  "hop_samples": 512,
+  "scores": {
+    "yin": {
+      "frames": 75491,
+      "reference_voiced_frames": 66080,
+      "voicing_recall": 0.9164194915254237,
+      "voicing_false_alarm": 0.03920943576665604,
+      "raw_pitch_accuracy_at_50_cents": 0.8080811138014528,
+      "raw_chroma_accuracy_at_50_cents": 0.8191888619854721,
+      "mean_absolute_cents_on_jointly_voiced_frames": 56.211130377000515,
+      "octave_error_rate_on_jointly_voiced_frames": 0.011873111283584061
+    },
+    "praat": {
+      "frames": 75491,
+      "reference_voiced_frames": 66080,
+      "voicing_recall": 0.9476543583535109,
+      "voicing_false_alarm": 0.03931569440017001,
+      "raw_pitch_accuracy_at_50_cents": 0.8322941888619855,
+      "raw_chroma_accuracy_at_50_cents": 0.8349878934624697,
+      "mean_absolute_cents_on_jointly_voiced_frames": 41.13707105560464,
+      "octave_error_rate_on_jointly_voiced_frames": 0.0028105587582440395
+    },
+    "octave_consensus": {
+      "frames": 75491,
+      "reference_voiced_frames": 66080,
+      "voicing_recall": 0.9164194915254237,
+      "voicing_false_alarm": 0.03920943576665604,
+      "raw_pitch_accuracy_at_50_cents": 0.8131053268765133,
+      "raw_chroma_accuracy_at_50_cents": 0.8191888619854721,
+      "mean_absolute_cents_on_jointly_voiced_frames": 49.474911086158215,
+      "octave_error_rate_on_jointly_voiced_frames": 0.006390673249995872
+    }
+  },
+  "bounds_p95_semitones": {
+    "yin": [
+      2.4070463314044535,
+      6.626636431936966
+    ],
+    "praat": [
+      0.857728870500341,
+      0.5332123602082306
+    ],
+    "octave_consensus": [
+      2.998182616136556,
+      4.85352409863149
+    ]
+  },
+  "octave_changes": [
+    {
+      "source": "f2_row_vibrato",
+      "changed_frames": 3
+    },
+    {
+      "source": "f5_long_forte_a",
+      "changed_frames": 2
+    },
+    {
+      "source": "f9_scales_f_fast_forte_a",
+      "changed_frames": 4
+    },
+    {
+      "source": "f9_scales_c_fast_piano_a",
+      "changed_frames": 9
+    },
+    {
+      "source": "f9_dona_straight",
+      "changed_frames": 11
+    },
+    {
+      "source": "m10_long_straight_o",
+      "changed_frames": 26
+    },
+    {
+      "source": "m10_dona_straight",
+      "changed_frames": 43
+    },
+    {
+      "source": "m10_long_straight_u",
+      "changed_frames": 14
+    },
+    {
+      "source": "m10_caro_straight",
+      "changed_frames": 42
+    },
+    {
+      "source": "m11_dona_straight",
+      "changed_frames": 12
+    },
+    {
+      "source": "m11_dona_vibrato",
+      "changed_frames": 12
+    },
+    {
+      "source": "m2_arpeggios_belt_u",
+      "changed_frames": 8
+    },
+    {
+      "source": "m2_dona_straight",
+      "changed_frames": 4
+    },
+    {
+      "source": "m3_arpeggios_f_fast_forte_a",
+      "changed_frames": 13
+    },
+    {
+      "source": "m3_scales_c_fast_forte_o",
+      "changed_frames": 14
+    },
+    {
+      "source": "m3_row_straight",
+      "changed_frames": 1
+    },
+    {
+      "source": "m3_long_forte_e",
+      "changed_frames": 24
+    },
+    {
+      "source": "m3_arpeggios_f_fast_forte_u",
+      "changed_frames": 13
+    },
+    {
+      "source": "m3_dona_vibrato",
+      "changed_frames": 2
+    },
+    {
+      "source": "m4_arpeggios_c_fast_piano_o",
+      "changed_frames": 1
+    },
+    {
+      "source": "m4_arpeggios_c_fast_forte_u",
+      "changed_frames": 5
+    },
+    {
+      "source": "m4_dona_straight",
+      "changed_frames": 1
+    },
+    {
+      "source": "m4_arpeggios_f_fast_forte_u",
+      "changed_frames": 10
+    },
+    {
+      "source": "m4_dona_vibrato",
+      "changed_frames": 2
+    },
+    {
+      "source": "m5_scales_belt_o",
+      "changed_frames": 6
+    },
+    {
+      "source": "m5_dona_straight",
+      "changed_frames": 18
+    },
+    {
+      "source": "m6_scales_c_fast_piano_u",
+      "changed_frames": 4
+    },
+    {
+      "source": "m8_dona_straight",
+      "changed_frames": 74
+    },
+    {
+      "source": "m8_dona_vibrato",
+      "changed_frames": 15
+    },
+    {
+      "source": "m9_scales_c_fast_forte_a",
+      "changed_frames": 6
+    }
+  ],
+  "runtime_seconds": 16.572949809999045
+}

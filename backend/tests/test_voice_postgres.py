@@ -148,6 +148,23 @@ def test_upload_file_and_db_are_consistent(client):
         assert db.query(VoiceProfile).filter_by(id=pid).count() == 0
 
 
+def test_concurrent_duplicate_uploads_create_only_one_profile(client):
+    _, token, user = _register(client, "same_audio")
+    audio = _wav()
+
+    def upload():
+        with TestClient(app) as request_client:
+            return _upload(request_client, token, data=audio).status_code
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = [pool.submit(upload) for _ in range(2)]
+        assert sorted(result.result() for result in results) == [200, 409]
+
+    with SessionLocal() as db:
+        assert db.query(VoiceSample).filter_by(user_id=user["id"]).count() == 1
+        assert db.query(VoiceProfile).filter_by(user_id=user["id"]).count() == 1
+
+
 def test_delete_failure_is_recorded_and_retryable(client, monkeypatch):
     _, token, _ = _register(client, "cleanup")
     r = _upload(client, token, name="清理")

@@ -49,29 +49,32 @@ export async function record() {
     if (signal.aborted) { stopStream(stream); return }
     const instance = new MediaRecorder(stream)
     recorder = instance
-    const started = performance.now()
     instance.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data) }
     instance.onerror = () => {
       zxVoiceErr.value = '录音失败，请重试'
       job.abort()
     }
-    instance.onstop = () => {
+    instance.onstop = async () => {
       clearTimeout(timer)
       if (stream) stopStream(stream)
       if (signal.aborted) return
       const blob = new Blob(chunks, { type: instance.mimeType })
       chunks.length = 0
-      if (!blob.size || performance.now() - started < config.min_seconds * 1000) {
-        zxVoiceErr.value = '录音过短，请至少唱 ' + config.min_seconds + ' 秒'
+      let wav: File
+      try {
+        if (!blob.size) throw new Error('录音过短，请至少唱 ' + config.min_seconds + ' 秒')
+        wav = await recordingWav(blob, config, signal)
+      } catch (error) {
+        if (!signal.aborted) zxVoiceErr.value = (error as Error).message
         job.abort()
         return
       }
+      if (signal.aborted) return
       recording.value = 'ready'
       confirm = async () => {
         confirm = undefined
         recording.value = null
         try {
-          const wav = await recordingWav(blob, config.sample_rate_hz, signal, config.max_seconds)
           await zxUploadVoice(wav, { signal, current: () => !signal.aborted && scope.current() })
         } catch (error) {
           if (!signal.aborted) zxVoiceErr.value = (error as Error).message

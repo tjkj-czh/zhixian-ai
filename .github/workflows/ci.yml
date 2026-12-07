@@ -178,16 +178,16 @@ jobs:
           # Git 历史扫描：遍历所有提交引入的行，发现真实凭证即阻断
           try:
               out = subprocess.run(['git', 'log', '--all', '-p', '--no-color'],
-                                   capture_output=True, text=True, timeout=300)
+                                   capture_output=True, timeout=300)
           except Exception as exc:
               print(f'Git 历史扫描执行失败，视为扫描失败：{exc}')
               sys.exit(1)
           if out.returncode != 0:
-              print('Git 历史扫描执行失败，视为扫描失败：' + out.stderr[:500])
+              print('Git 历史扫描执行失败，视为扫描失败：' + out.stderr[:500].decode('utf-8', errors='replace'))
               sys.exit(1)
           hist = []
           for label, pat in patterns[:3]:  # 历史只扫高置信度模式，避免误报阻断
-              if pat.search(out.stdout):
+              if re.search(pat.pattern.encode('ascii'), out.stdout):
                   hist.append(label)
           if hist:
               print('Git 历史中发现疑似真实凭证，需先撤销/轮换后再发布：' + ', '.join(hist))

@@ -40,9 +40,13 @@ export function tone(midi: number, signal = voiceScope().signal, seconds = 0.82)
   })
 }
 
-export async function recordingWav(blob: Blob, sampleRate: number, signal: AbortSignal, maxSeconds: number) {
+export async function recordingWav(blob: Blob, config: {
+  sample_rate_hz: number
+  min_seconds: number
+  max_seconds: number
+}, signal: AbortSignal) {
   signal.throwIfAborted()
-  const ctx = new AudioContext({ sampleRate })
+  const ctx = new AudioContext({ sampleRate: config.sample_rate_hz })
   const close = bindResource(signal, () => {
     if (ctx.state !== 'closed') void ctx.close().catch(() => undefined)
   })
@@ -57,7 +61,10 @@ export async function recordingWav(blob: Blob, sampleRate: number, signal: Abort
   signal.throwIfAborted()
   const left = buffer.getChannelData(0)
   const right = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : left
-  const length = Math.min(left.length, Math.floor(buffer.sampleRate * maxSeconds))
+  const length = Math.min(left.length, Math.floor(buffer.sampleRate * config.max_seconds))
+  if (length < Math.ceil(buffer.sampleRate * config.min_seconds)) {
+    throw new Error('录音过短，请至少唱 ' + config.min_seconds + ' 秒')
+  }
   const view = new DataView(new ArrayBuffer(44 + length * 2))
   const write = (offset: number, value: string) => {
     for (let i = 0; i < value.length; i++) view.setUint8(offset + i, value.charCodeAt(i))

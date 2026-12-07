@@ -59,7 +59,9 @@ async function loginForm(page: Page, username: string, secret: string) {
 }
 async function logout(page: Page) {
   const sent = page.waitForResponse((r) => r.url().endsWith('/auth/logout'))
-  await page.locator('.z-user-menu').hover()
+  const menu = page.getByRole('button', { name: '账号与后台菜单' })
+  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) await menu.tap()
+  else await menu.click()
   await page.getByRole('button', { name: '退出登录' }).click()
   expect((await sent).status()).toBe(200)
   await expect(page.getByRole('button', { name: '登录 / 注册' })).toBeVisible()
@@ -73,6 +75,36 @@ test('正式 Vue 入口、品牌样式和同源测评标准', async ({ page }) =
   const config = await (await page.request.get(api + '/voice/config')).json()
   expect(config).toMatchObject({ min_seconds: 3, max_seconds: 60, max_upload_mb: 20 })
   await expect(page.locator('.upload')).toContainText('3–60 秒')
+})
+
+test('首页先登录再进入 AI 创作，关闭弹窗留在原页', async ({ page, request }) => {
+  const username = userName()
+  const registered = await request.post(api + '/auth/register', { data: { username, password } })
+  expect(registered.status()).toBe(200)
+  await page.goto('/#home', { waitUntil: 'domcontentloaded' })
+  const modal = page.locator('.zx-auth-body')
+  await page.locator('.z-top nav').getByRole('link', { name: 'AI创作' }).click()
+  await expect(modal).toBeVisible()
+  await expect(page).toHaveURL(/#home$/)
+  await expect(page.locator('.z-hero')).toBeVisible()
+  await page.getByRole('button', { name: '关闭登录弹窗' }).click()
+  await expect(modal).toBeHidden()
+  await expect(page).toHaveURL(/#home$/)
+
+  await page.getByRole('button', { name: /开始创作/ }).click()
+  await expect(modal).toBeVisible()
+  await expect(page).toHaveURL(/#home$/)
+  await loginForm(page, username, 'Wrong-pass-8235')
+  await expect(modal.locator('.zx-auth-error')).not.toBeEmpty()
+  await expect(page).toHaveURL(/#home$/)
+  const received = page.waitForResponse((response) => response.url().endsWith('/auth/login'))
+  await loginForm(page, username, password)
+  const response = await received
+  expect(response.ok()).toBeTruthy()
+  expect((await response.json()).session_id).toBeTruthy()
+  await expect(modal).toBeHidden()
+  await expect(page).toHaveURL(/#create$/)
+  await expect(page.getByRole('heading', { name: 'AI 创作工坊' })).toBeVisible()
 })
 
 test('注册表单完成登录并进入受保护页面', async ({ page }) => {
@@ -150,8 +182,7 @@ test('推荐参数从真实 API 完整交接并应用到创作页', async ({ pag
   await expect(page.getByText(`${handoff.bpm} BPM · ${handoff.key} ${mode}`, { exact: false })).toBeVisible()
 })
 
-test('浏览器退出撤销会话并清除画像、收藏和本地播放器', async ({ page, request }, info) => {
-  test.skip(info.project.name === 'mobile', '手机布局的 hover 菜单在桌面交互测试中覆盖')
+test('浏览器退出撤销会话并清除画像、收藏和本地播放器', async ({ page, request }) => {
   const a = await signIn(page)
   await page.evaluate(() => {
     const observed = document.createElement('meta')
@@ -185,7 +216,7 @@ test('浏览器退出撤销会话并清除画像、收藏和本地播放器', as
   expect(canStillLoad).toBe(false)
   expect((await request.get(api + '/auth/me', { headers: auth(a.token) })).status()).toBe(401)
   await loginForm(page, b, password)
-  await expect(page.getByRole('link', { name: '个人中心' }).first()).toBeVisible()
+  await expect(page.getByRole('button', { name: '账号与后台菜单' })).toBeVisible()
   await visit(page, 'player')
   await expect(page.locator('.zx-full-local')).toHaveText('示例歌曲 · 尚未接入真实音源')
   await expect(page.locator('.z-disc')).not.toHaveClass(/\bspinning\b/)
@@ -224,7 +255,6 @@ for (const kind of ['profiles', 'recommend', 'upload']) {
     try {
       expect((await accountContext.request.post(new URL(api + '/auth/register', page.url()).href, { data: { username: b, password } })).ok()).toBeTruthy()
       // Reopen the log-in form in the second tab after revoking the prior local identity.
-      await tab.locator('.z-user-menu').hover()
       await logout(tab)
       await loginForm(tab, b, password)
       await expect(tab.locator('.z-top-user')).toBeVisible()
@@ -268,11 +298,14 @@ async function virtualMic(page: Page, live: boolean) {
       }
       const track = output.stream.getAudioTracks()[0]
       const nativeStop = track.stop.bind(track)
+      const micStart = context.currentTime
+      document.body.dataset.micSeconds = '0'
       const timer = window.setInterval(() => {
+        document.body.dataset.micSeconds = String(context.currentTime - micStart)
+        if (!live) return
         const text = document.querySelector('.test-card .metric')?.textContent?.trim()
         fundamental.frequency.value = text === 'C#4' ? 277.182631 : text === 'D4' ? 293.664768 : 261.625565
       }, 100)
-      if (!live) clearInterval(timer)
       track.stop = () => {
         nativeStop()
         clearInterval(timer)
@@ -300,14 +333,36 @@ test('网页录音取消零上传，确认后完成 WAV 上传', async ({ page }
   expect(uploads).toBe(0)
   await record.click()
   await expect(dialog).toBeVisible()
-  // Allow the virtual microphone to deliver three seconds of frames under parallel browser load.
-  await page.waitForTimeout(5200)
+  await expect.poll(async () => Number(await page.locator('body').getAttribute('data-mic-seconds')), {
+    timeout: 12_000,
+  }).toBeGreaterThanOrEqual(4.25)
   await dialog.getByRole('button', { name: '停止录音' }).click()
   await expect(dialog.getByRole('button', { name: '确认上传' })).toBeVisible()
   expect(uploads).toBe(0)
   await dialog.getByRole('button', { name: '确认上传' }).click()
   await expect(page).toHaveURL(/#report$/)
   expect(uploads).toBe(1)
+})
+
+test('录音计时已达标但实际采样不足时不给出上传确认', async ({ page }) => {
+  await virtualMic(page, false)
+  await signIn(page)
+  let uploads = 0
+  page.on('request', (r) => { if (r.url().endsWith('/voice/upload')) uploads++ })
+  const dialog = page.locator('#voice-dialog')
+  await page.locator('[data-action=record]').click()
+  await expect(dialog.getByText('正在录音')).toBeVisible()
+  await expect.poll(async () => Number(await page.locator('body').getAttribute('data-mic-seconds')))
+    .toBeGreaterThanOrEqual(1.25)
+  await page.evaluate(() => {
+    const original = performance.now.bind(performance)
+    Object.defineProperty(performance, 'now', { value: () => original() + 5000 })
+  })
+  await dialog.getByRole('button', { name: '停止录音' }).click()
+  await expect(dialog).not.toBeVisible()
+  await expect(page.getByText(/录音过短/)).toBeVisible()
+  await expect(page.locator('body')).toHaveAttribute('data-mic-released', 'true')
+  expect(uploads).toBe(0)
 })
 
 test('切换页面后释放迟到的麦克风授权且不上传', async ({ page }) => {

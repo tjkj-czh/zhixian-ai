@@ -28,6 +28,7 @@ import ProjectsView from '../views/ProjectsView.vue'
 import MemberView from '../views/MemberView.vue'
 import AdminView from '../views/admin/AdminView.vue'
 import { disposeVoiceResources } from '../stores/voiceLab'
+import { useAuthStore } from '../stores/auth'
 import { markRaw } from 'vue'
 
 /**
@@ -178,6 +179,16 @@ const router = createRouter({
   history: createZxHashHistory(),
   routes,
   scrollBehavior: () => ({ left: 0, top: 0 }),
+})
+
+router.beforeEach(async (to, from) => {
+  // Direct links keep the existing access screen. In-app navigation waits on the current page.
+  if (!from.name || to.meta.level !== 'user') return
+  const auth = useAuthStore()
+  if (auth.isLoggedIn) return
+  const modal = auth.openAuthDialog()
+  if (modal?.open) await new Promise<void>((resolve) => modal.addEventListener('close', () => resolve(), { once: true }))
+  return auth.isLoggedIn
 })
 
 router.afterEach((to, from, failure) => {

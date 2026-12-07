@@ -1,0 +1,33 @@
+{
+  "policy": "Development only model training; fixed gating uses reference-free acoustic features and algorithm consensus",
+  "results": {
+    "frozen_vocalset": {
+      "candidate": {
+        "frames": 34866,
+        "reference_voiced_frames": 31098,
+        "voicing_recall": 0.9893883851051515,
+        "voicing_false_alarm": 0.05652866242038217,
+        "raw_pitch_accuracy_at_50_cents": 0.8877419769760113,
+        "raw_chroma_accuracy_at_50_cents": 0.8960383304392565,
+        "mean_absolute_cents_on_jointly_voiced_frames": 51.43539221756695,
+        "octave_error_rate_on_jointly_voiced_frames": 0.008385335413416536
+      },
+      "oracle_rpa": 0.9175188114991317,
+      "clips": 100
+    },
+    "adovoc": {
+      "candidate": {
+        "frames": 7506,
+        "reference_voiced_frames": 7506,
+        "voicing_recall": 0.9909405808686385,
+        "voicing_false_alarm": null,
+        "raw_pitch_accuracy_at_50_cents": 0.9625632827071676,
+        "raw_chroma_accuracy_at_50_cents": 0.9630961897148947,
+        "mean_absolute_cents_on_jointly_voiced_frames": 13.51175844830799,
+        "octave_error_rate_on_jointly_voiced_frames": 0.0005377789728421619
+      },
+      "oracle_rpa": 0.991207034372502,
+      "clips": 32
+    }
+  }
+}

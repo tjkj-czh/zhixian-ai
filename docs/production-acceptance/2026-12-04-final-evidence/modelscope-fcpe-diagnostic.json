@@ -1,0 +1,23 @@
+{
+  "model": "https://modelscope.cn/models/syxppp/FCPE",
+  "model_sha256": "2c1de2a400e44acabb4272f5a626c3d57164992b71643d5133225ce336319910",
+  "reference": "VocalSet diagnostic split, pYIN-assisted annotations",
+  "clips": 100,
+  "inference_cpu_threads": 2,
+  "onnxruntime": "1.23.2",
+  "input_sample_rate": 16000,
+  "native_output_step_seconds": 0.01,
+  "median_seconds": 0.11206610199587885,
+  "p95_seconds": 0.18405210672062822,
+  "peak_rss_kib": 402056,
+  "frames": {
+    "frames": 34866,
+    "reference_voiced_frames": 31098,
+    "voicing_recall": 0.9927326516174674,
+    "voicing_false_alarm": 0.0968683651804671,
+    "raw_pitch_accuracy_at_50_cents": 0.8154865264647244,
+    "raw_chroma_accuracy_at_50_cents": 0.8207280210946042,
+    "mean_absolute_cents_on_jointly_voiced_frames": 57.20161462889469,
+    "octave_error_rate_on_jointly_voiced_frames": 0.005279865250064784
+  }
+}

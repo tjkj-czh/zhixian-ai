@@ -1,0 +1,73 @@
+{
+  "data": "adovoc-f0",
+  "dataset": "https://doi.org/10.5281/zenodo.3383118",
+  "labels": "https://doi.org/10.5281/zenodo.3383118",
+  "reference": "AdoVoc automatic F0 tracks. Manual labels are vocal events, not reference F0.",
+  "device": "cuda",
+  "torch": "2.13.0+cu130",
+  "threads": 2,
+  "rmvpe_init_seconds": 1.6835167999997793,
+  "rmvpe_weight_bytes": 181184272,
+  "crepe_weight_bytes": 1962363,
+  "clips": 32,
+  "sample_rate_hz": 22050,
+  "window": 2048,
+  "hop": 512,
+  "pyin_version": "1.0.1",
+  "upload_rejections": {},
+  "models": {
+    "yin": {
+      "frames": 7506,
+      "reference_voiced_frames": 7506,
+      "voicing_recall": 0.9638955502264854,
+      "voicing_false_alarm": null,
+      "raw_pitch_accuracy_at_50_cents": 0.90833999467093,
+      "raw_chroma_accuracy_at_50_cents": 0.9369837463362644,
+      "mean_absolute_cents_on_jointly_voiced_frames": 51.495953571797926,
+      "octave_error_rate_on_jointly_voiced_frames": 0.029716655148583276,
+      "clip_seconds_median": 0.014376850000189734,
+      "clip_seconds_p95": 0.016928865001136727
+    },
+    "pyin": {
+      "frames": 7506,
+      "reference_voiced_frames": 7506,
+      "voicing_recall": 0.9905409006128431,
+      "voicing_false_alarm": null,
+      "raw_pitch_accuracy_at_50_cents": 0.9488409272581935,
+      "raw_chroma_accuracy_at_50_cents": 0.9499067412736477,
+      "mean_absolute_cents_on_jointly_voiced_frames": 16.636822714692887,
+      "octave_error_rate_on_jointly_voiced_frames": 0.0010759919300605246,
+      "clip_seconds_median": 0.13787319999937608,
+      "clip_seconds_p95": 0.15938106499925198
+    },
+    "crepe_tiny": {
+      "frames": 7506,
+      "reference_voiced_frames": 7506,
+      "voicing_recall": 0.9917399413802291,
+      "voicing_false_alarm": null,
+      "raw_pitch_accuracy_at_50_cents": 0.9814814814814815,
+      "raw_chroma_accuracy_at_50_cents": 0.982414068745004,
+      "mean_absolute_cents_on_jointly_voiced_frames": 13.955881632805413,
+      "octave_error_rate_on_jointly_voiced_frames": 0.0009403546480386889,
+      "clip_seconds_median": 0.052525700000842335,
+      "clip_seconds_p95": 0.07210589500064088
+    },
+    "rmvpe": {
+      "frames": 7506,
+      "reference_voiced_frames": 7506,
+      "voicing_recall": 0.9952038369304557,
+      "voicing_false_alarm": null,
+      "raw_pitch_accuracy_at_50_cents": 0.9856115107913669,
+      "raw_chroma_accuracy_at_50_cents": 0.9864108713029577,
+      "mean_absolute_cents_on_jointly_voiced_frames": 9.25922871800081,
+      "octave_error_rate_on_jointly_voiced_frames": 0.0008032128514056225,
+      "clip_seconds_median": 0.036476250001214794,
+      "clip_seconds_p95": 0.06421890999972675
+    }
+  },
+  "torch_peak_allocated_vram_bytes": 570436096,
+  "torch_peak_reserved_vram_bytes": 704643072,
+  "peak_working_set_bytes": 1661468672,
+  "elapsed_seconds": 15.70400580000205
+}
+

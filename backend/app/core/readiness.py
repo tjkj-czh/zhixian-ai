@@ -37,12 +37,26 @@ def schema_errors(conn):
     actual_heads = set(MigrationContext.configure(conn).get_current_heads())
     if actual_heads != set(migrations.get_heads()):
         errors.append(f"Alembic heads differ: {sorted(actual_heads)}")
+    revision = migrations.get_revision("0006_not_null_drift")
+    historical_columns = {}
+    for table, column in revision.module.COLUMNS:
+        if table not in CRITICAL_TABLES:
+            historical_columns.setdefault(table, set()).add(column)
+
+    columns_by_table = inspector.get_multi_columns(
+        filter_names=[*CRITICAL_TABLES, *historical_columns],
+    )
+    primary_keys = inspector.get_multi_pk_constraint(filter_names=CRITICAL_TABLES)
+    foreign_keys = inspector.get_multi_foreign_keys(filter_names=CRITICAL_TABLES)
+    indexes = inspector.get_multi_indexes(filter_names=CRITICAL_TABLES)
+    unique_constraints = inspector.get_multi_unique_constraints(filter_names=CRITICAL_TABLES)
     for table_name in CRITICAL_TABLES:
-        if not inspector.has_table(table_name):
+        table_key = (None, table_name)
+        if table_key not in columns_by_table:
             errors.append(f"missing table {table_name}")
             continue
         expected = Base.metadata.tables[table_name]
-        columns = {c["name"]: c for c in inspector.get_columns(table_name)}
+        columns = {c["name"]: c for c in columns_by_table[table_key]}
         for column in expected.columns:
             actual = columns.get(column.name)
             if actual is None:
@@ -56,18 +70,20 @@ def schema_errors(conn):
                 errors.append(f"type {table_name}.{column.name}: {actual_type}, expected {expected_type}")
             if actual["nullable"] != column.nullable:
                 errors.append(f"nullability {table_name}.{column.name}: {actual['nullable']}, expected {column.nullable}")
-        pk = inspector.get_pk_constraint(table_name)["constrained_columns"]
+        pk = primary_keys[table_key]["constrained_columns"]
         if pk != [c.name for c in expected.primary_key.columns]:
             errors.append(f"primary key {table_name}")
         foreign = {(tuple(f["constrained_columns"]), f["referred_table"], tuple(f["referred_columns"]))
-                   for f in inspector.get_foreign_keys(table_name)}
+                   for f in foreign_keys[table_key]}
         for fk in expected.foreign_key_constraints:
             key = (tuple(fk.column_keys), fk.referred_table.name, tuple(e.column.name for e in fk.elements))
             if key not in foreign:
                 errors.append(f"foreign key {table_name}.{key[0]}")
-        indexes = inspector.get_indexes(table_name)
-        signatures = {(tuple(i["column_names"]), bool(i["unique"])) for i in indexes if not i.get("dialect_options", {}).get("postgresql_where")}
-        signatures.update((tuple(u["column_names"]), True) for u in inspector.get_unique_constraints(table_name))
+        signatures = {
+            (tuple(i["column_names"]), bool(i["unique"]))
+            for i in indexes[table_key] if not i.get("dialect_options", {}).get("postgresql_where")
+        }
+        signatures.update((tuple(u["column_names"]), True) for u in unique_constraints[table_key])
         for index in expected.indexes:
             wanted = (tuple(c.name for c in index.columns), bool(index.unique))
             if wanted not in signatures:
@@ -77,20 +93,16 @@ def schema_errors(conn):
         if table_name == "storage_cleanup_task" and (("status", "next_attempt_at"), False) not in signatures:
             errors.append("missing storage cleanup scheduling index")
 
-    revision = migrations.get_revision("0006_not_null_drift")
-    historical_columns = {}
-    for table, column in revision.module.COLUMNS:
-        if table not in CRITICAL_TABLES:
-            historical_columns.setdefault(table, set()).add(column)
     for table, required in historical_columns.items():
-        if not inspector.has_table(table):
+        key = (None, table)
+        if key not in columns_by_table:
             errors.append(f"missing historical table {table}")
             continue
-        existing = {c["name"]: c for c in inspector.get_columns(table)}
+        existing = {c["name"]: c for c in columns_by_table[key]}
         errors.extend(f"historical NOT NULL drift {table}.{column}" for column in sorted(required)
                       if column not in existing or existing[column]["nullable"])
 
-    if inspector.has_table("sys_user"):
+    if (None, "sys_user") in columns_by_table:
         invalid = 0
         for username in conn.execute(text("SELECT username FROM sys_user")).scalars():
             if (not isinstance(username, str) or username != unicodedata.normalize("NFKC", username).strip().lower()

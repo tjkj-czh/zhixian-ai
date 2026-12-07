@@ -13,6 +13,7 @@ import logging
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Body, Depends, File, Form, HTTPException, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
@@ -192,29 +193,28 @@ async def upload_voice(
         log.exception("voice analysis failed")
         raise HTTPException(400, "音频无法解析，请确认是未损坏的 WAV 文件")
 
-    sha = hashlib.sha256(data).hexdigest()
-    since = _now() - timedelta(seconds=settings.UPLOAD_DEDUP_WINDOW_SECONDS)
-    dup = db.query(VoiceSample.id).filter(
-        VoiceSample.user_id == ctx.user_id,
-        VoiceSample.tenant_id == ctx.tenant_id,
-        VoiceSample.sha256 == sha,
-        VoiceSample.created_at >= since,
-    ).first()
-    if dup:
-        raise HTTPException(409, "该音频刚刚已提交过，请勿重复上传")
+    return await run_in_threadpool(_persist_upload, db, ctx, data, filename, name, features)
 
+
+def _persist_upload(db: Session, ctx: AuthContext, data: bytes, filename: str,
+                    name: str, features: dict) -> dict:
+    sha = hashlib.sha256(data).hexdigest()
+    storage_key = None
     try:
         _lock_user(db, ctx)
+        since = _now() - timedelta(seconds=settings.UPLOAD_DEDUP_WINDOW_SECONDS)
+        dup = db.query(VoiceSample.id).filter(
+            VoiceSample.user_id == ctx.user_id,
+            VoiceSample.tenant_id == ctx.tenant_id,
+            VoiceSample.sha256 == sha,
+            VoiceSample.created_at >= since,
+        ).first()
+        if dup:
+            raise HTTPException(409, "该音频刚刚已提交过，请勿重复上传")
         total = db.query(VoiceProfile).filter_by(
             tenant_id=ctx.tenant_id, user_id=ctx.user_id).count()
         if total >= MAX_PROFILES:
             raise _limit_error()
-    except HTTPException:
-        db.rollback()
-        raise
-
-    storage_key = None
-    try:
         storage_key = storage.save(data, "voice-samples", ".wav")
         profile = _create_profile(db, ctx, name=name or "我的声色",
                                   legacy_source="upload", features=features)
@@ -266,7 +266,6 @@ async def range_test(
     try:
         if payload.mode == "manual_assessment":
             features = pitch.analyze_manual(payload.notes or [])
-            legacy_source = "test"
         else:
             features = await run_analysis(
                 pitch.analyze_live_test, payload.hits or [], payload.engine_version,
@@ -277,7 +276,6 @@ async def range_test(
                     "max_deviation_cents": settings.RANGE_MAX_DEVIATION_CENTS,
                 },
             )
-            legacy_source = "test"
     except pitch.AudioRejected as exc:
         raise HTTPException(400, exc.message)
     except AnalysisBusy as exc:
@@ -285,14 +283,17 @@ async def range_test(
     except AnalysisTimeout as exc:
         raise HTTPException(504, str(exc))
 
+    return await run_in_threadpool(_persist_range_test, db, ctx, payload.name, features)
+
+
+def _persist_range_test(db: Session, ctx: AuthContext, name: str, features: dict) -> dict:
     try:
         _lock_user(db, ctx)
         total = db.query(VoiceProfile).filter_by(
             tenant_id=ctx.tenant_id, user_id=ctx.user_id).count()
         if total >= MAX_PROFILES:
             raise _limit_error()
-        profile = _create_profile(db, ctx, name=payload.name,
-                                  legacy_source=legacy_source, features=features)
+        profile = _create_profile(db, ctx, name=name, legacy_source="test", features=features)
         db.commit()
     except HTTPException:
         db.rollback()

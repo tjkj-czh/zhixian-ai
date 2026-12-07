@@ -1,0 +1,2276 @@
+{
+  "development_fit": {
+    "summary": {
+      "guitar": {
+        "n": 72,
+        "accepted": 0,
+        "voice_present": 0,
+        "accompaniment_present": 72
+      },
+      "mix": {
+        "n": 432,
+        "accepted": 0,
+        "voice_present": 432,
+        "accompaniment_present": 432
+      },
+      "solo": {
+        "n": 256,
+        "accepted": 256,
+        "voice_present": 256,
+        "accompaniment_present": 0
+      },
+      "speech": {
+        "n": 17,
+        "accepted": 0,
+        "voice_present": 0,
+        "accompaniment_present": 0
+      }
+    },
+    "observations": []
+  },
+  "frozen_evaluation": {
+    "summary": {
+      "guitar": {
+        "n": 30,
+        "accepted": 0,
+        "voice_present": 0,
+        "accompaniment_present": 30
+      },
+      "mix": {
+        "n": 90,
+        "accepted": 0,
+        "voice_present": 90,
+        "accompaniment_present": 90
+      },
+      "solo": {
+        "n": 100,
+        "accepted": 99,
+        "voice_present": 100,
+        "accompaniment_present": 1
+      }
+    },
+    "observations": [
+      {
+        "label": "solo",
+        "file": "f1_scales_breathy_i",
+        "voice": 0.9999692440032959,
+        "accompaniment": 0.0035791152622550726,
+        "accepted": true,
+        "time_seconds": 0.014396599999599857
+      },
+      {
+        "label": "solo",
+        "file": "f1_scales_c_slow_piano_i",
+        "voice": 0.9999045133590698,
+        "accompaniment": 0.0008737822063267231,
+        "accepted": true,
+        "time_seconds": 0.023111599999538157
+      },
+      {
+        "label": "solo",
+        "file": "f1_scales_f_fast_piano_o",
+        "voice": 0.9999796152114868,
+        "accompaniment": 3.3542564779054374E-06,
+        "accepted": true,
+        "time_seconds": 0.008130499998515006
+      },
+      {
+        "label": "solo",
+        "file": "f1_long_messa_u",
+        "voice": 0.9999978542327881,
+        "accompaniment": 3.1617747708878596E-07,
+        "accepted": true,
+        "time_seconds": 0.02225220000036643
+      },
+      {
+        "label": "solo",
+        "file": "f1_arpeggios_c_slow_forte_e",
+        "voice": 0.9999449253082275,
+        "accompaniment": 0.019147517159581184,
+        "accepted": true,
+        "time_seconds": 0.012652299999899697
+      },
+      {
+        "label": "solo",
+        "file": "f2_arpeggios_f_slow_piano_u",
+        "voice": 0.9999743700027466,
+        "accompaniment": 0.01655806042253971,
+        "accepted": true,
+        "time_seconds": 0.013390399999479996
+      },
+      {
+        "label": "solo",
+        "file": "f2_scales_f_fast_forte_e",
+        "voice": 0.9999552965164185,
+        "accompaniment": 0.047763243317604065,
+        "accepted": true,
+        "time_seconds": 0.007176999999501277
+      },
+      {
+        "label": "solo",
+        "file": "f2_scales_f_fast_piano_o",
+        "voice": 0.9999700784683228,
+        "accompaniment": 0.018836351111531258,
+        "accepted": true,
+        "time_seconds": 0.006469399999332381
+      },
+      {
+        "label": "solo",
+        "file": "f2_arpeggios_belt_o",
+        "voice": 0.9999873638153076,
+        "accompaniment": 0.004386428743600845,
+        "accepted": true,
+        "time_seconds": 0.010222900000371737
+      },
+      {
+        "label": "solo",
+        "file": "f2_scales_f_slow_forte_i",
+        "voice": 0.9999362230300903,
+        "accompaniment": 0.0025072668213397264,
+        "accepted": true,
+        "time_seconds": 0.021903099997871323
+      },
+      {
+        "label": "solo",
+        "file": "f3_arpeggios_f_slow_piano_a",
+        "voice": 0.9999815225601196,
+        "accompaniment": 2.659850724739954E-05,
+        "accepted": true,
+        "time_seconds": 0.01713959999688086
+      },
+      {
+        "label": "solo",
+        "file": "f3_scales_breathy_a",
+        "voice": 0.9999780654907227,
+        "accompaniment": 1.569092637510039E-05,
+        "accepted": true,
+        "time_seconds": 0.019542899997759378
+      },
+      {
+        "label": "solo",
+        "file": "f3_long_straight_e",
+        "voice": 0.9998778104782104,
+        "accompaniment": 8.867437281878665E-05,
+        "accepted": true,
+        "time_seconds": 0.017124599999078782
+      },
+      {
+        "label": "solo",
+        "file": "f3_long_trill_a",
+        "voice": 0.9999685287475586,
+        "accompaniment": 0.0014529915060847998,
+        "accepted": true,
+        "time_seconds": 0.016526799998246133
+      },
+      {
+        "label": "solo",
+        "file": "f3_scales_f_fast_forte_a",
+        "voice": 0.9999769926071167,
+        "accompaniment": 0.005088836420327425,
+        "accepted": true,
+        "time_seconds": 0.006492399999842746
+      },
+      {
+        "label": "solo",
+        "file": "f4_arpeggios_c_fast_piano_o",
+        "voice": 0.9995419979095459,
+        "accompaniment": 0.0010055317543447018,
+        "accepted": true,
+        "time_seconds": 0.005629100000078324
+      },
+      {
+        "label": "solo",
+        "file": "f4_arpeggios_vibrato_e",
+        "voice": 0.9999269247055054,
+        "accompaniment": 0.024046506732702255,
+        "accepted": true,
+        "time_seconds": 0.010412899999209912
+      },
+      {
+        "label": "solo",
+        "file": "f4_long_straight_u",
+        "voice": 0.9999850988388062,
+        "accompaniment": 0.00010301612928742543,
+        "accepted": true,
+        "time_seconds": 0.020461000000068452
+      },
+      {
+        "label": "solo",
+        "file": "f4_scales_lip_trill_o",
+        "voice": 0.9999723434448242,
+        "accompaniment": 1.4776351520140452E-07,
+        "accepted": true,
+        "time_seconds": 0.011802799999713898
+      },
+      {
+        "label": "solo",
+        "file": "f4_arpeggios_c_fast_forte_o",
+        "voice": 0.9999792575836182,
+        "accompaniment": 9.137951906268427E-08,
+        "accepted": true,
+        "time_seconds": 0.0063502000011794735
+      },
+      {
+        "label": "solo",
+        "file": "f5_scales_f_slow_piano_e",
+        "voice": 0.9999970197677612,
+        "accompaniment": 2.7721231163013726E-05,
+        "accepted": true,
+        "time_seconds": 0.0156079000007594
+      },
+      {
+        "label": "solo",
+        "file": "f5_scales_f_slow_forte_o",
+        "voice": 0.9999958276748657,
+        "accompaniment": 3.9342617697002424E-07,
+        "accepted": true,
+        "time_seconds": 0.017189599999255734
+      },
+      {
+        "label": "solo",
+        "file": "f5_arpeggios_belt_u",
+        "voice": 0.999947190284729,
+        "accompaniment": 0.00637730723246932,
+        "accepted": true,
+        "time_seconds": 0.012485100000048988
+      },
+      {
+        "label": "solo",
+        "file": "f5_arpeggios_breathy_u",
+        "voice": 0.9999808073043823,
+        "accompaniment": 5.540105121326633E-05,
+        "accepted": true,
+        "time_seconds": 0.014116399997874396
+      },
+      {
+        "label": "solo",
+        "file": "f5_scales_lip_trill_o",
+        "voice": 0.9999873638153076,
+        "accompaniment": 1.8716782506089658E-05,
+        "accepted": true,
+        "time_seconds": 0.01410319999922649
+      },
+      {
+        "label": "solo",
+        "file": "f6_long_trill_i",
+        "voice": 0.9999403953552246,
+        "accompaniment": 0.9862850904464722,
+        "accepted": false,
+        "time_seconds": 0.011036000003514346
+      },
+      {
+        "label": "solo",
+        "file": "f6_scales_belt_a",
+        "voice": 0.9999415874481201,
+        "accompaniment": 0.03653297945857048,
+        "accepted": true,
+        "time_seconds": 0.011755999999877531
+      },
+      {
+        "label": "solo",
+        "file": "f6_scales_f_fast_forte_o",
+        "voice": 0.9999822378158569,
+        "accompaniment": 0.0035849222913384438,
+        "accepted": true,
+        "time_seconds": 0.0074500999980955385
+      },
+      {
+        "label": "solo",
+        "file": "f6_scales_breathy_u",
+        "voice": 0.9999929666519165,
+        "accompaniment": 0.0024647510144859552,
+        "accepted": true,
+        "time_seconds": 0.014312199997220887
+      },
+      {
+        "label": "solo",
+        "file": "f6_long_forte_u",
+        "voice": 0.9999867677688599,
+        "accompaniment": 0.006942634470760822,
+        "accepted": true,
+        "time_seconds": 0.011766499999794178
+      },
+      {
+        "label": "solo",
+        "file": "f7_arpeggios_breathy_a",
+        "voice": 0.9999405145645142,
+        "accompaniment": 0.0002912806230597198,
+        "accepted": true,
+        "time_seconds": 0.012371199998597149
+      },
+      {
+        "label": "solo",
+        "file": "f7_arpeggios_vibrato_u",
+        "voice": 0.9999313354492188,
+        "accompaniment": 0.005213874392211437,
+        "accepted": true,
+        "time_seconds": 0.012018400000670226
+      },
+      {
+        "label": "solo",
+        "file": "f7_scales_lip_trill_i",
+        "voice": 0.9998854398727417,
+        "accompaniment": 0.006532149855047464,
+        "accepted": true,
+        "time_seconds": 0.009492299999692477
+      },
+      {
+        "label": "solo",
+        "file": "f7_scales_c_slow_piano_i",
+        "voice": 0.9999287128448486,
+        "accompaniment": 0.006922609638422728,
+        "accepted": true,
+        "time_seconds": 0.020327599999291124
+      },
+      {
+        "label": "solo",
+        "file": "f7_long_messa_e",
+        "voice": 0.9999337196350098,
+        "accompaniment": 4.683891347667668E-06,
+        "accepted": true,
+        "time_seconds": 0.011801599997852463
+      },
+      {
+        "label": "solo",
+        "file": "f8_arpeggios_lip_trill_i",
+        "voice": 0.9990184307098389,
+        "accompaniment": 0.0350152924656868,
+        "accepted": true,
+        "time_seconds": 0.012565699998958735
+      },
+      {
+        "label": "solo",
+        "file": "f8_long_straight_o",
+        "voice": 0.9999581575393677,
+        "accompaniment": 0.0003828073968179524,
+        "accepted": true,
+        "time_seconds": 0.02181159999963711
+      },
+      {
+        "label": "solo",
+        "file": "f8_arpeggios_vibrato_o",
+        "voice": 0.9999810457229614,
+        "accompaniment": 0.0015585427172482014,
+        "accepted": true,
+        "time_seconds": 0.014830899999651592
+      },
+      {
+        "label": "solo",
+        "file": "f8_arpeggios_c_slow_piano_u",
+        "voice": 0.9999685287475586,
+        "accompaniment": 1.1361256838426925E-05,
+        "accepted": true,
+        "time_seconds": 0.021887099999730708
+      },
+      {
+        "label": "solo",
+        "file": "f8_scales_c_fast_forte_e",
+        "voice": 0.9999778270721436,
+        "accompaniment": 0.011834206990897655,
+        "accepted": true,
+        "time_seconds": 0.010301400001480943
+      },
+      {
+        "label": "solo",
+        "file": "f9_scales_lip_trill_o",
+        "voice": 0.9995982050895691,
+        "accompaniment": 0.2716026306152344,
+        "accepted": true,
+        "time_seconds": 0.013468299999658484
+      },
+      {
+        "label": "solo",
+        "file": "f9_arpeggios_breathy_e",
+        "voice": 0.9999697208404541,
+        "accompaniment": 0.005067639984190464,
+        "accepted": true,
+        "time_seconds": 0.008723099999770056
+      },
+      {
+        "label": "solo",
+        "file": "f9_scales_c_slow_piano_e",
+        "voice": 0.9998818635940552,
+        "accompaniment": 0.014553211629390717,
+        "accepted": true,
+        "time_seconds": 0.018861500000639353
+      },
+      {
+        "label": "solo",
+        "file": "f9_long_messa_a",
+        "voice": 0.9999717473983765,
+        "accompaniment": 0.008341259323060513,
+        "accepted": true,
+        "time_seconds": 0.015789000000950182
+      },
+      {
+        "label": "solo",
+        "file": "f9_long_trill_a",
+        "voice": 0.999906063079834,
+        "accompaniment": 0.0004135728522669524,
+        "accepted": true,
+        "time_seconds": 0.015638400000170805
+      },
+      {
+        "label": "solo",
+        "file": "m1_arpeggios_straight_u",
+        "voice": 0.9999737739562988,
+        "accompaniment": 0.003185487585142255,
+        "accepted": true,
+        "time_seconds": 0.01705029999720864
+      },
+      {
+        "label": "solo",
+        "file": "m1_arpeggios_c_slow_piano_o",
+        "voice": 0.9998929500579834,
+        "accompaniment": 5.017165676690638E-05,
+        "accepted": true,
+        "time_seconds": 0.018838500000128988
+      },
+      {
+        "label": "solo",
+        "file": "m1_arpeggios_belt_u",
+        "voice": 0.9998006224632263,
+        "accompaniment": 0.0014427663991227746,
+        "accepted": true,
+        "time_seconds": 0.018802500002493616
+      },
+      {
+        "label": "solo",
+        "file": "m1_scales_c_fast_piano_a",
+        "voice": 0.9999039173126221,
+        "accompaniment": 0.0006582760252058506,
+        "accepted": true,
+        "time_seconds": 0.007413700001052348
+      },
+      {
+        "label": "solo",
+        "file": "m1_scales_lip_trill_a",
+        "voice": 0.9999700784683228,
+        "accompaniment": 1.6583671822445467E-05,
+        "accepted": true,
+        "time_seconds": 0.014123999997536885
+      },
+      {
+        "label": "solo",
+        "file": "m10_arpeggios_breathy_o",
+        "voice": 0.9998728036880493,
+        "accompaniment": 0.0008941354462876916,
+        "accepted": true,
+        "time_seconds": 0.008577399999921909
+      },
+      {
+        "label": "solo",
+        "file": "m10_arpeggios_c_slow_piano_e",
+        "voice": 0.999366819858551,
+        "accompaniment": 0.0011691092513501644,
+        "accepted": true,
+        "time_seconds": 0.014101499997195788
+      },
+      {
+        "label": "solo",
+        "file": "m10_long_straight_i",
+        "voice": 0.9999287128448486,
+        "accompaniment": 0.0036190778482705355,
+        "accepted": true,
+        "time_seconds": 0.012732399998640176
+      },
+      {
+        "label": "solo",
+        "file": "m10_long_messa_a",
+        "voice": 0.9999562501907349,
+        "accompaniment": 0.0030643432401120663,
+        "accepted": true,
+        "time_seconds": 0.019736800000828225
+      },
+      {
+        "label": "solo",
+        "file": "m10_arpeggios_lip_trill_u",
+        "voice": 0.9998549222946167,
+        "accompaniment": 0.0021962570026516914,
+        "accepted": true,
+        "time_seconds": 0.009433899998839479
+      },
+      {
+        "label": "solo",
+        "file": "m11_long_trill_u",
+        "voice": 0.9999607801437378,
+        "accompaniment": 0.0007626204751431942,
+        "accepted": true,
+        "time_seconds": 0.014022499999555293
+      },
+      {
+        "label": "solo",
+        "file": "m11_scales_f_fast_piano_u",
+        "voice": 0.9999833106994629,
+        "accompaniment": 0.01249590516090393,
+        "accepted": true,
+        "time_seconds": 0.007129300000087824
+      },
+      {
+        "label": "solo",
+        "file": "m11_arpeggios_breathy_a",
+        "voice": 0.9999657869338989,
+        "accompaniment": 0.000208158977329731,
+        "accepted": true,
+        "time_seconds": 0.012619599998288322
+      },
+      {
+        "label": "solo",
+        "file": "m11_arpeggios_belt_o",
+        "voice": 0.9999315738677979,
+        "accompaniment": 0.0002575367398094386,
+        "accepted": true,
+        "time_seconds": 0.012712799998553237
+      },
+      {
+        "label": "solo",
+        "file": "m11_arpeggios_vibrato_u",
+        "voice": 0.9998722076416016,
+        "accompaniment": 0.0006138907046988606,
+        "accepted": true,
+        "time_seconds": 0.017672400001174537
+      },
+      {
+        "label": "solo",
+        "file": "m2_arpeggios_c_slow_piano_e",
+        "voice": 0.9998815059661865,
+        "accompaniment": 0.03266432508826256,
+        "accepted": true,
+        "time_seconds": 0.016276499998639338
+      },
+      {
+        "label": "solo",
+        "file": "m2_arpeggios_vibrato_a",
+        "voice": 0.9999860525131226,
+        "accompaniment": 6.535145313790736E-09,
+        "accepted": true,
+        "time_seconds": 0.015844000001379754
+      },
+      {
+        "label": "solo",
+        "file": "m2_arpeggios_c_slow_forte_o",
+        "voice": 0.9998762607574463,
+        "accompaniment": 0.0024388444144278765,
+        "accepted": true,
+        "time_seconds": 0.015461099999811267
+      },
+      {
+        "label": "solo",
+        "file": "m2_arpeggios_straight_u",
+        "voice": 0.9998600482940674,
+        "accompaniment": 0.0007506358087994158,
+        "accepted": true,
+        "time_seconds": 0.018255300001328578
+      },
+      {
+        "label": "solo",
+        "file": "m2_scales_belt_o",
+        "voice": 0.9999023675918579,
+        "accompaniment": 0.002130290260538459,
+        "accepted": true,
+        "time_seconds": 0.015367799998784903
+      },
+      {
+        "label": "solo",
+        "file": "m3_scales_belt_u",
+        "voice": 0.99994957447052,
+        "accompaniment": 0.0057755266316235065,
+        "accepted": true,
+        "time_seconds": 0.012130299997807015
+      },
+      {
+        "label": "solo",
+        "file": "m3_scales_f_fast_piano_e",
+        "voice": 0.9998704195022583,
+        "accompaniment": 0.0026607115287333727,
+        "accepted": true,
+        "time_seconds": 0.012731099999655271
+      },
+      {
+        "label": "solo",
+        "file": "m3_arpeggios_breathy_e",
+        "voice": 0.9989818930625916,
+        "accompaniment": 9.341322584077716E-05,
+        "accepted": true,
+        "time_seconds": 0.012802199998986907
+      },
+      {
+        "label": "solo",
+        "file": "m3_long_forte_i",
+        "voice": 0.9999396800994873,
+        "accompaniment": 0.01266518235206604,
+        "accepted": true,
+        "time_seconds": 0.012737900000502123
+      },
+      {
+        "label": "solo",
+        "file": "m3_arpeggios_vibrato_u",
+        "voice": 0.9999570846557617,
+        "accompaniment": 3.161096901749261E-05,
+        "accepted": true,
+        "time_seconds": 0.015992000000551343
+      },
+      {
+        "label": "solo",
+        "file": "m4_long_trillo_o",
+        "voice": 0.9998927116394043,
+        "accompaniment": 0.0008458666270598769,
+        "accepted": true,
+        "time_seconds": 0.011102100001153303
+      },
+      {
+        "label": "solo",
+        "file": "m4_arpeggios_vibrato_o",
+        "voice": 0.999904990196228,
+        "accompaniment": 0.0006969738751649857,
+        "accepted": true,
+        "time_seconds": 0.014136600002530031
+      },
+      {
+        "label": "solo",
+        "file": "m4_long_messa_e",
+        "voice": 0.9998071789741516,
+        "accompaniment": 0.04655907303094864,
+        "accepted": true,
+        "time_seconds": 0.018117400002665818
+      },
+      {
+        "label": "solo",
+        "file": "m4_arpeggios_f_slow_piano_i",
+        "voice": 0.9998878240585327,
+        "accompaniment": 0.007170530967414379,
+        "accepted": true,
+        "time_seconds": 0.014953400001104455
+      },
+      {
+        "label": "solo",
+        "file": "m4_scales_breathy_u",
+        "voice": 0.9998993873596191,
+        "accompaniment": 0.0018539645243436098,
+        "accepted": true,
+        "time_seconds": 0.011858400001074187
+      },
+      {
+        "label": "solo",
+        "file": "m5_scales_belt_i",
+        "voice": 0.9998600482940674,
+        "accompaniment": 0.11319233477115631,
+        "accepted": true,
+        "time_seconds": 0.009520399999018991
+      },
+      {
+        "label": "solo",
+        "file": "m5_scales_breathy_e",
+        "voice": 0.9999058246612549,
+        "accompaniment": 0.007468005642294884,
+        "accepted": true,
+        "time_seconds": 0.01113900000200374
+      },
+      {
+        "label": "solo",
+        "file": "m5_arpeggios_c_fast_piano_a",
+        "voice": 0.9989798665046692,
+        "accompaniment": 0.006743136793375015,
+        "accepted": true,
+        "time_seconds": 0.007297599997400539
+      },
+      {
+        "label": "solo",
+        "file": "m5_scales_straight_e",
+        "voice": 0.9998010993003845,
+        "accompaniment": 0.0004060968349222094,
+        "accepted": true,
+        "time_seconds": 0.0111246000014944
+      },
+      {
+        "label": "solo",
+        "file": "m5_long_forte_a",
+        "voice": 0.9999605417251587,
+        "accompaniment": 0.0004520932270679623,
+        "accepted": true,
+        "time_seconds": 0.015821799999685027
+      },
+      {
+        "label": "solo",
+        "file": "m6_scales_belt_u",
+        "voice": 0.9999186992645264,
+        "accompaniment": 0.00884129386395216,
+        "accepted": true,
+        "time_seconds": 0.023014599999441998
+      },
+      {
+        "label": "solo",
+        "file": "m6_arpeggios_vibrato_o",
+        "voice": 0.9999672174453735,
+        "accompaniment": 0.0006800605915486813,
+        "accepted": true,
+        "time_seconds": 0.019666500000312226
+      },
+      {
+        "label": "solo",
+        "file": "m6_scales_f_fast_forte_a",
+        "voice": 0.9999716281890869,
+        "accompaniment": 0.0025690151378512383,
+        "accepted": true,
+        "time_seconds": 0.0072828999982448295
+      },
+      {
+        "label": "solo",
+        "file": "m6_scales_f_slow_piano_o",
+        "voice": 0.9999446868896484,
+        "accompaniment": 0.0007151581230573356,
+        "accepted": true,
+        "time_seconds": 0.029683000000659376
+      },
+      {
+        "label": "solo",
+        "file": "m6_arpeggios_lip_trill_i",
+        "voice": 0.999362051486969,
+        "accompaniment": 0.3021138608455658,
+        "accepted": true,
+        "time_seconds": 0.011131400002341252
+      },
+      {
+        "label": "solo",
+        "file": "m7_scales_f_fast_piano_u",
+        "voice": 0.9999550580978394,
+        "accompaniment": 0.001286942046135664,
+        "accepted": true,
+        "time_seconds": 0.006753699999535456
+      },
+      {
+        "label": "solo",
+        "file": "m7_scales_belt_e",
+        "voice": 0.9999642372131348,
+        "accompaniment": 0.041710659861564636,
+        "accepted": true,
+        "time_seconds": 0.014289900002040667
+      },
+      {
+        "label": "solo",
+        "file": "m7_long_forte_o",
+        "voice": 0.9999679327011108,
+        "accompaniment": 0.011430655606091022,
+        "accepted": true,
+        "time_seconds": 0.017111700002715224
+      },
+      {
+        "label": "solo",
+        "file": "m7_scales_c_fast_forte_i",
+        "voice": 0.9998483657836914,
+        "accompaniment": 0.012342330068349838,
+        "accepted": true,
+        "time_seconds": 0.006598700001632096
+      },
+      {
+        "label": "solo",
+        "file": "m7_scales_f_slow_piano_a",
+        "voice": 0.9999687671661377,
+        "accompaniment": 0.0015501892194151878,
+        "accepted": true,
+        "time_seconds": 0.021077199999126606
+      },
+      {
+        "label": "solo",
+        "file": "m8_long_trillo_e",
+        "voice": 0.9993237257003784,
+        "accompaniment": 0.003446293994784355,
+        "accepted": true,
+        "time_seconds": 0.015082500001881272
+      },
+      {
+        "label": "solo",
+        "file": "m8_scales_straight_a",
+        "voice": 0.999955415725708,
+        "accompaniment": 0.00015825685113668442,
+        "accepted": true,
+        "time_seconds": 0.014903399998729583
+      },
+      {
+        "label": "solo",
+        "file": "m8_long_trill_i",
+        "voice": 0.9999685287475586,
+        "accompaniment": 0.044101282954216,
+        "accepted": true,
+        "time_seconds": 0.014361099998495774
+      },
+      {
+        "label": "solo",
+        "file": "m8_long_forte_o",
+        "voice": 0.9999659061431885,
+        "accompaniment": 1.799350320652593E-05,
+        "accepted": true,
+        "time_seconds": 0.01526219999868772
+      },
+      {
+        "label": "solo",
+        "file": "m8_scales_vibrato_u",
+        "voice": 0.9999097585678101,
+        "accompaniment": 0.003009028732776642,
+        "accepted": true,
+        "time_seconds": 0.016715100002329564
+      },
+      {
+        "label": "solo",
+        "file": "m9_arpeggios_breathy_e",
+        "voice": 0.999954342842102,
+        "accompaniment": 0.0013715834356844425,
+        "accepted": true,
+        "time_seconds": 0.014016599998285528
+      },
+      {
+        "label": "solo",
+        "file": "m9_long_trill_i",
+        "voice": 0.9999639987945557,
+        "accompaniment": 0.03993527591228485,
+        "accepted": true,
+        "time_seconds": 0.012663800000154879
+      },
+      {
+        "label": "solo",
+        "file": "m9_scales_f_fast_forte_a",
+        "voice": 0.9999438524246216,
+        "accompaniment": 0.0007237849058583379,
+        "accepted": true,
+        "time_seconds": 0.011564299999008654
+      },
+      {
+        "label": "solo",
+        "file": "m9_long_forte_a",
+        "voice": 0.999990701675415,
+        "accompaniment": 0.009198090992867947,
+        "accepted": true,
+        "time_seconds": 0.014372499997989507
+      },
+      {
+        "label": "solo",
+        "file": "m9_scales_f_slow_piano_u",
+        "voice": 0.9999772310256958,
+        "accompaniment": 0.001535276067443192,
+        "accepted": true,
+        "time_seconds": 0.019181100000423612
+      },
+      {
+        "label": "guitar",
+        "file": "03_BN1-147-Gb_comp_mic.wav",
+        "voice": 0.0022977206390351057,
+        "accompaniment": 0.9999401569366455,
+        "accepted": false,
+        "time_seconds": 0.03345400000034715
+      },
+      {
+        "label": "guitar",
+        "file": "02_BN2-131-B_comp_mic.wav",
+        "voice": 0.0011343808146193624,
+        "accompaniment": 0.9998824596405029,
+        "accepted": false,
+        "time_seconds": 0.050156900000729365
+      },
+      {
+        "label": "guitar",
+        "file": "00_BN2-131-B_comp_mic.wav",
+        "voice": 0.004387922119349241,
+        "accompaniment": 0.9998144507408142,
+        "accepted": false,
+        "time_seconds": 0.05264040000110981
+      },
+      {
+        "label": "guitar",
+        "file": "02_Jazz3-150-C_comp_mic.wav",
+        "voice": 0.00010460201156092808,
+        "accompaniment": 0.9999029636383057,
+        "accepted": false,
+        "time_seconds": 0.043481900000188034
+      },
+      {
+        "label": "guitar",
+        "file": "01_Rock1-90-C#_comp_mic.wav",
+        "voice": 9.904066246235743E-05,
+        "accompaniment": 0.9999562501907349,
+        "accepted": false,
+        "time_seconds": 0.05474849999882281
+      },
+      {
+        "label": "guitar",
+        "file": "05_SS2-88-F_comp_mic.wav",
+        "voice": 0.001293483772315085,
+        "accompaniment": 0.9998840093612671,
+        "accepted": false,
+        "time_seconds": 0.07394419999764068
+      },
+      {
+        "label": "guitar",
+        "file": "02_Rock2-142-D_comp_mic.wav",
+        "voice": 0.001386868068948388,
+        "accompaniment": 0.9999065399169922,
+        "accepted": false,
+        "time_seconds": 0.057400699999561766
+      },
+      {
+        "label": "guitar",
+        "file": "01_Jazz2-110-Bb_comp_mic.wav",
+        "voice": 0.0038910708390176296,
+        "accompaniment": 0.9999282360076904,
+        "accepted": false,
+        "time_seconds": 0.057913300002837786
+      },
+      {
+        "label": "guitar",
+        "file": "01_Funk2-119-G_comp_mic.wav",
+        "voice": 0.05174446478486061,
+        "accompaniment": 0.9999375343322754,
+        "accepted": false,
+        "time_seconds": 0.05548609999823384
+      },
+      {
+        "label": "guitar",
+        "file": "02_SS3-98-C_comp_mic.wav",
+        "voice": 0.0109285619109869,
+        "accompaniment": 0.9998577833175659,
+        "accepted": false,
+        "time_seconds": 0.06610880000152974
+      },
+      {
+        "label": "guitar",
+        "file": "02_SS3-84-Bb_comp_mic.wav",
+        "voice": 0.01233453769236803,
+        "accompaniment": 0.999921441078186,
+        "accepted": false,
+        "time_seconds": 0.08759300000019721
+      },
+      {
+        "label": "guitar",
+        "file": "01_SS2-88-F_comp_mic.wav",
+        "voice": 0.0020072946790605783,
+        "accompaniment": 0.9999455213546753,
+        "accepted": false,
+        "time_seconds": 0.08032550000280025
+      },
+      {
+        "label": "guitar",
+        "file": "01_BN3-119-G_comp_mic.wav",
+        "voice": 0.0018530196975916624,
+        "accompaniment": 0.999931812286377,
+        "accepted": false,
+        "time_seconds": 0.05373650000183261
+      },
+      {
+        "label": "guitar",
+        "file": "01_Funk2-108-Eb_comp_mic.wav",
+        "voice": 0.08744417130947113,
+        "accompaniment": 0.9999234676361084,
+        "accepted": false,
+        "time_seconds": 0.058898300001601456
+      },
+      {
+        "label": "guitar",
+        "file": "00_Jazz1-200-B_comp_mic.wav",
+        "voice": 0.007394206710159779,
+        "accompaniment": 0.9999613761901855,
+        "accepted": false,
+        "time_seconds": 0.023263899998710258
+      },
+      {
+        "label": "guitar",
+        "file": "01_Rock1-130-A_comp_mic.wav",
+        "voice": 0.12498030066490173,
+        "accompaniment": 0.9999455213546753,
+        "accepted": false,
+        "time_seconds": 0.03659189999962109
+      },
+      {
+        "label": "guitar",
+        "file": "04_Jazz3-150-C_comp_mic.wav",
+        "voice": 0.00045114505337551236,
+        "accompaniment": 0.999945878982544,
+        "accepted": false,
+        "time_seconds": 0.04201440000178991
+      },
+      {
+        "label": "guitar",
+        "file": "00_Funk3-112-C#_comp_mic.wav",
+        "voice": 0.04546748101711273,
+        "accompaniment": 0.9999780654907227,
+        "accepted": false,
+        "time_seconds": 0.05625359999976354
+      },
+      {
+        "label": "guitar",
+        "file": "03_Funk3-98-A_comp_mic.wav",
+        "voice": 0.0004920877981930971,
+        "accompaniment": 0.9999655485153198,
+        "accepted": false,
+        "time_seconds": 0.06445880000319448
+      },
+      {
+        "label": "guitar",
+        "file": "00_Rock3-117-Bb_comp_mic.wav",
+        "voice": 0.013043937273323536,
+        "accompaniment": 0.9999780654907227,
+        "accepted": false,
+        "time_seconds": 0.06184460000076797
+      },
+      {
+        "label": "guitar",
+        "file": "02_Funk3-98-A_comp_mic.wav",
+        "voice": 0.028169365599751472,
+        "accompaniment": 0.9998992681503296,
+        "accepted": false,
+        "time_seconds": 0.06432570000106352
+      },
+      {
+        "label": "guitar",
+        "file": "01_SS1-68-E_comp_mic.wav",
+        "voice": 0.005428459495306015,
+        "accompaniment": 0.9999438524246216,
+        "accepted": false,
+        "time_seconds": 0.07035949999772129
+      },
+      {
+        "label": "guitar",
+        "file": "05_Jazz2-110-Bb_comp_mic.wav",
+        "voice": 0.000156796260853298,
+        "accompaniment": 0.9999377727508545,
+        "accepted": false,
+        "time_seconds": 0.05728539999836357
+      },
+      {
+        "label": "guitar",
+        "file": "03_Rock2-142-D_comp_mic.wav",
+        "voice": 0.002723096404224634,
+        "accompaniment": 0.9999721050262451,
+        "accepted": false,
+        "time_seconds": 0.046788899999228306
+      },
+      {
+        "label": "guitar",
+        "file": "05_SS3-84-Bb_comp_mic.wav",
+        "voice": 0.0027568999212235212,
+        "accompaniment": 0.9998898506164551,
+        "accepted": false,
+        "time_seconds": 0.0759859999998298
+      },
+      {
+        "label": "guitar",
+        "file": "00_SS3-98-C_comp_mic.wav",
+        "voice": 0.0009508124203421175,
+        "accompaniment": 0.999784529209137,
+        "accepted": false,
+        "time_seconds": 0.06456909999906202
+      },
+      {
+        "label": "guitar",
+        "file": "03_Funk2-119-G_comp_mic.wav",
+        "voice": 0.0010468069231137633,
+        "accompaniment": 0.999969482421875,
+        "accepted": false,
+        "time_seconds": 0.05302369999844814
+      },
+      {
+        "label": "guitar",
+        "file": "04_SS1-100-C#_comp_mic.wav",
+        "voice": 0.014305615797638893,
+        "accompaniment": 0.9998121857643127,
+        "accepted": false,
+        "time_seconds": 0.046513000001141336
+      },
+      {
+        "label": "guitar",
+        "file": "04_Jazz1-130-D_comp_mic.wav",
+        "voice": 0.0004381219914648682,
+        "accompaniment": 0.9998342990875244,
+        "accepted": false,
+        "time_seconds": 0.036240400000679074
+      },
+      {
+        "label": "guitar",
+        "file": "04_Rock1-130-A_comp_mic.wav",
+        "voice": 0.09730404615402222,
+        "accompaniment": 0.9999527931213379,
+        "accepted": false,
+        "time_seconds": 0.036274299996875925
+      },
+      {
+        "label": "mix",
+        "file": "01_-6dB",
+        "voice": 0.9988540410995483,
+        "accompaniment": 0.9994413256645203,
+        "accepted": false,
+        "time_seconds": 0.006301400000666035
+      },
+      {
+        "label": "mix",
+        "file": "01_+0dB",
+        "voice": 0.9961406588554382,
+        "accompaniment": 0.9996503591537476,
+        "accepted": false,
+        "time_seconds": 0.006235400000150548
+      },
+      {
+        "label": "mix",
+        "file": "01_+6dB",
+        "voice": 0.9957361221313477,
+        "accompaniment": 0.9996961355209351,
+        "accepted": false,
+        "time_seconds": 0.006320399999822257
+      },
+      {
+        "label": "mix",
+        "file": "02_-6dB",
+        "voice": 0.9693844318389893,
+        "accompaniment": 0.9997408986091614,
+        "accepted": false,
+        "time_seconds": 0.021573599999101134
+      },
+      {
+        "label": "mix",
+        "file": "02_+0dB",
+        "voice": 0.7376364469528198,
+        "accompaniment": 0.9998506307601929,
+        "accepted": false,
+        "time_seconds": 0.02154540000265115
+      },
+      {
+        "label": "mix",
+        "file": "02_+6dB",
+        "voice": 0.5436632037162781,
+        "accompaniment": 0.9998337030410767,
+        "accepted": false,
+        "time_seconds": 0.021539299999858486
+      },
+      {
+        "label": "mix",
+        "file": "03_-6dB",
+        "voice": 0.9989247918128967,
+        "accompaniment": 0.9991027116775513,
+        "accepted": false,
+        "time_seconds": 0.019324900000356138
+      },
+      {
+        "label": "mix",
+        "file": "03_+0dB",
+        "voice": 0.9979948997497559,
+        "accompaniment": 0.9992499947547913,
+        "accepted": false,
+        "time_seconds": 0.019335000000864966
+      },
+      {
+        "label": "mix",
+        "file": "03_+6dB",
+        "voice": 0.9971954822540283,
+        "accompaniment": 0.9996367692947388,
+        "accepted": false,
+        "time_seconds": 0.019267800002126023
+      },
+      {
+        "label": "mix",
+        "file": "04_-6dB",
+        "voice": 0.999885082244873,
+        "accompaniment": 0.9996111989021301,
+        "accepted": false,
+        "time_seconds": 0.010883099999773549
+      },
+      {
+        "label": "mix",
+        "file": "04_+0dB",
+        "voice": 0.9999017715454102,
+        "accompaniment": 0.9997609257698059,
+        "accepted": false,
+        "time_seconds": 0.010792099998070626
+      },
+      {
+        "label": "mix",
+        "file": "04_+6dB",
+        "voice": 0.9999217987060547,
+        "accompaniment": 0.9999208450317383,
+        "accepted": false,
+        "time_seconds": 0.010864399999263696
+      },
+      {
+        "label": "mix",
+        "file": "05_-6dB",
+        "voice": 0.9999405145645142,
+        "accompaniment": 0.9999582767486572,
+        "accepted": false,
+        "time_seconds": 0.01623230000041076
+      },
+      {
+        "label": "mix",
+        "file": "05_+0dB",
+        "voice": 0.9995772242546082,
+        "accompaniment": 0.9999711513519287,
+        "accepted": false,
+        "time_seconds": 0.016212499998800922
+      },
+      {
+        "label": "mix",
+        "file": "05_+6dB",
+        "voice": 0.995884358882904,
+        "accompaniment": 0.9999767541885376,
+        "accepted": false,
+        "time_seconds": 0.01621040000100038
+      },
+      {
+        "label": "mix",
+        "file": "06_-6dB",
+        "voice": 0.9999699592590332,
+        "accompaniment": 0.996656060218811,
+        "accepted": false,
+        "time_seconds": 0.012267199999769218
+      },
+      {
+        "label": "mix",
+        "file": "06_+0dB",
+        "voice": 0.9999649524688721,
+        "accompaniment": 0.9984878301620483,
+        "accepted": false,
+        "time_seconds": 0.012408300000970485
+      },
+      {
+        "label": "mix",
+        "file": "06_+6dB",
+        "voice": 0.9999781847000122,
+        "accompaniment": 0.9996330738067627,
+        "accepted": false,
+        "time_seconds": 0.012349399999948218
+      },
+      {
+        "label": "mix",
+        "file": "07_-6dB",
+        "voice": 0.9995562434196472,
+        "accompaniment": 0.9994471669197083,
+        "accepted": false,
+        "time_seconds": 0.01696559999982128
+      },
+      {
+        "label": "mix",
+        "file": "07_+0dB",
+        "voice": 0.9985709190368652,
+        "accompaniment": 0.9995380640029907,
+        "accepted": false,
+        "time_seconds": 0.01691420000133803
+      },
+      {
+        "label": "mix",
+        "file": "07_+6dB",
+        "voice": 0.9977239966392517,
+        "accompaniment": 0.9997066855430603,
+        "accepted": false,
+        "time_seconds": 0.017058000001270557
+      },
+      {
+        "label": "mix",
+        "file": "08_-6dB",
+        "voice": 0.9994235038757324,
+        "accompaniment": 0.9983261227607727,
+        "accepted": false,
+        "time_seconds": 0.017783900002541486
+      },
+      {
+        "label": "mix",
+        "file": "08_+0dB",
+        "voice": 0.9983294606208801,
+        "accompaniment": 0.9995477795600891,
+        "accepted": false,
+        "time_seconds": 0.017792099999496713
+      },
+      {
+        "label": "mix",
+        "file": "08_+6dB",
+        "voice": 0.9919874668121338,
+        "accompaniment": 0.9998660087585449,
+        "accepted": false,
+        "time_seconds": 0.01790919999984908
+      },
+      {
+        "label": "mix",
+        "file": "09_-6dB",
+        "voice": 0.9995139837265015,
+        "accompaniment": 0.998683750629425,
+        "accepted": false,
+        "time_seconds": 0.014050300000235438
+      },
+      {
+        "label": "mix",
+        "file": "09_+0dB",
+        "voice": 0.9991569519042969,
+        "accompaniment": 0.9998264908790588,
+        "accepted": false,
+        "time_seconds": 0.013929500000813277
+      },
+      {
+        "label": "mix",
+        "file": "09_+6dB",
+        "voice": 0.9988357424736023,
+        "accompaniment": 0.999950647354126,
+        "accepted": false,
+        "time_seconds": 0.024021199998969678
+      },
+      {
+        "label": "mix",
+        "file": "10_-6dB",
+        "voice": 0.9999570846557617,
+        "accompaniment": 0.999104917049408,
+        "accepted": false,
+        "time_seconds": 0.020221599999786122
+      },
+      {
+        "label": "mix",
+        "file": "10_+0dB",
+        "voice": 0.9999759197235107,
+        "accompaniment": 0.9997579455375671,
+        "accepted": false,
+        "time_seconds": 0.01778339999873424
+      },
+      {
+        "label": "mix",
+        "file": "10_+6dB",
+        "voice": 0.9998502731323242,
+        "accompaniment": 0.9998971223831177,
+        "accepted": false,
+        "time_seconds": 0.017753200001607183
+      },
+      {
+        "label": "mix",
+        "file": "11_-6dB",
+        "voice": 0.9999945163726807,
+        "accompaniment": 0.9992660880088806,
+        "accepted": false,
+        "time_seconds": 0.019293800000014016
+      },
+      {
+        "label": "mix",
+        "file": "11_+0dB",
+        "voice": 0.9999967813491821,
+        "accompaniment": 0.999698281288147,
+        "accepted": false,
+        "time_seconds": 0.01926649999950314
+      },
+      {
+        "label": "mix",
+        "file": "11_+6dB",
+        "voice": 0.999996542930603,
+        "accompaniment": 0.9998828172683716,
+        "accepted": false,
+        "time_seconds": 0.019277600000350503
+      },
+      {
+        "label": "mix",
+        "file": "12_-6dB",
+        "voice": 0.9999479055404663,
+        "accompaniment": 0.9992272853851318,
+        "accepted": false,
+        "time_seconds": 0.007109100002708146
+      },
+      {
+        "label": "mix",
+        "file": "12_+0dB",
+        "voice": 0.9999511241912842,
+        "accompaniment": 0.9993268251419067,
+        "accepted": false,
+        "time_seconds": 0.0070274999998218846
+      },
+      {
+        "label": "mix",
+        "file": "12_+6dB",
+        "voice": 0.9999775886535645,
+        "accompaniment": 0.9997618794441223,
+        "accepted": false,
+        "time_seconds": 0.007083899999997811
+      },
+      {
+        "label": "mix",
+        "file": "13_-6dB",
+        "voice": 0.9988196492195129,
+        "accompaniment": 0.9993705153465271,
+        "accepted": false,
+        "time_seconds": 0.013949200001661666
+      },
+      {
+        "label": "mix",
+        "file": "13_+0dB",
+        "voice": 0.9819872975349426,
+        "accompaniment": 0.9997865557670593,
+        "accepted": false,
+        "time_seconds": 0.013884200001484714
+      },
+      {
+        "label": "mix",
+        "file": "13_+6dB",
+        "voice": 0.9798697233200073,
+        "accompaniment": 0.999883770942688,
+        "accepted": false,
+        "time_seconds": 0.013918999997258652
+      },
+      {
+        "label": "mix",
+        "file": "14_-6dB",
+        "voice": 0.956782877445221,
+        "accompaniment": 0.9998865127563477,
+        "accepted": false,
+        "time_seconds": 0.013368899999477435
+      },
+      {
+        "label": "mix",
+        "file": "14_+0dB",
+        "voice": 0.8143371939659119,
+        "accompaniment": 0.9999927282333374,
+        "accepted": false,
+        "time_seconds": 0.013402700002188794
+      },
+      {
+        "label": "mix",
+        "file": "14_+6dB",
+        "voice": 0.9836159348487854,
+        "accompaniment": 0.9999971389770508,
+        "accepted": false,
+        "time_seconds": 0.013346100000489969
+      },
+      {
+        "label": "mix",
+        "file": "15_-6dB",
+        "voice": 0.9999010562896729,
+        "accompaniment": 0.9999251365661621,
+        "accepted": false,
+        "time_seconds": 0.01245070000004489
+      },
+      {
+        "label": "mix",
+        "file": "15_+0dB",
+        "voice": 0.9997017979621887,
+        "accompaniment": 0.999976396560669,
+        "accepted": false,
+        "time_seconds": 0.012539100000140024
+      },
+      {
+        "label": "mix",
+        "file": "15_+6dB",
+        "voice": 0.9985783100128174,
+        "accompaniment": 0.9999901056289673,
+        "accepted": false,
+        "time_seconds": 0.012463600000046426
+      },
+      {
+        "label": "mix",
+        "file": "16_-6dB",
+        "voice": 0.9998549222946167,
+        "accompaniment": 0.9999547004699707,
+        "accepted": false,
+        "time_seconds": 0.011691299998346949
+      },
+      {
+        "label": "mix",
+        "file": "16_+0dB",
+        "voice": 0.998171329498291,
+        "accompaniment": 0.9999760389328003,
+        "accepted": false,
+        "time_seconds": 0.011579900001379428
+      },
+      {
+        "label": "mix",
+        "file": "16_+6dB",
+        "voice": 0.9944050312042236,
+        "accompaniment": 0.9999920129776001,
+        "accepted": false,
+        "time_seconds": 0.011695299999701092
+      },
+      {
+        "label": "mix",
+        "file": "17_-6dB",
+        "voice": 0.9999649524688721,
+        "accompaniment": 0.9992105960845947,
+        "accepted": false,
+        "time_seconds": 0.01393610000013723
+      },
+      {
+        "label": "mix",
+        "file": "17_+0dB",
+        "voice": 0.999832034111023,
+        "accompaniment": 0.9993975162506104,
+        "accepted": false,
+        "time_seconds": 0.013553199998568743
+      },
+      {
+        "label": "mix",
+        "file": "17_+6dB",
+        "voice": 0.9993945360183716,
+        "accompaniment": 0.9996092915534973,
+        "accepted": false,
+        "time_seconds": 0.013858400001481641
+      },
+      {
+        "label": "mix",
+        "file": "18_-6dB",
+        "voice": 0.9999860525131226,
+        "accompaniment": 0.9998409748077393,
+        "accepted": false,
+        "time_seconds": 0.010090200001286576
+      },
+      {
+        "label": "mix",
+        "file": "18_+0dB",
+        "voice": 0.9999576807022095,
+        "accompaniment": 0.9998970031738281,
+        "accepted": false,
+        "time_seconds": 0.010076499998831423
+      },
+      {
+        "label": "mix",
+        "file": "18_+6dB",
+        "voice": 0.9999232292175293,
+        "accompaniment": 0.9999723434448242,
+        "accepted": false,
+        "time_seconds": 0.00999959999899147
+      },
+      {
+        "label": "mix",
+        "file": "19_-6dB",
+        "voice": 0.998842179775238,
+        "accompaniment": 0.9969411492347717,
+        "accepted": false,
+        "time_seconds": 0.010842399999091867
+      },
+      {
+        "label": "mix",
+        "file": "19_+0dB",
+        "voice": 0.9907863736152649,
+        "accompaniment": 0.9993171691894531,
+        "accepted": false,
+        "time_seconds": 0.010930600001302082
+      },
+      {
+        "label": "mix",
+        "file": "19_+6dB",
+        "voice": 0.9662584066390991,
+        "accompaniment": 0.9999276399612427,
+        "accepted": false,
+        "time_seconds": 0.011157799999637064
+      },
+      {
+        "label": "mix",
+        "file": "20_-6dB",
+        "voice": 0.9999958276748657,
+        "accompaniment": 0.9999674558639526,
+        "accepted": false,
+        "time_seconds": 0.01858680000077584
+      },
+      {
+        "label": "mix",
+        "file": "20_+0dB",
+        "voice": 0.9999822378158569,
+        "accompaniment": 0.9999816417694092,
+        "accepted": false,
+        "time_seconds": 0.01857690000178991
+      },
+      {
+        "label": "mix",
+        "file": "20_+6dB",
+        "voice": 0.9995711445808411,
+        "accompaniment": 0.9999834299087524,
+        "accepted": false,
+        "time_seconds": 0.01882380000097328
+      },
+      {
+        "label": "mix",
+        "file": "21_-6dB",
+        "voice": 0.9999909400939941,
+        "accompaniment": 0.9884264469146729,
+        "accepted": false,
+        "time_seconds": 0.017610200000490295
+      },
+      {
+        "label": "mix",
+        "file": "21_+0dB",
+        "voice": 0.9999853372573853,
+        "accompaniment": 0.999016523361206,
+        "accepted": false,
+        "time_seconds": 0.017240399996808264
+      },
+      {
+        "label": "mix",
+        "file": "21_+6dB",
+        "voice": 0.9999370574951172,
+        "accompaniment": 0.9995831847190857,
+        "accepted": false,
+        "time_seconds": 0.017692599998554215
+      },
+      {
+        "label": "mix",
+        "file": "22_-6dB",
+        "voice": 0.9999862909317017,
+        "accompaniment": 0.9999887943267822,
+        "accepted": false,
+        "time_seconds": 0.012635900002351264
+      },
+      {
+        "label": "mix",
+        "file": "22_+0dB",
+        "voice": 0.9998118281364441,
+        "accompaniment": 0.9999904632568359,
+        "accepted": false,
+        "time_seconds": 0.011684699999022996
+      },
+      {
+        "label": "mix",
+        "file": "22_+6dB",
+        "voice": 0.9854764342308044,
+        "accompaniment": 0.9999750852584839,
+        "accepted": false,
+        "time_seconds": 0.012235800000780728
+      },
+      {
+        "label": "mix",
+        "file": "23_-6dB",
+        "voice": 0.9998759031295776,
+        "accompaniment": 0.9999074935913086,
+        "accepted": false,
+        "time_seconds": 0.017169899998407345
+      },
+      {
+        "label": "mix",
+        "file": "23_+0dB",
+        "voice": 0.9996330738067627,
+        "accompaniment": 0.9997996687889099,
+        "accepted": false,
+        "time_seconds": 0.01581829999850015
+      },
+      {
+        "label": "mix",
+        "file": "23_+6dB",
+        "voice": 0.9963145852088928,
+        "accompaniment": 0.9997420907020569,
+        "accepted": false,
+        "time_seconds": 0.015592399999150075
+      },
+      {
+        "label": "mix",
+        "file": "24_-6dB",
+        "voice": 0.9999765157699585,
+        "accompaniment": 0.9972561001777649,
+        "accepted": false,
+        "time_seconds": 0.01941140000053565
+      },
+      {
+        "label": "mix",
+        "file": "24_+0dB",
+        "voice": 0.9999558925628662,
+        "accompaniment": 0.9992154836654663,
+        "accepted": false,
+        "time_seconds": 0.0182911999982025
+      },
+      {
+        "label": "mix",
+        "file": "24_+6dB",
+        "voice": 0.9999529123306274,
+        "accompaniment": 0.9997755885124207,
+        "accepted": false,
+        "time_seconds": 0.018796100001054583
+      },
+      {
+        "label": "mix",
+        "file": "25_-6dB",
+        "voice": 0.9999374151229858,
+        "accompaniment": 0.9993182420730591,
+        "accepted": false,
+        "time_seconds": 0.006487499998911517
+      },
+      {
+        "label": "mix",
+        "file": "25_+0dB",
+        "voice": 0.9999250173568726,
+        "accompaniment": 0.99951171875,
+        "accepted": false,
+        "time_seconds": 0.006445200000598561
+      },
+      {
+        "label": "mix",
+        "file": "25_+6dB",
+        "voice": 0.9998433589935303,
+        "accompaniment": 0.9997735619544983,
+        "accepted": false,
+        "time_seconds": 0.008817300000373507
+      },
+      {
+        "label": "mix",
+        "file": "26_-6dB",
+        "voice": 0.9997058510780334,
+        "accompaniment": 0.9970587491989136,
+        "accepted": false,
+        "time_seconds": 0.01874880000104895
+      },
+      {
+        "label": "mix",
+        "file": "26_+0dB",
+        "voice": 0.9993621706962585,
+        "accompaniment": 0.9989122152328491,
+        "accepted": false,
+        "time_seconds": 0.01598800000283518
+      },
+      {
+        "label": "mix",
+        "file": "26_+6dB",
+        "voice": 0.9921053647994995,
+        "accompaniment": 0.9992926120758057,
+        "accepted": false,
+        "time_seconds": 0.015828999999939697
+      },
+      {
+        "label": "mix",
+        "file": "27_-6dB",
+        "voice": 0.9999486207962036,
+        "accompaniment": 0.9994578957557678,
+        "accepted": false,
+        "time_seconds": 0.016283699998894008
+      },
+      {
+        "label": "mix",
+        "file": "27_+0dB",
+        "voice": 0.9999111890792847,
+        "accompaniment": 0.9997051358222961,
+        "accepted": false,
+        "time_seconds": 0.01595150000139256
+      },
+      {
+        "label": "mix",
+        "file": "27_+6dB",
+        "voice": 0.9998080134391785,
+        "accompaniment": 0.9999054670333862,
+        "accepted": false,
+        "time_seconds": 0.015786600000865292
+      },
+      {
+        "label": "mix",
+        "file": "28_-6dB",
+        "voice": 0.99994957447052,
+        "accompaniment": 0.9992436170578003,
+        "accepted": false,
+        "time_seconds": 0.0112068000016734
+      },
+      {
+        "label": "mix",
+        "file": "28_+0dB",
+        "voice": 0.9999687671661377,
+        "accompaniment": 0.9995249509811401,
+        "accepted": false,
+        "time_seconds": 0.011023400002159178
+      },
+      {
+        "label": "mix",
+        "file": "28_+6dB",
+        "voice": 0.9999258518218994,
+        "accompaniment": 0.9995065927505493,
+        "accepted": false,
+        "time_seconds": 0.010978300000715535
+      },
+      {
+        "label": "mix",
+        "file": "29_-6dB",
+        "voice": 0.9998773336410522,
+        "accompaniment": 0.9158676862716675,
+        "accepted": false,
+        "time_seconds": 0.013411699997959659
+      },
+      {
+        "label": "mix",
+        "file": "29_+0dB",
+        "voice": 0.9998656511306763,
+        "accompaniment": 0.997134804725647,
+        "accepted": false,
+        "time_seconds": 0.013362599998799851
+      },
+      {
+        "label": "mix",
+        "file": "29_+6dB",
+        "voice": 0.9994532465934753,
+        "accompaniment": 0.9995891451835632,
+        "accepted": false,
+        "time_seconds": 0.013387599999987287
+      },
+      {
+        "label": "mix",
+        "file": "30_-6dB",
+        "voice": 0.9886227250099182,
+        "accompaniment": 0.9997965693473816,
+        "accepted": false,
+        "time_seconds": 0.01708380000127363
+      },
+      {
+        "label": "mix",
+        "file": "30_+0dB",
+        "voice": 0.9854767918586731,
+        "accompaniment": 0.9999157190322876,
+        "accepted": false,
+        "time_seconds": 0.017087100000935607
+      },
+      {
+        "label": "mix",
+        "file": "30_+6dB",
+        "voice": 0.996665894985199,
+        "accompaniment": 0.9999336004257202,
+        "accepted": false,
+        "time_seconds": 0.01708919999873615
+      }
+    ]
+  },
+  "adovoc_unseen_dataset": {
+    "summary": {
+      "mix": {
+        "n": 7,
+        "accepted": 2,
+        "voice_present": 7,
+        "accompaniment_present": 5
+      },
+      "solo": {
+        "n": 48,
+        "accepted": 48,
+        "voice_present": 48,
+        "accompaniment_present": 0
+      }
+    },
+    "observations": [
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_alba_A.wav",
+        "voice": 0.9999657869338989,
+        "accompaniment": 0.03430666774511337,
+        "accepted": true,
+        "time_seconds": 0.005795699998998316
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_A.wav",
+        "voice": 0.9999572038650513,
+        "accompaniment": 0.018196893855929375,
+        "accepted": true,
+        "time_seconds": 0.008170299999619601
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_E.wav",
+        "voice": 0.9999701976776123,
+        "accompaniment": 0.029503775760531425,
+        "accepted": true,
+        "time_seconds": 0.007607600000483217
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_I.wav",
+        "voice": 0.9999374151229858,
+        "accompaniment": 0.0029085474088788033,
+        "accepted": true,
+        "time_seconds": 0.007256500000949018
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_O.wav",
+        "voice": 0.9999709129333496,
+        "accompaniment": 0.0070374589413404465,
+        "accepted": true,
+        "time_seconds": 0.006573499998921761
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_cris_U.wav",
+        "voice": 0.9999598264694214,
+        "accompaniment": 0.01410034392029047,
+        "accepted": true,
+        "time_seconds": 0.006519299997307826
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_joaquin_A.wav",
+        "voice": 0.9999971389770508,
+        "accompaniment": 0.012649807147681713,
+        "accepted": true,
+        "time_seconds": 0.009690399998362409
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_joaquin_E.wav",
+        "voice": 0.9982454776763916,
+        "accompaniment": 0.018021807074546814,
+        "accepted": true,
+        "time_seconds": 0.008808100003079744
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/ataque_soplado/AS_mono/AS_escala_joaquin_O.wav",
+        "voice": 0.9999995231628418,
+        "accompaniment": 0.0328361913561821,
+        "accepted": true,
+        "time_seconds": 0.009587200001988094
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/ataque_soplado/AS_mono/AS_frase_alba.wav",
+        "voice": 0.9999754428863525,
+        "accompaniment": 0.015110759995877743,
+        "accepted": true,
+        "time_seconds": 0.006564899998920737
+      },
+      {
+        "label": "mix",
+        "file": "AdoVoc Pro/ataque_soplado/AS_performance/AS_polifonia.wav",
+        "voice": 0.9999529123306274,
+        "accompaniment": 0.060810744762420654,
+        "accepted": true,
+        "time_seconds": 0.039629899998544715
+      },
+      {
+        "label": "mix",
+        "file": "AdoVoc Pro/ataque_soplado/AS_performance/AS_polifonia2.wav",
+        "voice": 0.9999569654464722,
+        "accompaniment": 0.004287862218916416,
+        "accepted": true,
+        "time_seconds": 0.032042700000602053
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/jipio/JP_mono/JP_alba_I.wav",
+        "voice": 0.9999117851257324,
+        "accompaniment": 2.8806870083775138E-12,
+        "accepted": true,
+        "time_seconds": 0.00838579999981448
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/jipio/JP_mono/JP_demo_alba.wav",
+        "voice": 0.999843955039978,
+        "accompaniment": 0.004302929155528545,
+        "accepted": true,
+        "time_seconds": 0.008417099998041522
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/jipio/JP_mono/JP_frase_aislado.wav",
+        "voice": 0.9998422861099243,
+        "accompaniment": 0.023423580452799797,
+        "accepted": true,
+        "time_seconds": 0.006688000001304317
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/jipio/JP_mono/JP_joaquin_E.wav",
+        "voice": 0.9998596906661987,
+        "accompaniment": 1.3999263987624078E-12,
+        "accepted": true,
+        "time_seconds": 0.006631500000366941
+      },
+      {
+        "label": "mix",
+        "file": "AdoVoc Pro/jipio/JP_performance/JP_alba2_acc.wav",
+        "voice": 1.0,
+        "accompaniment": 0.9998871088027954,
+        "accepted": false,
+        "time_seconds": 0.03252079999947455
+      },
+      {
+        "label": "mix",
+        "file": "AdoVoc Pro/jipio/JP_performance/JP_alba_acc.wav",
+        "voice": 0.999984860420227,
+        "accompaniment": 0.9999407529830933,
+        "accepted": false,
+        "time_seconds": 0.030361400000401773
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_alba_A.wav",
+        "voice": 0.9999784231185913,
+        "accompaniment": 0.003744568442925811,
+        "accepted": true,
+        "time_seconds": 0.010555400000157533
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_alba_E.wav",
+        "voice": 0.9999809265136719,
+        "accompaniment": 0.01843869313597679,
+        "accepted": true,
+        "time_seconds": 0.010515500001929468
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_alba_I.wav",
+        "voice": 0.9999728202819824,
+        "accompaniment": 0.02746780589222908,
+        "accepted": true,
+        "time_seconds": 0.01043040000149631
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_alba_U.wav",
+        "voice": 0.9999918937683105,
+        "accompaniment": 0.00423761922866106,
+        "accepted": true,
+        "time_seconds": 0.01114449999658973
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_cris_A.wav",
+        "voice": 0.9999499320983887,
+        "accompaniment": 0.10253846645355225,
+        "accepted": true,
+        "time_seconds": 0.009153999999398366
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_cris_E.wav",
+        "voice": 0.9999642372131348,
+        "accompaniment": 0.024435903877019882,
+        "accepted": true,
+        "time_seconds": 0.009894399998302106
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_cris_I.wav",
+        "voice": 0.9999642372131348,
+        "accompaniment": 0.00781850703060627,
+        "accepted": true,
+        "time_seconds": 0.011134100001072511
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_cris_O.wav",
+        "voice": 0.999971866607666,
+        "accompaniment": 0.01309589296579361,
+        "accepted": true,
+        "time_seconds": 0.010234900000796188
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_cris_U.wav",
+        "voice": 0.9999566078186035,
+        "accompaniment": 0.0015157993184402585,
+        "accepted": true,
+        "time_seconds": 0.00978209999811952
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_joaquin_A.wav",
+        "voice": 0.9999947547912598,
+        "accompaniment": 0.0016715863021090627,
+        "accepted": true,
+        "time_seconds": 0.011929599997529294
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_joaquin_E.wav",
+        "voice": 0.9999128580093384,
+        "accompaniment": 0.001024909201078117,
+        "accepted": true,
+        "time_seconds": 0.011836900001071626
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_joaquin_I.wav",
+        "voice": 0.9999608993530273,
+        "accompaniment": 3.69034525160572E-10,
+        "accepted": true,
+        "time_seconds": 0.013218399999459507
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_joaquin_O.wav",
+        "voice": 0.9999717473983765,
+        "accompaniment": 0.2408170849084854,
+        "accepted": true,
+        "time_seconds": 0.010485699996934272
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_inferior/MI_mono/MI_escala_joaquin_U.wav",
+        "voice": 0.999731719493866,
+        "accompaniment": 0.0026037574280053377,
+        "accepted": true,
+        "time_seconds": 0.011084300000220537
+      },
+      {
+        "label": "mix",
+        "file": "AdoVoc Pro/mordente_inferior/MI_performance/MI_alba_acc.wav",
+        "voice": 0.9999895095825195,
+        "accompaniment": 0.9996576309204102,
+        "accepted": false,
+        "time_seconds": 0.0259686999997939
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_demo_alba.wav",
+        "voice": 0.9999715089797974,
+        "accompaniment": 0.0033909077756106853,
+        "accepted": true,
+        "time_seconds": 0.00630749999982072
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_alba_A.wav",
+        "voice": 0.9999707937240601,
+        "accompaniment": 0.013144767843186855,
+        "accepted": true,
+        "time_seconds": 0.01280389999737963
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_alba_E.wav",
+        "voice": 0.9999700784683228,
+        "accompaniment": 0.01850241608917713,
+        "accepted": true,
+        "time_seconds": 0.01194749999922351
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_alba_I.wav",
+        "voice": 0.9999333620071411,
+        "accompaniment": 0.009781399741768837,
+        "accepted": true,
+        "time_seconds": 0.012008400000922848
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_alba_I_asc.wav",
+        "voice": 0.9999778270721436,
+        "accompaniment": 0.012056687846779823,
+        "accepted": true,
+        "time_seconds": 0.008087499998509884
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_alba_I_desc.wav",
+        "voice": 0.9999439716339111,
+        "accompaniment": 0.0027045710012316704,
+        "accepted": true,
+        "time_seconds": 0.007274399999005254
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_alba_O.wav",
+        "voice": 0.9999572038650513,
+        "accompaniment": 0.02551216259598732,
+        "accepted": true,
+        "time_seconds": 0.011372000000847038
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_alba_U.wav",
+        "voice": 0.9999887943267822,
+        "accompaniment": 0.0030557054560631514,
+        "accepted": true,
+        "time_seconds": 0.011248700000578538
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_cris_A.wav",
+        "voice": 0.9999834299087524,
+        "accompaniment": 0.0013790440279990435,
+        "accepted": true,
+        "time_seconds": 0.010415699998702621
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_cris_E.wav",
+        "voice": 0.9999599456787109,
+        "accompaniment": 0.008546642027795315,
+        "accepted": true,
+        "time_seconds": 0.010318600001482992
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_cris_I.wav",
+        "voice": 0.9999685287475586,
+        "accompaniment": 0.0012673879973590374,
+        "accepted": true,
+        "time_seconds": 0.009620800003176555
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_cris_O.wav",
+        "voice": 0.9999616146087646,
+        "accompaniment": 0.011207257397472858,
+        "accepted": true,
+        "time_seconds": 0.010407899997517234
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_cris_U.wav",
+        "voice": 0.9999502897262573,
+        "accompaniment": 0.0017238935688510537,
+        "accepted": true,
+        "time_seconds": 0.010551600000326289
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_joaquin_A.wav",
+        "voice": 0.9999728202819824,
+        "accompaniment": 0.06262591481208801,
+        "accepted": true,
+        "time_seconds": 0.00742040000113775
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_joaquin_E.wav",
+        "voice": 0.9998770952224731,
+        "accompaniment": 2.9774607810395537E-06,
+        "accepted": true,
+        "time_seconds": 0.008110499999020249
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_joaquin_I.wav",
+        "voice": 0.9996962547302246,
+        "accompaniment": 0.0007445119554176927,
+        "accepted": true,
+        "time_seconds": 0.008123999999952503
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_joaquin_O.wav",
+        "voice": 0.9999552965164185,
+        "accompaniment": 0.0269060917198658,
+        "accepted": true,
+        "time_seconds": 0.008305399998789653
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/mordente_superior/MS_mono/MS_escala_joaquin_U.wav",
+        "voice": 0.9999496936798096,
+        "accompaniment": 0.006833365652710199,
+        "accepted": true,
+        "time_seconds": 0.008748399999603862
+      },
+      {
+        "label": "mix",
+        "file": "AdoVoc Pro/mordente_superior/MS_performance/MS_alba_acc.wav",
+        "voice": 0.9998955726623535,
+        "accompaniment": 0.9984918832778931,
+        "accepted": false,
+        "time_seconds": 0.06378609999956097
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/vibrato_marcado/VM_mono/VM_demo_alba.wav",
+        "voice": 0.9999681711196899,
+        "accompaniment": 0.0029808825347572565,
+        "accepted": true,
+        "time_seconds": 0.01738610000029439
+      },
+      {
+        "label": "solo",
+        "file": "AdoVoc Pro/vibrato_marcado/VM_mono/VM_frase_iso_alba.wav",
+        "voice": 0.9999806880950928,
+        "accompaniment": 0.011694773100316525,
+        "accepted": true,
+        "time_seconds": 0.007140699999581557
+      },
+      {
+        "label": "mix",
+        "file": "AdoVoc Pro/vibrato_marcado/VM_performance/VM_alba_acc.wav",
+        "voice": 0.9999998807907104,
+        "accompaniment": 0.9998600482940674,
+        "accepted": false,
+        "time_seconds": 0.023666500001127133
+      }
+    ]
+  },
+  "experiment": "YAMNet ONNX embeddings and class scores. Two separately fit logistic regression models, fixed probability threshold 0.5",
+  "standalone_clip_gate": true,
+  "weights_sha256": "d3835ffbbd4a1bb3e777f0ca217b5007907f5171dd5d17c4236b95b2af8f908e"
+}

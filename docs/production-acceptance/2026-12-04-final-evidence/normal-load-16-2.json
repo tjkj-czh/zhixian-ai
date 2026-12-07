@@ -1,0 +1,16 @@
+{
+  "requests": 16,
+  "concurrency": 2,
+  "status_counts": {
+    "200": 16
+  },
+  "elapsed_seconds": 10.008965400000307,
+  "error_counts": {},
+  "median_seconds": 1.247470300000714,
+  "p95_seconds": 1.382290000001376,
+  "ready_after_load": 200,
+  "probe_seconds": 0.5361689000019396,
+  "upload_after_load": 200,
+  "recovery_upload_error": null,
+  "recovery_upload_seconds": 1.3007015000002866
+}

@@ -83,9 +83,10 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   /* ===== 登录弹窗（原型 zxAuthDialog 的 Vue 层移植，UI 组件为锁定的 login-modal.js） ===== */
-  let authModal: { open: (m: string) => void; destroy?: () => void } | null = null
+  let authModal: { open: (m: string) => void; element: HTMLDialogElement; destroy: () => void } | null = null
 
   function openAuthDialog(mode: 'login' | 'register' = 'login') {
+    if (authModal?.element.open) return authModal.element
     const creator = (window as any).createZhixianAuth
     if (typeof creator === 'function') {
       try { if (authModal?.destroy) authModal.destroy() } catch { /* ignore */ }
@@ -99,7 +100,7 @@ export const useAuthStore = defineStore('auth', () => {
       })
       authModal = modal
       modal.open(mode === 'login' ? 'login' : 'register')
-      return
+      return modal.element
     }
     // 回退：组件脚本未就绪（与原型回退表单逐字一致）
     const isLogin = mode === 'login'

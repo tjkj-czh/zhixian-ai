@@ -1,0 +1,29 @@
+{
+  "dataset": "https://doi.org/10.5281/zenodo.5578807",
+  "results": [
+    {
+      "file": "Audio/vocadito_2.wav",
+      "seconds": 35.208004535147396,
+      "sha256": "8dcc99c3b08a9a5800b793e3d65cccfb4464961f15cf8ccde25bd4c8b853d519",
+      "request": {
+        "status": 200,
+        "seconds": 1.3184246000018902,
+        "error": null,
+        "failed": null,
+        "profile_duration": 35.208
+      }
+    },
+    {
+      "file": "Audio/vocadito_37.wav",
+      "seconds": 38.736009070294784,
+      "sha256": "53cb202ddabf1cb7591be49da9160f508cb81c6078c50c7e41a13efe109a0622",
+      "request": {
+        "status": 200,
+        "seconds": 1.4180317999998806,
+        "error": null,
+        "failed": null,
+        "profile_duration": 38.736
+      }
+    }
+  ]
+}

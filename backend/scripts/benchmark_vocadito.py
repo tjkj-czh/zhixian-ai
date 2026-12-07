@@ -31,15 +31,19 @@ def score(rows):
     selected = models > 0
     both = voiced & selected
     error = 1200 * np.log2(models[both] / references[both])
+
+    def rate(count, total):
+        return float(count / total) if total else None
+
     return {
         "frames": int(len(references)),
         "reference_voiced_frames": int(voiced.sum()),
-        "voicing_recall": float(both.sum() / voiced.sum()),
-        "voicing_false_alarm": float((~voiced & selected).sum() / (~voiced).sum()),
-        "raw_pitch_accuracy_at_50_cents": float((np.abs(error) <= 50).sum() / voiced.sum()),
-        "raw_chroma_accuracy_at_50_cents": float((np.abs((error + 600) % 1200 - 600) <= 50).sum() / voiced.sum()),
-        "mean_absolute_cents_on_jointly_voiced_frames": float(np.abs(error).mean()),
-        "octave_error_rate_on_jointly_voiced_frames": float((np.abs(np.abs(error) - 1200) <= 50).mean()),
+        "voicing_recall": rate(both.sum(), voiced.sum()),
+        "voicing_false_alarm": rate((~voiced & selected).sum(), (~voiced).sum()),
+        "raw_pitch_accuracy_at_50_cents": rate((np.abs(error) <= 50).sum(), voiced.sum()),
+        "raw_chroma_accuracy_at_50_cents": rate((np.abs((error + 600) % 1200 - 600) <= 50).sum(), voiced.sum()),
+        "mean_absolute_cents_on_jointly_voiced_frames": rate(np.abs(error).sum(), len(error)),
+        "octave_error_rate_on_jointly_voiced_frames": rate((np.abs(np.abs(error) - 1200) <= 50).sum(), len(error)),
     }
 
 
