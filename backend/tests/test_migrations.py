@@ -46,12 +46,12 @@ def _recreate(dbname: str) -> None:
         engine.dispose()
 
 
-def _run_alembic(dbname: str, revision: str = "head") -> subprocess.CompletedProcess:
+def _run_alembic(dbname: str, revision: str = "head", direction: str = "upgrade") -> subprocess.CompletedProcess:
     env = os.environ.copy()
     env["DATABASE_URL"] = _url(dbname)
     env["ENV"] = "test"
     return subprocess.run(
-        [sys.executable, "-m", "alembic", "-c", "alembic.ini", "upgrade", revision],
+        [sys.executable, "-m", "alembic", "-c", "alembic.ini", direction, revision],
         cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=240,
     )
 
@@ -96,6 +96,25 @@ def test_alembic_is_idempotent(migrated_db):
     result = _run_alembic(migrated_db)
     assert result.returncode == 0, f"重复执行失败：\n{result.stderr}\n{result.stdout}"
     assert NEW_TABLES <= _table_names(migrated_db)
+
+
+def test_creation_index_downgrade_reupgrade_preserves_data(migrated_db):
+    db = create_engine(_url(migrated_db))
+    engine_indexes = lambda: {index["name"] for index in inspect(db).get_indexes("task")}
+    try:
+        with db.connect() as connection:
+            before = connection.scalar(text("SELECT count(*) FROM sys_role"))
+        assert {"ix_task_creation_claim", "ix_task_owner_history"} <= engine_indexes()
+        result = _run_alembic(migrated_db, "0008_readiness_contract", "downgrade")
+        assert result.returncode == 0, result.stderr
+        assert not {"ix_task_creation_claim", "ix_task_owner_history"} & engine_indexes()
+        with db.connect() as connection:
+            assert connection.scalar(text("SELECT count(*) FROM sys_role")) == before
+        result = _run_alembic(migrated_db)
+        assert result.returncode == 0, result.stderr
+        assert {"ix_task_creation_claim", "ix_task_owner_history"} <= engine_indexes()
+    finally:
+        db.dispose()
 
 
 def test_alembic_backfills_legacy_database():

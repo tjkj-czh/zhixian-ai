@@ -37,6 +37,6 @@ def download_asset(key: str, ctx: AuthContext = Depends(get_auth_context),
     path = storage.path(key)
     if not path.exists():
         raise HTTPException(404, "文件不存在")
-    media = "audio/wav" if key.endswith(".wav") else "application/octet-stream"
+    media = {".wav": "audio/wav", ".mid": "audio/midi"}.get(path.suffix, "application/octet-stream")
     return FileResponse(str(path), media_type=media, filename=path.name,
                         headers={"Cache-Control": "private, no-store"})

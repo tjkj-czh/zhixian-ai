@@ -321,7 +321,10 @@ def test_recommend_is_explainable_and_not_probability(client):
     assert h["comfortable_range"]["min_note"] is None
 
 
-def test_compose_accepts_handoff_and_rejects_stale_version(client):
+def test_compose_accepts_handoff_and_rejects_stale_version(client, monkeypatch):
+    from app.services import lyrics_service
+    monkeypatch.setattr(lyrics_service, "generate_vocal", lambda *_args, **_kwargs: (
+        {"title": "村口的老树", "sections": [{"type": "主歌", "lines": ["月光落在老树旁", "归来时炊烟正长"]}]}, "llm"))
     _, token, _ = _register(client)
     profile = _range_profile(client, token)
     reco = client.get(f"{API}/voice/profiles/{profile['id']}/recommend?topic=思乡",

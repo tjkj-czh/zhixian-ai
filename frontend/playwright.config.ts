@@ -10,7 +10,7 @@ const executablePath = process.env.ZX_CHROMIUM_PATH || undefined
 
 export default defineConfig({
   testDir: './e2e',
-  testMatch: ['smoke.spec.ts', 'voice.spec.ts'],
+  testMatch: ['smoke.spec.ts', 'voice.spec.ts', 'assistant.spec.ts', 'works.spec.ts', 'tasks.spec.ts', 'tasks.spec.ts'],
   outputDir: path.join(artifactRoot, 'results'),
   timeout: 45_000,
   expect: { timeout: 10_000 },

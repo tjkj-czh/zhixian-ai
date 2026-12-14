@@ -43,7 +43,7 @@ npm run dev            # http://127.0.0.1:5180（strictPort）
 
 三套环境由 `ENV` 切换：`development` / `test` / `production`，样例见 `backend/.env.example`。
 生产启动时强校验：`SECRET_KEY` 必须 ≥32 位随机串且非默认值、`DEBUG=false`、数据库口令非默认、
-CORS 来源为 https（或 `FORCE_HTTPS=true`）、Cookie Secure；任一不合法**拒绝启动**。
+CORS 来源为明确的 HTTPS Origin、Cookie Secure。配置不合法时启动失败。
 测试固定使用独立 PostgreSQL 库（`ZX_TEST_PG_URL`，本地未设置时自动派生 `zhixian_test`），
 绝不触碰业务库。
 
@@ -52,6 +52,7 @@ CORS 来源为 https（或 `FORCE_HTTPS=true`）、Cookie Secure；任一不合�
 ```bash
 cd backend
 alembic -c alembic.ini upgrade head
+python -m app.creation_worker
 ```
 
 | 版本 | 内容 |
@@ -60,8 +61,15 @@ alembic -c alembic.ini upgrade head
 | 0002_auth_hardening | `auth_session`、全局用户名唯一索引；迁移前检测历史重复用户名，发现即中止，**不删除任何用户数据** |
 | 0003_voice_contract | 声音画像契约列、`storage_cleanup_task` |
 | 0004_rbac_membership | 角色 / 菜单 / 授权 / 登录日志 / 操作日志 / 会员 9 张表 + 种子 + 历史用户回填 |
+| 0009_creation_queue | 创作任务认领和用户任务历史索引 |
 
 迁移幂等，可重复执行；种子用 `ON CONFLICT DO NOTHING`，不覆盖管理员已有配置。
+
+创作 Worker 与 API 分别运行，共用 PostgreSQL 和持久化存储。[生产部署与恢复](docs/production-deployment.md)
+开发启动器会在隐藏窗口启动 Worker。如需停止单个开发 Worker，在 PowerShell 运行
+`./backend/stop-worker.ps1`。Linux 生产环境可安装 `deploy/systemd/zhixian-creation-worker.service`。
+若默认开发端口 5000 已被占用，可在 `frontend/.env` 设置 `ZX_DEV_API_PORT=5762`。
+Vite 和 Windows 启动器会使用同一个后端端口，浏览器仍访问 `127.0.0.1:5180`。
 
 ## 测试命令
 

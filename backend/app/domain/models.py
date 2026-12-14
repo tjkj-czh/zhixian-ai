@@ -196,7 +196,25 @@ class Task(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=now, onupdate=now)
 
-    __table_args__ = (UniqueConstraint("tenant_id", "idempotency_key", name="uq_tenant_idem"),)
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "idempotency_key", name="uq_tenant_idem"),
+        Index("ix_task_owner_history", "tenant_id", "user_id", "created_at", "id"),
+    )
+
+
+class LLMProviderConfig(Base):
+    __tablename__ = "llm_provider_config"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=uid)
+    name: Mapped[str] = mapped_column(String(80))
+    base_url: Mapped[str] = mapped_column(String(300))
+    encrypted_key: Mapped[str] = mapped_column(Text)
+    model: Mapped[str] = mapped_column(String(150))
+    json_output: Mapped[bool] = mapped_column(Boolean)
+    capability: Mapped[str] = mapped_column(String(12), default="chat", server_default="chat")
+    enabled: Mapped[bool] = mapped_column(Boolean, default=False)
+    preferred: Mapped[bool] = mapped_column(Boolean, default=False)
+    revision: Mapped[str] = mapped_column(String(32), default=uid)
 
 
 class ModelCapability(Base):

@@ -357,7 +357,7 @@ def delete_profile(profile_id: str, ctx: AuthContext = Depends(get_auth_context)
 
 
 @router.get("/profiles/{profile_id}/recommend")
-def get_recommend(profile_id: str, topic: str = "其他",
+def get_recommend(profile_id: str, topic: str = "其他", explain: bool = False,
                   ctx: AuthContext = Depends(get_auth_context), db: Session = Depends(get_db)):
     p = db.query(VoiceProfile).filter_by(
         id=profile_id, tenant_id=ctx.tenant_id, user_id=ctx.user_id).first()
@@ -369,8 +369,25 @@ def get_recommend(profile_id: str, topic: str = "其他",
             "measurement_source": p.measurement_source,
             "comfortable_range": {"min_midi": p.comfort_min_midi, "max_midi": p.comfort_max_midi},
         }
-        return recommend(features, topic[:40],
-                         profile_meta={"id": p.id, "profile_version": p.profile_version})
+        result = recommend(features, topic[:40],
+                           profile_meta={"id": p.id, "profile_version": p.profile_version})
+        if explain and result["recommendations"]:
+            from ...gateways import llm_gateway
+            from ...services.model_usage import track_usage
+
+            top = result["recommendations"][0]
+            result["explanation"] = "；".join(top["basis"])
+            result["explanation_engine"] = "rules"
+            try:
+                with track_usage(ctx.tenant_id, ctx.user_id, "recommend"):
+                    result["explanation"] = llm_gateway.chat([
+                        {"role": "system", "content": "用一句中文解释给出的音乐推荐依据。仅使用已给事实。"},
+                        {"role": "user", "content": top["style"] + "\n" + result["explanation"]},
+                    ], max_tokens=180, timeout=8, retries=0)[:500]
+                result["explanation_engine"] = "llm"
+            except RuntimeError:
+                pass
+        return result
     except ValueError as exc:
         raise HTTPException(400, str(exc))
 

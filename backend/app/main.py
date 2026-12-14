@@ -26,13 +26,14 @@ from .core import oper_log
 from .core.config import settings
 from .core.database import Base, SessionLocal, engine
 from .core.errors import ApiError
+from .core.readiness import check_database_contract, refresh_database_contract, validate_startup
 from .core.readiness import checks as readiness_checks
 from .core.request_limits import RequestLimits
 from .domain.models import now
 from .api import v1_router
 from .services.storage_cleanup import cleanup_loop
 
-DIST_DIR = (Path(__file__).resolve().parents[2] / settings.FRONTEND_DIST).resolve()
+DIST_DIR = (Path(__file__).resolve().parents[1] / settings.FRONTEND_DIST).resolve()
 
 
 def _bootstrap_standard_data() -> None:
@@ -60,16 +61,22 @@ async def lifespan(app: FastAPI):
     if not settings.is_production:
         # 开发/测试兜底；生产必须通过 `alembic upgrade head` 建表
         Base.metadata.create_all(bind=engine)
+    else:
+        await run_in_threadpool(validate_startup)
     _bootstrap_standard_data()
+    app.state.database_contract = await run_in_threadpool(check_database_contract)
     start()
     app.state.initialized = True
     cleanup = asyncio.create_task(cleanup_loop())
+    contract_refresh = asyncio.create_task(refresh_database_contract(app.state))
     try:
         yield
     finally:
         app.state.initialized = False
+        app.state.database_contract = None
         cleanup.cancel()
-        await asyncio.gather(cleanup, return_exceptions=True)
+        contract_refresh.cancel()
+        await asyncio.gather(cleanup, contract_refresh, return_exceptions=True)
         shutdown()
 
 
@@ -88,7 +95,7 @@ app.add_middleware(
     allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type", "X-Requested-With", "X-ZX-Session"],
+    allow_headers=["Authorization", "Content-Type", "X-Requested-With", "X-ZX-Session", "Idempotency-Key"],
     expose_headers=["X-Token-Error"],
     max_age=600,
 )
@@ -197,7 +204,8 @@ def health():
 
 @app.get("/api/ready")
 def ready(request: Request):
-    failures = readiness_checks(getattr(request.app.state, "initialized", False))
+    state = request.app.state
+    failures = readiness_checks(getattr(state, "initialized", False), getattr(state, "database_contract", None))
     if failures:
         return JSONResponse({"status": "not_ready", "failed": failures}, status_code=503)
     return {"status": "ready"}

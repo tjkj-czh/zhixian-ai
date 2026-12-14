@@ -157,16 +157,16 @@ def member_subscriptions(limit: int = 100, ctx: AuthContext = Depends(require_ad
 @router.get("/members/orders")
 def member_orders(limit: int = 100, ctx: AuthContext = Depends(require_admin),
                   db: Session = Depends(get_db)):
-    items = db.query(MemberOrder).order_by(MemberOrder.created_at.desc()) \
+    items = db.query(MemberOrder, User.username).join(User, User.id == MemberOrder.user_id) \
+        .order_by(MemberOrder.created_at.desc(), MemberOrder.id.desc()) \
         .limit(max(1, min(limit, 500))).all()
-    users = {x.id: x for x in db.query(User).all()}
     return {"orders": [{
         "id": x.id, "out_trade_no": x.out_trade_no, "user_id": x.user_id,
-        "username": users[x.user_id].username if x.user_id in users else None,
+        "username": username,
         "amount_cents": x.amount_cents, "status": x.status,
         "paid_at": x.paid_at.isoformat() if x.paid_at else None,
         "created_at": x.created_at.isoformat() if x.created_at else None,
-    } for x in items]}
+    } for x, username in items]}
 
 
 @router.post("/members/orders/{order_id}/confirm")

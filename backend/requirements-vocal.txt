@@ -1,0 +1,5 @@
+# Install on the API and worker hosts when enabling AI singing.
+faster-whisper==1.2.1
+opencc-python-reimplemented==0.1.7
+pypinyin==0.55.0
+rapidfuzz==3.14.3

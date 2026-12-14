@@ -1,45 +1,104 @@
-"""歌词服务：经 LLM Gateway 生成/修改结构化歌词，失败降级内置模板引擎。"""
+"""Structured songwriting with a drafting and editing pass through the LLM gateway."""
 from __future__ import annotations
 import json
+import logging
 import re
 import random
 
 from ..gateways import llm_gateway
+from ..gateways.llm_gateway import parse_object
+from ..schemas import SongSpec
 
-SYSTEM_PROMPT = """你是资深华语词人。根据用户题材与线索创作原创歌词，要求画面感、押韵自然、情绪递进（主歌叙事、副歌抓人）。
-只输出 JSON，不要 markdown 代码块，格式：
-{"title":"歌名","style":"曲风","mood":"情绪","bpm":88,"sections":[{"type":"主歌1","lines":["句1","句2","句3","句4"]},{"type":"副歌","lines":["...","...","...","..."]},{"type":"主歌2","lines":["..."]},{"type":"副歌","lines":["..."]},{"type":"桥段","lines":["...","..."]},{"type":"副歌","lines":["..."]}]}
-每行 8-16 字，每段 4 行左右。"""
+log = logging.getLogger(__name__)
+
+VOCAL_SECTIONS = (("主歌1", 8), ("副歌", 4), ("主歌2", 8), ("桥段", 2), ("最终副歌", 4), ("尾声", 2))
+ENGLISH_SECTIONS = ("verse 1", "chorus", "verse 2", "bridge", "final chorus", "outro")
+VOCAL_PROMPT = """为一首完整的原创歌曲写可唱歌词。沿用用户简报的语言、时代、场景和情绪。默认中文，用户要求英语时全曲用自然英语演唱。
+开写前确定一个短场景：谁在什么地方，手上正做什么，接着发生了什么，他做了什么选择，最后看到了什么结果。把它写成听众能复述的一个片段，保持同一叙述视角和连贯的时间顺序。
+主歌1写八句。前四句写人物在场景中的具体动作和眼前所求，后四句让一件可看见或听见的事打断这个动作，把人物推到下一步。
+主歌2写八句。前四句接住这个打断，写人物对眼前阻碍的实际回应，后四句写回应带来的变化和后果。两段主歌各有两个四句乐句，每组都要发生新事情。
+桥段收束到一个选择、动作或一句短对话。副歌第一句是能唱回来的短句，内容来自人物在这件事里的心愿。最终副歌原样唱回首句，至少改写一句来唱出这个选择的结果。
+尾声回到开头同一个物件、动作或声音，写它此时有了什么变化。让听众知道开头等的事结果如何。
+动作和细节要有因果：例如上一句写风吹熄灯芯，下一句写人物用手拢住火柴，再写灯重新亮起来。具体细节取自本曲场景。删掉换个题材也通用的口号、近义句和比喻堆砌，宏大的气势交给编曲。
+每行一个能唱完的短句。中文优先 6 至 9 字，英语优先 3 至 7 个常用词，同段句长相近。使用自然语序、清楚的换气和发音。避免生僻字、容易念错的多音字、难读的专名、缩写和数字，专名为用户指定时保留。不要为押韵改掉自然说法。
+仅输出 JSON：{"title":"歌名","sections":[{"type":"段名","lines":["歌词"]}]}。
+段名和行数必须依次是主歌1（8）、副歌（4）、主歌2（8）、桥段（2）、最终副歌（4）、尾声（2）。
+即使演唱语言是英文，type 字段也用上面固定的段名。副歌以外的每一句都要有自己的信息。
+lines 只放要唱出的文字，每句一项。"""
+
+EDIT_PROMPT = """你是负责歌曲定稿的词曲编辑。依据原始简报检查初稿并输出完整定稿 JSON。
+在心里把两段主歌各四句一组接起来复述一遍。若只能说出场景和情绪，说不清做了什么、为何做、然后怎样，就重写缺少动作或因果的四句。检查桥段的选择是否对结尾产生影响。
+逐句读出声音，修正难读的连续音节、叠砌意象、空泛口号和为押韵而倒装的表达。保留用户选定的演唱语言、故事里有效的细节和风格。
+同一段句长相近，韵脚自然，给长音和换气留位置。最终副歌保留核心句并回应刚发生的事，尾声用开头的细节收束。
+遵守初稿相同的六段顺序与行数。返回 {"title":"歌名","sections":[{"type":"段名","lines":["歌词"]}]}。
+仅输出定稿，不输出评论、评分、舞台说明或音乐制作指令。"""
 
 
-def _extract_json(text: str) -> dict:
-    fence = re.search(r"```(?:json)?\s*([\s\S]*?)```", text, re.I)
-    if fence:
-        text = fence.group(1).strip()
-    s, e = text.find("{"), text.rfind("}")
-    if s < 0 or e <= s:
-        raise ValueError("无 JSON")
-    return json.loads(re.sub(r",\s*([}\]])", r"\1", text[s:e + 1]))
+def _vocal_sections(data: dict) -> list[dict]:
+    sections = data.get("sections")
+    if not isinstance(sections, list) or len(sections) != len(VOCAL_SECTIONS):
+        raise ValueError("按规定顺序提供六个段落")
+    checked = []
+    for section, (name, count), english_name in zip(sections, VOCAL_SECTIONS, ENGLISH_SECTIONS):
+        if not isinstance(section, dict) or str(section.get("type")).strip().lower() not in (name, english_name):
+            raise ValueError(f"缺少按顺序排列的{name}")
+        lines = section.get("lines")
+        if not isinstance(lines, list) or len(lines) != count:
+            raise ValueError(f"{name}须有{count}句歌词")
+        if any(not isinstance(line, str) or re.search(r"[\[\]【】()（）<>\r\n\\]", line)
+               or not 3 <= len(re.findall(r"[\u3400-\u9fff]|[A-Za-z]+(?:['’][A-Za-z]+)*", line)) <= 12
+               for line in lines):
+            raise ValueError(f"{name}含过长、过短或带舞台指令的歌词")
+        checked.append({"type": name, "lines": [line.strip() for line in lines]})
+    if checked[1]["lines"][0] != checked[4]["lines"][0]:
+        raise ValueError("两段副歌第一句必须逐字相同")
+    if checked[1]["lines"] == checked[4]["lines"]:
+        raise ValueError("最终副歌须至少改写一句，交代故事的结果")
+    seen = {}
+    for section in checked:
+        name = section["type"]
+        for index, line in enumerate(section["lines"], 1):
+            normalized = re.sub(r"[\W_]", "", line.casefold())
+            previous = seen.get(normalized)
+            if previous and not ("副歌" in name and "副歌" in previous[0]):
+                raise ValueError(f"{name}第{index}句重复了{previous[0]}第{previous[1]}句，请改成推动情节的动作或细节")
+            seen[normalized] = (name, index)
+    return checked
 
 
-def _normalize(data: dict, topic: str, clues: str, style: str, bpm: int) -> dict:
-    sections = []
-    for sec in data.get("sections", []):
-        if not isinstance(sec, dict):
+def _write_checked(prompt: str, user: str) -> dict:
+    messages = [{"role": "system", "content": prompt}, {"role": "user", "content": user}]
+    for _ in range(3):
+        try:
+            raw = llm_gateway.chat(messages, capability="json", json_object=True, max_tokens=3072,
+                                   timeout=35, deadline_seconds=40, disable_thinking=True)
+        except RuntimeError:
+            raise ValueError("歌词模型当前不可用，请检查对话供应商后重试演唱") from None
+        try:
+            data = parse_object(raw)
+            data["sections"] = _vocal_sections(data)
+        except ValueError as error:
+            log.warning("Lyrics structure validation failed: %s", error)
+            messages = [*messages[:2], {"role": "assistant", "content": raw},
+                        {"role": "user", "content": f"请修正并返回完整全曲：{error}。"}]
             continue
-        lines = [str(x).strip() for x in (sec.get("lines") or []) if str(x).strip()]
-        if lines:
-            sections.append({"type": str(sec.get("type", "段落")), "lines": lines})
-    if len(sections) < 3:
-        raise ValueError("段落不足")
-    return {
-        "title": str(data.get("title", "未命名作品"))[:60],
-        "topic": topic, "clues": clues,
-        "style": str(data.get("style") or style),
-        "mood": str(data.get("mood", "")),
-        "bpm": int(data.get("bpm") or bpm),
-        "sections": sections,
-    }
+        return data
+    raise ValueError("歌词模型未能生成结构完整的可唱歌词，请重新生成")
+
+
+def generate_vocal(spec, brief: str, *, revision=None) -> tuple[dict, str]:
+    user = (f"歌名参考：{spec.title}\n题材：{spec.topic}\n曲风：{spec.genre}\n"
+            f"情绪：{spec.mood}\n速度：{spec.tempo} BPM\n创作简报：{brief}")
+    if revision:
+        plain, instruction = revision
+        user += (f"\n旧歌词：{json.dumps(plain['sections'], ensure_ascii=False)}"
+                 f"\n改稿要求：{instruction}\n沿用原歌名，并保留未要求改动的故事内容。")
+    draft = _write_checked(VOCAL_PROMPT, user)
+    data = _write_checked(VOCAL_PROMPT + "\n" + EDIT_PROMPT,
+                          user + "\n初稿：" + json.dumps(draft, ensure_ascii=False))
+    title = data.get("title")
+    return {"title": title.strip()[:60] if not revision and isinstance(title, str) and title.strip() else spec.title,
+            "sections": data["sections"]}, "llm"
 
 
 IMAGES = {
@@ -59,64 +118,49 @@ def _clue_words(clues: str) -> list[str]:
 
 
 def generate(topic: str, clues: str, style: str = "抒情流行", bpm: int = 88,
-             voice_info: dict | None = None, key: str = "C") -> tuple[dict, str]:
-    """返回 (lyrics, engine)。优先 LLM，失败降级模板。"""
+             voice_info: dict | None = None, key: str = "C", *, local=False) -> tuple[dict, str]:
+    """Return structured lyrics. The template is available through the explicit local route."""
+    if local:
+        return _fallback(topic, clues, style, bpm), "template"
     voice_desc = ""
     if voice_info:
         voice_desc = (f"演唱者声线：{voice_info.get('voice_type','未知')}，"
                       f"舒适音域 {voice_info.get('min_note','')}-{voice_info.get('max_note','')}，调性 {key}。")
-    user = f"题材：{topic}\n线索：{clues or '自由发挥'}\n曲风：{style}\n速度：{bpm}BPM\n{voice_desc}"
-    try:
-        text = llm_gateway.chat([
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user},
-        ], capability="json")
-        return _normalize(_extract_json(text), topic, clues, style, bpm), "llm"
-    except Exception:
-        return _fallback(topic, clues, style, bpm), "template"
+    spec = SongSpec(project_id="", topic=topic, genre=style, tempo=bpm, key=key)
+    lyrics, engine = generate_vocal(spec, clues + "\n" + voice_desc)
+    return {**lyrics, "topic": topic, "clues": clues, "style": style, "bpm": bpm}, engine
 
 
-def revise(lyrics: dict, instruction: str) -> tuple[dict, str]:
-    prompt = (f"现有歌词：{json.dumps(lyrics.get('sections', []), ensure_ascii=False)}\n"
-              f"修改要求：{instruction}\n返回完整新 JSON，不要 markdown。")
-    try:
-        text = llm_gateway.chat([
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": prompt},
-        ], capability="json")
-        data = _extract_json(text)
-        merged = dict(lyrics)
-        merged["sections"] = _normalize(data, lyrics.get("topic", ""), lyrics.get("clues", ""),
-                                        lyrics.get("style", ""), lyrics.get("bpm", 88))["sections"]
-        for k in ("title", "style", "mood", "bpm"):
-            if data.get(k):
-                merged[k] = data[k]
-        return merged, "llm"
-    except Exception:
-        import copy
-        out = copy.deepcopy(lyrics)
-        target = next((kw for kw in ("副歌", "主歌", "桥段", "预副歌") if kw in instruction), None)
-        words = _clue_words(instruction)
-        changed = 0
-        for sec in out.get("sections", []):
-            if target and target not in sec.get("type", ""):
-                continue
-            for i, line in enumerate(sec.get("lines", [])):
-                if changed >= 3:
+def revise(lyrics: dict, instruction: str, *, local=False) -> tuple[dict, str]:
+    if not local:
+        spec = SongSpec(project_id="", title=lyrics.get("title", "未命名作品"), topic=lyrics.get("topic", ""),
+                        genre=lyrics.get("style", ""), mood=lyrics.get("mood", ""), tempo=lyrics.get("bpm", 88))
+        updated, engine = generate_vocal(spec, lyrics.get("clues", ""), revision=(lyrics, instruction))
+        return {**lyrics, **updated}, engine
+    import copy
+    out = copy.deepcopy(lyrics)
+    target = next((kw for kw in ("副歌", "主歌", "桥段", "预副歌") if kw in instruction), None)
+    words = _clue_words(instruction)
+    changed = 0
+    for sec in out.get("sections", []):
+        if target and target not in sec.get("type", ""):
+            continue
+        for i, line in enumerate(sec.get("lines", [])):
+            if changed >= 3:
+                break
+            new = line
+            for w in words:
+                if w not in new:
+                    new = re.sub(r"[，。！？,.]?$", "", new) + f"，{w}"
                     break
-                new = line
-                for w in words:
-                    if w not in new:
-                        new = re.sub(r"[，。！？,.]?$", "", new) + f"，{w}"
-                        break
-                if new != line:
-                    sec["lines"][i] = new
-                    changed += 1
-                elif any(k in instruction for k in ("激", "强烈", "高昂")):
-                    sec["lines"][i] = line.replace("。", "！").replace("，", "——")
-                    changed += 1
-        out["_revised"] = True
-        return out, "template"
+            if new != line:
+                sec["lines"][i] = new
+                changed += 1
+            elif any(k in instruction for k in ("激", "强烈", "高昂")):
+                sec["lines"][i] = line.replace("。", "！").replace("，", "——")
+                changed += 1
+    out["_revised"] = True
+    return out, "template"
 
 
 def _fallback(topic: str, clues: str, style: str, bpm: int) -> dict:

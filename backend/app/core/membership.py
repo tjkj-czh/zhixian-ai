@@ -10,7 +10,7 @@ from datetime import timedelta
 from sqlalchemy.orm import Session
 
 from ..domain.models import (
-    MemberLevel, MemberOrder, MemberSubscription, QuotaAccount, now, uid,
+    MemberLevel, MemberOrder, MemberSubscription, QuotaAccount, User, now, uid,
 )
 
 # code, name, price_cents, period_days, benefits, quota_tokens, quota_compose, sort
@@ -101,7 +101,7 @@ def create_order(db: Session, user_id: str, tenant_id: str, level_id: str) -> Me
 
 def confirm_order(db: Session, order_id: str) -> MemberOrder:
     """确认订单并激活/续期订阅；幂等，重复确认不重复充值配额。"""
-    order = db.get(MemberOrder, order_id)
+    order = db.get(MemberOrder, order_id, with_for_update=True)
     if not order:
         raise ValueError("订单不存在")
     if order.status == "paid":
@@ -111,6 +111,7 @@ def confirm_order(db: Session, order_id: str) -> MemberOrder:
     level = db.get(MemberLevel, order.level_id)
     if not level:
         raise ValueError("会员等级不存在")
+    db.query(User.id).filter(User.id == order.user_id).with_for_update().one()
 
     order.status = "paid"
     order.paid_at = now()
@@ -128,7 +129,8 @@ def confirm_order(db: Session, order_id: str) -> MemberOrder:
             level_id=level.id, status="active", start_at=now(),
             end_at=now() + timedelta(days=level.period_days),
         ))
-    quota = db.query(QuotaAccount).filter(QuotaAccount.user_id == order.user_id).first()
+    quota = db.query(QuotaAccount).filter_by(user_id=order.user_id, tenant_id=order.tenant_id,
+                                             quota_type="tokens").with_for_update().first()
     if quota:
         quota.balance = (quota.balance or 0) + level.quota_tokens
     return order

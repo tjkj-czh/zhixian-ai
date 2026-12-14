@@ -1,107 +1,281 @@
-﻿<script setup lang="ts">
-import { computed, ref } from 'vue'
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import ZIcon from '../../components/ZIcon.vue'
+import { http } from '../../api/http'
 import { PAGES } from '../../stores/catalog'
-import { dialog, zIcon } from '../../stores/ui'
+import { useAuthStore } from '../../stores/auth'
+import AdminBilling from './AdminBilling.vue'
+import AdminModels from './AdminModels.vue'
+import AdminTable from './AdminTable.vue'
 
-/**
- * 运营后台内容（引擎 admin() + adminTable() 的 Vue 原位移植，DOM 与类名逐字一致）。
- * 全部数字为示例（与原型逐字一致），未连接真实管理 API；筛选行为与原型 adminFilter 一致。
- */
+type User = { id: string; username: string; display_name: string | null; role: string; is_active: boolean }
+type AdminTask = {
+  task_id: string; task_type: string; state: string; stage: string | null
+  progress: number | null; elapsed_seconds: number | null; error: string | null
+}
+type Overview = {
+  users: number; projects: number; voices: number
+  task_by_state: Record<string, number>
+  llm_status: { providers: { name: string; model: string; enabled: boolean; circuit_open: boolean }[] }
+}
+type Table = { title: string; headers: string[]; rows: (string | number | string[])[][]; empty?: string }
+type Agent = { sessions: number; last_activity: string | null; external_model_available: boolean }
+type Gpu = { status: string; devices: { index: string; name: string; used_mib: string; total_mib: string; utilization_pct: string }[] }
+type Rights = { voice_consents: Record<string, number>; model_licenses: { model_id: string; license_id: string | null }[] }
+type Role = { code: string; name: string; menu_count: number; user_count: number }
+type System = {
+  version: string; environment: string; storage_backend: string; redis_configured: boolean;
+  gateway_configured: boolean; creation_queue_per_user: number; voice_concurrency: number
+}
+type Audit = { id: string; action: string; target: string | null; created_at: string | null }
+
 const route = useRoute()
-// 与 AdminLayout 一致：admin 路由为嵌套子路由，真实页面名取自 meta.gatePage
-const page = computed(() => String(route.meta.gatePage || route.name || 'admin'))
-const filter = ref('')
-
-const STATS: Array<[string, string]> = [
-  ['注册用户', '1,286'], ['今日创作', '368'], ['运行任务', '6'], ['GPU 使用率', '78%'],
-]
-
-/* 引擎 adminData（示例数据逐字一致） */
-const ADMIN_DATA: Record<string, string[][]> = {
-  users: [['账号', '角色', '状态'], ['演示用户 001', '创作者', '正常'], ['运营示例', '运营人员', '正常']],
-  models: [['模型', '能力', '连接状态'], ['DeepSeek API', '语言理解、作词', '未配置'], ['ACE-Step', '歌曲生成', '未加载'], ['RMVPE', '音高分析', '未加载'], ['DiffSinger', '歌声合成', '未加载']],
-  agents: [['角色', '职责', '状态'], ['子期', '主控与任务路由', '示意'], ['赋词', '歌词生成', '示意'], ['谱韵', '曲谱与旋律', '示意']],
-  tasks: [['任务编号', '任务类型', '状态'], ['DEMO-001', '歌曲生成', '模拟排队'], ['DEMO-002', '音域分析', '模拟完成']],
-  gpu: [['资源', '显存', '状态'], ['GPU-01', '24 GB（规划）', '未连接']],
-  rights: [['授权对象', '用途', '状态'], ['个人声音样本', '声音分析', '待授权'], ['预置音源', '音乐制作', '待核验']],
-  billing: [['账目', '计量', '状态'], ['LLM Token', '按用量', '未接入'], ['GPU 推理', '按耗时', '未接入']],
-  sys: [['配置项', '值', '状态'], ['LLM Gateway', '可插拔', '待配置'], ['对象存储', 'S3 兼容', '待配置']],
-}
-
-const tableData = computed(() => ADMIN_DATA[page.value] || [])
-const headers = computed(() => tableData.value[0] || [])
-const rows = computed(() => tableData.value.slice(1))
+const auth = useAuthStore()
+const page = computed(() => String(route.meta.gatePage || 'admin'))
 const pageTitle = computed(() => PAGES[page.value] || '运营管理')
-
-/** 引擎 adminFilter 行为：textContent 不含关键词的行加 hidden 属性（不重排 DOM） */
-function rowHidden(row: string[]) {
-  if (!filter.value) return false
-  return !row.join('').includes(filter.value)
+const reload = ref(0)
+const filter = ref('')
+const taskFilter = ref('')
+const loading = ref(false)
+const loadError = ref('')
+const actionError = ref('')
+const actionNotice = ref('')
+const updatingUser = ref('')
+const overview = ref<Overview>()
+const users = ref<User[]>([])
+const tasks = ref<AdminTask[]>([])
+const tables = ref<Table[]>([])
+const taskStates: Record<string, string> = {
+  QUEUED: '排队中', RUNNING: '进行中', SUCCEEDED: '已完成', FAILED: '失败', CANCELED: '已取消',
+}
+const taskTypes: Record<string, string> = {
+  compose: '歌曲创作', compose_sync: '同步歌曲创作', revise: '作品修改',
+}
+const taskStages: Record<string, string> = {
+  PREPARING: '准备', GENERATING_LYRICS: '生成歌词', BUILDING_SCORE: '生成曲谱', RENDERING_AUDIO: '渲染音频',
+  RENDERING_VOCALS: '合成歌声与伴奏', SAVING_ASSETS: '保存作品', RECOVERED: '恢复排队', COMPLETED: '完成',
 }
 
-function onAdminEdit() {
-  dialog('管理配置',
-    '<div class="field"><label>配置名称</label><input placeholder="输入名称"></div>' +
-    '<div class="field"><label>备注</label><textarea placeholder="配置说明"></textarea></div>' +
-    '<div class="notice">不连接实际后台，不提交服务器。</div>' +
-    `<button class="ghost" data-action="close">${zIcon('check')}关闭</button>`)
+function showDate(value: string | null) {
+  if (!value) return '—'
+  return new Date(/(?:[zZ]|[+-]\d{2}:?\d{2})$/.test(value) ? value : value + 'Z').toLocaleString('zh-CN')
+}
+
+function yesNo(value: boolean) { return value ? '已配置' : '未配置' }
+
+watch(page, () => {
+  filter.value = ''
+  taskFilter.value = ''
+  actionError.value = ''
+  actionNotice.value = ''
+  overview.value = undefined
+  users.value = []
+  tasks.value = []
+  tables.value = []
+}, { flush: 'sync' })
+
+watch([page, reload, taskFilter], async ([current, , state], _, onCleanup) => {
+  const controller = new AbortController()
+  const { signal } = controller
+  onCleanup(() => controller.abort())
+  loadError.value = ''
+  loading.value = current !== 'models' && current !== 'billing'
+  if (current === 'models' || current === 'billing') return
+  try {
+    if (current === 'admin') {
+      const { data } = await http.get<Overview>('/admin/overview', { signal })
+      if (!signal.aborted) overview.value = data
+    } else if (current === 'users') {
+      const { data } = await http.get<{ users: User[] }>('/admin/users', { signal })
+      if (!signal.aborted) users.value = data.users
+    } else if (current === 'tasks') {
+      tasks.value = []
+      const { data } = await http.get<{ tasks: AdminTask[] }>('/admin/tasks', { signal, params: { state: state || undefined } })
+      if (!signal.aborted) tasks.value = data.tasks
+    } else {
+      const result = await loadTables(current, signal)
+      if (!signal.aborted) tables.value = result
+    }
+  } catch (error) {
+    if (!signal.aborted) loadError.value = (error as Error).message
+  } finally {
+    if (!signal.aborted) loading.value = false
+  }
+}, { immediate: true })
+
+async function loadTables(current: string, signal: AbortSignal): Promise<Table[]> {
+  if (current === 'agents') {
+    const { data } = await http.get<Agent>('/admin/agents', { signal })
+    return [{ title: '创作智能体', headers: ['智能体', '运行情况'],
+      rows: [['子期', [
+        data.external_model_available ? '已启用外部模型路由' : '使用本地创作建议',
+        data.sessions + ' 个会话',
+        '最近活动 ' + showDate(data.last_activity),
+      ]]] }]
+  }
+  if (current === 'gpu') {
+    const { data } = await http.get<Gpu>('/admin/gpu', { signal })
+    return [{ title: '后端服务可见的 NVIDIA 设备', headers: ['设备', '资源用量'],
+      rows: data.devices.map(gpu => [
+        gpu.index + ' · ' + gpu.name,
+        ['已用显存 ' + (/^\d+$/.test(gpu.used_mib) ? gpu.used_mib + ' MiB' : '不可读取'),
+          '总显存 ' + (/^\d+$/.test(gpu.total_mib) ? gpu.total_mib + ' MiB' : '不可读取'),
+          'GPU 利用率 ' + (/^\d+$/.test(gpu.utilization_pct) ? gpu.utilization_pct + '%' : '不可读取')],
+      ]),
+      empty: data.status === 'no_devices' ? '服务主机未发现 NVIDIA GPU' : '服务主机暂无可读取的 NVIDIA 遥测' }]
+  }
+  if (current === 'rights') {
+    const [rights, roles] = await Promise.all([
+      http.get<Rights>('/admin/rights', { signal }),
+      http.get<{ roles: Role[] }>('/admin/roles', { signal }),
+    ])
+    const scopes = { analyze: '声音分析', synthesize: '声音合成', train: '模型训练' }
+    return [
+      { title: '声音使用授权', headers: ['授权用途', '已授权声音画像数'],
+        rows: Object.entries(scopes).map(([key, label]) => [label, rights.data.voice_consents[key] ?? 0]) },
+      { title: '模型登记许可证', headers: ['模型', '登记许可证'],
+        rows: rights.data.model_licenses.map(model => [model.model_id, model.license_id || '未登记']) },
+      { title: '平台角色权限', headers: ['角色', '关联菜单及操作、用户'],
+        rows: roles.data.roles.map(role => [role.name, [
+          role.code === 'super_admin' ? '全部菜单及操作' : role.menu_count + ' 项菜单及操作',
+          role.user_count + ' 个用户',
+        ]]) },
+    ]
+  }
+  const [system, audit] = await Promise.all([
+    http.get<System>('/admin/system', { signal }),
+    http.get<{ logs: Audit[] }>('/admin/audit', { signal, params: { limit: 20 } }),
+  ])
+  const config = system.data
+  return [
+    { title: '当前部署设置', headers: ['配置项', '当前值'], rows: [
+      ['应用版本', config.version], ['运行环境', config.environment], ['存储后端', config.storage_backend],
+      ['Redis 配置', yesNo(config.redis_configured)], ['模型网关凭证配置', yesNo(config.gateway_configured)],
+      ['每用户创作队列上限', config.creation_queue_per_user], ['声音分析全局并发上限', config.voice_concurrency],
+    ] },
+    { title: '最近审计记录', headers: ['时间', '操作及对象'],
+      rows: audit.data.logs.map(log => [showDate(log.created_at), log.target ? [log.action, log.target] : log.action]) },
+  ]
+}
+
+const filteredUsers = computed(() => {
+  const term = filter.value.trim().toLowerCase()
+  return users.value.filter(user => [user.username, user.display_name || ''].some(value => value.toLowerCase().includes(term)))
+})
+
+async function toggleUser(user: User) {
+  if (updatingUser.value || user.id === auth.user?.id) return
+  const enabled = !user.is_active
+  if (!window.confirm((enabled ? '启用 ' : '停用 ') + user.username + '？')) return
+  updatingUser.value = user.id
+  actionError.value = ''
+  actionNotice.value = ''
+  try {
+    const { data } = await http.post<{ is_active: boolean }>('/admin/users/' + user.id + '/toggle', { enabled })
+    if (page.value === 'users') {
+      const current = users.value.find(item => item.id === user.id)
+      if (current) current.is_active = data.is_active
+      actionNotice.value = user.username + (data.is_active ? ' 已启用' : ' 已停用')
+      reload.value++
+    }
+  } catch (error) {
+    if (page.value === 'users') actionError.value = (error as Error).message
+  } finally {
+    updatingUser.value = ''
+  }
 }
 </script>
 
 <template>
-  <!-- 运营总览（引擎 page==='admin' 分支） -->
-  <template v-if="page === 'admin'">
-    <section class="banner"><h1>知弦 · 运营管理中心</h1><p>模型运维 · 任务调度 · 商业运营</p></section>
-    <div class="notice">管理后台属于新增布局方案；全部数字为示例，未连接服务。</div>
-    <div class="grid4">
-      <div v-for="[a, b] in STATS" :key="a" class="panel"><small>{{ a }}</small><div class="stat">{{ b }}</div></div>
-    </div>
-    <div class="grid2" style="margin-top:18px">
-      <section class="panel">
-        <h2>创作任务趋势</h2>
-        <svg viewBox="0 0 600 200" width="100%">
-          <rect v-for="i in 12" :key="i" :x="20 + (i - 1) * 48" :y="190 - (40 + (i - 1) * 9 + ((i - 1) % 3) * 15)" width="28" :height="40 + (i - 1) * 9 + ((i - 1) % 3) * 15" rx="4" fill="#4b9eb0" />
-        </svg>
-      </section>
-      <section class="panel">
-        <h2>模型运行状态</h2>
-        <table class="song-table">
-          <thead><tr><th v-for="h in ADMIN_DATA.models[0]" :key="h">{{ h }}</th><th>操作</th></tr></thead>
-          <tbody>
-            <tr v-for="(r, ri) in ADMIN_DATA.models.slice(1)" :key="ri">
-              <td v-for="(c, ci) in r" :key="ci">{{ c }}</td>
-              <td><button class="ghost" data-action="admin-edit" @click="onAdminEdit"><ZIcon n="more" />详情</button></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-    </div>
-  </template>
+  <section class="banner">
+    <template v-if="page === 'admin'">
+      <h1>知弦 · 运营管理中心</h1><p>模型运维 · 任务调度 · 商业运营</p>
+    </template>
+    <h1 v-else>{{ pageTitle }}</h1>
+  </section>
 
-  <!-- 其余管理页（引擎通用分支） -->
+  <AdminModels v-if="page === 'models'" />
+  <AdminBilling v-else-if="page === 'billing'" />
   <template v-else>
-    <section class="banner"><h1>{{ pageTitle }}</h1><p>知弦运营管理 · 独立管理页面</p></section>
-    <div class="notice">仅 UI 原型，未接入真实管理 API。</div>
-    <section class="panel">
-      <h2>{{ pageTitle }}</h2>
-      <div class="row between">
-        <input id="adminFilter" v-model="filter" style="max-width:320px" placeholder="输入关键词筛选">
-        <button class="primary" data-action="admin-edit" @click="onAdminEdit"><ZIcon n="plus" />新增配置</button>
+    <div class="stack" :aria-busy="loading">
+      <div class="row">
+        <button type="button" :disabled="loading" @click="reload++">刷新状态</button>
+        <p v-if="loading" role="status">正在加载</p>
       </div>
-      <br>
-      <div id="adminTable">
-        <table class="song-table">
-          <thead><tr><th v-for="h in headers" :key="h">{{ h }}</th><th>操作</th></tr></thead>
+      <p v-if="loadError" role="alert">{{ loadError }}</p>
+      <template v-if="page === 'admin' && overview">
+        <div class="grid4">
+          <div class="panel"><small>注册用户</small><div class="stat">{{ overview.users }}</div></div>
+          <div class="panel"><small>作品总数</small><div class="stat">{{ overview.projects }}</div></div>
+          <div class="panel"><small>声音画像</small><div class="stat">{{ overview.voices }}</div></div>
+          <div class="panel"><small>运行任务</small><div class="stat">{{ overview.task_by_state.RUNNING || 0 }}</div></div>
+        </div>
+        <div class="grid2">
+          <AdminTable title="创作任务状态" :headers="['状态', '数量']"
+            :rows="Object.entries(overview.task_by_state).map(([state, count]) => [taskStates[state] || state, count])" />
+          <section class="panel">
+            <div class="row between"><h2>模型运行状态</h2><a href="#models">管理模型</a></div>
+            <p v-if="!overview.llm_status.providers.length">暂未接入模型网关</p>
+            <p v-for="provider in overview.llm_status.providers" :key="provider.name">
+              {{ provider.model }} · {{ !provider.enabled ? '停用' : provider.circuit_open ? '已熔断' : '已接入' }}
+            </p>
+          </section>
+        </div>
+      </template>
+      <section v-else-if="page === 'users'" class="panel">
+        <div class="field">
+          <label for="adminFilter">筛选用户</label>
+          <input id="adminFilter" v-model="filter" placeholder="输入账号或昵称">
+        </div>
+        <p v-if="actionError" role="alert">{{ actionError }}</p>
+        <p v-if="actionNotice" role="status">{{ actionNotice }}</p>
+        <p v-if="!loading && !loadError && !filteredUsers.length">未找到符合条件的用户</p>
+        <table v-if="filteredUsers.length" class="song-table">
+          <thead><tr><th>账号</th><th>角色、状态及操作</th></tr></thead>
           <tbody>
-            <tr v-for="(r, ri) in rows" :key="ri" :hidden="rowHidden(r)">
-              <td v-for="(c, ci) in r" :key="ci">{{ c }}</td>
-              <td><button class="ghost" data-action="admin-edit" @click="onAdminEdit"><ZIcon n="more" />详情</button></td>
+            <tr v-for="user in filteredUsers" :key="user.id">
+              <td>
+                {{ user.username }}
+                <div v-if="user.display_name && user.display_name !== user.username"><small>{{ user.display_name }}</small></div>
+              </td>
+              <td>
+                <div>{{ user.role === 'admin' ? '管理员' : '用户' }} · <span>{{ user.is_active ? '正常' : '已停用' }}</span></div>
+                <span v-if="user.id === auth.user?.id">当前账号</span>
+                <button v-else type="button" class="ghost" :disabled="!!updatingUser" @click="toggleUser(user)">
+                  {{ user.is_active ? '停用' : '启用' }}
+                </button>
+              </td>
             </tr>
           </tbody>
         </table>
-      </div>
-    </section>
+      </section>
+      <section v-else-if="page === 'tasks'" class="panel">
+        <div class="field">
+          <label for="adminTaskFilter">按状态筛选任务</label>
+          <select id="adminTaskFilter" v-model="taskFilter">
+            <option value="">全部状态</option>
+            <option v-for="(label, state) in taskStates" :key="state" :value="state">{{ label }}</option>
+          </select>
+        </div>
+        <p v-if="!loading && !loadError && !tasks.length">暂无符合条件的任务</p>
+        <table v-if="tasks.length" class="song-table">
+          <thead><tr><th>任务</th><th>执行情况</th></tr></thead>
+          <tbody><tr v-for="task in tasks" :key="task.task_id">
+            <td>
+              <div>{{ taskTypes[task.task_type] || task.task_type }}</div>
+              <div><small>{{ task.task_id.slice(0, 16) }}<wbr>{{ task.task_id.slice(16) }}</small></div>
+            </td>
+            <td>
+              <div>{{ taskStates[task.state] || task.state }}</div>
+              <div v-if="task.stage">{{ taskStages[task.stage] || task.stage }}</div>
+              <div v-if="task.progress != null">进度 {{ task.progress }}%</div>
+              <div v-if="task.elapsed_seconds != null">耗时 {{ task.elapsed_seconds }} 秒</div>
+              <div v-if="task.error">{{ task.error }}</div>
+            </td>
+          </tr></tbody>
+        </table>
+      </section>
+      <AdminTable v-for="table in tables" :key="table.title" v-bind="table" />
+    </div>
   </template>
 </template>

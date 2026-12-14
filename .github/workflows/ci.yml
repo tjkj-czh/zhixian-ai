@@ -250,11 +250,15 @@ jobs:
           alembic upgrade head
           python -m uvicorn app.main:app --host 127.0.0.1 --port 5000 --timeout-graceful-shutdown 5 --log-level warning &
           echo $! > /tmp/uvicorn.pid
+          python -m app.creation_worker > /tmp/creation-worker.log 2>&1 &
+          echo $! > /tmp/creation-worker.pid
           for i in $(seq 1 40); do
             if curl -fsS http://127.0.0.1:5000/api/ready >/dev/null; then echo "backend ready"; break; fi
             sleep 1
           done
           curl -fsS http://127.0.0.1:5000/api/ready
+          curl -fsS http://localhost:5000/ -o /tmp/zhixian-spa.html
+          grep -q '/assets/main-' /tmp/zhixian-spa.html
       - name: Playwright 端到端 + 桌面/移动端截图
         working-directory: frontend
         run: npx playwright test
@@ -264,3 +268,4 @@ jobs:
           name: playwright-visual-report
           path: |
             /tmp/zx-playwright
+            /tmp/creation-worker.log

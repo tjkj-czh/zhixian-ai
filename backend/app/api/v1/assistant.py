@@ -1,106 +1,134 @@
-"""子期智能体 API v1：创作策划对话（会话按租户 + 用户隔离）。"""
+"""Account-scoped Ziqi conversation API."""
 from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from ...core.auth import AuthContext, get_auth_context
 from ...core.database import get_db
 from ...domain.models import AgentSession, MusicProject, uid, now
-from ...gateways import llm_gateway
+from ...services import creative_assistant
+from ...services.model_usage import track_usage
 
 router = APIRouter(prefix="/assistant", tags=["子期"])
 
-SYSTEM = """你是「子期」，知弦 AI 音乐平台的音乐知己。用温暖、懂音乐的语气与用户对话，帮助梳理创作灵感：题材、情绪、曲风、故事线索。当用户想法清晰时，给出一段简洁的创作方案摘要（题材/情绪/曲风/建议线索）。不要输出 JSON，用自然语言。"""
-
 MAX_MESSAGE_CHARS = 2000
-MAX_HISTORY = 60
+MAX_MESSAGES = 200
+
+
+class SessionIn(BaseModel):
+    title: str = Field(default="新对话", max_length=200)
+    project_id: str | None = Field(default=None, max_length=32)
+
+
+class MessageIn(BaseModel):
+    message: str = ""
+    request_id: str | None = Field(default=None, pattern=r"^[a-zA-Z0-9_-]{1,64}$")
+
+
+def _owned(db, ctx):
+    return db.query(AgentSession).filter_by(tenant_id=ctx.tenant_id, user_id=ctx.user_id)
+
+
+def _get_session(db, ctx, session_id, *, write=False):
+    query = _owned(db, ctx).filter_by(id=session_id)
+    try:
+        item = (query.with_for_update(nowait=True) if write else query).first()
+    except OperationalError as error:
+        if getattr(error.orig, "sqlstate", None) != "55P03":
+            raise
+        db.rollback()
+        raise HTTPException(409, "会话正在处理另一条消息，请稍后重试") from error
+    if not item:
+        raise HTTPException(404, "会话不存在")
+    return item
+
+
+def _summary(session):
+    return {"id": session.id, "title": session.title,
+            "updated_at": session.updated_at.isoformat() if session.updated_at else None}
+
+
+def _detail(session):
+    messages = session.messages or []
+    engine, brief = creative_assistant.last_result(messages)
+    return {**_summary(session), "messages": messages, "engine": engine, "brief": brief}
+
+
+def _chat_result(session, turn):
+    detail = _detail(session)
+    return {"reply": turn["content"], "engine": turn.get("engine"), "messages": detail["messages"],
+            "brief": detail["brief"], "session": detail}
 
 
 @router.post("/sessions")
-def create_session(data: dict, ctx: AuthContext = Depends(get_auth_context),
+def create_session(data: SessionIn, ctx: AuthContext = Depends(get_auth_context),
                    db: Session = Depends(get_db)):
-    project_id = data.get("project_id")
-    if project_id:
+    if data.project_id:
         project = db.query(MusicProject).filter_by(
-            id=project_id, tenant_id=ctx.tenant_id, user_id=ctx.user_id).first()
+            id=data.project_id, tenant_id=ctx.tenant_id, user_id=ctx.user_id).first()
         if not project:
             raise HTTPException(404, "作品不存在")
-    s = AgentSession(id=uid(), tenant_id=ctx.tenant_id, user_id=ctx.user_id,
-                     project_id=project_id,
-                     title=str(data.get("title", "新对话"))[:200], messages=[])
-    db.add(s)
+    item = AgentSession(id=uid(), tenant_id=ctx.tenant_id, user_id=ctx.user_id,
+                        project_id=data.project_id or None, title=data.title.strip() or "新对话", messages=[])
+    db.add(item)
     db.commit()
-    return {"session": {"id": s.id, "title": s.title, "messages": []}}
+    return {"session": _detail(item)}
 
 
 @router.get("/sessions")
 def list_sessions(ctx: AuthContext = Depends(get_auth_context), db: Session = Depends(get_db)):
-    items = db.query(AgentSession).filter_by(
-        tenant_id=ctx.tenant_id, user_id=ctx.user_id
-    ).order_by(AgentSession.updated_at.desc()).all()
-    return {"sessions": [{"id": s.id, "title": s.title,
-                          "updated_at": s.updated_at.isoformat() if s.updated_at else None}
-                         for s in items]}
+    items = _owned(db, ctx).order_by(AgentSession.updated_at.desc(), AgentSession.id.desc()).all()
+    return {"sessions": [_summary(item) for item in items]}
 
 
 @router.get("/sessions/{session_id}")
 def get_session(session_id: str, ctx: AuthContext = Depends(get_auth_context),
                 db: Session = Depends(get_db)):
-    s = db.query(AgentSession).filter_by(
-        id=session_id, tenant_id=ctx.tenant_id, user_id=ctx.user_id).first()
-    if not s:
-        raise HTTPException(404, "会话不存在")
-    return {"session": {"id": s.id, "title": s.title, "messages": s.messages or []}}
+    return {"session": _detail(_get_session(db, ctx, session_id))}
 
 
 @router.post("/sessions/{session_id}/chat")
-def chat(session_id: str, data: dict, ctx: AuthContext = Depends(get_auth_context),
+def chat(session_id: str, data: MessageIn, ctx: AuthContext = Depends(get_auth_context),
          db: Session = Depends(get_db)):
-    s = db.query(AgentSession).filter_by(
-        id=session_id, tenant_id=ctx.tenant_id, user_id=ctx.user_id).first()
-    if not s:
-        raise HTTPException(404, "会话不存在")
-    message = str(data.get("message", "")).strip()
+    message = data.message.strip()
     if not message:
         raise HTTPException(400, "消息不能为空")
     if len(message) > MAX_MESSAGE_CHARS:
         raise HTTPException(400, f"消息过长（上限 {MAX_MESSAGE_CHARS} 字）")
+    item = _get_session(db, ctx, session_id, write=True)
+    messages = list(item.messages or [])
+    if data.request_id:
+        for index, turn in enumerate(messages):
+            if turn.get("role") == "user" and turn.get("request_id") == data.request_id:
+                if turn["content"] != message:
+                    raise HTTPException(409, "同一消息标识不能用于不同内容")
+                return _chat_result(item, messages[index + 1])
+    if len(messages) + 2 > MAX_MESSAGES:
+        raise HTTPException(409, "会话已达到消息上限，请新建对话")
 
-    messages = list(s.messages or [])
-    messages.append({"role": "user", "content": message})
-    try:
-        reply = llm_gateway.chat(
-            [{"role": "system", "content": SYSTEM}] + messages[-12:],
-            capability="chat",
-        )
-        engine = "llm"
-    except Exception:
-        reply = _fallback_reply(message)
-        engine = "template"
-    messages.append({"role": "assistant", "content": reply})
-    s.messages = messages[-MAX_HISTORY:]
-    s.updated_at = now()
-    if len(messages) <= 2:
-        s.title = message[:40]
+    _, previous = creative_assistant.last_result(messages)
+    user_turn = {"role": "user", "content": message}
+    if data.request_id:
+        user_turn["request_id"] = data.request_id
+    messages.append(user_turn)
+    with track_usage(ctx.tenant_id, ctx.user_id, "assistant"):
+        answer, engine = creative_assistant.respond(messages, previous)
+    assistant_turn = {"role": "assistant", "content": answer.reply, "engine": engine,
+                      "brief": answer.brief.model_dump() if answer.brief else None}
+    messages.append(assistant_turn)
+    item.messages = messages
+    item.updated_at = now()
+    if len(messages) == 2 and item.title == "新对话":
+        item.title = message[:40]
     db.commit()
-    return {"reply": reply, "engine": engine, "messages": s.messages}
+    return _chat_result(item, assistant_turn)
 
 
 @router.delete("/sessions/{session_id}")
 def delete_session(session_id: str, ctx: AuthContext = Depends(get_auth_context),
                    db: Session = Depends(get_db)):
-    s = db.query(AgentSession).filter_by(
-        id=session_id, tenant_id=ctx.tenant_id, user_id=ctx.user_id).first()
-    if not s:
-        raise HTTPException(404, "会话不存在")
-    db.delete(s)
+    item = _get_session(db, ctx, session_id, write=True)
+    db.delete(item)
     db.commit()
     return {"deleted": session_id}
-
-
-def _fallback_reply(message: str) -> str:
-    topics = [t for t in ("战争", "风景", "爱情", "悲壮", "思乡", "赞美") if t in message]
-    topic = topics[0] if topics else "风景"
-    return (f"我听到你想写「{topic}」方向的歌。\n\n"
-            f"创作方案建议：\n• 题材：{topic}\n• 情绪：由收敛到释放\n• 曲风：{ {'战争':'史诗交响','风景':'民谣','爱情':'抒情流行','悲壮':'古典叙事','思乡':'民谣','赞美':'赞美诗'}.get(topic,'抒情流行') }\n"
-            f"• 线索：可以从你最想表达的那个画面写起。\n\n"
-            f"我可以据此为你生成完整歌词与旋律，也可以在「创作工坊」里进一步细化。")

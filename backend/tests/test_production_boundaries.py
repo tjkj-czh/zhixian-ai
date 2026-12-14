@@ -71,6 +71,27 @@ def test_database_failure_disables_readiness_only(client, monkeypatch):
     assert "postgresql" in ready.json()["failed"]
 
 
+def test_unverified_database_contract_disables_readiness(fresh_client):
+    from app.main import app
+
+    original = app.state.database_contract
+    now = readiness.monotonic()
+    fresh = readiness.DatabaseContract(now, True)
+    expired = readiness.DatabaseContract(now - readiness.CONTRACT_CHECK_MAX_AGE_SECONDS, True)
+    try:
+        for contract in (None, readiness.DatabaseContract(now, False), expired):
+            app.state.database_contract = contract
+            response = fresh_client.get("/api/ready")
+            assert response.status_code == 503
+            assert "database_contract" in response.json()["failed"]
+            assert fresh_client.get("/api/health").status_code == 200
+
+        app.state.database_contract = fresh
+        assert fresh_client.get("/api/ready").status_code == 200
+    finally:
+        app.state.database_contract = original
+
+
 def test_chunked_request_is_limited_without_content_length(client, monkeypatch):
     monkeypatch.setattr(settings, "MAX_REQUEST_BYTES", 256)
     def chunks():

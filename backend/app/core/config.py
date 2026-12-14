@@ -7,9 +7,11 @@
 """
 from functools import lru_cache
 from typing import Literal
+from urllib.parse import urlsplit
 
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import make_url
 
 # 已知弱密钥，生产环境一律拒绝
 WEAK_SECRETS = {
@@ -19,6 +21,7 @@ WEAK_SECRETS = {
     "secret",
     "changeme",
     "test-secret-key-for-pytest-only-32bytes",
+    "please-generate-with-python-secrets-token-hex-32",
 }
 
 
@@ -28,6 +31,7 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
+        hide_input_in_errors=True,
     )
 
     # 应用
@@ -77,7 +81,7 @@ class Settings(BaseSettings):
     DB_ECHO: bool = False
 
     # 对象存储（本地目录兜底，可切 S3）
-    STORAGE_BACKEND: str = "local"
+    STORAGE_BACKEND: Literal["local"] = "local"
     STORAGE_ROOT: str = "storage"
 
     # LLM Gateway（OpenAI 兼容）
@@ -86,6 +90,17 @@ class Settings(BaseSettings):
     LLM_MODEL: str = "deepseek-chat"
     LLM_TIMEOUT: int = 60
     LLM_MAX_RETRIES: int = 2
+    LLM_PROVIDER_SECRET: str = ""
+    CREATION_QUEUE_MAX_PER_USER: int = 6
+
+    # 器乐样带音源。未提供时使用内置合成器。
+    MUSIC_SOUNDFONT: str = ""
+    MUSIC_FLUIDSYNTH: str = "fluidsynth"
+    MUSIC_VOCAL_PORT: int | None = None
+    MUSIC_VOCAL_API_KEY: str = ""
+    MUSIC_VOCAL_LM_MODEL_PATH: str = "acestep-5Hz-lm-0.6B"
+    MUSIC_VOCAL_BATCH_SIZE: int = 2
+    MUSIC_VOCAL_ASR_MODEL_PATH: str = ""
 
     # 声音模块：上传/时长/分析资源全部可配置，前后端共用同一套标准
     VOICE_MAX_PROFILES: int = 20
@@ -143,6 +158,12 @@ class Settings(BaseSettings):
             raise ValueError(
                 "DATABASE_URL 必须指向 PostgreSQL（postgresql+psycopg://...），项目已移除 SQLite 支持"
             )
+        if not self.STORAGE_ROOT.strip():
+            raise ValueError("STORAGE_ROOT 不能为空")
+        if not 1 <= self.LLM_TIMEOUT <= 120 or not 0 <= self.LLM_MAX_RETRIES <= 4:
+            raise ValueError("LLM 超时须为 1–120 秒，重试次数须为 0–4")
+        if self.CREATION_QUEUE_MAX_PER_USER < 1 or not 1 <= self.MUSIC_VOCAL_BATCH_SIZE <= 2:
+            raise ValueError("CREATION_QUEUE_MAX_PER_USER 必须为正数，MUSIC_VOCAL_BATCH_SIZE 须为 1–2")
         if self.ACCESS_TOKEN_EXPIRE_MINUTES <= 0 or self.ACCESS_TOKEN_EXPIRE_MINUTES > 120:
             raise ValueError("ACCESS_TOKEN_EXPIRE_MINUTES 必须在 1~120 分钟之间")
         if self.REFRESH_TOKEN_EXPIRE_DAYS <= 0 or self.REFRESH_TOKEN_EXPIRE_DAYS > 30:
@@ -163,12 +184,19 @@ class Settings(BaseSettings):
             errors.append("SECRET_KEY 生产环境必须为 >=32 位的随机字符串，且不得使用默认值")
         if self.DEBUG:
             errors.append("生产环境禁止 DEBUG=true")
-        if "postgres:postgres@" in self.DATABASE_URL or ":postgres@" in self.DATABASE_URL:
-            errors.append("生产环境禁止使用默认数据库口令")
-        if "*" in self.CORS_ORIGINS:
-            errors.append("生产环境禁止 CORS 通配符")
-        if not all(o.startswith("https://") for o in self.CORS_ORIGINS) and not self.FORCE_HTTPS:
-            errors.append("生产环境 CORS 来源必须为 https，或显式设置 FORCE_HTTPS=true 由网关终止 TLS")
+        database = make_url(self.DATABASE_URL)
+        if not database.password or database.password.lower() in {
+            "postgres", "password", "strong-password", "replace-me", "changeme"
+        }:
+            errors.append("生产环境数据库口令必须配置且不得使用样例")
+        for origin in self.CORS_ORIGINS:
+            parsed = urlsplit(origin)
+            if (parsed.scheme != "https" or not parsed.hostname or parsed.path or parsed.query
+                    or parsed.fragment or parsed.username or "*" in origin):
+                errors.append("生产环境 CORS 来源必须为完整的 HTTPS Origin")
+                break
+        if not self.TRUSTED_HOSTS or "*" in self.TRUSTED_HOSTS:
+            errors.append("生产环境必须配置明确的 TRUSTED_HOSTS")
         if self.COOKIE_SECURE is False:
             errors.append("生产环境 Refresh Cookie 必须启用 Secure")
         if self.COOKIE_SAMESITE == "none" and not self.cookie_secure:

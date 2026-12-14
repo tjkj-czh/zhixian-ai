@@ -86,7 +86,8 @@ def create_my_order(data: OrderIn, ctx: AuthContext = Depends(get_auth_context),
 def cancel_my_order(order_id: str, ctx: AuthContext = Depends(get_auth_context),
                     db: Session = Depends(get_db)):
     order = db.query(MemberOrder).filter(
-        MemberOrder.id == order_id, MemberOrder.user_id == ctx.user_id).first()
+        MemberOrder.id == order_id, MemberOrder.user_id == ctx.user_id,
+        MemberOrder.tenant_id == ctx.tenant_id).with_for_update().first()
     if not order:
         raise HTTPException(404, "订单不存在")
     if order.status != "pending":

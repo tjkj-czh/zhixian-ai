@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import ZIcon from '../components/ZIcon.vue'
 import GateView from '../views/GateView.vue'
 import { useAuthStore } from '../stores/auth'
-import { PAGES, ADMIN_PAGES } from '../stores/catalog'
+import { PAGES, searchText } from '../stores/catalog'
 import { toast, dialog, zIcon } from '../stores/ui'
 
 /**
@@ -52,10 +52,20 @@ function onProfileGo() {
   location.hash = 'profile'
 }
 function onSearchDialog() {
-  dialog('搜索音乐', '<input id="searchInput" placeholder="输入歌名或风格">' + `<button class="primary" data-action="do-search">${zIcon('search')}搜索</button>`)
+  dialog('搜索音乐', '<form class="field"><label for="searchInput">歌名或风格</label>' +
+    '<input id="searchInput" name="keyword" required>' + `<button class="primary">${zIcon('search')}搜索</button></form>`)
+  const popup = document.getElementById('dialog') as HTMLDialogElement | null
+  popup?.querySelector('form')?.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const keyword = String(new FormData(event.currentTarget as HTMLFormElement).get('keyword') || '').trim()
+    if (!keyword) return
+    searchText.value = keyword
+    popup.close()
+    location.hash = 'search'
+  })
 }
 function onNotifications() {
-  dialog('消息通知', '<p>暂无通知（原型）。</p>')
+  dialog('消息通知', '<p>暂无运营通知。</p>')
 }
 </script>
 
@@ -71,8 +81,8 @@ function onNotifications() {
           <a v-for="[p, t] in NAV" :key="p" :href="'#' + p" :class="{ active: page === p }">{{ t }}</a>
         </nav>
         <div class="actions">
-          <button class="ghost" data-action="search-dialog" @click="onSearchDialog"><ZIcon n="search" /></button>
-          <button class="ghost" data-action="notifications" @click="onNotifications"><ZIcon n="bell" /></button>
+          <button class="ghost" data-action="search-dialog" aria-label="搜索音乐" @click="onSearchDialog"><ZIcon n="search" /></button>
+          <button class="ghost" data-action="notifications" aria-label="消息通知" @click="onNotifications"><ZIcon n="bell" /></button>
           <template v-if="auth.isLoggedIn">
             <button class="pill" data-action="profile-go" @click="onProfileGo"><ZIcon n="user" />{{ userTitle }}</button>
             <button class="ghost" data-action="logout" @click="auth.logout()"><ZIcon n="user" />退出</button>

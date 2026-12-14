@@ -16,7 +16,6 @@ function go(to: string) { location.hash = to }
     <div class="grid2">
       <section class="panel">
         <h2>《村口的老树》 · 创作蓝图</h2>
-        <img style="width:100%;max-height:240px;object-fit:cover;border-radius:10px" src="/assets/cover4.webp" alt="封面">
         <div class="grid2" style="margin-top:15px">
           <ZField label="调性" name="key" :vals="['G 大调', 'C 大调', 'D 小调', 'A 小调']" />
           <ZField label="速度 BPM" name="bpm" vals="76" />

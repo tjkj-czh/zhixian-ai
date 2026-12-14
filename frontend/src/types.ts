@@ -52,10 +52,17 @@ export interface Project {
   status: string
   head_version_id: string | null
   revision: number
+  version_no?: number | null
+  has_midi?: boolean
+  has_cover?: boolean
+  cover_state?: 'QUEUED' | 'RUNNING' | 'SUCCEEDED' | 'FAILED' | null
+  cover_error?: string | null
+  midi_url?: string | null
+  synth?: { audio_kind?: string } | null
   audio_url: string
   created_at: string | null
   updated_at: string | null
-  lyrics?: { title?: string; sections?: { type: string; lines: string[] }[] } | null
+  lyrics?: { title?: string; sections?: { type: string; lines: (string | { text: string })[] }[] } | null
   score?: any
   spec?: any
   versions?: ProjectVersion[]
@@ -64,13 +71,26 @@ export interface Project {
 export interface ChatMessage {
   role: 'user' | 'assistant'
   content: string
+  engine?: 'llm' | 'template'
 }
 
-export interface AgentSession {
+export interface CreativeBrief {
+  topic: string
+  mood: string
+  style: string
+  clues: string
+}
+
+export interface AgentSessionSummary {
   id: string
   title: string
-  messages?: ChatMessage[]
-  updated_at?: string | null
+  updated_at: string | null
+}
+
+export interface AgentSession extends AgentSessionSummary {
+  messages: ChatMessage[]
+  engine: 'llm' | 'template' | null
+  brief: CreativeBrief | null
 }
 
 export interface Track {

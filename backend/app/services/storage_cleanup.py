@@ -27,7 +27,9 @@ def process_cleanup(*, ids=None, limit=50, tenant_id=None):
             q = select(StorageCleanupTask)
             if tenant_id:
                 q = q.where(StorageCleanupTask.tenant_id == tenant_id,
-                            StorageCleanupTask.status.in_(("pending", "failed")))
+                            StorageCleanupTask.status.in_(("pending", "failed")),
+                            (~StorageCleanupTask.reason.in_(("uncommitted_composition", "uncommitted_cover")))
+                            | (StorageCleanupTask.next_attempt_at <= now()))
             else:
                 q = q.where(StorageCleanupTask.status == "pending", StorageCleanupTask.next_attempt_at <= now())
             if ids is not None:

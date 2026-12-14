@@ -1,12 +1,24 @@
 import { shallowRef } from 'vue'
 import { http } from '../api/http'
 import { isCurrent, onSessionReset, snapshot } from '../api/session'
-import type { CreationHandoff, VoiceProfile } from '../types'
+import type { CreationHandoff, CreativeBrief, VoiceProfile } from '../types'
 
 const ttl = 30 * 60 * 1000
 const pending = shallowRef<{ handoff: CreationHandoff; expiresAt: number } | null>(null)
 export function clearHandoff() { pending.value = null }
 onSessionReset(clearHandoff)
+let assistantBrief: CreativeBrief | null = null
+onSessionReset(() => { assistantBrief = null })
+
+export function setAssistantBrief(brief: CreativeBrief) {
+  assistantBrief = { ...brief }
+}
+
+export function takeAssistantBrief() {
+  const brief = assistantBrief
+  assistantBrief = null
+  return brief
+}
 
 export function saveHandoff(handoff: CreationHandoff) {
   pending.value = { handoff, expiresAt: Date.now() + ttl }
