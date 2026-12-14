@@ -179,12 +179,14 @@ def render(score: ScoreIR, midi: bytes) -> tuple[bytes, dict]:
         try:
             samples = _soundfont(midi, seconds)
             data = _wav(samples, FLUID_SAMPLE_RATE)
-            return data, {"renderer": "fluidsynth", "duration": round(len(samples) / FLUID_SAMPLE_RATE, 2),
+            return data, {"renderer": "fluidsynth", "audio_kind": "instrumental_demo",
+                          "duration": round(len(samples) / FLUID_SAMPLE_RATE, 2),
                           "sample_rate": FLUID_SAMPLE_RATE, "channels": 2, "size_bytes": len(data)}
         except (OSError, ValueError, subprocess.SubprocessError, wave.Error):
             logger.warning("SoundFont rendering failed, using the local instrumental synthesizer")
     samples = _native(score, tick_seconds, seconds)
     data = _wav(samples, NATIVE_SAMPLE_RATE)
-    return data, {"renderer": "local-synth", "duration": round(len(samples) / NATIVE_SAMPLE_RATE, 2),
+    return data, {"renderer": "local-synth", "audio_kind": "instrumental_demo",
+                  "duration": round(len(samples) / NATIVE_SAMPLE_RATE, 2),
                   "sample_rate": NATIVE_SAMPLE_RATE, "channels": 2, "size_bytes": len(data)}
 

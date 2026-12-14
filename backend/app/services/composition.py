@@ -152,6 +152,8 @@ def compose(db: Session, user_id: str, tenant_id: str, spec_data: dict,
     spec.key = arrangement.normalize_key(spec.key)
     spec.profile_version = profile.profile_version if profile else None
     lyrics, engine = ({"title": plan.title, "sections": []}, composer)
+    if spec_data.get("instrumental") and spec.route != "local":
+        spec.meter = "6/8" if style.rhythm == "folk" else "4/4"
     if not spec_data.get("instrumental"):
         if spec_data.get("vocal"):
             if spec.route == "local":
@@ -176,6 +178,18 @@ def compose(db: Session, user_id: str, tenant_id: str, spec_data: dict,
         return _create_version(db, user_id, tenant_id, spec, lyrics, None, wav, synth,
                                engine, {"style": style.label, "plan": plan.model_dump(), "composer": composer,
                                         "vocal_brief": brief},
+                               None, finish, brief)
+    if spec_data.get("instrumental") and spec.route != "local":
+        spec.sections = ["前奏", "主歌", "副歌", "主歌2", "副歌", "桥段", "最终副歌", "尾声"]
+        if progress:
+            progress("RENDERING_AUDIO")
+        wav, synth = vocal_music.render_instrumental(spec, plan, brief, progress=progress)
+        spec.duration_target = synth["duration"]
+        if progress:
+            progress("SAVING_ASSETS")
+        return _create_version(db, user_id, tenant_id, spec, lyrics, None, wav, synth,
+                               engine, {"style": style.label, "plan": plan.model_dump(), "composer": composer,
+                                        "instrumental_brief": brief},
                                None, finish, brief)
     if progress:
         progress("BUILDING_SCORE")

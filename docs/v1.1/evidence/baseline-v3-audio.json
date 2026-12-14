@@ -1,0 +1,37 @@
+{
+  "duration_seconds": 116.0,
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "sample_peak_dbfs": -1.0,
+  "rms_dbfs": -19.687,
+  "crest_factor_db": 18.687,
+  "samples_at_or_above_0_999": 0,
+  "samples_outside_full_scale": 0,
+  "near_silence_ratio_400ms_below_minus_60_dbfs": 0.0,
+  "stereo_correlation": 0.8316,
+  "block_dynamics_dbfs": {
+    "block_rms_p10_dbfs": -28.785,
+    "block_rms_p50_dbfs": -20.718,
+    "block_rms_p90_dbfs": -16.284
+  },
+  "frequency_energy_percent": {
+    "20_60_hz": 0.01,
+    "60_250_hz": 11.27,
+    "250_2000_hz": 66.499,
+    "2000_8000_hz": 20.822,
+    "above_8000_hz": 1.398
+  },
+  "source": {
+    "file_name": "9337e52a1d2842f7b9941c978ed60655.wav",
+    "format_name": "wav",
+    "codec_name": "pcm_s16le",
+    "sample_format": "s16",
+    "bits_per_sample": 16,
+    "bit_rate": "1536000",
+    "file_size_bytes": 22272044
+  },
+  "integrated_lufs": -15.5,
+  "loudness_range_lu": 8.6,
+  "true_peak_dbtp": -1.0,
+  "assessment_note": "Technical measurements only. Artistic quality requires controlled human listening."
+}

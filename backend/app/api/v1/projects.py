@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from ...core.auth import AuthContext, get_auth_context
 from ...core.database import get_db
 from ...domain.models import AgentSession, Task, VoiceProfile, MusicProject, MusicVersion, MusicAsset, uid
+from ...gateways import vocal_music
 from ...gateways import storage
 from ...services import compose, revise, activate_version
 from ...services.composition import saved_result
@@ -84,6 +85,9 @@ def prepare_compose(data: ComposeIn, ctx: AuthContext, db: Session):
     elif data.use_latest_profile:
         profile = (db.query(VoiceProfile).filter_by(user_id=ctx.user_id, tenant_id=ctx.tenant_id)
                    .order_by(VoiceProfile.created_at.desc(), VoiceProfile.id.desc()).first())
+
+    if data.instrumental and data.route != "local" and not vocal_music.engine_available():
+        raise HTTPException(503, vocal_music.MUSIC_UNAVAILABLE)
 
     style = data.style
     bpm = data.bpm

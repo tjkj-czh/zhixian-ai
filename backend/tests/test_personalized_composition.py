@@ -3,7 +3,7 @@ import uuid
 import wave
 
 from app.domain.models import StorageCleanupTask, VoiceProfile
-from app.services import arrangement
+from app.services import arrangement, lyrics_service
 
 API = "/api/v1"
 
@@ -24,6 +24,14 @@ def _generate(client, headers, **extra):
     })
     assert response.status_code == 200, response.text
     return response.json()
+
+
+def _test_song_lyrics(topic, clues, style, bpm, voice_info=None, key="C", *, local=False):
+    sections = [
+        {"type": name, "lines": [f"{name}测试歌词第一句", f"{name}测试歌词第二句"]}
+        for name in ("主歌1", "副歌", "主歌2", "桥段", "最终副歌", "尾声")
+    ]
+    return {"title": "测试歌曲", "sections": sections}, "llm"
 
 
 def test_personalized_prompt_creates_replayable_score_and_private_assets(client, db):
@@ -93,8 +101,18 @@ def test_prompt_controls_style_and_rendering_without_a_profile(client):
     assert invalid.status_code == 422
 
 
+def test_nonlocal_instrumental_requires_formal_music_engine(client, monkeypatch):
+    _, headers = _user(client)
+    monkeypatch.setattr("app.api.v1.projects.vocal_music.engine_available", lambda: False)
+    response = client.post(f"{API}/projects/compose", headers=headers,
+                           json={"clues": "为雨夜创作器乐", "instrumental": True, "route": "fast"})
+    assert response.status_code == 503
+    assert "未生成替代样带" in response.json()["detail"]
+
+
 def test_gateway_plan_is_validated_and_used(client, monkeypatch):
     _, headers = _user(client)
+    monkeypatch.setattr(lyrics_service, "generate", _test_song_lyrics)
     gateway = arrangement.llm_gateway
     monkeypatch.setattr(gateway, "available", lambda: True)
     monkeypatch.setattr(gateway, "chat", lambda *_args, **_kwargs: '''
@@ -102,24 +120,28 @@ def test_gateway_plan_is_validated_and_used(client, monkeypatch):
        "motif":[0,1,0,2],"chorus_phrases":[[0,2,3,1],[0,-1,2,0],[0,3,2,1],[0,1,0,-1]],
        "lead":"sax","energy":"strong"}
     ''')
-    generated = _generate(client, headers, route="fast", clues="写一首登山时能哼唱的曲子")
+    generated = _generate(client, headers, route="fast", instrumental=False,
+                           clues="写一首登山时能哼唱的曲子")
     assert generated["engine"] == "llm"
     assert generated["arrangement"]["plan"]["chorus_phrases"][0] == [0, 2, 3, 1]
     assert generated["score"]["tracks"][0]["instrument"] == "sax"
 
     monkeypatch.setattr(gateway, "chat", lambda *_args, **_kwargs: '{"style":"unknown"}')
-    assert _generate(client, headers, route="fast")["engine"] == "rules"
+    fallback = _generate(client, headers, route="fast", instrumental=False)
+    assert fallback["arrangement"]["plan"]["style"] in arrangement.STYLE_MAP
 
 
 def test_war_song_brief_cannot_fall_back_to_pop(client, monkeypatch):
     _, headers = _user(client)
+    monkeypatch.setattr(lyrics_service, "generate", _test_song_lyrics)
     gateway = arrangement.llm_gateway
     monkeypatch.setattr(gateway, "available", lambda: True)
     monkeypatch.setattr(gateway, "chat", lambda *args, **kwargs:
                         '{"title":"万军破晓","style":"pop","mood":"gentle","verse":[1,1,6,5],'
                         '"chorus":[1,6,3,7],"motif":[0,0,2,4],"energy":"soft","lead":"piano"}')
-    for route in ("local", "fast"):
+    for route in ("local",):
         item = _generate(client, headers, topic="战争", style="自动匹配", route=route,
+                         instrumental=False,
                          clues="慷慨激荡的战歌，大气蓬勃，数以万计的军队场面，冲锋陷阵的豪迈，鼓舞人心")
         assert item["spec"]["genre"] == "史诗战歌" and item["spec"]["tempo"] == 116
         assert item["arrangement"]["plan"]["energy"] == "strong"

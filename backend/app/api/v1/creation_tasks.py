@@ -23,7 +23,7 @@ class CreationRequest(ComposeIn):
 
 @router.get("/capabilities")
 def capabilities(ctx: AuthContext = Depends(get_auth_context)):
-    return {"vocal_song": vocal_music.available()}
+    return {"vocal_song": vocal_music.available(), "instrumental_music": vocal_music.engine_available()}
 
 
 def _owned(db, ctx):

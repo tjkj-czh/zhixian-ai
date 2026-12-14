@@ -16,16 +16,137 @@ from ..core.config import settings
 from . import vocal_qc
 
 
-MARCH_CAPTION = (
-    "Orchestral military march with steady snare and low strings under one solo lead. "
-    "Brass and timpani answer between sung phrases. Keep the solo lead through the choruses. "
-    "Exposed bridge, full final chorus, resolved orchestral ending."
-)
 UNAVAILABLE = "演唱引擎当前不可用，未生成替代配乐"
+MUSIC_UNAVAILABLE = "音乐引擎当前不可用，未生成替代样带"
 MAX_DURATION = 150
 ATTEMPTS = 3
 HAN = re.compile(r"[\u3400-\u9fff]")
 WORDS = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)*")
+
+_STYLE_DIRECTIONS = {
+    "chinese": (
+        "Chinese folk-pop with restrained pentatonic color, plucked zither and airy flute replies, "
+        "a warm open midrange, and a modern low end.",
+        "Use lyrical Mandarin phrasing with measured ornaments. Let verses stay close, then widen the refrain without crowding the voice.",
+    ),
+    "bossa": (
+        "Light bossa nova with syncopated nylon guitar, brushed percussion, upright bass, "
+        "relaxed harmony, and a soft stereo image.",
+        "Keep the vocal gently behind the beat, with subtle turns and an unforced breath. Preserve the easy groove instead of forcing a large climax.",
+    ),
+    "soul": (
+        "Intimate R&B and neo-soul built around warm electric piano, rounded bass, syncopated drums, "
+        "spacious chords, and a close vocal space.",
+        "Use nuanced dynamics, syncopated delivery, and tasteful runs where a phrase invites them. Let the refrain grow through the groove and harmony.",
+    ),
+    "rock": (
+        "Guitar-led rock with live-sounding drums, bass, audible pick and drum texture, "
+        "and a clear rise from restrained verses to a wide chorus.",
+        "Build vocal intensity with the band and let the final chorus release with energy while keeping the lead intelligible.",
+    ),
+    "dance": (
+        "Melodic electronic dance-pop with a steady pulse, defined kick and bass, bright layered synths, "
+        "and a clear build into each chorus.",
+        "Keep the vocal rhythmically precise and melodic, with concise phrases locked to the groove. Release the build cleanly into the hook.",
+    ),
+    "lofi": (
+        "Relaxed lo-fi hip-hop with understated dusty drums, warm keys, rounded bass, "
+        "subtle room texture, and an uncluttered arrangement.",
+        "Use conversational rhythm-aware phrasing and restrained dynamics. Add small changes in the refrain while keeping the track close and calm.",
+    ),
+    "cinematic": (
+        "Cinematic orchestral pop with evolving strings, grounded low end, selective percussion, "
+        "layered depth, and a gradual build to a resolved climax.",
+        "Shape the lead from intimate storytelling to a broader final refrain, with space for the orchestra to answer between phrases.",
+    ),
+    "folk": (
+        "Acoustic narrative folk led by natural-sounding guitar, warm supporting layers, "
+        "restrained percussion, and generous space around the singer.",
+        "Favor conversational storytelling and flexible phrase endings. Let the refrain feel earned through harmony and arrangement rather than volume alone.",
+    ),
+    "pop": (
+        "Melodic Mandarin pop with a clear central hook, balanced piano or guitar, a steady rhythm section, "
+        "and a purposeful verse-to-chorus lift.",
+        "Keep the melody direct and memorable, with expressive natural phrasing and a clean, resolved ending.",
+    ),
+    "march": (
+        "Orchestral anthem with a steady marching snare, low strings, bold brass calls, "
+        "and percussion that grows into the final refrain.",
+        "Use a clear commanding lead. Let brass answer between phrases and resolve with the full ensemble after the last sung line.",
+    ),
+}
+
+_MOOD_DIRECTIONS = {
+    "gentle": "Keep the emotional delivery warm, close, and unforced.",
+    "uplifting": "Let the harmony and delivery gain brightness and forward motion.",
+    "bold": "Build conviction and scale through the vocal and arrangement together.",
+    "melancholy": "Keep the expression reflective, with controlled dynamics and room for the lyric.",
+}
+
+_ENERGY_DIRECTIONS = {
+    "soft": "Use restrained dynamics and sparse supporting layers.",
+    "medium": "Balance intimacy with a clear, measured chorus lift.",
+    "strong": "Create a decisive dynamic rise while keeping the lead intelligible.",
+}
+
+
+_SECTION_NAMES = {
+    "前奏": "Intro", "主歌": "Verse", "副歌": "Chorus", "预副歌": "Pre-Chorus",
+    "最终副歌": "Final Chorus", "桥段": "Bridge", "桥": "Bridge", "过渡": "Bridge",
+    "尾声": "Outro", "尾奏": "Outro",
+}
+
+
+def compile_music_prompt(
+    spec,
+    plan,
+    language: str,
+    section_types: list[str],
+    *,
+    instrumental: bool = False,
+    creative_brief: str = "",
+) -> str:
+    """Compile the current style, expression, and song structure into an ACE-Step caption."""
+    style = _STYLE_DIRECTIONS.get(plan.style, _STYLE_DIRECTIONS["pop"])
+    language_name = {"zh": "Mandarin", "en": "English"}.get(language, language)
+    if instrumental:
+        parts = ["Create a complete original instrumental piece with no vocals.", style[0],
+                 _MOOD_DIRECTIONS.get(plan.mood, _MOOD_DIRECTIONS["gentle"]),
+                 _ENERGY_DIRECTIONS.get(plan.energy, _ENERGY_DIRECTIONS["medium"])]
+    else:
+        parts = [f"Create a complete original {language_name} song.", style[0],
+                 _MOOD_DIRECTIONS.get(plan.mood, _MOOD_DIRECTIONS["gentle"]),
+                 _ENERGY_DIRECTIONS.get(plan.energy, _ENERGY_DIRECTIONS["medium"]), style[1]]
+    if spec.tempo:
+        parts.append(f"Follow the planned tempo of {spec.tempo} BPM and {spec.meter} meter.")
+    if plan.lead:
+        lead = plan.lead.replace("_", " ")
+        parts.append(f"Use {lead} as a supporting melodic color, leaving the main hook clear.")
+    if section_types:
+        structure = []
+        for section in section_types:
+            name = re.sub(r"\s*\d+$", "", str(section).strip())
+            base = _SECTION_NAMES.get(name, name)
+            suffix = " " + section[len(name):].strip() if section.startswith(name) else ""
+            label = (base + suffix).strip()
+            if label and label not in structure:
+                structure.append(label)
+        if structure:
+            parts.append("Develop the piece through these sections in order: " + " -> ".join(structure) + ".")
+    if not instrumental:
+        parts.append("Give the chorus a concise, memorable melodic hook that returns naturally, with accompaniment supporting the lead.")
+    if plan.vocal_caption:
+        direction = re.sub(r"\s+", " ", plan.vocal_caption).strip()
+        if direction:
+            parts.append("Additional production direction: " + direction[:360])
+    if instrumental:
+        direction = re.sub(r"\s+", " ", creative_brief).strip()
+        if direction:
+            parts.append("Creative concept: " + direction[:240])
+        parts.append("Develop the arrangement with clear section contrast and a natural instrumental ending.")
+    else:
+        parts.append("Keep the lead vocal intelligible above the accompaniment and finish after the full final sung line.")
+    return " ".join(parts)
 
 
 def _singable_syllables(line: str) -> int:
@@ -50,6 +171,10 @@ def _session():
 def available() -> bool:
     if not vocal_qc.available():
         return False
+    return engine_available()
+
+
+def engine_available() -> bool:
     try:
         with _session() as client:
             health = _health(client, _url())
@@ -155,8 +280,7 @@ def _song_input(spec, plan, brief_or_lyrics, lyrics: dict | None = None) -> dict
     text = "\n".join(line for section in sections for line in section["lines"])
     han, english = len(HAN.findall(text)), len(WORDS.findall(text))
     language = "zh" if han >= english and han else "en"
-    beats = int(spec.meter.split("/")[0])
-    bar_seconds = 60 * (2 if spec.meter == "6/8" else beats) / spec.tempo
+    bar_seconds = 60 * _beats_per_bar(spec.meter) / spec.tempo
     vocal_bars = 0
     for section in sections:
         name = section["type"].strip()
@@ -181,25 +305,66 @@ def _song_input(spec, plan, brief_or_lyrics, lyrics: dict | None = None) -> dict
     duration = ceil((vocal_bars + 4) * bar_seconds)
     if duration > MAX_DURATION:
         raise ValueError("歌词相对当前速度过长，请缩短歌词或提高速度后重试")
-    caption = ("Clean upfront " + ("Mandarin" if language == "zh" else "English") + " lead vocal, distinct vowels "
-               "and consonants, minimal melisma, breath after each line. Lead starts promptly. Sing every printed line in "
-               "order, once, with no spoken words or ad libs. Keep the accompaniment below the lead. "
-               "Sing the last line in full before the instrumental cadence. ")
-    caption += MARCH_CAPTION if plan.style == "march" else f"{spec.genre}. {spec.mood}."
-    if plan.vocal_caption and plan.style != "march":
-        caption += " " + plan.vocal_caption[:500]
+    caption = compile_music_prompt(spec, plan, language, [tag for block in blocks
+                                                          for tag in [block.splitlines()[0][1:-1]]])
     return {
         "task_type": "text2music", "prompt": caption, "lyrics": "\n\n".join(blocks),
         "vocal_language": language, "bpm": spec.tempo, "key_scale": f"{spec.key} {spec.mode}",
-        "time_signature": str(beats), "audio_duration": duration,
+        "time_signature": str(int(spec.meter.partition("/")[0])), "audio_duration": duration,
         "batch_size": max(1, min(2, settings.MUSIC_VOCAL_BATCH_SIZE)), "audio_format": "wav",
         "thinking": True, "lm_backend": "pt", "lm_model_path": settings.MUSIC_VOCAL_LM_MODEL_PATH,
         "use_format": False, "use_cot_caption": False,
         "use_cot_language": False, "use_cot_metas": False,
+        "use_random_seed": True, "seed": -1,
     }
 
 
-def _generate(client, base, params) -> list[bytes]:
+def _beats_per_bar(meter: str) -> float:
+    """Return the metronome beats used for duration estimates in one bar."""
+    numerator, _, denominator = meter.partition("/")
+    try:
+        top, bottom = int(numerator), int(denominator)
+        return 2.0 if meter == "6/8" else top * 4 / bottom
+    except (ValueError, ZeroDivisionError):
+        return 4.0
+
+
+def _instrumental_duration(spec) -> int:
+    bars = 40
+    return min(MAX_DURATION, max(10, ceil(60 * _beats_per_bar(spec.meter) * bars / spec.tempo)))
+
+
+def _instrumental_input(spec, plan, brief: str) -> dict:
+    sections = ["Intro", "Verse", "Chorus", "Verse 2", "Chorus", "Bridge", "Final Chorus", "Outro"]
+    return {
+        "task_type": "text2music",
+        "prompt": compile_music_prompt(spec, plan, "zh", sections, instrumental=True,
+                                        creative_brief=brief),
+        # The locked /release_task API detects instrumental generation from this marker.
+        "lyrics": "[Instrumental]",
+        "vocal_language": "zh",
+        "bpm": spec.tempo,
+        "key_scale": f"{spec.key} {spec.mode}",
+        "time_signature": str(int(spec.meter.split("/")[0])),
+        "audio_duration": _instrumental_duration(spec),
+        "batch_size": max(1, min(2, settings.MUSIC_VOCAL_BATCH_SIZE)),
+        "audio_format": "wav",
+        "thinking": True,
+        "lm_backend": "pt",
+        "lm_model_path": settings.MUSIC_VOCAL_LM_MODEL_PATH,
+        "use_format": False,
+        "use_cot_caption": False,
+        "use_cot_language": False,
+        "use_cot_metas": False,
+        "use_random_seed": True,
+        "seed": -1,
+    }
+
+
+_RESULT_METADATA_FIELDS = ("dit_model", "lm_model", "seed_value", "generation_info", "metas", "create_time", "env")
+
+
+def _generate(client, base, params) -> list[dict]:
     task = _post(client, base, "/release_task", params)
     task_id = task["task_id"]
     deadline = time.monotonic() + 300
@@ -208,43 +373,94 @@ def _generate(client, base, params) -> list[bytes]:
         entry = next((item for item in entries if item["task_id"] == task_id), None)
         if entry and entry["status"] == 1:
             result = json.loads(entry["result"]) if isinstance(entry["result"], str) else entry["result"]
+            if not isinstance(result, list) or not result or any(not isinstance(item, dict) for item in result):
+                raise ValueError("演唱引擎返回了无效的候选列表")
             if any(item.get("lyrics") != params["lyrics"] for item in result):
                 raise ValueError("演唱引擎返回的歌词与定稿不一致")
-            return [_to_pcm16(_download(client, base, item)) for item in result]
+            candidates = []
+            for item in result:
+                provider = {key: item[key] for key in _RESULT_METADATA_FIELDS if key in item}
+                candidates.append({"audio": _to_pcm16(_download(client, base, item)), "provider": provider})
+            return candidates
         if entry and entry["status"] == 2:
             raise ValueError("演唱引擎未能完成歌曲，请稍后重试")
         time.sleep(2)
     raise ValueError("演唱生成超时，请稍后重试")
 
 
-def render(spec, plan, brief_or_lyrics, lyrics: dict | None = None, *, progress=None) -> tuple[bytes, dict]:
-    if not vocal_qc.available():
+def _effective_request(params: dict, loaded_model: str, attempt: int) -> dict:
+    request = dict(params)
+    is_base = loaded_model.endswith(("-sft", "-base"))
+    request.setdefault("inference_steps", 32 if is_base else 8)
+    request.setdefault("guidance_scale", 8.0 if is_base else 7.0)
+    request.setdefault("shift", 1.0 if is_base else 3.0)
+    request["infer_method"] = "sde" if attempt == 2 else "ode"
+    return request
+
+
+def _render(params: dict, *, audio_kind: str, lyrics: dict | None = None, progress=None) -> tuple[bytes, dict]:
+    if not engine_available():
+        raise ValueError(MUSIC_UNAVAILABLE)
+    if lyrics is not None and not vocal_qc.available():
         raise ValueError(vocal_qc.UNAVAILABLE)
-    lyrics = brief_or_lyrics if lyrics is None else lyrics
-    params, base = _song_input(spec, plan, lyrics), _url()
+    base = _url()
     best = None
     try:
         with _session() as client:
-            model = _health(client, base).get("loaded_model") or ""
-            if model.endswith(("-sft", "-base")):
-                params.update(inference_steps=32, guidance_scale=8.0, shift=1.0)
+            health = _health(client, base)
+            loaded_model = health.get("loaded_model") or ""
             for attempt in range(1, ATTEMPTS + 1):
                 if progress and attempt > 1:
                     progress("RETRYING_VOCALS")
-                candidates = _generate(client, base, {**params, "infer_method": "sde" if attempt == 2 else "ode"})
-                for data in candidates:
+                request = _effective_request(params, loaded_model, attempt)
+                candidates = _generate(client, base, request)
+                passing_candidates = []
+                for candidate_index, candidate in enumerate(candidates, start=1):
+                    data = candidate["audio"]
                     info = _audio_info(data)
-                    if progress:
-                        progress("CHECKING_VOCALS")
-                    transcript = vocal_qc.transcribe(data, params["vocal_language"])
-                    check = vocal_qc.check(lyrics, transcript)
-                    if check["passed"]:
-                        info.update(planned_duration=params["audio_duration"], vocal_language=params["vocal_language"],
-                                    lyric_match=check["match"], vocal_attempts=attempt)
-                        return data, info
-                    if best is None or check["match"] > best["match"]:
+                    info["audio_kind"] = audio_kind
+                    check = None
+                    if lyrics is not None:
+                        if progress:
+                            progress("CHECKING_VOCALS")
+                        transcript = vocal_qc.transcribe(data, params["vocal_language"])
+                        check = vocal_qc.check(lyrics, transcript)
+                    if lyrics is None or check["passed"]:
+                        info.update(planned_duration=params["audio_duration"],
+                                    vocal_language=params["vocal_language"],
+                                    vocal_attempts=attempt if lyrics is not None else None,
+                                    lyric_match=check["match"] if check else None,
+                                    generation={
+                                        "service_loaded_model": loaded_model or None,
+                                        "service_git_commit": health.get("git_commit"),
+                                        "request_parameters": request,
+                                        "candidate_index": candidate_index,
+                                        "provider_result": candidate["provider"],
+                                    })
+                        if lyrics is None:
+                            return data, info
+                        passing_candidates.append((check["match"], data, info))
+                    if lyrics is not None and (best is None or check["match"] > best["match"]):
                         best = check
+                if passing_candidates:
+                    # Current QC measures lyric fidelity only. Preserve the best
+                    # match within the batch without implying an artistic score.
+                    _, data, info = max(passing_candidates, key=lambda item: item[0])
+                    return data, info
     except (requests.RequestException, KeyError, TypeError, IndexError, json.JSONDecodeError):
         raise ValueError("演唱引擎连接或响应异常，未生成替代配乐") from None
     detail = f"（{best['failed_line']}）" if best and best["failed_line"] else ""
+    if lyrics is None:
+        raise ValueError(MUSIC_UNAVAILABLE)
     raise ValueError(f"演唱咬字或歌词顺序未通过校验{detail}，已重试 {ATTEMPTS - 1} 次")
+
+
+def render(spec, plan, brief_or_lyrics, lyrics: dict | None = None, *, progress=None) -> tuple[bytes, dict]:
+    lyrics = brief_or_lyrics if lyrics is None else lyrics
+    params = _song_input(spec, plan, lyrics)
+    return _render(params, audio_kind="vocal_mix", lyrics=lyrics, progress=progress)
+
+
+def render_instrumental(spec, plan, brief: str, *, progress=None) -> tuple[bytes, dict]:
+    params = _instrumental_input(spec, plan, brief)
+    return _render(params, audio_kind="instrumental_music", progress=progress)
