@@ -229,23 +229,63 @@ def _download(client, base, session_id):
     return bytes(data)
 
 
+def _decode_wav_samples(data):
+    if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        raise ValueError("演唱引擎返回了无效的 WAV")
+    fields = audio = None
+    offset = 12
+    while offset + 8 <= len(data):
+        tag, length = struct.unpack_from("<4sI", data, offset)
+        start, end = offset + 8, offset + 8 + length
+        if end > len(data):
+            raise ValueError("演唱引擎返回了不完整的 WAV")
+        if tag == b"fmt " and length >= 16:
+            fields = struct.unpack_from("<HHIIHH", data, start)
+        elif tag == b"data":
+            audio = memoryview(data)[start:end]
+        offset = end + length % 2
+    if fields is None or audio is None:
+        raise ValueError("演唱引擎返回了不完整的 WAV")
+    codec, channels, rate, _, alignment, bits = fields
+    if channels not in (1, 2) or not 16000 <= rate <= 96000:
+        raise ValueError("演唱引擎返回了不支持的 WAV 格式")
+    width = bits // 8
+    if alignment != channels * width or width not in (1, 2, 3, 4) or len(audio) % alignment:
+        raise ValueError("演唱引擎返回了不完整的 WAV")
+    if codec == 1 and bits == 8:
+        levels = (np.frombuffer(audio, dtype=np.uint8).astype(np.float32) - 128) / 128
+    elif codec == 1 and bits == 16:
+        levels = np.frombuffer(audio, dtype="<i2").astype(np.float32) / 32768
+    elif codec == 1 and bits == 24:
+        packed = np.frombuffer(audio, dtype=np.uint8).reshape(-1, 3).astype(np.int32)
+        samples = packed[:, 0] | (packed[:, 1] << 8) | (packed[:, 2] << 16)
+        samples = (samples ^ 0x800000) - 0x800000
+        levels = samples.astype(np.float32) / 8388608
+    elif codec == 1 and bits == 32:
+        levels = np.frombuffer(audio, dtype="<i4").astype(np.float32) / 2147483648
+    elif codec == 3 and bits == 32:
+        levels = np.frombuffer(audio, dtype="<f4")
+        if not np.isfinite(levels).all():
+            raise ValueError("演唱引擎返回了异常的音频采样")
+    else:
+        raise ValueError("演唱引擎返回了不支持的 WAV 格式")
+    return channels, rate, bits, levels
+
+
 def _audio_info(data):
     try:
-        with wave.open(io.BytesIO(data), "rb") as audio:
-            frames, rate, channels = audio.getnframes(), audio.getframerate(), audio.getnchannels()
-            if audio.getsampwidth() != 2 or channels not in (1, 2) or not 16000 <= rate <= 96000:
-                raise ValueError("演唱引擎返回了不支持的 WAV 格式")
-            samples = np.frombuffer(audio.readframes(frames), dtype="<i2")
-            if frames < 10 * rate or samples.size != frames * channels or not np.any(samples):
-                raise ValueError("演唱引擎返回的音频缺失或静音")
-    except (EOFError, wave.Error):
+        channels, rate, bits, levels = _decode_wav_samples(data)
+    except (EOFError, wave.Error, struct.error):
         raise ValueError("演唱引擎返回了无效的 WAV") from None
-    levels = samples.astype(np.float32) / 32768.0
+    frames = levels.size // channels
+    if frames < 10 * rate or not np.any(levels):
+        raise ValueError("演唱引擎返回的音频缺失或静音")
     rms = np.sqrt(np.mean(levels ** 2))
     tail_rms = np.sqrt(np.mean(levels[-rate * channels // 4:] ** 2))
     return {"renderer": "ace-music-v1-flash", "audio_kind": "vocal_mix", "duration": round(frames / rate, 2),
             "tail_relative_db": round(float(20 * np.log10(max(tail_rms, 1e-7) / rms)), 1),
-            "sample_rate": rate, "channels": channels, "size_bytes": len(data)}
+            "sample_rate": rate, "channels": channels, "bit_depth": bits,
+            "size_bytes": len(data)}
 
 
 def _to_pcm16(data: bytes) -> bytes:
@@ -426,7 +466,7 @@ def _generate(client, base, params) -> list[dict]:
                 "seed": options.get("seed"),
                 "flash_precision": info.get("flash_precision"),
             }
-            return [{"audio": _to_pcm16(_download(client, base, session_id)), "provider": provider}]
+            return [{"audio": _download(client, base, session_id), "provider": provider}]
         if status in ("failed", "stopped", "paused"):
             raise ValueError(f"ACE Music歌曲状态为{status}")
         time.sleep(2)
@@ -505,7 +545,7 @@ def _render(params: dict, *, audio_kind: str, lyrics: dict | None = None, progre
                         if lyrics is not None:
                             if progress:
                                 progress("CHECKING_VOCALS")
-                            transcript = vocal_qc.transcribe(data, params["vocal_language"])
+                            transcript = vocal_qc.transcribe(_to_pcm16(data), params["vocal_language"])
                             check = vocal_qc.check(lyrics, transcript)
                             candidate_evaluations.append({
                                 "candidate_index": candidate_index,

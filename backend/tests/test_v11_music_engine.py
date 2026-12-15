@@ -224,6 +224,26 @@ def test_to_pcm16_converts_ace_music_24_bit_pcm():
         assert audio.getnchannels() == 2
         samples = np.frombuffer(audio.readframes(audio.getnframes()), dtype="<i2")
     assert samples.tolist() == (source >> 8).astype(np.int16).tolist()
+    assert vocal_music._decode_wav_samples(data)[2] == 24
+
+
+def test_audio_validation_reads_24_bit_samples_without_replacing_source_bytes():
+    rate = 16000
+    source = (np.sin(np.arange(rate * 10) * (2 * np.pi / 80)) * 7000000).astype(np.int32)
+    packed = source & 0xFFFFFF
+    pcm24 = np.stack((packed & 0xFF, (packed >> 8) & 0xFF, (packed >> 16) & 0xFF), axis=1)
+    pcm24 = pcm24.astype(np.uint8).tobytes()
+    fmt = struct.pack("<HHIIHH", 1, 1, rate, rate * 3, 3, 24)
+    chunks = b"fmt " + struct.pack("<I", len(fmt)) + fmt
+    chunks += b"data" + struct.pack("<I", len(pcm24)) + pcm24
+    raw_wav = b"RIFF" + struct.pack("<I", len(chunks) + 4) + b"WAVE" + chunks
+
+    info = vocal_music._audio_info(raw_wav)
+
+    assert info["bit_depth"] == 24
+    assert info["sample_rate"] == rate
+    assert info["duration"] == 10
+    assert raw_wav.startswith(b"RIFF")
 
 
 def test_generate_maps_lyrics_to_ace_music_session(monkeypatch):
@@ -244,7 +264,6 @@ def test_generate_maps_lyrics_to_ace_music_session(monkeypatch):
     monkeypatch.setattr(vocal_music, "_post", post)
     monkeypatch.setattr(vocal_music, "_get_json", get_json)
     monkeypatch.setattr(vocal_music, "_download", lambda *_args: b"wav bytes")
-    monkeypatch.setattr(vocal_music, "_to_pcm16", lambda data: data)
 
     candidates = vocal_music._generate(MagicMock(), "http://music", {
         "prompt": "Mandarin pop", "lyrics": "[Verse 1]\n春风", "audio_duration": 60,
@@ -273,7 +292,6 @@ def test_generate_sends_empty_lyrics_for_instrumental(monkeypatch):
         "flash_precision": "mxfp8",
     })
     monkeypatch.setattr(vocal_music, "_download", lambda *_args: b"wav bytes")
-    monkeypatch.setattr(vocal_music, "_to_pcm16", lambda data: data)
 
     vocal_music._generate(MagicMock(), "http://music", {
         "prompt": "Instrumental piano", "lyrics": "[Instrumental]", "audio_duration": 40,
@@ -320,6 +338,7 @@ def test_render_generates_serial_vocal_sessions_and_selects_best_match(monkeypat
 
     monkeypatch.setattr(vocal_music, "_generate", generate)
     monkeypatch.setattr(vocal_music, "_audio_info", lambda _data: {"duration": 20})
+    monkeypatch.setattr(vocal_music, "_to_pcm16", lambda data: data)
     monkeypatch.setattr(vocal_music.vocal_qc, "transcribe", lambda data, _language: data.decode())
     monkeypatch.setattr(vocal_music.vocal_qc, "check", lambda _lyrics, text: {
         "passed": True, "match": 0.95 if text == "first" else 1.0, "failed_line": None
@@ -360,6 +379,7 @@ def test_render_skips_candidate_with_invalid_audio_and_keeps_screening(monkeypat
         return {"duration": 20}
 
     monkeypatch.setattr(vocal_music, "_audio_info", audio_info)
+    monkeypatch.setattr(vocal_music, "_to_pcm16", lambda data: data)
     monkeypatch.setattr(vocal_music.vocal_qc, "transcribe", lambda data, _language: data.decode())
     monkeypatch.setattr(vocal_music.vocal_qc, "check", lambda *_args: {
         "passed": True, "match": 1.0, "failed_line": None
@@ -376,6 +396,41 @@ def test_render_skips_candidate_with_invalid_audio_and_keeps_screening(monkeypat
     assert evaluations[0]["seed"] == 101
     assert evaluations[1]["passed"] is True
     assert info["generation"]["candidates_generated"] == 2
+
+
+def test_render_keeps_original_wav_and_sends_pcm16_analysis_copy_to_asr(monkeypatch):
+    original_audio = b"source 24-bit WAV bytes"
+    candidates = iter([
+        {"audio": original_audio, "provider": {"session_id": "d" * 32, "seed": 303}},
+        {"audio": b"later candidate", "provider": {"session_id": "e" * 32, "seed": 404}},
+    ])
+    session = MagicMock()
+    session.__enter__.return_value = session
+    monkeypatch.setattr(vocal_music, "engine_available", lambda: True)
+    monkeypatch.setattr(vocal_music.vocal_qc, "available", lambda: True)
+    monkeypatch.setattr(vocal_music, "_session", lambda: session)
+    monkeypatch.setattr(vocal_music, "_url", lambda: "http://music")
+    monkeypatch.setattr(vocal_music, "_get_json", lambda _c, _b, endpoint, **_kwargs: (
+        {"service": "acemusic"} if endpoint == "/api/identity" else
+        {"readiness": "ready", "flash_precision": "mxfp8"}
+    ))
+    monkeypatch.setattr(vocal_music, "_generate", lambda *_args: [next(candidates)])
+    monkeypatch.setattr(vocal_music, "_audio_info", lambda _data: {"duration": 20})
+    monkeypatch.setattr(vocal_music, "_to_pcm16", lambda _data: b"ASR PCM16 copy")
+    transcribed = []
+    monkeypatch.setattr(vocal_music.vocal_qc, "transcribe", lambda data, _language: (
+        transcribed.append(data) or "recognized lyrics"
+    ))
+    monkeypatch.setattr(vocal_music.vocal_qc, "check", lambda *_args: {
+        "passed": True, "match": 1.0, "failed_line": None
+    })
+
+    audio, _ = vocal_music._render(
+        {"lyrics": "lyrics", "vocal_language": "zh", "audio_duration": 20},
+        audio_kind="vocal_mix", lyrics={"sections": []})
+
+    assert audio == original_audio
+    assert transcribed == [b"ASR PCM16 copy", b"ASR PCM16 copy"]
 
 
 def test_audio_measurements_parse_ebur128_and_report_signal_properties():
