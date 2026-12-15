@@ -122,14 +122,27 @@ def match_style(text: str) -> Style | None:
 
 
 def _mood(text: str) -> str:
+    return mood_feedback(text) or "gentle"
+
+
+def mood_feedback(text: str) -> str | None:
+    """Resolve explicit emotional revision feedback without treating negation as a request."""
+    if any(term in text for term in ("更有感染力", "更打动人")):
+        return "uplifting"
+    if any(term in text for term in ("更有力量", "高潮更有力量", "更激昂")):
+        return "bold"
+    avoids_melancholy = re.search(
+        r"(?:不要|别|避免|减少|降低|不想要).{0,6}(?:悲伤|悲|忧伤|难过|伤感|压抑)", text)
+    if avoids_melancholy:
+        return "gentle"
     for label, words in {
-        "bold": ("激昂", "激荡", "慷慨", "热血", "壮阔", "豪迈", "鼓舞", "大气蓬勃", "燃", "磅礴", "爆发", "epic", "powerful"),
+        "bold": ("激昂", "激荡", "慷慨", "热血", "壮阔", "豪迈", "鼓舞", "大气蓬勃", "燃", "磅礴", "爆发", "力量感", "更有力量", "epic", "powerful"),
         "melancholy": ("悲", "忧伤", "遗憾", "孤独", "melancholy", "sad"),
         "uplifting": ("欢快", "欢乐", "轻快", "振奋", "uplifting"),
     }.items():
         if any(word in text.lower() for word in words):
             return label
-    return "gentle"
+    return None
 
 
 def _seed(*values: str) -> int:

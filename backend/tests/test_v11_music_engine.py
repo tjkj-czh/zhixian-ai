@@ -10,6 +10,7 @@ import numpy as np
 import pytest
 
 from app.gateways import vocal_music, vocal_qc
+from app.services import lyrics_service
 from scripts.analyze_music_audio import _parse_loudness, measure_samples
 
 
@@ -204,6 +205,95 @@ def test_revision_only_treats_explicit_structure_requests_as_restructure():
     assert _requests_lyric_restructure("请调整段落顺序，把桥段放到第二段") is True
     assert _requests_lyric_restructure("增加一段桥段，缩短整首") is True
     assert _requests_lyric_restructure("把副歌第一句改成更口语的说法") is False
+
+
+def test_revision_mood_understands_emotional_feedback():
+    from app.services.arrangement import _mood
+
+    assert _mood("高潮更有力量") == "bold"
+    assert _mood("不要这么悲伤") == "gentle"
+    assert _mood("更有感染力") == "uplifting"
+
+
+def test_revision_can_keep_existing_accompaniment_direction():
+    from app.services.arrangement import Plan
+    from app.services.composition import _preserve_accompaniment_direction
+
+    old_plan = Plan(title="旧歌", style="folk", mood="gentle", verse=[1, 5, 6, 4],
+                    chorus=[1, 5, 6, 4], motif=[0, 1, 2, 0], lead="nylon",
+                    vocal_caption="Keep the acoustic folk accompaniment.")
+    revised_plan = Plan(title="新歌", style="pop", mood="bold", verse=[1, 6, 4, 5],
+                        chorus=[1, 6, 4, 5], motif=[0, 3, 2, 1], lead="piano",
+                        vocal_caption="Make the chorus more powerful.")
+
+    _preserve_accompaniment_direction(revised_plan, old_plan.model_dump())
+
+    assert revised_plan.style == "folk"
+    assert revised_plan.lead == "nylon"
+    assert revised_plan.vocal_caption == "Keep the acoustic folk accompaniment."
+    assert revised_plan.mood == "bold"
+
+
+def test_natural_language_revision_preserves_unrequested_lyrics():
+    original = [
+        {"type": "主歌1", "lines": ["窗外落下细雨", "旧车驶过长街"]},
+        {"type": "副歌", "lines": ["我仍记得那天", "灯火照亮归途"]},
+        {"type": "最终副歌", "lines": ["我仍记得那天", "你已走向明天"]},
+    ]
+    generated = [
+        {"type": section["type"], "lines": [line + "新" for line in section["lines"]]}
+        for section in original
+    ]
+
+    result = lyrics_service._preserve_unrequested_sections(
+        generated, original, "只修改副歌第一句")
+
+    assert result[0] == original[0]
+    assert result[1]["lines"] == ["我仍记得那天新", "灯火照亮归途"]
+    assert result[2]["lines"] == ["我仍记得那天新", "你已走向明天"]
+    assert lyrics_service._revision_scope("把副歌第一句改成更口语的表达", original) == {
+        1: {0}, 2: {0}}
+
+
+def test_natural_language_revision_can_edit_chorus_without_changing_verses():
+    original = [
+        {"type": "主歌1", "lines": ["夜风经过窗前"]},
+        {"type": "副歌", "lines": ["我们走过长夜"]},
+        {"type": "最终副歌", "lines": ["我们走过长夜"]},
+    ]
+    generated = [
+        {"type": "主歌1", "lines": ["改写主歌"]},
+        {"type": "副歌", "lines": ["改写副歌"]},
+        {"type": "最终副歌", "lines": ["改写最终副歌"]},
+    ]
+
+    result = lyrics_service._preserve_unrequested_sections(generated, original, "只修改副歌")
+
+    assert result[0] == original[0]
+    assert result[1] == generated[1]
+    assert result[2]["lines"] == ["改写副歌"]
+
+
+def test_natural_language_revision_revalidates_merged_lyrics(monkeypatch):
+    from app.schemas import SongSpec
+
+    original = {"title": "旧歌", "sections": [
+        {"type": "主歌1", "lines": ["窗边旧钟声", "街角换新灯", "我把门推开", "鞋底沾着雨"]},
+        {"type": "副歌", "lines": ["我们还记得", "天亮之前"]},
+        {"type": "最终副歌", "lines": ["我们还记得", "你走向人海"]},
+    ]}
+    revised = {"title": "新歌", "sections": [
+        {"type": "主歌1", "lines": ["天亮之前", "街角换新灯", "我把门推开", "鞋底沾着雨"]},
+        {"type": "副歌", "lines": ["我们还记得", "别处的晴天"]},
+        {"type": "最终副歌", "lines": ["我们还记得", "你走向人海"]},
+    ]}
+    outputs = iter([original, revised])
+    monkeypatch.setattr(lyrics_service, "_write_checked", lambda *_args: next(outputs))
+
+    with pytest.raises(ValueError, match="重复了"):
+        lyrics_service.generate_vocal(
+            SongSpec(project_id="", title="旧歌", topic="", genre="抒情流行"), "简报",
+            revision=(original, "只修改主歌1第一句"))
 
 
 def test_to_pcm16_converts_ace_music_24_bit_pcm():

@@ -32,6 +32,103 @@ EDIT_PROMPT = """你是负责歌曲定稿的词曲编辑。依据原始简报检
 返回 {"title":"歌名","sections":[{"type":"段名","lines":["歌词"]]}。仅输出定稿，不输出评论、评分、舞台说明或音乐制作指令。"""
 
 
+_REVISION_SCOPE = re.compile(r"(?:只|仅)(?:修改|改写|改|调整|润色|重写)\s*([^，。；;！？!]+)")
+_DIRECT_REVISION_SCOPE = re.compile(
+    r"(?:把|将)\s*((?:最终副歌|副歌|主歌\s*[一二12]?|预副歌|桥段|尾声)"
+    r"(?:第[一二三四五六七八九十\d]+句|最后一句)?)"
+    r"\s*(?:改|调整|润色|重写)"
+)
+_CHINESE_NUMBERS = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
+                    "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
+
+
+def _revision_scope(instruction: str, sections: list[dict]) -> dict[int, set[int] | None] | None:
+    """Return explicitly editable section indexes and optional zero-based line indexes."""
+    match = _REVISION_SCOPE.search(instruction) or _DIRECT_REVISION_SCOPE.search(instruction)
+    if not match:
+        return None
+    target = match.group(1)
+    selected_lines = {-1} if "最后一句" in target else set()
+    line_numbers = re.findall(r"第([一二三四五六七八九十\d]+)句", target)
+    for value in line_numbers:
+        number = int(value) if value.isdigit() else _CHINESE_NUMBERS.get(value)
+        if number:
+            selected_lines.add(number - 1)
+
+    selected = {}
+    for index, section in enumerate(sections):
+        name = str(section.get("type", ""))
+        include = name in target
+        if "最终副歌" in target:
+            include = name == "最终副歌"
+        elif "副歌" in target:
+            include = name in ("副歌", "最终副歌")
+        if "主歌" in target and name.startswith("主歌"):
+            verse_names = re.findall(r"主歌\s*([12一二])", target)
+            include = not verse_names or any(
+                name == "主歌" + str(_CHINESE_NUMBERS.get(value, value)) for value in verse_names)
+        if include:
+            selected[index] = selected_lines or None
+    return selected
+
+
+EDIT_PROMPT += "\n用户明确要求只修改某些段落或句子时，只改指定范围，范围外的歌词必须原样保留。"
+
+
+def _preserve_unrequested_sections(updated: list[dict], original: list[dict], instruction: str) -> list[dict]:
+    scope = _revision_scope(instruction, original)
+    if scope is None:
+        return updated
+    updated_by_occurrence = {}
+    occurrence = {}
+    for section in updated:
+        name = section["type"]
+        occurrence[name] = occurrence.get(name, 0) + 1
+        updated_by_occurrence[(name, occurrence[name])] = section
+    result = []
+    occurrence = {}
+    for index, old_section in enumerate(original):
+        name = old_section["type"]
+        occurrence[name] = occurrence.get(name, 0) + 1
+        new_section = updated_by_occurrence.get((name, occurrence[name]))
+        editable_lines = scope.get(index, set()) if index in scope else set()
+        if index not in scope or new_section is None:
+            result.append(old_section)
+        elif editable_lines is None:
+            lines = list(old_section["lines"])
+            for line_index in range(min(len(lines), len(new_section["lines"]))):
+                lines[line_index] = new_section["lines"][line_index]
+            result.append({**old_section, "lines": lines})
+        else:
+            lines = list(old_section["lines"])
+            for line_index in editable_lines:
+                if line_index == -1:
+                    line_index = len(lines) - 1
+                if line_index < len(lines) and line_index < len(new_section["lines"]):
+                    lines[line_index] = new_section["lines"][line_index]
+            result.append({**old_section, "lines": lines})
+    chorus_index = next((i for i, section in enumerate(result) if section["type"] == "副歌"), None)
+    final_chorus_index = next((i for i in range(len(result) - 1, -1, -1)
+                               if result[i]["type"] == "最终副歌"), None)
+    if chorus_index is not None and final_chorus_index is not None:
+        old_chorus = original[chorus_index]["lines"]
+        new_chorus = result[chorus_index]["lines"]
+        final_lines = result[final_chorus_index]["lines"]
+        if new_chorus and final_lines and new_chorus[0] != final_lines[0]:
+            if chorus_index in scope:
+                result[final_chorus_index] = {**result[final_chorus_index],
+                                              "lines": [new_chorus[0], *final_lines[1:]]}
+            elif final_chorus_index in scope:
+                result[chorus_index] = {**result[chorus_index],
+                                        "lines": [final_lines[0], *new_chorus[1:]]}
+        elif new_chorus and old_chorus and new_chorus[0] != old_chorus[0]:
+            result[final_chorus_index] = {
+                **result[final_chorus_index],
+                "lines": [new_chorus[0], *final_lines[1:]],
+            }
+    return result
+
+
 def _planned_structure(structure_plan) -> list[dict] | None:
     if not structure_plan:
         return None
@@ -147,6 +244,10 @@ def generate_vocal(spec, brief: str, *, revision=None, voice_info: dict | None =
     draft = _write_checked(VOCAL_PROMPT, user, planned)
     data = _write_checked(VOCAL_PROMPT + "\n" + EDIT_PROMPT,
                           user + "\n初稿：" + json.dumps(draft, ensure_ascii=False), planned)
+    if revision:
+        original, instruction = revision
+        data["sections"] = _preserve_unrequested_sections(data["sections"], original["sections"], instruction)
+        data["sections"] = _vocal_sections({"sections": data["sections"]}, planned)
     title = data.get("title")
     return {"title": title.strip()[:60] if not revision and isinstance(title, str) and title.strip() else spec.title,
             "sections": data["sections"]}, "llm"

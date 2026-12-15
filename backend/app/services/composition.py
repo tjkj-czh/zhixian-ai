@@ -81,6 +81,14 @@ def _sync_plan_lyric_structure(plan, lyrics: dict) -> None:
                              for section in structure] if structure else None)
 
 
+def _preserve_accompaniment_direction(plan, previous_plan: dict) -> None:
+    """Keep the prior style, lead color, and production caption for a full-song revision."""
+    previous = arrangement.Plan.model_validate(previous_plan)
+    plan.style = previous.style
+    plan.lead = previous.lead
+    plan.vocal_caption = previous.vocal_caption
+
+
 def _requests_lyric_restructure(instruction: str) -> bool:
     markers = (
         "改结构", "调整结构", "调整段落", "重排段落", "调整段落顺序", "段落顺序",
@@ -300,7 +308,15 @@ def revise(db: Session, user_id: str, tenant_id: str, project_id: str,
     plan = None
     composer = credit.get("composer", "rules")
     if sections is None:
-        revised_style = arrangement.match_style(instruction)
+        requested_mood = arrangement.mood_feedback(instruction)
+        if requested_mood:
+            spec.mood = requested_mood
+        keep_accompaniment_style = any(term in instruction for term in (
+            "保留现有伴奏风格", "保持现有伴奏风格", "保留现在的伴奏风格", "保持现在的伴奏风格"))
+        requested_style = arrangement.match_style(instruction)
+        if requested_style:
+            keep_accompaniment_style = False
+        revised_style = requested_style
         if revised_style:
             spec.genre = revised_style.label
         revised_brief = brief + "\n最新改稿要求（优先执行）：" + instruction
@@ -311,6 +327,8 @@ def revise(db: Session, user_id: str, tenant_id: str, project_id: str,
                 saved_profile_plan = arrangement.VocalProfilePlan.model_validate(saved_voice_profile)
         plan, composer = arrangement.make_plan(
             spec, revised_brief, vocal=vocal, voice_profile_plan=saved_profile_plan)
+        if keep_accompaniment_style and credit.get("plan"):
+            _preserve_accompaniment_direction(plan, credit["plan"])
         style = arrangement.STYLE_MAP[plan.style]
         spec.genre = style.label
         tempo = re.search(r"(?<!\d)(\d{2,3})\s*BPM(?![A-Za-z])", instruction, re.I)
