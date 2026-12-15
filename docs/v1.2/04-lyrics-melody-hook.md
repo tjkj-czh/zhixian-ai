@@ -11,7 +11,7 @@
 
 ## 回归验证
 
-- 后端独立音乐引擎测试模块 17 项通过，命令为 `python -m pytest --confcutdir=app tests/test_v11_music_engine.py -q`，通过项目的 `backend/.venv` 执行。
+- 后端独立音乐引擎测试模块当前 18 项通过，命令为 `python -m pytest --confcutdir=app tests/test_v11_music_engine.py -q`，通过项目的 `backend/.venv` 执行。
 - 本阶段回归覆盖动态结构校验、制作方案与最终歌词同步、改稿结构保持、歌词整体及分段匹配、副歌核心句漏唱或出现在错误段落。ACE 会话编排另见 [`06-candidate-quality-control.md`](06-candidate-quality-control.md)。
 - 未运行会导入测试数据库并启动 FastAPI 生命周期的集成测试。项目约定要求由用户自行管理服务，也禁止测试间接启动项目进程。
 - 真实 ACE 推理、音频生成及人工听感未在本阶段验证。ASR 分段对齐是文本层面的诊断结果，不是主唱分轨或演唱音高分析。
