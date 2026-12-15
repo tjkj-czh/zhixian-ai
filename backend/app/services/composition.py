@@ -37,9 +37,16 @@ def _voice_info(profile: VoiceProfile | None) -> dict | None:
     if not profile:
         return None
     return {
+        "profile_version": profile.profile_version,
+        "measurement_source": arrangement.profile_measurement_source(profile),
         "voice_type": profile.voice_type,
         "min_note": midi_to_name(profile.min_midi),
         "max_note": midi_to_name(profile.max_midi),
+        "range_midi": [round(profile.min_midi), round(profile.max_midi)],
+        "comfort_midi": ([round(profile.comfort_min_midi), round(profile.comfort_max_midi)]
+                          if profile.comfort_min_midi is not None and profile.comfort_max_midi is not None else None),
+        "brightness": ((profile.features or {}).get("brightness")
+                       if arrangement.profile_measurement_source(profile) == "uploaded_audio" else None),
     }
 
 
@@ -126,7 +133,7 @@ def compose(db: Session, user_id: str, tenant_id: str, spec_data: dict,
     brief = spec_data.get("clues", "").strip()
     if progress:
         progress("GENERATING_LYRICS")
-    plan, composer = arrangement.make_plan(spec, brief, vocal=bool(spec_data.get("vocal")))
+    plan, composer = arrangement.make_plan(spec, brief, vocal=bool(spec_data.get("vocal")), profile=profile)
     style = arrangement.STYLE_MAP[plan.style]
     key_from_brief = re.search(r"(?<![A-Za-z])([A-Ga-g][#b♯♭]?)\s*(大调|小调|major\b|minor\b)", brief, re.I)
     bpm_from_brief = re.search(r"(?<!\d)(\d{2,3})\s*BPM(?![A-Za-z])", brief, re.I)
@@ -158,7 +165,9 @@ def compose(db: Session, user_id: str, tenant_id: str, spec_data: dict,
         if spec_data.get("vocal"):
             if spec.route == "local":
                 raise ValueError("完整演唱歌词需要对话模型，请选择智能或专业创作")
-            lyrics, engine = lyrics_service.generate_vocal(spec, brief)
+            lyrics, engine = lyrics_service.generate_vocal(
+                spec, brief, voice_info=arrangement.lyric_voice_info(plan.voice_profile),
+                vocal_direction=plan.vocal_caption)
         else:
             lyrics, engine = lyrics_service.generate(spec.topic, brief, spec.genre, spec.tempo,
                                                      _voice_info(profile), spec.key, local=spec.route == "local")
@@ -177,6 +186,7 @@ def compose(db: Session, user_id: str, tenant_id: str, spec_data: dict,
             progress("SAVING_ASSETS")
         return _create_version(db, user_id, tenant_id, spec, lyrics, None, wav, synth,
                                engine, {"style": style.label, "plan": plan.model_dump(), "composer": composer,
+                                        "voice_fit": arrangement.voice_fit_record(profile, plan.voice_profile, style),
                                         "vocal_brief": brief},
                                None, finish, brief)
     if spec_data.get("instrumental") and spec.route != "local":
@@ -252,8 +262,6 @@ def revise(db: Session, user_id: str, tenant_id: str, project_id: str,
     credit = manifest.get("arrangement") or {}
     vocal = vocal_requested or (manifest.get("synth") or {}).get("audio_kind") == "vocal_mix"
     if vocal_requested:
-        if spec.profile_version:
-            raise ValueError("AI 演唱使用引擎音色，请使用通用音区的作品生成演唱版")
         if spec.route == "local":
             spec.route = "fast"
     brief = manifest.get("cover_brief") or credit.get("vocal_brief") or project_covers.original_brief(db, project)
@@ -265,7 +273,13 @@ def revise(db: Session, user_id: str, tenant_id: str, project_id: str,
         if revised_style:
             spec.genre = revised_style.label
         revised_brief = brief + "\n最新改稿要求（优先执行）：" + instruction
-        plan, composer = arrangement.make_plan(spec, revised_brief, vocal=vocal)
+        saved_profile_plan = None
+        if vocal:
+            saved_voice_profile = (credit.get("plan") or {}).get("voice_profile")
+            if saved_voice_profile:
+                saved_profile_plan = arrangement.VocalProfilePlan.model_validate(saved_voice_profile)
+        plan, composer = arrangement.make_plan(
+            spec, revised_brief, vocal=vocal, voice_profile_plan=saved_profile_plan)
         style = arrangement.STYLE_MAP[plan.style]
         spec.genre = style.label
         tempo = re.search(r"(?<!\d)(\d{2,3})\s*BPM(?![A-Za-z])", instruction, re.I)
@@ -288,7 +302,10 @@ def revise(db: Session, user_id: str, tenant_id: str, project_id: str,
     if sections is not None:
         new_lyrics, engine = {**plain, "sections": sections}, "manual"
     elif vocal:
-        new_lyrics, engine = lyrics_service.generate_vocal(spec, brief, revision=(plain, instruction))
+        new_lyrics, engine = lyrics_service.generate_vocal(
+            spec, brief, revision=(plain, instruction),
+            voice_info=arrangement.lyric_voice_info(plan.voice_profile) if plan else None,
+            vocal_direction=plan.vocal_caption if plan else "")
     elif any(section["lines"] for section in plain["sections"]):
         new_lyrics, engine = lyrics_service.revise(plain, instruction, local=spec.route == "local")
     else:

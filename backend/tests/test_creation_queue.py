@@ -5,7 +5,7 @@ from uuid import uuid4
 from sqlalchemy import text
 
 from app.core.database import engine
-from app.domain.models import MusicProject, Task
+from app.domain.models import MusicProject, Task, VoiceProfile
 from app.services.creation_queue import _claim, run_once
 
 ROOT = "/api/v1/creation-tasks"
@@ -97,19 +97,36 @@ def test_failed_render_retry_and_version_conflict(client, db, monkeypatch):
     assert len(client.get("/api/v1/projects/" + result["project_id"], headers=owner).json()["project"]["versions"]) == 2
 
 
-def test_vocal_request_requires_engine_and_publishes_no_unrelated_midi(client, monkeypatch):
+def test_vocal_request_requires_engine_and_publishes_no_unrelated_midi(client, db, monkeypatch):
     from app.gateways import vocal_music
     from app.services import lyrics_service, score_render
 
-    owner = account(client)
+    registered = client.post("/api/v1/auth/register", json={
+        "username": "queue_vocal_" + uuid4().hex[:14], "password": "Queues!2026-unit",
+    })
+    assert registered.status_code == 200, registered.text
+    identity = registered.json()["user"]
+    owner = {"Authorization": "Bearer " + registered.json()["token"]}
+    profile = VoiceProfile(
+        user_id=identity["id"], tenant_id=identity["tenant_id"], name="演唱音域",
+        profile_version="2.3", source="upload",
+        min_midi=44.1, max_midi=59.8, comfort_min_midi=49, comfort_max_midi=55,
+        confidence=.91, features={"brightness": .24},
+    )
+    db.add(profile)
+    db.commit()
     headers = {**owner, "Idempotency-Key": uuid4().hex}
-    data = {"clues": "创作《战鼓》史诗战歌", "route": "fast", "vocal": True}
+    data = {"clues": "创作《战鼓》史诗战歌", "route": "fast", "vocal": True,
+            "voice_profile_id": profile.id, "profile_version": profile.profile_version}
     monkeypatch.setattr(vocal_music, "available", lambda: False)
     assert client.post(ROOT + "/compose", headers=headers, json=data).status_code == 503
     monkeypatch.setattr(vocal_music, "available", lambda: True)
-    assert client.post(ROOT + "/compose", headers=headers,
-                       json={**data, "use_latest_profile": True}).status_code == 422
-    assert client.post(ROOT + "/compose", headers=headers, json={**data, "route": "local"}).status_code == 422
+    local_headers = {**owner, "Idempotency-Key": uuid4().hex}
+    assert client.post(ROOT + "/compose", headers=local_headers,
+                       json={**data, "route": "local"}).status_code == 422
+    stranger = account(client)
+    assert client.post(ROOT + "/compose", headers={**stranger, "Idempotency-Key": uuid4().hex},
+                       json=data).status_code == 404
     sample = {"sections": [
         {"type": "主歌1", "lines": ["夜半擦亮长枪", "我听城头风响", "把一封信折好", "贴在旧日衣裳",
                                    "城外响起一声哨", "马蹄停在那道桥", "我赶下城去察看", "河水已经漫过腰"]},
@@ -122,13 +139,24 @@ def test_vocal_request_requires_engine_and_publishes_no_unrelated_midi(client, m
     ]}
     monkeypatch.setattr(lyrics_service.llm_gateway, "available", lambda: False)
     attempts = iter(("{}", json.dumps(sample, ensure_ascii=False), json.dumps(sample, ensure_ascii=False)))
-    monkeypatch.setattr(lyrics_service.llm_gateway, "chat", lambda *args, **kwargs: next(attempts))
+    lyric_requests = []
+
+    def lyric_chat(messages, **kwargs):
+        lyric_requests.append(messages)
+        return next(attempts)
+
+    monkeypatch.setattr(lyrics_service.llm_gateway, "chat", lyric_chat)
 
     def rendered(spec, plan, lyrics, *, progress):
         assert plan.style == "march" and any(section["lines"] for section in lyrics["sections"])
+        assert plan.voice_profile is not None
+        assert plan.voice_profile.profile_version == profile.profile_version
+        assert plan.voice_profile.range_midi == (45, 59)
+        assert plan.voice_profile.comfort_midi == (49, 55)
         params = vocal_music._song_input(spec, plan, lyrics)
         assert params["audio_duration"] > 60
         assert params["vocal_language"] == "zh"
+        assert "Soft range guidance from a measured profile" in params["prompt"]
         assert params["lyrics"].startswith("[Verse 1]") and "[Final Chorus]" in params["lyrics"]
         assert params["lyrics"].endswith("[Outro]\n长枪倚在门旁\n那封信还温烫")
         progress("CHECKING_VOCALS")
@@ -139,6 +167,9 @@ def test_vocal_request_requires_engine_and_publishes_no_unrelated_midi(client, m
     monkeypatch.setattr(vocal_music, "render", rendered)
     reply = client.post(ROOT + "/compose", headers=headers, json=data)
     assert reply.status_code == 202
+    queued = db.get(Task, reply.json()["task_id"])
+    assert queued.payload["voice_profile_id"] == profile.id
+    assert queued.payload["profile_version"] == profile.profile_version
     assert run_once()
     task = client.get(ROOT + "/" + reply.json()["task_id"], headers=owner).json()
     assert task["state"] == "SUCCEEDED"
@@ -146,7 +177,56 @@ def test_vocal_request_requires_engine_and_publishes_no_unrelated_midi(client, m
         "RENDERING_VOCALS", "CHECKING_VOCALS", "SAVING_ASSETS", "COMPLETED"]
     project = client.get("/api/v1/projects/" + task["project_id"], headers=owner).json()["project"]
     assert project["synth"]["audio_kind"] == "vocal_mix" and project["midi_url"] is None
+    assert project["spec"]["profile_version"] == profile.profile_version
+    assert project["arrangement"]["voice_fit"]["profile_id"] == profile.id
+    assert project["arrangement"]["voice_fit"]["measurement_source"] == "uploaded_audio"
+    assert project["arrangement"]["voice_fit"]["brightness"] == .24
+    assert any("声音画像创作参考" in message[1]["content"]
+               and '"range_midi": [45, 59]' in message[1]["content"]
+               for message in lyric_requests)
     assert client.get("/api/v1/projects/" + task["project_id"] + "/audio", headers=owner).status_code == 200
+    revision = client.post(
+        ROOT + "/projects/" + task["project_id"] + "/revise",
+        headers={**owner, "Idempotency-Key": uuid4().hex},
+        json={"instruction": "保留声音适配", "vocal": True,
+              "base_version_id": project["head_version_id"], "sections": sample["sections"]},
+    )
+    assert revision.status_code == 202, revision.text
+    assert run_once()
+    revised = client.get(ROOT + "/" + revision.json()["task_id"], headers=owner).json()
+    assert revised["state"] == "SUCCEEDED"
+    updated_project = client.get("/api/v1/projects/" + task["project_id"], headers=owner).json()["project"]
+    assert len(updated_project["versions"]) == 2
+    assert updated_project["arrangement"]["plan"]["voice_profile"]["profile_version"] == profile.profile_version
+
+
+def test_vocal_profile_version_is_rechecked_when_worker_claims_task(client, db, monkeypatch):
+    from app.gateways import vocal_music
+
+    registered = client.post("/api/v1/auth/register", json={
+        "username": "queue_profile_" + uuid4().hex[:14], "password": "Queues!2026-unit",
+    })
+    assert registered.status_code == 200
+    identity = registered.json()["user"]
+    owner = {"Authorization": "Bearer " + registered.json()["token"]}
+    profile = VoiceProfile(user_id=identity["id"], tenant_id=identity["tenant_id"],
+                           profile_version="1.0", min_midi=50, max_midi=65)
+    db.add(profile)
+    db.commit()
+    monkeypatch.setattr(vocal_music, "available", lambda: True)
+    response = client.post(ROOT + "/compose", headers={**owner, "Idempotency-Key": uuid4().hex}, json={
+        "clues": "写一首适合我的歌", "route": "fast", "vocal": True,
+        "voice_profile_id": profile.id, "profile_version": profile.profile_version,
+    })
+    assert response.status_code == 202, response.text
+    profile.profile_version = "1.1"
+    db.commit()
+
+    assert run_once()
+    task = client.get(ROOT + "/" + response.json()["task_id"], headers=owner).json()
+    assert task["state"] == "FAILED"
+    assert "声音画像已更新或删除" in task["error"]
+    assert client.get("/api/v1/projects", headers=owner).json()["projects"] == []
 
 
 def test_online_lyrics_failure_never_publishes_template(client, monkeypatch):

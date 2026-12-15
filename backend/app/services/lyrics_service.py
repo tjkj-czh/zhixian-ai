@@ -86,9 +86,17 @@ def _write_checked(prompt: str, user: str) -> dict:
     raise ValueError("歌词模型未能生成结构完整的可唱歌词，请重新生成")
 
 
-def generate_vocal(spec, brief: str, *, revision=None) -> tuple[dict, str]:
+def generate_vocal(spec, brief: str, *, revision=None, voice_info: dict | None = None,
+                   vocal_direction: str = "") -> tuple[dict, str]:
     user = (f"歌名参考：{spec.title}\n题材：{spec.topic}\n曲风：{spec.genre}\n"
             f"情绪：{spec.mood}\n速度：{spec.tempo} BPM\n创作简报：{brief}")
+    if voice_info:
+        user += ("\n声音画像创作参考（只用于适配歌曲，不代表音色克隆）："
+                 + json.dumps(voice_info, ensure_ascii=False)
+                 + "。若音域来源为人工自评，请作为用户自报范围处理。舒适音区可用于安排较自然的句长和重音，"
+                 "不要仅凭音域推断音色、性别、身份或演唱技术。")
+    if vocal_direction:
+        user += "\n制作方案中的演唱与乐句方向（软性参考）：" + vocal_direction[:1600]
     if revision:
         plain, instruction = revision
         user += (f"\n旧歌词：{json.dumps(plain['sections'], ensure_ascii=False)}"

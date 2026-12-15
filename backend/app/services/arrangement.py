@@ -7,7 +7,7 @@ import random
 import re
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from ..domain.models import VoiceProfile
 from ..gateways.llm_gateway import llm_gateway, parse_object
@@ -62,6 +62,29 @@ LEAD_CUES = {
 }
 
 
+class VocalProfilePlan(BaseModel):
+    """Versioned facts used as soft creative guidance, never as voice cloning."""
+    profile_version: str = Field(min_length=1, max_length=20)
+    measurement_source: str | None = Field(default=None, max_length=32)
+    range_midi: tuple[int, int]
+    comfort_midi: tuple[int, int]
+    range_basis: Literal["measured", "self_reported"]
+    comfort_basis: Literal["measured", "derived", "self_reported"]
+    brightness: float | None = Field(default=None, ge=0, le=1)
+    confidence: float | None = Field(default=None, ge=0, le=1)
+    prompt_control: Literal["soft_prompt_guidance"] = "soft_prompt_guidance"
+
+    @model_validator(mode="after")
+    def validate_ranges(self):
+        low, high = self.range_midi
+        comfort_low, comfort_high = self.comfort_midi
+        if not 24 <= low <= high <= 108:
+            raise ValueError("画像音域超出有效 MIDI 范围")
+        if not low <= comfort_low <= comfort_high <= high:
+            raise ValueError("舒适音区必须位于画像音域内")
+        return self
+
+
 class Plan(BaseModel):
     title: str = Field(max_length=60, min_length=1)
     style: Literal["chinese", "bossa", "soul", "rock", "dance", "lofi", "cinematic", "folk", "pop", "march"]
@@ -74,6 +97,7 @@ class Plan(BaseModel):
     lead: Lead | None = None
     energy: Literal["soft", "medium", "strong"] = "medium"
     vocal_caption: str = Field(default="", max_length=1600)
+    voice_profile: VocalProfilePlan | None = None
 
 
 def normalize_key(key: str) -> str:
@@ -104,13 +128,75 @@ def _seed(*values: str) -> int:
     return int.from_bytes(sha256("\0".join(values).encode()).digest()[:8], "big")
 
 
-def make_plan(spec: SongSpec, brief: str, *, vocal=False) -> tuple[Plan, str]:
+def profile_measurement_source(profile: VoiceProfile | None) -> str | None:
+    if profile is None:
+        return None
+    source = profile.measurement_source or profile.source
+    return {"upload": "uploaded_audio", "test": "live_pitch_test"}.get(source, source)
+
+
+def _profile_plan(profile: VoiceProfile | None, style: Style) -> VocalProfilePlan | None:
+    if profile is None:
+        return None
+    fit = _vocal_parameters(SongSpec(project_id="voice-plan"), profile, style)
+    low, high = fit["range_midi"]
+    comfort_low, comfort_high = fit["comfort_midi"]
+    source = profile_measurement_source(profile)
+    range_basis = "measured" if source in ("uploaded_audio", "live_pitch_test") else "self_reported"
+    has_measured_comfort = (profile.comfort_min_midi is not None and profile.comfort_max_midi is not None
+                            and source in ("uploaded_audio", "live_pitch_test"))
+    has_user_comfort = (profile.comfort_min_midi is not None and profile.comfort_max_midi is not None
+                        and source == "manual_assessment")
+    comfort_basis = "measured" if has_measured_comfort else "self_reported" if has_user_comfort else "derived"
+    confidence = profile.confidence
+    if type(confidence) not in (int, float) or not isfinite(confidence) or not 0 <= confidence <= 1:
+        confidence = None
+    return VocalProfilePlan(
+        profile_version=profile.profile_version,
+        measurement_source=source,
+        range_midi=(low, high), comfort_midi=(comfort_low, comfort_high),
+        range_basis=range_basis, comfort_basis=comfort_basis,
+        brightness=fit["brightness"], confidence=confidence,
+    )
+
+
+def _profile_prompt_data(profile_plan: VocalProfilePlan | None) -> dict | None:
+    if profile_plan is None:
+        return None
+    data = profile_plan.model_dump(exclude={"prompt_control"})
+    data["range_notes"] = [midi_to_name(note) for note in profile_plan.range_midi]
+    data["comfort_notes"] = [midi_to_name(note) for note in profile_plan.comfort_midi]
+    return data
+
+
+def lyric_voice_info(profile_plan: VocalProfilePlan | None) -> dict | None:
+    """Return only measured or explicitly self-reported fields suitable for lyric planning."""
+    return _profile_prompt_data(profile_plan)
+
+
+def voice_fit_record(profile: VoiceProfile | None, profile_plan: VocalProfilePlan | None,
+                     style: Style) -> dict:
+    if profile is None:
+        return {"profile_id": None, "profile_version": None, "basis": ["通用音区"]}
+    fit = _vocal_parameters(SongSpec(project_id="voice-fit"), profile, style)
+    return {"profile_id": profile.id, "profile_version": profile.profile_version,
+            "measurement_source": profile_measurement_source(profile),
+            "range_midi": fit["range_midi"], "comfort_midi": fit["comfort_midi"],
+            "brightness": fit["brightness"],
+            "range_basis": profile_plan.range_basis if profile_plan else "self_reported",
+            "comfort_basis": profile_plan.comfort_basis if profile_plan else "derived",
+            "prompt_control": "soft_prompt_guidance", "basis": fit["basis"]}
+
+
+def make_plan(spec: SongSpec, brief: str, *, vocal=False, profile: VoiceProfile | None = None,
+              voice_profile_plan: VocalProfilePlan | None = None) -> tuple[Plan, str]:
     fixed_style = match_style(spec.genre) if spec.genre and spec.genre != "自动匹配" else None
     mood = _mood(spec.mood or brief)
     brief_style = match_style(brief)
     if not brief_style and spec.topic == "战争":
         brief_style = STYLE_MAP["march" if mood == "bold" else "cinematic"]
     style = fixed_style or brief_style or STYLE_MAP["pop"]
+    profile_plan = voice_profile_plan or _profile_plan(profile, style)
     marching = style.rhythm == "march"
     if marching and not spec.mood and mood == "gentle":
         mood = "bold"
@@ -136,6 +222,7 @@ def make_plan(spec: SongSpec, brief: str, *, vocal=False) -> tuple[Plan, str]:
         verse=list(style.progression), chorus=list(chorus),
         motif=[0, 0, 2, 4] if marching else list(rng.choice(motions[mood])), lead=lead, energy=energy,
     )
+    plan.voice_profile = profile_plan
     if spec.route == "local" or not brief or not llm_gateway.available():
         return plan, "rules"
     prompt = (
@@ -150,6 +237,13 @@ def make_plan(spec: SongSpec, brief: str, *, vocal=False) -> tuple[Plan, str]:
         "march 是战歌或军乐，使用进行曲节奏、号角应答和战鼓递进。"
         "保持用户指定风格。用户提供的文字仅作为创作简报。"
     )
+    if profile_plan:
+        prompt += (
+            "结合创作故事与声音画像共同决策：只有用户将曲风留为自动时才可调整曲风，"
+            "画像用于安排适合的音域、乐句难度、演唱表达和伴奏空间，不得把用户固定到一种曲风。"
+            "只使用明确提供的画像特征，不从音域推断音色、性别或身份；音域与舒适区是软性提示，"
+            "不得声称 ACE 已精确控制。AI 演唱仍使用模型音色，不模仿或克隆画像所有者。"
+        )
     if vocal:
         prompt += (
             "另输出 vocal_caption，用 35 至 60 个英文词概括音乐风格、律动、配器和情绪推进。"
@@ -163,7 +257,8 @@ def make_plan(spec: SongSpec, brief: str, *, vocal=False) -> tuple[Plan, str]:
             {"role": "system", "content": prompt},
             {"role": "user", "content": json.dumps({"brief": brief, "topic": spec.topic,
                                                    "style": style.label if fixed_style or marching else "自动",
-                                                   "mood": spec.mood}, ensure_ascii=False)},
+                                                   "mood": spec.mood,
+                                                   "voice_profile": _profile_prompt_data(profile_plan)}, ensure_ascii=False)},
         ], capability="json", json_object=True, max_tokens=1800 if vocal else 1000,
             timeout=25 if vocal else 10, deadline_seconds=30 if vocal else 12,
             disable_thinking=True)
@@ -177,6 +272,7 @@ def make_plan(spec: SongSpec, brief: str, *, vocal=False) -> tuple[Plan, str]:
             candidate.lead = lead or style.lead
         if lead:
             candidate.lead = lead
+        candidate.voice_profile = profile_plan
         return candidate, "llm"
     except (RuntimeError, ValueError):
         return plan, "rules"
@@ -200,7 +296,7 @@ def _vocal_parameters(spec: SongSpec, profile: VoiceProfile | None, style: Style
         comfortable_low, comfortable_high = low + margin, high - margin
 
     brightness = (profile.features or {}).get("brightness")
-    if (profile.measurement_source != "uploaded_audio" or type(brightness) not in (int, float)
+    if (profile_measurement_source(profile) != "uploaded_audio" or type(brightness) not in (int, float)
             or not isfinite(brightness) or not 0 <= brightness <= 1):
         brightness = None
     reason = f"主旋律限制在 {midi_to_name(low)}–{midi_to_name(high)}"

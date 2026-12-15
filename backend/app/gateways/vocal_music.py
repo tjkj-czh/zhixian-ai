@@ -13,6 +13,7 @@ import numpy as np
 import requests
 
 from ..core.config import settings
+from ..services.pitch import midi_to_name
 from . import vocal_qc
 
 
@@ -136,6 +137,17 @@ def compile_music_prompt(
             parts.append("Develop the piece through these sections in order: " + " -> ".join(structure) + ".")
     if not instrumental:
         parts.append("Give the chorus a concise, memorable melodic hook that returns naturally, with accompaniment supporting the lead.")
+        voice_profile = getattr(plan, "voice_profile", None)
+        if voice_profile:
+            low, high = (midi_to_name(note) for note in voice_profile.range_midi)
+            comfort_low, comfort_high = (midi_to_name(note) for note in voice_profile.comfort_midi)
+            basis = "measured" if voice_profile.range_basis == "measured" else "self-reported"
+            parts.append(
+                f"Soft range guidance from a {basis} profile around {low}–{high}. "
+                f"Favor the comfort area {comfort_low}–{comfort_high} and mostly stepwise phrases, "
+                "with occasional higher notes only when the story calls for them. "
+                "This does not provide precise pitch control. Use the model's natural singer voice."
+            )
     if plan.vocal_caption:
         direction = re.sub(r"\s+", " ", plan.vocal_caption).strip()
         if direction:

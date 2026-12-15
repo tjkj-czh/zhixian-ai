@@ -154,10 +154,6 @@ async function generate(instrumental = true, vocal = false) {
   if (generating.value || (task.value && taskActive(task.value))) return
   const prompt = createForm.story.trim()
   if (!prompt) { failure.value = '请输入音乐创作提示词'; return }
-  if (vocal && createForm.voiceFit !== '通用音区') {
-    failure.value = 'AI 演唱使用引擎音色，请先将声音适配切换为「通用音区」。'
-    return
-  }
   if (vocal && createForm.mode === '本地创作') {
     failure.value = '完整演唱歌词需要对话模型，请选择智能或专业创作。'
     return
@@ -245,7 +241,7 @@ async function generate(instrumental = true, vocal = false) {
             @click="generate(false, true)">生成 AI 演唱版</button>
           <button class="z-outline" data-action="go:create-chat" @click="go('create-chat')"><ZIcon n="spark" />与子期对话</button>
         </div>
-        <small v-if="vocalsAvailable">AI 演唱使用引擎音色。声音画像可用于器乐样带和歌词配乐的旋律音区。</small>
+        <small v-if="vocalsAvailable">AI 演唱使用引擎音色。声音画像可为歌词、音域和乐句提供适配参考。</small>
         <small v-else>演唱引擎当前不可用。可先生成器乐样带或歌词与配乐。</small>
         <div v-if="task" class="notice">
           <p role="status">{{ taskLabel(task) }} · {{ task.progress }}%</p>

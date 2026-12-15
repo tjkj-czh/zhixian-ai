@@ -57,6 +57,24 @@ def test_vocal_input_builds_structure_without_fixed_vocal_restrictions():
     assert "batch_size" not in params
 
 
+def test_vocal_prompt_uses_range_as_soft_guidance_without_claiming_pitch_control():
+    from app.services.arrangement import VocalProfilePlan
+
+    plan = _plan("soul")
+    plan.voice_profile = VocalProfilePlan(
+        profile_version="2.0", measurement_source="uploaded_audio",
+        range_midi=(48, 72), comfort_midi=(53, 65),
+        range_basis="measured", comfort_basis="measured",
+    )
+
+    prompt = vocal_music.compile_music_prompt(_spec(), plan, "zh", ["Verse 1", "Chorus"])
+
+    assert "measured profile around C3–C5" in prompt
+    assert "comfort area F3–F4" in prompt
+    assert "does not provide precise pitch control" in prompt
+    assert "Use the model's natural singer voice" in prompt
+
+
 def test_instrumental_request_uses_supported_marker_and_preserves_brief():
     brief = "一段雨夜城市里逐渐释然的钢琴与弦乐纯音乐"
 

@@ -87,8 +87,6 @@ def submit_compose(data: CreationRequest, ctx: AuthContext = Depends(get_auth_co
         return _check_existing(existing, fingerprint)
     if data.vocal and data.instrumental:
         raise HTTPException(422, "请选择演唱版或器乐样带")
-    if data.vocal and (data.voice_profile_id or data.use_latest_profile):
-        raise HTTPException(422, "AI 演唱使用引擎音色。请选择通用音区，或生成适合个人音域的配乐")
     if data.vocal and data.route == "local":
         raise HTTPException(422, "完整演唱歌词需要对话模型，请选择智能或专业创作")
     if data.vocal and not vocal_music.available():
