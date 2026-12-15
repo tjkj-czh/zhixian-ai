@@ -63,6 +63,36 @@ def _build_lyrics_ir(lyrics: dict, project_id: str) -> LyricsIR:
     return LyricsIR(project_id=project_id, locale="zh-CN", sections=sections)
 
 
+def _lyrics_structure(lyrics: dict) -> list[dict] | None:
+    """Return the supported plan shape for the final lyrics, if one exists."""
+    sections = lyrics.get("sections", [])
+    structure = [{"type": section.get("type"), "line_count": len(section.get("lines", []))}
+                 for section in sections if isinstance(section, dict) and section.get("lines")]
+    try:
+        return lyrics_service._planned_structure(structure)
+    except ValueError:
+        return None
+
+
+def _sync_plan_lyric_structure(plan, lyrics: dict) -> None:
+    """Keep the saved production plan aligned with the lyrics sent to ACE."""
+    structure = _lyrics_structure(lyrics)
+    plan.lyric_structure = ([arrangement.PlannedLyricSection.model_validate(section)
+                             for section in structure] if structure else None)
+
+
+def _requests_lyric_restructure(instruction: str) -> bool:
+    markers = (
+        "改结构", "调整结构", "调整段落", "重排段落", "调整段落顺序", "段落顺序",
+        "调整段落数量", "删掉副歌", "删去副歌", "去掉副歌", "取消副歌", "不要副歌",
+        "增加副歌", "加副歌", "增加桥段", "增加一段桥段", "添加桥段", "添加一段桥段",
+        "加上桥段", "加一段", "增加段落", "新增段落", "再加一段", "删掉一段",
+        "删去一段", "删减段落",
+        "缩短整首", "扩展整首", "增加尾声", "删除尾声", "缩短主歌", "扩展副歌",
+    )
+    return any(marker in instruction for marker in markers)
+
+
 def _legacy_score(lyrics: dict, spec: SongSpec) -> ScoreIR:
     notes = []
     for si, section in enumerate(lyrics["sections"], 1):
@@ -167,7 +197,8 @@ def compose(db: Session, user_id: str, tenant_id: str, spec_data: dict,
                 raise ValueError("完整演唱歌词需要对话模型，请选择智能或专业创作")
             lyrics, engine = lyrics_service.generate_vocal(
                 spec, brief, voice_info=arrangement.lyric_voice_info(plan.voice_profile),
-                vocal_direction=plan.vocal_caption)
+                vocal_direction=plan.vocal_caption,
+                structure_plan=plan.lyric_structure, hook_concept=plan.hook_concept or "")
         else:
             lyrics, engine = lyrics_service.generate(spec.topic, brief, spec.genre, spec.tempo,
                                                      _voice_info(profile), spec.key, local=spec.route == "local")
@@ -302,10 +333,16 @@ def revise(db: Session, user_id: str, tenant_id: str, project_id: str,
     if sections is not None:
         new_lyrics, engine = {**plain, "sections": sections}, "manual"
     elif vocal:
+        saved_structure = _lyrics_structure(plain) or (credit.get("plan") or {}).get("lyric_structure")
+        restructure_requested = _requests_lyric_restructure(instruction)
+        if restructure_requested and plan and plan.lyric_structure:
+            saved_structure = plan.lyric_structure
         new_lyrics, engine = lyrics_service.generate_vocal(
             spec, brief, revision=(plain, instruction),
             voice_info=arrangement.lyric_voice_info(plan.voice_profile) if plan else None,
-            vocal_direction=plan.vocal_caption if plan else "")
+            vocal_direction=plan.vocal_caption if plan else "",
+            structure_plan=saved_structure,
+            hook_concept=plan.hook_concept or "" if plan else "")
     elif any(section["lines"] for section in plain["sections"]):
         new_lyrics, engine = lyrics_service.revise(plain, instruction, local=spec.route == "local")
     else:
@@ -320,6 +357,7 @@ def revise(db: Session, user_id: str, tenant_id: str, project_id: str,
         if progress:
             progress("RENDERING_VOCALS")
         plan = plan or arrangement.Plan.model_validate(credit["plan"])
+        _sync_plan_lyric_structure(plan, new_lyrics)
         wav_bytes, synth_info = _render_vocals(spec, plan, brief, new_lyrics, progress)
         credit = {**credit, "plan": plan.model_dump(), "composer": composer,
                   "style": spec.genre, "vocal_brief": brief}

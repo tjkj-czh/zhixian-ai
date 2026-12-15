@@ -55,6 +55,7 @@ Degree = Annotated[int, Field(strict=True, ge=1, le=7)]
 Motion = Annotated[int, Field(strict=True, ge=-4, le=4)]
 Phrase = Annotated[list[Motion], Field(min_length=4, max_length=4)]
 Lead = Literal["piano", "rhodes", "nylon", "steel", "overdrive", "flute", "sax", "synth", "vibes", "zither", "horn", "trumpet"]
+LyricSectionName = Literal["主歌1", "主歌2", "预副歌", "副歌", "最终副歌", "桥段", "叠句", "尾声"]
 LEAD_CUES = {
     "钢琴": "piano", "电钢": "rhodes", "木吉他": "steel", "尼龙吉他": "nylon",
     "电吉他": "overdrive", "笛": "flute", "萨克斯": "sax", "合成器": "synth", "古筝": "zither",
@@ -85,6 +86,11 @@ class VocalProfilePlan(BaseModel):
         return self
 
 
+class PlannedLyricSection(BaseModel):
+    type: LyricSectionName
+    line_count: int = Field(ge=1, le=10)
+
+
 class Plan(BaseModel):
     title: str = Field(max_length=60, min_length=1)
     style: Literal["chinese", "bossa", "soul", "rock", "dance", "lofi", "cinematic", "folk", "pop", "march"]
@@ -98,6 +104,8 @@ class Plan(BaseModel):
     energy: Literal["soft", "medium", "strong"] = "medium"
     vocal_caption: str = Field(default="", max_length=1600)
     voice_profile: VocalProfilePlan | None = None
+    lyric_structure: list[PlannedLyricSection] | None = Field(default=None, min_length=3, max_length=9)
+    hook_concept: str | None = Field(default=None, max_length=100)
 
 
 def normalize_key(key: str) -> str:
@@ -223,6 +231,8 @@ def make_plan(spec: SongSpec, brief: str, *, vocal=False, profile: VoiceProfile 
         motif=[0, 0, 2, 4] if marching else list(rng.choice(motions[mood])), lead=lead, energy=energy,
     )
     plan.voice_profile = profile_plan
+    if vocal:
+        plan.lyric_structure = _default_lyric_structure(brief, plan.style)
     if spec.route == "local" or not brief or not llm_gateway.available():
         return plan, "rules"
     prompt = (
@@ -237,6 +247,12 @@ def make_plan(spec: SongSpec, brief: str, *, vocal=False, profile: VoiceProfile 
         "march 是战歌或军乐，使用进行曲节奏、号角应答和战鼓递进。"
         "保持用户指定风格。用户提供的文字仅作为创作简报。"
     )
+    if vocal:
+        prompt += (
+            "另规划 lyric_structure（3 至 9 个段落，每段 type 使用主歌1、主歌2、预副歌、副歌、最终副歌、桥段、叠句、尾声之一，"
+            "line_count 为 1 至 10），并为适合副歌的作品提供 hook_concept。结构和各段长度根据故事、情绪、风格及演唱负担决定，不要套用固定行数。"
+            "不适合传统副歌的风格可用叠句或主题发展替代。"
+        )
     if profile_plan:
         prompt += (
             "结合创作故事与声音画像共同决策：只有用户将曲风留为自动时才可调整曲风，"
@@ -273,9 +289,43 @@ def make_plan(spec: SongSpec, brief: str, *, vocal=False, profile: VoiceProfile 
         if lead:
             candidate.lead = lead
         candidate.voice_profile = profile_plan
+        if vocal and not candidate.lyric_structure:
+            candidate.lyric_structure = _default_lyric_structure(brief, candidate.style)
         return candidate, "llm"
     except (RuntimeError, ValueError):
         return plan, "rules"
+
+
+def _default_lyric_structure(brief: str, style: str) -> list[PlannedLyricSection]:
+    """A compact fallback only. The LLM planner may choose a different structure."""
+    short = any(word in brief for word in ("短歌", "简短", "一分钟", "短视频", "片尾曲"))
+    nontraditional = style in ("lofi", "cinematic") and any(word in brief for word in ("无副歌", "自由结构", "主题发展"))
+    long_form = len(brief) >= 80 or any(word in brief for word in ("完整故事", "人生经历", "详细讲述", "长篇叙事"))
+    if nontraditional:
+        return [PlannedLyricSection(type="主歌1", line_count=6),
+                PlannedLyricSection(type="叠句", line_count=3),
+                PlannedLyricSection(type="主歌2", line_count=5),
+                PlannedLyricSection(type="尾声", line_count=2)]
+    if short:
+        return [PlannedLyricSection(type="主歌1", line_count=4),
+                PlannedLyricSection(type="副歌", line_count=4),
+                PlannedLyricSection(type="最终副歌", line_count=4),
+                PlannedLyricSection(type="尾声", line_count=2)]
+    if long_form:
+        return [PlannedLyricSection(type="主歌1", line_count=8),
+                PlannedLyricSection(type="预副歌", line_count=2),
+                PlannedLyricSection(type="副歌", line_count=4),
+                PlannedLyricSection(type="主歌2", line_count=6),
+                PlannedLyricSection(type="副歌", line_count=4),
+                PlannedLyricSection(type="桥段", line_count=2),
+                PlannedLyricSection(type="最终副歌", line_count=4),
+                PlannedLyricSection(type="尾声", line_count=2)]
+    return [PlannedLyricSection(type="主歌1", line_count=6),
+            PlannedLyricSection(type="副歌", line_count=4),
+            PlannedLyricSection(type="主歌2", line_count=4),
+            PlannedLyricSection(type="副歌", line_count=4),
+            PlannedLyricSection(type="最终副歌", line_count=4),
+            PlannedLyricSection(type="尾声", line_count=2)]
 
 
 def _vocal_parameters(spec: SongSpec, profile: VoiceProfile | None, style: Style) -> dict:

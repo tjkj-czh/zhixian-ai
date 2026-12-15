@@ -126,6 +126,86 @@ def test_vocal_qc_still_rejects_low_match_or_wrong_order():
     assert reversed_order["match"] < vocal_qc.MIN_LYRIC_MATCH
 
 
+def test_vocal_qc_reports_section_alignment_and_rejects_missing_core_hook():
+    from app.services.lyrics_service import _vocal_sections
+
+    lyrics = {"sections": _vocal_sections({"sections": [
+        {"type": "主歌1", "lines": ["清早推开那扇门", "街角有人收摊", "把零钱放进衣袋", "沿着河岸慢慢走",
+                                   "看见旧船靠了岸", "听见远处钟声响"]},
+        {"type": "副歌", "lines": ["我把天光带回家", "再把故事说给你", "沿着熟悉的小路", "走到灯火亮起"]},
+        {"type": "尾声", "lines": ["门前留着一盏灯", "明天仍有人等"]},
+    ]})}
+    expected_without_hook = "清早推开那扇门，街角有人收摊，把零钱放进衣袋，沿着河岸慢慢走，看见旧船靠了岸，听见远处钟声响，" \
+                           "再把故事说给你，沿着熟悉的小路，走到灯火亮起，门前留着一盏灯，明天仍有人等"
+
+    result = vocal_qc.check(lyrics, expected_without_hook)
+
+    assert result["match"] >= vocal_qc.MIN_LYRIC_MATCH
+    assert result["passed"] is False
+    assert result["failed_line"] == "副歌核心句"
+    assert [section["section"] for section in result["sections"]] == ["主歌1", "副歌", "尾声"]
+    assert result["critical_lines"][0]["passed"] is False
+
+    misplaced = vocal_qc.check(lyrics, expected_without_hook.replace("清早推开那扇门", "我把天光带回家"))
+
+    assert misplaced["match"] >= vocal_qc.MIN_LYRIC_MATCH
+    assert misplaced["passed"] is False
+    assert misplaced["failed_line"] == "副歌核心句"
+
+
+def test_vocal_lyrics_accept_dynamic_section_plan_and_reject_mismatch():
+    from app.services.lyrics_service import _vocal_sections
+
+    plan = [
+        {"type": "主歌1", "line_count": 4},
+        {"type": "副歌", "line_count": 4},
+        {"type": "尾声", "line_count": 2},
+    ]
+    draft = {"sections": [
+        {"type": "Verse 1", "lines": ["清晨走过石桥", "听见水声轻响", "把旧信收进口袋", "看着渡船离岸"]},
+        {"type": "Chorus", "lines": ["我把故事唱给你", "让路灯陪我回家", "沿着熟悉小路", "等到窗前亮起"]},
+        {"type": "Outro", "lines": ["门前留着一盏灯", "明天仍有人等"]},
+    ]}
+
+    result = _vocal_sections(draft, plan)
+
+    assert [section["type"] for section in result] == ["主歌1", "副歌", "尾声"]
+    assert sum(len(section["lines"]) for section in result) == 10
+    with pytest.raises(ValueError, match="制作方案"):
+        _vocal_sections(draft, [*plan[:-1], {"type": "尾声", "line_count": 3}])
+
+
+def test_revision_plan_structure_tracks_the_final_lyrics():
+    from app.services import composition
+    from app.services.arrangement import PlannedLyricSection
+
+    lyrics = {"sections": [
+        {"type": "主歌1", "lines": ["清晨走过石桥", "听见水声轻响", "把旧信收进口袋", "看着渡船离岸"]},
+        {"type": "副歌", "lines": ["我把故事唱给你", "让路灯陪我回家", "沿着熟悉小路", "等到窗前亮起"]},
+        {"type": "尾声", "lines": ["门前留着一盏灯", "明天仍有人等"]},
+    ]}
+    plan = _plan()
+    plan.lyric_structure = [PlannedLyricSection(type="主歌1", line_count=6),
+                            PlannedLyricSection(type="副歌", line_count=4),
+                            PlannedLyricSection(type="尾声", line_count=2)]
+
+    composition._sync_plan_lyric_structure(plan, lyrics)
+
+    assert [section.model_dump() for section in plan.lyric_structure] == [
+        {"type": "主歌1", "line_count": 4},
+        {"type": "副歌", "line_count": 4},
+        {"type": "尾声", "line_count": 2},
+    ]
+
+
+def test_revision_only_treats_explicit_structure_requests_as_restructure():
+    from app.services.composition import _requests_lyric_restructure
+
+    assert _requests_lyric_restructure("请调整段落顺序，把桥段放到第二段") is True
+    assert _requests_lyric_restructure("增加一段桥段，缩短整首") is True
+    assert _requests_lyric_restructure("把副歌第一句改成更口语的说法") is False
+
+
 def test_to_pcm16_converts_ace_music_24_bit_pcm():
     source = np.array([-8388608, -256, 0, 256, 8388607, 123456], dtype=np.int32)
     packed = source & 0xFFFFFF

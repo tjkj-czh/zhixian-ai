@@ -78,25 +78,110 @@ def _units(text: str) -> list[str]:
 def check(lyrics: dict, transcript: str) -> dict:
     from rapidfuzz.distance import Levenshtein
 
-    lines = [(section["type"], index, _units(line)) for section in lyrics["sections"]
-             for index, line in enumerate(section["lines"], 1)]
-    expected = [unit for _, _, units in lines for unit in units]
-    heard = _units(transcript)
-    edits = Levenshtein.editops(expected, heard)
-    first_edit = min(edits[0].src_pos, len(expected) - 1) if edits else len(expected)
-
+    lines = []
+    section_spans = []
+    chorus_hooks = []
     offset = 0
-    failed_line = None
-    for name, index, units in lines:
-        end = offset + len(units)
-        if not units or offset <= first_edit < end:
-            failed_line = f"{name}第{index}句"
-            break
-        offset = end
+    for section_index, section in enumerate(lyrics["sections"], 1):
+        start = offset
+        for line_index, line in enumerate(section["lines"], 1):
+            units = _units(line)
+            if line_index == 1 and units and _is_chorus(section.get("type", "")):
+                chorus_hooks.append((section["type"], section_index, offset, units))
+            lines.append((section["type"], line_index, units, section_index))
+            offset += len(units)
+        section_spans.append((section_index, section["type"], start, offset))
+    expected = [unit for _, _, units, _ in lines for unit in units]
+    heard = _units(transcript)
+    opcodes = Levenshtein.opcodes(expected, heard)
+    edits = Levenshtein.editops(expected, heard)
+    owners = []
+    for line_index, (_, _, units, section_index) in enumerate(lines):
+        owners.extend([(line_index, section_index)] * len(units))
+
+    section_errors = {section_index: 0 for section_index, _, _, _ in section_spans}
+    line_errors = [0] * len(lines)
+    for edit in edits:
+        position = min(edit.src_pos, max(0, len(owners) - 1))
+        if not owners:
+            continue
+        line_index, section_index = owners[position]
+        line_errors[line_index] += 1
+        section_errors[section_index] += 1
+
+    section_results = []
+    for section_index, name, start, end in section_spans:
+        units_count = end - start
+        errors = section_errors[section_index]
+        match_rate = round(max(0, 1 - errors / max(1, units_count)), 3)
+        section_results.append({"section": name, "section_index": section_index,
+                                "expected_units": units_count,
+                                "edits": errors, "match": match_rate,
+                                "passed": bool(units_count and errors < units_count)})
+
+    first_failed_line = next((i for i, count in enumerate(line_errors) if count), None)
+    failed_line = (f"{lines[first_failed_line][0]}第{lines[first_failed_line][1]}句"
+                   if first_failed_line is not None else None)
+
+    aligned_heard_positions = _source_to_heard_positions(len(expected), opcodes)
+    critical_lines = []
+    for name, section_index, expected_start, units in chorus_hooks:
+        heard_start = aligned_heard_positions[expected_start]
+        passed_hook = _has_fuzzy_phrase_near(units, heard, heard_start, Levenshtein.distance)
+        critical_lines.append({"section": name, "section_index": section_index,
+                               "required_occurrences": 1, "heard_occurrences": int(passed_hook),
+                               "passed": passed_hook})
+        if not passed_hook:
+            failed_line = f"{name}核心句"
     match = round(max(0, 1 - len(edits) / max(1, len(expected))), 3)
-    # Singing ASR regularly confuses homophones and loses syllables under the
-    # accompaniment. Keep checking the complete ordered lyric sequence, while
-    # allowing a bounded error rate so one recognition error cannot reject an
-    # otherwise faithful performance.
-    passed = bool(expected and match >= MIN_LYRIC_MATCH)
-    return {"passed": passed, "match": match, "failed_line": None if passed else failed_line}
+    sections_passed = bool(section_results) and all(section["passed"] for section in section_results)
+    hooks_passed = all(item["passed"] for item in critical_lines)
+    passed = bool(expected and match >= MIN_LYRIC_MATCH and sections_passed and hooks_passed)
+    return {"passed": passed, "match": match, "failed_line": None if passed else failed_line,
+            "sections": section_results, "critical_lines": critical_lines}
+
+
+def _is_chorus(name: str) -> bool:
+    normalized = re.sub(r"\s+", "", str(name)).casefold()
+    if "预副歌" in normalized or "pre-chorus" in normalized or "prechorus" in normalized:
+        return False
+    return "副歌" in normalized or "chorus" in normalized or normalized in ("叠句", "refrain")
+
+
+def _source_to_heard_positions(source_length: int, opcodes) -> list[int]:
+    """Map source boundaries onto the ASR sequence using the edit alignment."""
+    positions = [0] * (source_length + 1)
+    for tag, source_start, source_end, heard_start, heard_end in opcodes:
+        source_width = source_end - source_start
+        heard_width = heard_end - heard_start
+        if tag == "insert":
+            positions[source_start] = heard_end
+            continue
+        if tag == "equal":
+            for boundary in range(source_start, source_end + 1):
+                positions[boundary] = heard_start + boundary - source_start
+            continue
+        for boundary in range(source_start, source_end + 1):
+            if tag == "delete" or source_width == 0:
+                positions[boundary] = heard_start
+            else:
+                positions[boundary] = heard_start + round(
+                    (boundary - source_start) * heard_width / source_width)
+    return positions
+
+
+def _has_fuzzy_phrase_near(expected: list[str], heard: list[str], center: int, distance) -> bool:
+    """Check the expected hook near its aligned chorus position in the transcript."""
+    if not expected or not heard:
+        return False
+    allowed = 0 if len(expected) <= 3 else max(1, round(len(expected) * 0.12))
+    radius = max(1, allowed + 1)
+    first = max(0, center - radius)
+    last = min(len(heard), center + radius)
+    minimum = max(1, len(expected) - allowed)
+    maximum = min(len(expected) + allowed, len(heard))
+    for start in range(first, last + 1):
+        for size in range(minimum, maximum + 1):
+            if start + size <= len(heard) and distance(expected, heard[start:start + size]) <= allowed:
+                return True
+    return False

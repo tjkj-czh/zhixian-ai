@@ -93,7 +93,7 @@ _ENERGY_DIRECTIONS = {
 
 
 _SECTION_NAMES = {
-    "前奏": "Intro", "主歌": "Verse", "副歌": "Chorus", "预副歌": "Pre-Chorus",
+    "前奏": "Intro", "主歌": "Verse", "副歌": "Chorus", "叠句": "Refrain", "预副歌": "Pre-Chorus",
     "最终副歌": "Final Chorus", "桥段": "Bridge", "桥": "Bridge", "过渡": "Bridge",
     "尾声": "Outro", "尾奏": "Outro",
 }
@@ -308,7 +308,7 @@ def _song_input(spec, plan, brief_or_lyrics, lyrics: dict | None = None) -> dict
     sections = [section for section in lyrics.get("sections", []) if section.get("lines")]
     if not sections:
         raise ValueError("歌词为空，无法生成演唱")
-    tags = {"主歌": "Verse", "副歌": "Chorus", "预副歌": "Pre-Chorus", "最终副歌": "Final Chorus",
+    tags = {"主歌": "Verse", "副歌": "Chorus", "叠句": "Refrain", "预副歌": "Pre-Chorus", "最终副歌": "Final Chorus",
             "桥段": "Bridge", "桥": "Bridge", "过渡": "Bridge", "前奏": "Intro", "尾声": "Outro", "尾奏": "Outro"}
     blocks = []
     verse_number = 0

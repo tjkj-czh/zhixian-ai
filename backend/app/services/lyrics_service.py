@@ -11,62 +11,100 @@ from ..schemas import SongSpec
 
 log = logging.getLogger(__name__)
 
-VOCAL_SECTIONS = (("主歌1", 8), ("副歌", 4), ("主歌2", 8), ("桥段", 2), ("最终副歌", 4), ("尾声", 2))
-ENGLISH_SECTIONS = ("verse 1", "chorus", "verse 2", "bridge", "final chorus", "outro")
+SECTION_ALIASES = {
+    "主歌1": "主歌1", "verse": "主歌1", "verse 1": "主歌1", "verse 2": "主歌2",
+    "主歌2": "主歌2", "预副歌": "预副歌", "pre-chorus": "预副歌", "pre chorus": "预副歌",
+    "副歌": "副歌", "chorus": "副歌", "最终副歌": "最终副歌", "final chorus": "最终副歌",
+    "bridge": "桥段", "桥段": "桥段", "叠句": "叠句", "refrain": "叠句",
+    "尾声": "尾声", "outro": "尾声",
+}
 VOCAL_PROMPT = """为一首完整的原创歌曲写可唱歌词。沿用用户简报的语言、时代、场景和情绪。默认中文，用户要求英语时全曲用自然英语演唱。
-开写前确定一个短场景：谁在什么地方，手上正做什么，接着发生了什么，他做了什么选择，最后看到了什么结果。把它写成听众能复述的一个片段，保持同一叙述视角和连贯的时间顺序。
-主歌1写八句。前四句写人物在场景中的具体动作和眼前所求，后四句让一件可看见或听见的事打断这个动作，把人物推到下一步。
-主歌2写八句。前四句接住这个打断，写人物对眼前阻碍的实际回应，后四句写回应带来的变化和后果。两段主歌各有两个四句乐句，每组都要发生新事情。
-桥段收束到一个选择、动作或一句短对话。副歌第一句是能唱回来的短句，内容来自人物在这件事里的心愿。最终副歌原样唱回首句，至少改写一句来唱出这个选择的结果。
-尾声回到开头同一个物件、动作或声音，写它此时有了什么变化。让听众知道开头等的事结果如何。
-动作和细节要有因果：例如上一句写风吹熄灯芯，下一句写人物用手拢住火柴，再写灯重新亮起来。具体细节取自本曲场景。删掉换个题材也通用的口号、近义句和比喻堆砌，宏大的气势交给编曲。
-每行一个能唱完的短句。中文优先 6 至 9 字，英语优先 3 至 7 个常用词，同段句长相近。使用自然语序、清楚的换气和发音。避免生僻字、容易念错的多音字、难读的专名、缩写和数字，专名为用户指定时保留。不要为押韵改掉自然说法。
-仅输出 JSON：{"title":"歌名","sections":[{"type":"段名","lines":["歌词"]}]}。
-段名和行数必须依次是主歌1（8）、副歌（4）、主歌2（8）、桥段（2）、最终副歌（4）、尾声（2）。
-即使演唱语言是英文，type 字段也用上面固定的段名。副歌以外的每一句都要有自己的信息。
+根据制作方案选择结构与段落长度，避免固定段数或固定句数。保持故事视角连贯，让段落推进表达，而不是为了满足模板重复填句。非传统副歌作品可用叠句或主题发展形成辨识度。
+开写前梳理一个可感知的场景、人物行动及变化。歌词应有具体细节和因果，不能编造用户未提供的个人经历。删掉换个题材也通用的口号、近义句和比喻堆砌。
+适合副歌的作品应围绕一个短而自然的核心表达组织语言重音和重复。最终副歌可保留核心句，并根据故事结果作有意义的变化。避免强行为押韵改写自然语序。
+每行一个便于演唱的短句，同段句长相近，为呼吸和长音留出空间。使用自然用词和清楚发音。不要把旋律音高或实际唱腔写成已经控制成功。
+仅输出 JSON：{"title":"歌名","sections":[{"type":"段名","lines":["歌词"]}]}。每首歌包含 3 至 9 个段落，每段 1 至 10 行，总计 8 至 72 行。段名使用主歌1、主歌2、预副歌、副歌、最终副歌、桥段、叠句、尾声之一。
 lines 只放要唱出的文字，每句一项。"""
 
 EDIT_PROMPT = """你是负责歌曲定稿的词曲编辑。依据原始简报检查初稿并输出完整定稿 JSON。
-在心里把两段主歌各四句一组接起来复述一遍。若只能说出场景和情绪，说不清做了什么、为何做、然后怎样，就重写缺少动作或因果的四句。检查桥段的选择是否对结尾产生影响。
-逐句读出声音，修正难读的连续音节、叠砌意象、空泛口号和为押韵而倒装的表达。保留用户选定的演唱语言、故事里有效的细节和风格。
-同一段句长相近，韵脚自然，给长音和换气留位置。最终副歌保留核心句并回应刚发生的事，尾声用开头的细节收束。
-遵守初稿相同的六段顺序与行数。返回 {"title":"歌名","sections":[{"type":"段名","lines":["歌词"]}]}。
-仅输出定稿，不输出评论、评分、舞台说明或音乐制作指令。"""
+逐段复述故事进展，检查歌词是否有具体行动、变化和自然情绪。逐句读出声音，修正难读的连续音节、空泛口号、重复意象和为押韵而倒装的表达。保留有效细节、叙述视角、核心表达和音乐风格。
+保持初稿的段落顺序、段落类型和每段行数。若有副歌，保留副歌核心句，并让最终段落对故事发展作出回应。让同段句长相近，为呼吸和拖腔留出位置。
+返回 {"title":"歌名","sections":[{"type":"段名","lines":["歌词"]]}。仅输出定稿，不输出评论、评分、舞台说明或音乐制作指令。"""
 
 
-def _vocal_sections(data: dict) -> list[dict]:
+def _planned_structure(structure_plan) -> list[dict] | None:
+    if not structure_plan:
+        return None
+    result = []
+    for item in structure_plan:
+        if hasattr(item, "model_dump"):
+            item = item.model_dump()
+        if not isinstance(item, dict):
+            raise ValueError("制作方案的歌词结构无效")
+        section_type = SECTION_ALIASES.get(str(item.get("type", "")).strip().lower(),
+                                           SECTION_ALIASES.get(str(item.get("type", "")).strip()))
+        count = item.get("line_count")
+        if section_type is None or type(count) is not int or not 1 <= count <= 10:
+            raise ValueError("制作方案的歌词结构无效")
+        result.append({"type": section_type, "line_count": count})
+    if not 3 <= len(result) <= 9:
+        raise ValueError("制作方案须包含 3 至 9 个歌词段落")
+    return result
+
+
+def _vocal_sections(data: dict, structure_plan=None) -> list[dict]:
     sections = data.get("sections")
-    if not isinstance(sections, list) or len(sections) != len(VOCAL_SECTIONS):
-        raise ValueError("按规定顺序提供六个段落")
+    if not isinstance(sections, list) or not 3 <= len(sections) <= 9:
+        raise ValueError("歌曲须包含 3 至 9 个段落")
+    planned = _planned_structure(structure_plan)
     checked = []
-    for section, (name, count), english_name in zip(sections, VOCAL_SECTIONS, ENGLISH_SECTIONS):
-        if not isinstance(section, dict) or str(section.get("type")).strip().lower() not in (name, english_name):
-            raise ValueError(f"缺少按顺序排列的{name}")
+    total_lines = 0
+    for index, section in enumerate(sections):
+        if not isinstance(section, dict):
+            raise ValueError("歌词段落格式无效")
+        raw_type = str(section.get("type", "")).strip()
+        name = SECTION_ALIASES.get(raw_type.lower(), SECTION_ALIASES.get(raw_type))
+        if name is None:
+            raise ValueError("歌词段落类型不受支持")
         lines = section.get("lines")
-        if not isinstance(lines, list) or len(lines) != count:
-            raise ValueError(f"{name}须有{count}句歌词")
+        if not isinstance(lines, list) or not 1 <= len(lines) <= 10:
+            raise ValueError(f"{name}须有 1 至 10 句歌词")
         if any(not isinstance(line, str) or re.search(r"[\[\]【】()（）<>\r\n\\]", line)
-               or not 3 <= len(re.findall(r"[\u3400-\u9fff]|[A-Za-z]+(?:['’][A-Za-z]+)*", line)) <= 12
+               or not 1 <= len(re.findall(r"[\u3400-\u9fff]|[A-Za-z]+(?:['’][A-Za-z]+)*", line)) <= 16
                for line in lines):
             raise ValueError(f"{name}含过长、过短或带舞台指令的歌词")
+        total_lines += len(lines)
         checked.append({"type": name, "lines": [line.strip() for line in lines]})
-    if checked[1]["lines"][0] != checked[4]["lines"][0]:
-        raise ValueError("两段副歌第一句必须逐字相同")
-    if checked[1]["lines"] == checked[4]["lines"]:
-        raise ValueError("最终副歌须至少改写一句，交代故事的结果")
+        if planned and (index >= len(planned) or name != planned[index]["type"]
+                        or len(lines) != planned[index]["line_count"]):
+            raise ValueError("歌词段落须遵守制作方案的顺序及行数")
+    if not 8 <= total_lines <= 72:
+        raise ValueError("全曲须有 8 至 72 句歌词")
+    if planned and len(checked) != len(planned):
+        raise ValueError("歌词段落数量须遵守制作方案")
+    first_chorus = next((section for section in checked if section["type"] == "副歌"), None)
+    final_chorus = next((section for section in reversed(checked) if section["type"] == "最终副歌"), None)
+    if first_chorus and final_chorus:
+        if checked.index(first_chorus) >= checked.index(final_chorus):
+            raise ValueError("最终副歌须位于普通副歌之后")
+        if first_chorus["lines"][0] != final_chorus["lines"][0]:
+            raise ValueError("最终副歌须保留副歌核心句")
+        if first_chorus["lines"] == final_chorus["lines"]:
+            raise ValueError("最终副歌须回应故事变化")
     seen = {}
     for section in checked:
         name = section["type"]
         for index, line in enumerate(section["lines"], 1):
             normalized = re.sub(r"[\W_]", "", line.casefold())
             previous = seen.get(normalized)
-            if previous and not ("副歌" in name and "副歌" in previous[0]):
+            if previous and not (name in ("副歌", "最终副歌", "叠句")
+                                 and previous[0] in ("副歌", "最终副歌", "叠句")):
                 raise ValueError(f"{name}第{index}句重复了{previous[0]}第{previous[1]}句，请改成推动情节的动作或细节")
             seen[normalized] = (name, index)
     return checked
 
 
-def _write_checked(prompt: str, user: str) -> dict:
+def _write_checked(prompt: str, user: str, structure_plan=None) -> dict:
     messages = [{"role": "system", "content": prompt}, {"role": "user", "content": user}]
     for _ in range(3):
         try:
@@ -76,7 +114,7 @@ def _write_checked(prompt: str, user: str) -> dict:
             raise ValueError("歌词模型当前不可用，请检查对话供应商后重试演唱") from None
         try:
             data = parse_object(raw)
-            data["sections"] = _vocal_sections(data)
+            data["sections"] = _vocal_sections(data, structure_plan)
         except ValueError as error:
             log.warning("Lyrics structure validation failed: %s", error)
             messages = [*messages[:2], {"role": "assistant", "content": raw},
@@ -87,7 +125,7 @@ def _write_checked(prompt: str, user: str) -> dict:
 
 
 def generate_vocal(spec, brief: str, *, revision=None, voice_info: dict | None = None,
-                   vocal_direction: str = "") -> tuple[dict, str]:
+                   vocal_direction: str = "", structure_plan=None, hook_concept: str = "") -> tuple[dict, str]:
     user = (f"歌名参考：{spec.title}\n题材：{spec.topic}\n曲风：{spec.genre}\n"
             f"情绪：{spec.mood}\n速度：{spec.tempo} BPM\n创作简报：{brief}")
     if voice_info:
@@ -97,13 +135,18 @@ def generate_vocal(spec, brief: str, *, revision=None, voice_info: dict | None =
                  "不要仅凭音域推断音色、性别、身份或演唱技术。")
     if vocal_direction:
         user += "\n制作方案中的演唱与乐句方向（软性参考）：" + vocal_direction[:1600]
+    planned = _planned_structure(structure_plan)
+    if planned:
+        user += "\n制作方案的动态段落计划（须保留顺序和各段行数）：" + json.dumps(planned, ensure_ascii=False)
+    if hook_concept:
+        user += "\n副歌核心表达方向（不得照抄用户未提供的参考作品）：" + hook_concept[:100]
     if revision:
         plain, instruction = revision
         user += (f"\n旧歌词：{json.dumps(plain['sections'], ensure_ascii=False)}"
                  f"\n改稿要求：{instruction}\n沿用原歌名，并保留未要求改动的故事内容。")
-    draft = _write_checked(VOCAL_PROMPT, user)
+    draft = _write_checked(VOCAL_PROMPT, user, planned)
     data = _write_checked(VOCAL_PROMPT + "\n" + EDIT_PROMPT,
-                          user + "\n初稿：" + json.dumps(draft, ensure_ascii=False))
+                          user + "\n初稿：" + json.dumps(draft, ensure_ascii=False), planned)
     title = data.get("title")
     return {"title": title.strip()[:60] if not revision and isinstance(title, str) and title.strip() else spec.title,
             "sections": data["sections"]}, "llm"
