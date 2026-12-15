@@ -1,13 +1,15 @@
 """Focused tests for the V1.1 music-engine request and measurement changes."""
 
-import json
+import io
+import struct
 from types import SimpleNamespace
 from unittest.mock import MagicMock
+import wave
 
 import numpy as np
 import pytest
 
-from app.gateways import vocal_music
+from app.gateways import vocal_music, vocal_qc
 from scripts.analyze_music_audio import _parse_loudness, measure_samples
 
 
@@ -37,8 +39,7 @@ def test_prompt_compiler_changes_music_direction_by_style():
     assert "minimal melisma" not in " ".join(prompts.values())
 
 
-def test_vocal_input_builds_structure_without_fixed_vocal_restrictions(monkeypatch):
-    monkeypatch.setattr(vocal_music.settings, "MUSIC_VOCAL_BATCH_SIZE", 2)
+def test_vocal_input_builds_structure_without_fixed_vocal_restrictions():
     lyrics = {"sections": [
         {"type": "主歌1", "lines": ["风吹过", "夜色深"]},
         {"type": "副歌", "lines": ["我还在这里", "等到天明"]},
@@ -52,10 +53,11 @@ def test_vocal_input_builds_structure_without_fixed_vocal_restrictions(monkeypat
     assert "minimal melisma" not in params["prompt"]
     assert params["time_signature"] == "6"
     assert params["audio_duration"] > 0
+    assert "lm_model_path" not in params
+    assert "batch_size" not in params
 
 
-def test_instrumental_request_uses_supported_marker_and_preserves_brief(monkeypatch):
-    monkeypatch.setattr(vocal_music.settings, "MUSIC_VOCAL_BATCH_SIZE", 2)
+def test_instrumental_request_uses_supported_marker_and_preserves_brief():
     brief = "一段雨夜城市里逐渐释然的钢琴与弦乐纯音乐"
 
     params = vocal_music._instrumental_input(_spec(meter="6/8", tempo=120), _plan("cinematic"), brief)
@@ -66,6 +68,8 @@ def test_instrumental_request_uses_supported_marker_and_preserves_brief(monkeypa
     assert params["time_signature"] == "6"
     assert params["audio_duration"] == vocal_music._instrumental_duration(_spec(meter="6/8", tempo=120))
     assert "instrumental" not in params
+    assert "lm_model_path" not in params
+    assert "batch_size" not in params
 
 
 def test_duration_estimate_uses_consistent_compound_meter_pulse():
@@ -75,53 +79,124 @@ def test_duration_estimate_uses_consistent_compound_meter_pulse():
     assert vocal_music._instrumental_duration(spec) == 40
 
 
-@pytest.mark.parametrize(
-    ("model", "attempt", "steps", "guidance", "shift", "method"),
-    [
-        ("acestep-v15-turbo", 1, 8, 7.0, 3.0, "ode"),
-        ("acestep-v15-base", 2, 32, 8.0, 1.0, "sde"),
-    ],
-)
-def test_effective_request_records_model_specific_parameters(
-    model, attempt, steps, guidance, shift, method
-):
-    request = vocal_music._effective_request({"prompt": "test"}, model, attempt)
+def test_vocal_qc_tolerates_small_asr_errors_in_singing():
+    lyrics = {"sections": [
+        {"type": "主歌1", "lines": ["我把行李靠在木门边", "走到村口那棵老树前"]},
+    ]}
 
-    assert request["inference_steps"] == steps
-    assert request["guidance_scale"] == guidance
-    assert request["shift"] == shift
-    assert request["infer_method"] == method
+    result = vocal_qc.check(lyrics, "我把心里靠在木门边，走到村口那棵老树前")
+
+    assert result["match"] >= vocal_qc.MIN_LYRIC_MATCH
+    assert result["passed"] is True
+    assert result["failed_line"] is None
 
 
-def test_generate_preserves_provider_seed_and_model_metadata(monkeypatch):
-    results = [
-        {"lyrics": "[Instrumental]", "file": "/v1/audio?path=a.wav", "seed_value": "123",
-         "dit_model": "acestep-v15-turbo", "lm_model": "acestep-5Hz-lm-0.6B"}
-    ]
-    responses = [
-        {"task_id": "task-1"},
-        [{"task_id": "task-1", "status": 1, "result": json.dumps(results)}],
-    ]
-    monkeypatch.setattr(vocal_music, "_post", lambda *_args, **_kwargs: responses.pop(0))
+def test_vocal_qc_still_rejects_low_match_or_wrong_order():
+    lyrics = {"sections": [
+        {"type": "主歌1", "lines": ["春风吹过安静的街道", "我在灯火尽头等你"]},
+        {"type": "副歌", "lines": ["沿着星光慢慢回家", "把这份想念唱给你听"]},
+    ]}
+
+    unrelated = vocal_qc.check(lyrics, "完全不同的歌词内容，没有相同的句子")
+    reversed_order = vocal_qc.check(
+        lyrics, "把这份想念唱给你听，沿着星光慢慢回家，我在灯火尽头等你，春风吹过安静的街道"
+    )
+
+    assert unrelated["passed"] is False
+    assert unrelated["match"] < vocal_qc.MIN_LYRIC_MATCH
+    assert reversed_order["passed"] is False
+    assert reversed_order["match"] < vocal_qc.MIN_LYRIC_MATCH
+
+
+def test_to_pcm16_converts_ace_music_24_bit_pcm():
+    source = np.array([-8388608, -256, 0, 256, 8388607, 123456], dtype=np.int32)
+    packed = source & 0xFFFFFF
+    pcm24 = np.stack((packed & 0xFF, (packed >> 8) & 0xFF, (packed >> 16) & 0xFF), axis=1)
+    pcm24 = pcm24.astype(np.uint8).tobytes()
+    fmt = struct.pack("<HHIIHH", 1, 2, 48000, 288000, 6, 24)
+    chunks = b"fmt " + struct.pack("<I", len(fmt)) + fmt
+    chunks += b"data" + struct.pack("<I", len(pcm24)) + pcm24
+    data = b"RIFF" + struct.pack("<I", len(chunks) + 4) + b"WAVE" + chunks
+
+    converted = vocal_music._to_pcm16(data)
+
+    with wave.open(io.BytesIO(converted), "rb") as audio:
+        assert audio.getsampwidth() == 2
+        assert audio.getframerate() == 48000
+        assert audio.getnchannels() == 2
+        samples = np.frombuffer(audio.readframes(audio.getnframes()), dtype="<i2")
+    assert samples.tolist() == (source >> 8).astype(np.int16).tolist()
+
+
+def test_generate_maps_lyrics_to_ace_music_session(monkeypatch):
+    requests = []
+
+    def post(_client, _base, _endpoint, payload):
+        requests.append(payload)
+        return {"id": "a" * 32}
+
+    def get_json(_client, _base, endpoint, **_kwargs):
+        if "/events?" in endpoint:
+            return {"events": [{"seq": 1, "event": "status", "status": "complete"}],
+                    "status": "complete"}
+        if endpoint.endswith("/api/info"):
+            return {"flash_precision": "mxfp8"}
+        return {"options": {"seed": 42}}
+
+    monkeypatch.setattr(vocal_music, "_post", post)
+    monkeypatch.setattr(vocal_music, "_get_json", get_json)
     monkeypatch.setattr(vocal_music, "_download", lambda *_args: b"wav bytes")
     monkeypatch.setattr(vocal_music, "_to_pcm16", lambda data: data)
 
-    candidates = vocal_music._generate(MagicMock(), "http://music", {"lyrics": "[Instrumental]"})
+    candidates = vocal_music._generate(MagicMock(), "http://music", {
+        "prompt": "Mandarin pop", "lyrics": "[Verse 1]\n春风", "audio_duration": 60,
+        "bpm": 96, "key_scale": "C major", "time_signature": "6",
+    })
 
-    assert candidates == [{"audio": b"wav bytes", "provider": {
-        "seed_value": "123", "dit_model": "acestep-v15-turbo", "lm_model": "acestep-5Hz-lm-0.6B"
-    }}]
+    assert requests == [{
+        "caption": "Mandarin pop", "lyrics": "[Verse 1]\n春风", "duration": 60,
+        "bpm": 96.0, "keyscale": "C major", "timesignature": 6, "seed": -1,
+        "streaming": True, "concurrency": 1,
+    }]
+    assert candidates[0]["audio"] == b"wav bytes"
+    assert candidates[0]["provider"] == {
+        "session_id": "a" * 32, "model": "ACE Music V1 Flash", "seed": 42,
+        "flash_precision": "mxfp8",
+    }
 
 
-def test_generate_rejects_malformed_candidate_payload(monkeypatch):
-    responses = [
-        {"task_id": "task-1"},
-        [{"task_id": "task-1", "status": 1, "result": json.dumps({"bad": "shape"})}],
-    ]
-    monkeypatch.setattr(vocal_music, "_post", lambda *_args, **_kwargs: responses.pop(0))
+def test_generate_sends_empty_lyrics_for_instrumental(monkeypatch):
+    requests = []
+    monkeypatch.setattr(vocal_music, "_post", lambda _c, _b, _e, payload: (
+        requests.append(payload) or {"id": "b" * 32}
+    ))
+    monkeypatch.setattr(vocal_music, "_get_json", lambda *_args, **_kwargs: {
+        "events": [], "status": "complete", "options": {"seed": 7},
+        "flash_precision": "mxfp8",
+    })
+    monkeypatch.setattr(vocal_music, "_download", lambda *_args: b"wav bytes")
+    monkeypatch.setattr(vocal_music, "_to_pcm16", lambda data: data)
 
-    with pytest.raises(ValueError, match="无效的候选列表"):
-        vocal_music._generate(MagicMock(), "http://music", {"lyrics": "[Instrumental]"})
+    vocal_music._generate(MagicMock(), "http://music", {
+        "prompt": "Instrumental piano", "lyrics": "[Instrumental]", "audio_duration": 40,
+        "bpm": 120, "key_scale": "C major", "time_signature": "4",
+    })
+
+    assert requests[0]["lyrics"] == ""
+
+
+def test_generate_reports_provider_failure(monkeypatch):
+    monkeypatch.setattr(vocal_music, "_post", lambda *_args: {"id": "c" * 32})
+    monkeypatch.setattr(vocal_music, "_get_json", lambda *_args, **_kwargs: {
+        "events": [{"seq": 1, "event": "error", "message": "model worker failed"}],
+        "status": "failed",
+    })
+
+    with pytest.raises(ValueError, match="ACE Music生成失败.*model worker failed"):
+        vocal_music._generate(MagicMock(), "http://music", {
+            "prompt": "Test", "lyrics": "", "audio_duration": 40,
+            "bpm": 120, "key_scale": "C major", "time_signature": "4",
+        })
 
 
 def test_render_selects_best_lyric_match_in_a_candidate_batch(monkeypatch):
@@ -136,7 +211,10 @@ def test_render_selects_best_lyric_match_in_a_candidate_batch(monkeypatch):
     monkeypatch.setattr(vocal_music.vocal_qc, "available", lambda: True)
     monkeypatch.setattr(vocal_music, "_session", lambda: session)
     monkeypatch.setattr(vocal_music, "_url", lambda: "http://music")
-    monkeypatch.setattr(vocal_music, "_health", lambda *_args: {"loaded_model": "turbo"})
+    monkeypatch.setattr(vocal_music, "_get_json", lambda _c, _b, endpoint, **_kwargs: (
+        {"service": "acemusic"} if endpoint == "/api/identity" else
+        {"readiness": "ready", "flash_precision": "mxfp8"}
+    ))
     monkeypatch.setattr(vocal_music, "_generate", lambda *_args: candidates)
     monkeypatch.setattr(vocal_music, "_audio_info", lambda _data: {"duration": 20})
     monkeypatch.setattr(vocal_music.vocal_qc, "transcribe", lambda data, _language: data.decode())

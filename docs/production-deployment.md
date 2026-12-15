@@ -20,9 +20,11 @@ API 和创作 Worker 使用同一 PostgreSQL 地址、同一持久化存储卷�
 
 使用独立的 [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) 服务。已验证的引擎源码为 `ca1e85fe9430179831e6bc6be790c332190a3866`，2B Turbo 权重来自 [Ace-Step1.5](https://huggingface.co/ACE-Step/Ace-Step1.5/tree/19671f406d603126926c1b7e2adc169acbcade22)。代码和权重仓库均标注 MIT。引擎使用单独的 Python 3.12 环境，部署时保持模型源文件、权重版本和许可记录。
 
-将引擎绑定到本机回环地址，通过 `ACESTEP_API_KEY` 配置鉴权。知弦 API 和创作 Worker 配置同一个 `MUSIC_VOCAL_PORT` 和 `MUSIC_VOCAL_API_KEY`，由服务管理器启动引擎并监控进程。RTX 5060 本地验证采用单任务、批大小 1、CPU offload，并启用 ACE-Step 5Hz LM 处理歌词与语言条件。
+本地开发使用 ACE Music V1 Flash。知弦 API 和创作 Worker 通过 `MUSIC_VOCAL_PORT` 连接本机 ACE Music 会话服务。RTX 5060 8 GB 配置采用 MXFP8 语言模型、vLLM 和流式生成，模型由 ACE Music 服务管理器加载。
 
-演唱服务还需要在 API/Worker 环境安装 `backend/requirements-vocal.txt`，启用 ACE-Step 的 5Hz LM，并将 `MUSIC_VOCAL_ASR_MODEL_PATH` 指向本地 CTranslate2 faster-whisper 多语种模型目录。每个成品会先做本地转写，再按歌词原始顺序检查漏唱、错唱和段落跳跃。未通过的版本会自动重试，仍未通过时任务失败且不保存音频。
+Windows 开发环境统一从仓库根目录的 `start.cmd` 启动本地服务。该入口负责启动 ACE Music、API、创作 Worker 和前端，并等待 ACE Music 模型就绪。生产环境仍由部署的进程管理器启动和监控服务。
+
+演唱服务还需要在 API/Worker 环境安装 `backend/requirements-vocal.txt`，并将 `MUSIC_VOCAL_ASR_MODEL_PATH` 指向本地 CTranslate2 faster-whisper 多语种模型目录。每个成品会先做本地转写，再按歌词原始顺序检查漏唱、错唱和段落跳跃。未通过的版本会自动重试，仍未通过时任务失败且不保存音频。
 
 创作工坊「生成 AI 演唱版」输出一份由引擎生成的歌声与伴奏 WAV。选用通用音区即可提交。需要按个人声音画像约束音域、编辑曲谱或导出 MIDI 时，使用器乐样带或歌词与配乐。引擎不可用时，演唱订单不可提交，已提交任务的引擎错误会进入失败状态。
 

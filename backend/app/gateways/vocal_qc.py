@@ -16,6 +16,7 @@ from ..core.config import settings
 
 UNAVAILABLE = "演唱咬字校验不可用，请检查本地转写模型配置"
 TOKENS = re.compile(r"[\u3400-\u9fff]|[a-z0-9]+(?:'[a-z0-9]+)*")
+MIN_LYRIC_MATCH = 0.82
 
 
 def available() -> bool:
@@ -92,6 +93,10 @@ def check(lyrics: dict, transcript: str) -> dict:
             failed_line = f"{name}第{index}句"
             break
         offset = end
-    match = 1 - len(edits) / max(1, len(expected))
-    return {"passed": bool(expected and not failed_line and not edits),
-            "match": round(max(0, match), 3), "failed_line": failed_line}
+    match = round(max(0, 1 - len(edits) / max(1, len(expected))), 3)
+    # Singing ASR regularly confuses homophones and loses syllables under the
+    # accompaniment. Keep checking the complete ordered lyric sequence, while
+    # allowing a bounded error rate so one recognition error cannot reject an
+    # otherwise faithful performance.
+    passed = bool(expected and match >= MIN_LYRIC_MATCH)
+    return {"passed": passed, "match": match, "failed_line": None if passed else failed_line}

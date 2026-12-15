@@ -168,7 +168,7 @@ def run_once(*, task_types=None):
         except ClaimLost:
             pass
         except Exception as error:
-            log.error("Creation task %s failed: %s", task_id, type(error).__name__)
+            log.exception("Creation task %s failed", task_id)
             known = {"PROJECT_NOT_FOUND": "作品已删除", "HEAD_NOT_FOUND": "作品没有可用版本",
                      "VERSION_CHANGED": "作品当前版本已变更，请从最新版本重新提交"}
             message = (known.get(str(error), str(error)[:240]) if isinstance(error, ValueError)

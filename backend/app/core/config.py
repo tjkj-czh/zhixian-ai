@@ -97,9 +97,6 @@ class Settings(BaseSettings):
     MUSIC_SOUNDFONT: str = ""
     MUSIC_FLUIDSYNTH: str = "fluidsynth"
     MUSIC_VOCAL_PORT: int | None = None
-    MUSIC_VOCAL_API_KEY: str = ""
-    MUSIC_VOCAL_LM_MODEL_PATH: str = "acestep-5Hz-lm-0.6B"
-    MUSIC_VOCAL_BATCH_SIZE: int = 2
     MUSIC_VOCAL_ASR_MODEL_PATH: str = ""
 
     # 声音模块：上传/时长/分析资源全部可配置，前后端共用同一套标准
@@ -162,8 +159,8 @@ class Settings(BaseSettings):
             raise ValueError("STORAGE_ROOT 不能为空")
         if not 1 <= self.LLM_TIMEOUT <= 120 or not 0 <= self.LLM_MAX_RETRIES <= 4:
             raise ValueError("LLM 超时须为 1–120 秒，重试次数须为 0–4")
-        if self.CREATION_QUEUE_MAX_PER_USER < 1 or not 1 <= self.MUSIC_VOCAL_BATCH_SIZE <= 2:
-            raise ValueError("CREATION_QUEUE_MAX_PER_USER 必须为正数，MUSIC_VOCAL_BATCH_SIZE 须为 1–2")
+        if self.CREATION_QUEUE_MAX_PER_USER < 1:
+            raise ValueError("CREATION_QUEUE_MAX_PER_USER 必须为正数")
         if self.ACCESS_TOKEN_EXPIRE_MINUTES <= 0 or self.ACCESS_TOKEN_EXPIRE_MINUTES > 120:
             raise ValueError("ACCESS_TOKEN_EXPIRE_MINUTES 必须在 1~120 分钟之间")
         if self.REFRESH_TOKEN_EXPIRE_DAYS <= 0 or self.REFRESH_TOKEN_EXPIRE_DAYS > 30:

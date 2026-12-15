@@ -1,13 +1,13 @@
-"""ACE-Step full-song rendering on the same host as the creation worker."""
+"""ACE Music full-song rendering on the same host as the creation worker."""
 
 import io
 import json
+import logging
 from math import ceil
 import re
 import struct
 import time
 import wave
-from urllib.parse import urlsplit
 
 import numpy as np
 import requests
@@ -18,6 +18,7 @@ from . import vocal_qc
 
 UNAVAILABLE = "演唱引擎当前不可用，未生成替代配乐"
 MUSIC_UNAVAILABLE = "音乐引擎当前不可用，未生成替代样带"
+log = logging.getLogger(__name__)
 MAX_DURATION = 150
 ATTEMPTS = 3
 HAN = re.compile(r"[\u3400-\u9fff]")
@@ -106,7 +107,7 @@ def compile_music_prompt(
     instrumental: bool = False,
     creative_brief: str = "",
 ) -> str:
-    """Compile the current style, expression, and song structure into an ACE-Step caption."""
+    """Compile the current style, expression, and song structure into an ACE Music caption."""
     style = _STYLE_DIRECTIONS.get(plan.style, _STYLE_DIRECTIONS["pop"])
     language_name = {"zh": "Mandarin", "en": "English"}.get(language, language)
     if instrumental:
@@ -163,8 +164,6 @@ def _url() -> str:
 def _session():
     client = requests.Session()
     client.trust_env = False
-    if settings.MUSIC_VOCAL_API_KEY:
-        client.headers["Authorization"] = "Bearer " + settings.MUSIC_VOCAL_API_KEY
     return client
 
 
@@ -177,39 +176,43 @@ def available() -> bool:
 def engine_available() -> bool:
     try:
         with _session() as client:
-            health = _health(client, _url())
-            return (health.get("service") == "ACE-Step API"
-                    and health.get("models_initialized") is True
-                    and health.get("llm_initialized") is True)
+            base = _url()
+            identity = _get_json(client, base, "/api/identity", timeout=1.5)
+            if identity.get("service") != "acemusic":
+                return False
+            info = _get_json(client, base, "/api/info", timeout=1.5)
+            return info.get("readiness") == "ready"
     except (ValueError, requests.RequestException, AttributeError):
         return False
 
 
-def _health(client, base):
-    with client.get(base + "/health", timeout=1.5, allow_redirects=False) as response:
-        return response.json().get("data", {}) if response.status_code == 200 else {}
+def _get_json(client, base, endpoint, *, timeout=(3, 15)):
+    with client.get(base + endpoint, timeout=timeout, allow_redirects=False) as response:
+        result = response.json()
+        if response.status_code != 200 or not isinstance(result, dict):
+            raise ValueError("ACE Music returned an invalid response")
+        return result
 
 
 def _post(client, base, endpoint, params):
-    with client.post(base + endpoint, json=params, timeout=(2, 7), allow_redirects=False) as response:
+    with client.post(base + endpoint, json=params, timeout=(5, 30), allow_redirects=False) as response:
         result = response.json()
-        if response.status_code != 200 or not isinstance(result, dict) or result.get("code") != 200:
-            raise ValueError("演唱引擎未接受任务，请稍后重试")
-        return result.get("data")
+        if response.status_code not in (200, 202) or not isinstance(result, dict):
+            detail = result.get("error", "") if isinstance(result, dict) else ""
+            raise ValueError("ACE Music未接受任务" + (f"：{str(detail)[:160]}" if detail else ""))
+        return result
 
 
-def _download(client, base, result):
-    path = urlsplit(result["file"])
-    if path.scheme or path.netloc or path.path != "/v1/audio" or not path.query or path.fragment:
-        raise ValueError("演唱引擎返回了无法读取的音频")
-    with client.get(base + path.geturl(), stream=True, timeout=(2, 10), allow_redirects=False) as response:
+def _download(client, base, session_id):
+    endpoint = f"/api/sessions/{session_id}/wav"
+    with client.get(base + endpoint, stream=True, timeout=(5, 120), allow_redirects=False) as response:
         if response.status_code != 200:
-            raise ValueError("演唱音频读取失败")
+            raise ValueError("ACE Music音频读取失败")
         data = bytearray()
         for chunk in response.iter_content(65536):
             data.extend(chunk)
             if len(data) > MAX_DURATION * 48000 * 2 * 4 + 65536:
-                raise ValueError("演唱音频超出大小限制")
+                raise ValueError("ACE Music音频超出大小限制")
     return bytes(data)
 
 
@@ -227,13 +230,13 @@ def _audio_info(data):
     levels = samples.astype(np.float32) / 32768.0
     rms = np.sqrt(np.mean(levels ** 2))
     tail_rms = np.sqrt(np.mean(levels[-rate * channels // 4:] ** 2))
-    return {"renderer": "ace-step", "audio_kind": "vocal_mix", "duration": round(frames / rate, 2),
+    return {"renderer": "ace-music-v1-flash", "audio_kind": "vocal_mix", "duration": round(frames / rate, 2),
             "tail_relative_db": round(float(20 * np.log10(max(tail_rms, 1e-7) / rms)), 1),
             "sample_rate": rate, "channels": channels, "size_bytes": len(data)}
 
 
 def _to_pcm16(data: bytes) -> bytes:
-    # ACE-Step may write an IEEE float WAV even when requested format is "wav".
+    # ACE Music writes 24-bit PCM WAV files. Normalize supported formats to PCM16.
     if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
         raise ValueError("演唱引擎返回了无效的 WAV")
     fields = None
@@ -252,17 +255,37 @@ def _to_pcm16(data: bytes) -> bytes:
     if fields is None or audio is None:
         raise ValueError("演唱引擎返回了不完整的 WAV")
     codec, channels, rate, _, alignment, bits = fields
-    if (codec, bits) != (3, 32):
-        return data
-    if channels not in (1, 2) or not 16000 <= rate <= 96000 or alignment != channels * 4 or len(audio) % alignment:
+    if channels not in (1, 2) or not 16000 <= rate <= 96000:
         raise ValueError("演唱引擎返回了不支持的 WAV 格式")
-    samples = np.frombuffer(audio, dtype="<f4")
-    if not np.isfinite(samples).all():
-        raise ValueError("演唱引擎返回了异常的音频采样")
+    if codec == 1 and bits == 16:
+        if alignment != channels * 2 or len(audio) % alignment:
+            raise ValueError("演唱引擎返回了不完整的 WAV")
+        return data
+    if codec == 1 and bits in (8, 24, 32):
+        bytes_per_sample = bits // 8
+        if alignment != channels * bytes_per_sample or len(audio) % alignment:
+            raise ValueError("演唱引擎返回了不完整的 WAV")
+        if bits == 8:
+            samples = (np.frombuffer(audio, dtype=np.uint8).astype(np.int16) - 128) << 8
+        elif bits == 24:
+            packed = np.frombuffer(audio, dtype=np.uint8).reshape(-1, 3).astype(np.int32)
+            samples = packed[:, 0] | (packed[:, 1] << 8) | (packed[:, 2] << 16)
+            samples = ((samples ^ 0x800000) - 0x800000) >> 8
+        else:
+            samples = np.frombuffer(audio, dtype="<i4").astype(np.int64) >> 16
+    elif codec == 3 and bits == 32:
+        if alignment != channels * 4 or len(audio) % alignment:
+            raise ValueError("演唱引擎返回了不完整的 WAV")
+        samples = np.frombuffer(audio, dtype="<f4")
+        if not np.isfinite(samples).all():
+            raise ValueError("演唱引擎返回了异常的音频采样")
+        samples = (np.clip(samples, -1, 1) * 32767).astype("<i2")
+    else:
+        raise ValueError("演唱引擎返回了不支持的 WAV 格式")
     buffer = io.BytesIO()
     with wave.open(buffer, "wb") as output:
         output.setparams((channels, 2, rate, 0, "NONE", "not compressed"))
-        output.writeframes((np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes())
+        output.writeframes(np.asarray(samples, dtype="<i2").tobytes())
     return buffer.getvalue()
 
 
@@ -308,14 +331,9 @@ def _song_input(spec, plan, brief_or_lyrics, lyrics: dict | None = None) -> dict
     caption = compile_music_prompt(spec, plan, language, [tag for block in blocks
                                                           for tag in [block.splitlines()[0][1:-1]]])
     return {
-        "task_type": "text2music", "prompt": caption, "lyrics": "\n\n".join(blocks),
+        "prompt": caption, "lyrics": "\n\n".join(blocks),
         "vocal_language": language, "bpm": spec.tempo, "key_scale": f"{spec.key} {spec.mode}",
         "time_signature": str(int(spec.meter.partition("/")[0])), "audio_duration": duration,
-        "batch_size": max(1, min(2, settings.MUSIC_VOCAL_BATCH_SIZE)), "audio_format": "wav",
-        "thinking": True, "lm_backend": "pt", "lm_model_path": settings.MUSIC_VOCAL_LM_MODEL_PATH,
-        "use_format": False, "use_cot_caption": False,
-        "use_cot_language": False, "use_cot_metas": False,
-        "use_random_seed": True, "seed": -1,
     }
 
 
@@ -337,7 +355,6 @@ def _instrumental_duration(spec) -> int:
 def _instrumental_input(spec, plan, brief: str) -> dict:
     sections = ["Intro", "Verse", "Chorus", "Verse 2", "Chorus", "Bridge", "Final Chorus", "Outro"]
     return {
-        "task_type": "text2music",
         "prompt": compile_music_prompt(spec, plan, "zh", sections, instrumental=True,
                                         creative_brief=brief),
         # The locked /release_task API detects instrumental generation from this marker.
@@ -347,55 +364,60 @@ def _instrumental_input(spec, plan, brief: str) -> dict:
         "key_scale": f"{spec.key} {spec.mode}",
         "time_signature": str(int(spec.meter.split("/")[0])),
         "audio_duration": _instrumental_duration(spec),
-        "batch_size": max(1, min(2, settings.MUSIC_VOCAL_BATCH_SIZE)),
-        "audio_format": "wav",
-        "thinking": True,
-        "lm_backend": "pt",
-        "lm_model_path": settings.MUSIC_VOCAL_LM_MODEL_PATH,
-        "use_format": False,
-        "use_cot_caption": False,
-        "use_cot_language": False,
-        "use_cot_metas": False,
-        "use_random_seed": True,
-        "seed": -1,
     }
 
 
-_RESULT_METADATA_FIELDS = ("dit_model", "lm_model", "seed_value", "generation_info", "metas", "create_time", "env")
-
-
 def _generate(client, base, params) -> list[dict]:
-    task = _post(client, base, "/release_task", params)
-    task_id = task["task_id"]
-    deadline = time.monotonic() + 300
+    lyrics = params.get("lyrics", "")
+    if lyrics.strip() == "[Instrumental]":
+        lyrics = ""
+    request = {
+        "caption": params["prompt"],
+        "lyrics": lyrics,
+        "duration": int(params["audio_duration"]),
+        "bpm": float(params["bpm"]),
+        "keyscale": params["key_scale"],
+        "timesignature": int(params["time_signature"]),
+        "seed": -1,
+        "streaming": True,
+        "concurrency": 1,
+    }
+    session = _post(client, base, "/api/sessions", request)
+    session_id = session.get("id")
+    if not isinstance(session_id, str) or not re.fullmatch(r"[a-fA-F0-9]{32}", session_id):
+        raise ValueError("ACE Music returned an invalid session ID")
+    deadline = time.monotonic() + max(900, int(params["audio_duration"]) * 8)
+    since = 0
     while time.monotonic() < deadline:
-        entries = _post(client, base, "/query_result", {"task_id_list": [task_id]})
-        entry = next((item for item in entries if item["task_id"] == task_id), None)
-        if entry and entry["status"] == 1:
-            result = json.loads(entry["result"]) if isinstance(entry["result"], str) else entry["result"]
-            if not isinstance(result, list) or not result or any(not isinstance(item, dict) for item in result):
-                raise ValueError("演唱引擎返回了无效的候选列表")
-            if any(item.get("lyrics") != params["lyrics"] for item in result):
-                raise ValueError("演唱引擎返回的歌词与定稿不一致")
-            candidates = []
-            for item in result:
-                provider = {key: item[key] for key in _RESULT_METADATA_FIELDS if key in item}
-                candidates.append({"audio": _to_pcm16(_download(client, base, item)), "provider": provider})
-            return candidates
-        if entry and entry["status"] == 2:
-            raise ValueError("演唱引擎未能完成歌曲，请稍后重试")
+        events = _get_json(
+            client, base, f"/api/sessions/{session_id}/events?since={since}&progress=1",
+            timeout=(5, 30),
+        )
+        if not isinstance(events.get("events"), list):
+            raise ValueError("ACE Music returned an invalid event list")
+        for event in events["events"]:
+            if not isinstance(event, dict):
+                raise ValueError("ACE Music returned an invalid event")
+            since = max(since, int(event.get("seq", since)))
+            if event.get("event") == "error":
+                message = re.sub(r"\s+", " ", str(event.get("message", ""))).strip()
+                raise ValueError("ACE Music生成失败" + (f"：{message[:160]}" if message else ""))
+        status = events.get("status")
+        if status == "complete":
+            final_session = _get_json(client, base, f"/api/sessions/{session_id}")
+            options = final_session.get("options", {})
+            info = _get_json(client, base, "/api/info")
+            provider = {
+                "session_id": session_id,
+                "model": "ACE Music V1 Flash",
+                "seed": options.get("seed"),
+                "flash_precision": info.get("flash_precision"),
+            }
+            return [{"audio": _to_pcm16(_download(client, base, session_id)), "provider": provider}]
+        if status in ("failed", "stopped", "paused"):
+            raise ValueError(f"ACE Music歌曲状态为{status}")
         time.sleep(2)
-    raise ValueError("演唱生成超时，请稍后重试")
-
-
-def _effective_request(params: dict, loaded_model: str, attempt: int) -> dict:
-    request = dict(params)
-    is_base = loaded_model.endswith(("-sft", "-base"))
-    request.setdefault("inference_steps", 32 if is_base else 8)
-    request.setdefault("guidance_scale", 8.0 if is_base else 7.0)
-    request.setdefault("shift", 1.0 if is_base else 3.0)
-    request["infer_method"] = "sde" if attempt == 2 else "ode"
-    return request
+    raise ValueError("ACE Music演唱生成超时")
 
 
 def _render(params: dict, *, audio_kind: str, lyrics: dict | None = None, progress=None) -> tuple[bytes, dict]:
@@ -407,12 +429,17 @@ def _render(params: dict, *, audio_kind: str, lyrics: dict | None = None, progre
     best = None
     try:
         with _session() as client:
-            health = _health(client, base)
-            loaded_model = health.get("loaded_model") or ""
+            identity = _get_json(client, base, "/api/identity")
+            if identity.get("service") != "acemusic":
+                raise ValueError("当前端口未运行ACE Music服务")
+            health = _get_json(client, base, "/api/info")
+            if health.get("readiness") != "ready":
+                raise ValueError("ACE Music模型尚未就绪")
+            loaded_model = "ACE Music V1 Flash"
             for attempt in range(1, ATTEMPTS + 1):
                 if progress and attempt > 1:
                     progress("RETRYING_VOCALS")
-                request = _effective_request(params, loaded_model, attempt)
+                request = dict(params)
                 candidates = _generate(client, base, request)
                 passing_candidates = []
                 for candidate_index, candidate in enumerate(candidates, start=1):
@@ -432,7 +459,7 @@ def _render(params: dict, *, audio_kind: str, lyrics: dict | None = None, progre
                                     lyric_match=check["match"] if check else None,
                                     generation={
                                         "service_loaded_model": loaded_model or None,
-                                        "service_git_commit": health.get("git_commit"),
+                                        "flash_precision": health.get("flash_precision"),
                                         "request_parameters": request,
                                         "candidate_index": candidate_index,
                                         "provider_result": candidate["provider"],
@@ -448,6 +475,7 @@ def _render(params: dict, *, audio_kind: str, lyrics: dict | None = None, progre
                     _, data, info = max(passing_candidates, key=lambda item: item[0])
                     return data, info
     except (requests.RequestException, KeyError, TypeError, IndexError, json.JSONDecodeError):
+        log.exception("ACE Music render failed")
         raise ValueError("演唱引擎连接或响应异常，未生成替代配乐") from None
     detail = f"（{best['failed_line']}）" if best and best["failed_line"] else ""
     if lyrics is None:
