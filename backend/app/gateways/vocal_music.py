@@ -22,6 +22,7 @@ MUSIC_UNAVAILABLE = "音乐引擎当前不可用，未生成替代样带"
 log = logging.getLogger(__name__)
 MAX_DURATION = 150
 ATTEMPTS = 3
+INITIAL_VOCAL_CANDIDATES = 2
 HAN = re.compile(r"[\u3400-\u9fff]")
 WORDS = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)*")
 
@@ -439,6 +440,8 @@ def _render(params: dict, *, audio_kind: str, lyrics: dict | None = None, progre
         raise ValueError(vocal_qc.UNAVAILABLE)
     base = _url()
     best = None
+    candidate_evaluations = []
+    candidate_index = 0
     try:
         with _session() as client:
             identity = _get_json(client, base, "/api/identity")
@@ -452,39 +455,95 @@ def _render(params: dict, *, audio_kind: str, lyrics: dict | None = None, progre
                 if progress and attempt > 1:
                     progress("RETRYING_VOCALS")
                 request = dict(params)
-                candidates = _generate(client, base, request)
+                # The installed CLI's --concurrency groups work and does not
+                # create multiple songs. Each call below opens a separate ACE
+                # session. Keep the requests serial for the local 8 GB GPU.
+                candidate_count = (INITIAL_VOCAL_CANDIDATES if attempt == 1 else 1) if lyrics else 1
                 passing_candidates = []
-                for candidate_index, candidate in enumerate(candidates, start=1):
-                    data = candidate["audio"]
-                    info = _audio_info(data)
-                    info["audio_kind"] = audio_kind
-                    check = None
-                    if lyrics is not None:
-                        if progress:
-                            progress("CHECKING_VOCALS")
-                        transcript = vocal_qc.transcribe(data, params["vocal_language"])
-                        check = vocal_qc.check(lyrics, transcript)
-                    if lyrics is None or check["passed"]:
-                        info.update(planned_duration=params["audio_duration"],
-                                    vocal_language=params["vocal_language"],
-                                    vocal_attempts=attempt if lyrics is not None else None,
-                                    lyric_match=check["match"] if check else None,
-                                    generation={
-                                        "service_loaded_model": loaded_model or None,
-                                        "flash_precision": health.get("flash_precision"),
-                                        "request_parameters": request,
-                                        "candidate_index": candidate_index,
-                                        "provider_result": candidate["provider"],
-                                    })
-                        if lyrics is None:
-                            return data, info
-                        passing_candidates.append((check["match"], data, info))
-                    if lyrics is not None and (best is None or check["match"] > best["match"]):
-                        best = check
+                for _ in range(candidate_count):
+                    candidate_index += 1
+                    try:
+                        candidates = _generate(client, base, request)
+                    except (requests.RequestException, ValueError, KeyError, TypeError, IndexError) as error:
+                        detail = re.sub(r"\s+", " ", str(error)).strip()[:160]
+                        log.warning("ACE candidate %s generation failed: %s", candidate_index, detail)
+                        candidate_evaluations.append({
+                            "candidate_index": candidate_index,
+                            "attempt": attempt,
+                            "passed": False,
+                            "error": detail,
+                        })
+                        continue
+                    if not candidates:
+                        candidate_evaluations.append({
+                            "candidate_index": candidate_index,
+                            "attempt": attempt,
+                            "passed": False,
+                            "error": "ACE Music returned no completed song",
+                        })
+                        continue
+                    for candidate in candidates:
+                        provider = candidate.get("provider") or {} if isinstance(candidate, dict) else {}
+                        try:
+                            data = candidate["audio"]
+                            info = _audio_info(data)
+                        except (ValueError, KeyError, TypeError, IndexError) as error:
+                            detail = re.sub(r"\s+", " ", str(error)).strip()[:160]
+                            log.warning("ACE candidate %s audio validation failed: %s", candidate_index, detail)
+                            candidate_evaluations.append({
+                                "candidate_index": candidate_index,
+                                "attempt": attempt,
+                                "session_id": provider.get("session_id"),
+                                "seed": provider.get("seed"),
+                                "generated": True,
+                                "passed": False,
+                                "error": detail,
+                            })
+                            continue
+                        info["audio_kind"] = audio_kind
+                        check = None
+                        if lyrics is not None:
+                            if progress:
+                                progress("CHECKING_VOCALS")
+                            transcript = vocal_qc.transcribe(data, params["vocal_language"])
+                            check = vocal_qc.check(lyrics, transcript)
+                            candidate_evaluations.append({
+                                "candidate_index": candidate_index,
+                                "attempt": attempt,
+                                "session_id": provider.get("session_id"),
+                                "seed": provider.get("seed"),
+                                "generated": True,
+                                "match": check["match"],
+                                "passed": check["passed"],
+                                "failed_line": check.get("failed_line"),
+                                "sections": check.get("sections", []),
+                                "critical_lines": check.get("critical_lines", []),
+                            })
+                        if lyrics is None or check["passed"]:
+                            info.update(planned_duration=params["audio_duration"],
+                                        vocal_language=params["vocal_language"],
+                                        vocal_attempts=attempt if lyrics is not None else None,
+                                        lyric_match=check["match"] if check else None,
+                                        generation={
+                                            "service_loaded_model": loaded_model or None,
+                                            "flash_precision": health.get("flash_precision"),
+                                            "request_parameters": request,
+                                            "candidate_index": candidate_index,
+                                            "provider_result": candidate["provider"],
+                                        })
+                            if lyrics is None:
+                                return data, info
+                            passing_candidates.append((check["match"], data, info))
+                        if lyrics is not None and (best is None or check["match"] > best["match"]):
+                            best = check
                 if passing_candidates:
-                    # Current QC measures lyric fidelity only. Preserve the best
-                    # match within the batch without implying an artistic score.
+                    # This chooses only by measured lyric fidelity. The
+                    # available checks do not rank artistic quality.
                     _, data, info = max(passing_candidates, key=lambda item: item[0])
+                    info["generation"]["candidate_evaluations"] = candidate_evaluations
+                    info["generation"]["candidate_attempts"] = candidate_index
+                    info["generation"]["candidates_generated"] = sum(
+                        item.get("generated") is True for item in candidate_evaluations)
                     return data, info
     except (requests.RequestException, KeyError, TypeError, IndexError, json.JSONDecodeError):
         log.exception("ACE Music render failed")

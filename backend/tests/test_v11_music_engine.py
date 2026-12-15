@@ -297,12 +297,13 @@ def test_generate_reports_provider_failure(monkeypatch):
         })
 
 
-def test_render_selects_best_lyric_match_in_a_candidate_batch(monkeypatch):
+def test_render_generates_serial_vocal_sessions_and_selects_best_match(monkeypatch):
     params = {"lyrics": "[Verse 1]\n你好", "vocal_language": "zh", "audio_duration": 20}
-    candidates = [
+    candidates = iter([
         {"audio": b"first", "provider": {"seed_value": "101"}},
         {"audio": b"second", "provider": {"seed_value": "202"}},
-    ]
+    ])
+    requests = []
     session = MagicMock()
     session.__enter__.return_value = session
     monkeypatch.setattr(vocal_music, "engine_available", lambda: True)
@@ -313,7 +314,11 @@ def test_render_selects_best_lyric_match_in_a_candidate_batch(monkeypatch):
         {"service": "acemusic"} if endpoint == "/api/identity" else
         {"readiness": "ready", "flash_precision": "mxfp8"}
     ))
-    monkeypatch.setattr(vocal_music, "_generate", lambda *_args: candidates)
+    def generate(_client, _base, request):
+        requests.append(request)
+        return [next(candidates)]
+
+    monkeypatch.setattr(vocal_music, "_generate", generate)
     monkeypatch.setattr(vocal_music, "_audio_info", lambda _data: {"duration": 20})
     monkeypatch.setattr(vocal_music.vocal_qc, "transcribe", lambda data, _language: data.decode())
     monkeypatch.setattr(vocal_music.vocal_qc, "check", lambda _lyrics, text: {
@@ -325,6 +330,52 @@ def test_render_selects_best_lyric_match_in_a_candidate_batch(monkeypatch):
     assert audio == b"second"
     assert info["generation"]["candidate_index"] == 2
     assert info["generation"]["provider_result"]["seed_value"] == "202"
+    assert len(requests) == 2
+    assert all(request["lyrics"] == params["lyrics"] for request in requests)
+    assert [item["candidate_index"] for item in info["generation"]["candidate_evaluations"]] == [1, 2]
+    assert info["generation"]["candidates_generated"] == 2
+
+
+def test_render_skips_candidate_with_invalid_audio_and_keeps_screening(monkeypatch):
+    params = {"lyrics": "[Verse 1]\n你好", "vocal_language": "zh", "audio_duration": 20}
+    candidates = iter([
+        {"audio": b"broken", "provider": {"session_id": "a" * 32, "seed": 101}},
+        {"audio": b"valid", "provider": {"session_id": "b" * 32, "seed": 202}},
+    ])
+    session = MagicMock()
+    session.__enter__.return_value = session
+    monkeypatch.setattr(vocal_music, "engine_available", lambda: True)
+    monkeypatch.setattr(vocal_music.vocal_qc, "available", lambda: True)
+    monkeypatch.setattr(vocal_music, "_session", lambda: session)
+    monkeypatch.setattr(vocal_music, "_url", lambda: "http://music")
+    monkeypatch.setattr(vocal_music, "_get_json", lambda _c, _b, endpoint, **_kwargs: (
+        {"service": "acemusic"} if endpoint == "/api/identity" else
+        {"readiness": "ready", "flash_precision": "mxfp8"}
+    ))
+    monkeypatch.setattr(vocal_music, "_generate", lambda *_args: [next(candidates)])
+
+    def audio_info(data):
+        if data == b"broken":
+            raise ValueError("invalid WAV")
+        return {"duration": 20}
+
+    monkeypatch.setattr(vocal_music, "_audio_info", audio_info)
+    monkeypatch.setattr(vocal_music.vocal_qc, "transcribe", lambda data, _language: data.decode())
+    monkeypatch.setattr(vocal_music.vocal_qc, "check", lambda *_args: {
+        "passed": True, "match": 1.0, "failed_line": None
+    })
+
+    audio, info = vocal_music._render(params, audio_kind="vocal_mix", lyrics={"sections": []})
+
+    assert audio == b"valid"
+    evaluations = info["generation"]["candidate_evaluations"]
+    assert evaluations[0]["generated"] is True
+    assert evaluations[0]["passed"] is False
+    assert evaluations[0]["error"] == "invalid WAV"
+    assert evaluations[0]["session_id"] == "a" * 32
+    assert evaluations[0]["seed"] == 101
+    assert evaluations[1]["passed"] is True
+    assert info["generation"]["candidates_generated"] == 2
 
 
 def test_audio_measurements_parse_ebur128_and_report_signal_properties():
