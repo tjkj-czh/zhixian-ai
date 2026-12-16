@@ -1,5 +1,6 @@
 """项目/创作 API v1：作品库 / 生成 / 修改 / 版本 / 任务。"""
 from hashlib import sha256
+import re
 from threading import BoundedSemaphore
 from typing import Annotated
 
@@ -16,13 +17,68 @@ from ...domain.models import AgentSession, Task, VoiceProfile, MusicProject, Mus
 from ...gateways import vocal_music
 from ...gateways import storage
 from ...services import compose, revise, activate_version
-from ...services.composition import saved_result
+from ...services.composition import revision_requests_vocals, saved_result
 from ...services.model_usage import track_usage
 from ...services import project_covers
 from ...services.storage_cleanup import enqueue
 
 router = APIRouter(prefix="/projects", tags=["创作"])
 compose_slots = BoundedSemaphore(2)
+
+_INSTRUMENT_LABELS = {
+    "nylon": "尼龙吉他", "steel": "钢弦吉他", "clean_guitar": "清音电吉他",
+    "overdrive": "失真电吉他", "piano": "钢琴", "rhodes": "电钢琴",
+    "strings": "弦乐", "upright bass": "低音提琴", "synth bass": "合成贝斯",
+    "bass": "贝斯", "synth_bass": "合成贝斯", "percussion": "打击乐", "drums": "鼓组",
+    "zither": "古筝", "flute": "笛子", "sax": "萨克斯", "saxophone": "萨克斯",
+    "horn": "圆号", "trumpet": "小号", "tuba": "大号", "organ": "管风琴",
+    "pad": "合成铺底", "accordion": "手风琴", "vibes": "颤音琴", "synth": "合成器",
+}
+
+
+def _version_instruments(version: MusicVersion) -> list[str]:
+    manifest = version.manifest or {}
+    tracks = ((manifest.get("score") or {}).get("tracks") or [])
+    if tracks:
+        return [f"{track.get('name', '音轨')}（{_INSTRUMENT_LABELS.get(track.get('instrument'), track.get('instrument'))}）"
+                for track in tracks if track.get("instrument")]
+
+    arrangement_data = manifest.get("arrangement") or {}
+    plan = arrangement_data.get("plan") or {}
+    synth = manifest.get("synth") or {}
+    generation = synth.get("generation") or {}
+    params = generation.get("request_parameters") or {}
+    direction = str(plan.get("vocal_caption") or params.get("prompt") or "").lower()
+    instruments: list[str] = []
+
+    lead = plan.get("lead")
+    if lead in _INSTRUMENT_LABELS:
+        instruments.append(_INSTRUMENT_LABELS[lead])
+
+    aliases = {
+        "钢弦吉他": ("steel-string guitar", "steel string guitar"), "尼龙吉他": ("nylon guitar",),
+        "电吉他": ("electric guitar",), "吉他": ("guitar",),
+        "钢琴": ("piano",), "电钢琴": ("rhodes", "electric piano"),
+        "弦乐": ("strings", "string section"), "贝斯": ("bass",),
+        "低音提琴": ("upright bass", "double bass"), "打击乐": ("percussion",),
+        "刷子鼓": ("brush percussion", "brushed percussion", "brushed drums"), "鼓组": ("drums",),
+        "古筝": ("zither", "guzheng"), "笛子": ("flute",), "萨克斯": ("sax", "saxophone"),
+        "圆号": ("horn", "horns"), "小号": ("trumpet",), "大号": ("tuba",),
+        "管风琴": ("organ",), "手风琴": ("accordion",), "颤音琴": ("vibes", "vibraphone"),
+        "合成器": ("synth", "synthesizer", "synths"),
+    }
+    for label, phrases in aliases.items():
+        if label not in instruments and any(
+            re.search(r"(?<![a-z])" + re.escape(phrase) + r"(?![a-z])", direction)
+            for phrase in phrases
+        ):
+            instruments.append(label)
+    if any(label in instruments for label in ("钢弦吉他", "尼龙吉他", "电吉他")):
+        instruments = [label for label in instruments if label != "吉他"]
+    for specific, generic in (("电钢琴", "钢琴"), ("低音提琴", "贝斯"), ("刷子鼓", "打击乐"), ("刷子鼓", "鼓组")):
+        if specific in instruments and generic in instruments:
+            instruments.remove(generic)
+    return instruments
 
 
 class ComposeIn(BaseModel):
@@ -206,6 +262,7 @@ def get_project(project_id: str, ctx: AuthContext = Depends(get_auth_context),
         "id": v.id, "version_no": v.version_no, "parent_ids": v.parent_ids,
         "change_note": v.change_note, "qc_status": v.qc_status,
         "is_current": v.id == p.head_version_id,
+        "instruments": _version_instruments(v),
         "created_at": v.created_at.isoformat() if v.created_at else None,
     } for v in versions]
     head = next((v for v in versions if v.id == p.head_version_id), None)
@@ -216,6 +273,7 @@ def get_project(project_id: str, ctx: AuthContext = Depends(get_auth_context),
         data["spec"] = head.manifest.get("spec")
         data["arrangement"] = head.manifest.get("arrangement")
         data["synth"] = head.manifest.get("synth")
+        data["instruments"] = _version_instruments(head)
         data["midi_url"] = f"/api/v1/projects/{p.id}/midi" if head.manifest.get("midi_key") else None
     return {"project": data}
 
@@ -226,7 +284,8 @@ def revise_project(project_id: str, data: ReviseIn,
     version = (db.query(MusicVersion).join(MusicProject, MusicProject.head_version_id == MusicVersion.id)
                .filter(MusicProject.id == project_id, MusicProject.user_id == ctx.user_id,
                        MusicProject.tenant_id == ctx.tenant_id).first())
-    if data.vocal or (version and (version.manifest.get("synth") or {}).get("audio_kind") == "vocal_mix"):
+    if (data.vocal or (data.sections is None and revision_requests_vocals(data.instruction))
+            or (version and (version.manifest.get("synth") or {}).get("audio_kind") == "vocal_mix")):
         raise HTTPException(409, "演唱版改稿请通过异步创作任务提交")
     if not compose_slots.acquire(blocking=False):
         raise HTTPException(503, "音乐渲染正在处理其他请求，请稍后重试")

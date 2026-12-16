@@ -9,8 +9,9 @@ import ZCreationTasks from '../components/ZCreationTasks.vue'
 import type { Project } from '../types'
 import { http } from '../api/http'
 import { onSessionReset } from '../api/session'
+import './projects.css'
 
-/** 我的作品（引擎 projects() 的 Vue 原位移植，DOM 与类名逐字一致）。 */
+/** 我的作品：作品卡片与创作任务。 */
 const FILTERS = ['全部工程', '草稿', '已完成']
 const projects = ref<Project[]>([])
 const selected = ref('')
@@ -53,34 +54,40 @@ function update(project: Project) {
 </script>
 
 <template>
-  <ZWorkbench page="projects">
+  <ZWorkbench page="projects" class="projects-workbench">
     <section class="banner"><h1>我的作品</h1><p>管理原创歌曲、草稿和版本工程。</p></section>
     <ZProjectDetails v-if="selected" :key="selected" :project-id="selected" @updated="update" @close="selected = ''" />
-    <section v-else class="panel stack">
-      <h2>创作工程</h2>
-      <div class="row between">
-        <div class="tabs" data-group="projects">
-          <button v-for="(t, i) in FILTERS" :key="t" :class="{ selected: i === selection }" :data-action="'chip:projects:' + t" @click="selection = i">{{ t }}</button>
+    <div v-else class="stack project-library">
+      <section class="panel stack project-collection">
+      <div class="row between project-library-toolbar">
+        <div class="project-library-heading">
+          <h2>创作工程</h2>
+          <div class="tabs" data-group="projects">
+            <button v-for="(t, i) in FILTERS" :key="t" :class="{ selected: i === selection }" :data-action="'chip:projects:' + t" @click="selection = i">{{ t }}</button>
+          </div>
         </div>
         <button class="primary" data-action="go:create" @click="go('create')"><ZIcon n="plus" />新建项目</button>
       </div>
       <p v-if="pending" role="status">正在读取作品…</p>
       <p v-else-if="error" role="alert">{{ error }}</p>
       <p v-else-if="!cards.length">暂无作品</p>
-      <div v-else class="grid3">
-        <article v-for="c in cards" :key="c.id" class="music-card">
+      <div v-else class="project-library-grid">
+        <article v-for="c in cards" :key="c.id" class="music-card project-library-card">
           <div class="art"><ZProjectCover :project-id="c.id" :title="c.title" :has-cover="c.has_cover" /></div>
           <div class="info">
-            <h3>{{ c.title }}</h3>
-            <p class="muted">{{ c.topic }}<template v-if="c.version_no"> · V{{ c.version_no }}</template></p>
-            <div class="stack">
+            <div class="project-card-heading">
+              <h3>{{ c.title }}</h3>
+              <p class="muted">{{ c.topic }}<template v-if="c.version_no"> · V{{ c.version_no }}</template></p>
+            </div>
+            <div class="stack project-card-actions">
               <ZProjectAudio v-if="c.status === 'finished'" :project-id="c.id" :version-id="c.head_version_id" :title="c.title" :has-midi="c.has_midi" />
-              <div class="row"><button type="button" @click="selected = c.id">查看作品</button></div>
+              <div class="row"><button type="button" class="project-open" @click="selected = c.id">查看作品<ZIcon n="arrow" /></button></div>
             </div>
           </div>
         </article>
       </div>
-      <ZCreationTasks @open="selected = $event" @completed="refreshProjects" />
-    </section>
+      </section>
+      <ZCreationTasks :projects="projects" @open="selected = $event" @completed="refreshProjects" />
+    </div>
   </ZWorkbench>
 </template>

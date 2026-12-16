@@ -47,6 +47,9 @@ def test_lyrics_versions_and_idempotency(client, db):
     detail = client.get(root, headers=headers).json()["project"]
     assert detail["version_no"] == 1
     assert [v["is_current"] for v in detail["versions"]] == [True, False]
+    assert all(v["instruments"] for v in detail["versions"])
+    assert detail["instruments"] == detail["versions"][0]["instruments"]
+    assert "吉他（钢弦吉他）" in detail["instruments"]
     assets = db.query(MusicAsset).filter_by(project_id=first["id"]).all()
     assert Counter(asset.kind for asset in assets) == {"audio": 2, "midi": 2}
     assert all(storage.path(asset.storage_key).stat().st_size == asset.size_bytes for asset in assets)
@@ -94,3 +97,17 @@ def test_arrangement_revision_applies_style_and_tempo_but_manual_lyrics_keep_sco
         return [[(note["pitch"], note["start_tick"], note["duration_tick"]) for note in track["notes"]]
                 for track in score["tracks"]]
     assert pitches(edited["score"]) == pitches(song["score"])
+
+
+def test_vocal_version_instruments_use_each_saved_arrangement():
+    from app.api.v1.projects import _version_instruments
+    from app.domain.models import MusicVersion
+
+    first = MusicVersion(manifest={"score": None, "arrangement": {"plan": {
+        "lead": "nylon", "vocal_caption": "Warm nylon guitar, soft brushed percussion, sparse piano and subtle strings",
+    }}})
+    second = MusicVersion(manifest={"score": None, "arrangement": {"plan": {
+        "lead": "steel", "vocal_caption": "Fingerpicked steel-string guitar, soft nylon guitar and light brush percussion",
+    }}})
+    assert _version_instruments(first) == ["尼龙吉他", "钢琴", "弦乐", "刷子鼓"]
+    assert _version_instruments(second) == ["钢弦吉他", "尼龙吉他", "刷子鼓"]

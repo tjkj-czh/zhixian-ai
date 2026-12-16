@@ -90,6 +90,12 @@ def test_failed_render_retry_and_version_conflict(client, db, monkeypatch):
     assert client.post(rev, headers=owner, json={"instruction": "修改"}).status_code == 422
     data = {"instruction": "关于回家的灯", "base_version_id": result["result"]["version_id"]}
     jobs = [client.post(rev, headers={**owner, "Idempotency-Key": uuid4().hex}, json=data).json() for _ in range(2)]
+    # Pending revisions must be discoverable after leaving and reopening the project.
+    assert all(job["project_id"] == result["project_id"] for job in jobs)
+    listed = client.get(ROOT, headers=owner, params={"project_id": result["project_id"]}).json()["tasks"]
+    assert {job["task_id"] for job in jobs}.issubset({job["task_id"] for job in listed})
+    assert client.get(ROOT, headers=owner, params={"project_id": uuid4().hex}).json()["tasks"] == []
+    assert client.get(ROOT, headers=account(client), params={"project_id": result["project_id"]}).json()["tasks"] == []
     assert run_once()
     assert run_once()
     states = [client.get(ROOT + "/" + job["task_id"], headers=owner).json()["state"] for job in jobs]
@@ -197,6 +203,67 @@ def test_vocal_request_requires_engine_and_publishes_no_unrelated_midi(client, d
     updated_project = client.get("/api/v1/projects/" + task["project_id"], headers=owner).json()["project"]
     assert len(updated_project["versions"]) == 2
     assert updated_project["arrangement"]["plan"]["voice_profile"]["profile_version"] == profile.profile_version
+
+
+def test_revision_about_singing_from_instrumental_base_runs_vocal_pipeline(client, db, monkeypatch):
+    import numpy as np
+    from app.domain.models import MusicVersion
+    from app.gateways import vocal_music
+    from app.services import arrangement, lyrics_service, score_render
+
+    owner = account(client)
+    initial = client.post('/api/v1/projects/compose', headers=owner, json={
+        'clues': '《村口那棵老树》', 'style': '民谣', 'route': 'local',
+    }).json()
+    version = db.get(MusicVersion, initial['head_version_id'])
+    plan = arrangement.Plan.model_validate(version.manifest['arrangement']['plan'])
+    monkeypatch.setattr(arrangement, 'make_plan', lambda *args, **kwargs: (plan, 'rules'))
+    monkeypatch.setattr(lyrics_service, 'generate_vocal', lambda *args, **kwargs: (initial['lyrics'], 'test'))
+    calls = []
+
+    def vocals(spec, plan, lyrics, *, progress):
+        assert spec.route == 'fast'
+        calls.append('vocal')
+        progress('CHECKING_VOCALS')
+        wav = score_render._wav(np.full((1800000, 2), .1, dtype=np.float32), 24000)
+        return wav, {**vocal_music._audio_info(wav), 'audio_kind': 'vocal_mix'}
+
+    def no_instrumental(*args, **kwargs):
+        raise AssertionError('singing revision must not render an instrumental demo')
+
+    monkeypatch.setattr(vocal_music, 'render', vocals)
+    monkeypatch.setattr(score_render, 'render', no_instrumental)
+    request = {'instruction': '节奏还是太快；出现多人演唱并且杂音，声音不干净',
+               'base_version_id': initial['head_version_id'], 'vocal': False}
+    url = ROOT + '/projects/' + initial['id'] + '/revise'
+    headers = {**owner, 'Idempotency-Key': uuid4().hex}
+    assert client.post('/api/v1/projects/' + initial['id'] + '/revise', headers=owner, json=request).status_code == 409
+    monkeypatch.setattr(vocal_music, 'available', lambda: False)
+    assert client.post(url, headers=headers, json=request).status_code == 503
+    monkeypatch.setattr(vocal_music, 'available', lambda: True)
+    response = client.post(url, headers=headers, json=request)
+    assert response.status_code == 202, response.text
+    assert db.get(Task, response.json()['task_id']).payload['vocal'] is True
+    assert run_once()
+    job = client.get(ROOT + '/' + response.json()['task_id'], headers=owner).json()
+    assert job['state'] == 'SUCCEEDED', job
+    stages = [event.get('stage') for event in job['events']]
+    assert 'RENDERING_VOCALS' in stages and 'CHECKING_VOCALS' in stages
+    assert 'RENDERING_AUDIO' not in stages
+    detail = client.get('/api/v1/projects/' + initial['id'], headers=owner).json()['project']
+    assert detail['synth']['audio_kind'] == 'vocal_mix'
+    assert detail['synth']['duration'] == 75
+    assert detail['midi_url'] is None
+    assert calls == ['vocal']
+    assert db.get(MusicVersion, initial['head_version_id']).manifest['synth']['audio_kind'] == 'instrumental_demo'
+
+
+def test_revision_vocal_intent_preserves_instrumental_requests():
+    from app.services.composition import revision_requests_vocals
+    assert revision_requests_vocals('不要出现一首歌三个声音唱，咬字清晰')
+    assert revision_requests_vocals('出现多人演唱并且杂音')
+    assert not revision_requests_vocals('调整吉他音色，节奏慢一点')
+    assert not revision_requests_vocals('不要人声，保持纯器乐')
 
 
 def test_vocal_profile_version_is_rechecked_when_worker_claims_task(client, db, monkeypatch):

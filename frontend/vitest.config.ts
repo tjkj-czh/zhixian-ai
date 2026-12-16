@@ -3,12 +3,12 @@ import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue({ template: { transformAssetUrls: { includeAbsolute: false } } })],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   test: {
     environment: 'jsdom',
     globals: true,
-    include: ['tests/architecture.spec.ts'],
+    include: ['tests/*.spec.ts'],
     css: false,
   },
 })

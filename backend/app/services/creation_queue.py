@@ -44,7 +44,8 @@ def payload(task, include_events=True):
                     if event.get("state") == "RUNNING" and event.get("stage") == "PREPARING"), None)
     ended_at = datetime.fromisoformat(finished) if finished else now()
     elapsed = round(max(0, (ended_at - datetime.fromisoformat(started)).total_seconds()), 2) if started else None
-    return {"id": task.id, "task_id": task.id, "project_id": task.project_id, "task_type": task.task_type,
+    project_id = task.project_id or ((task.payload or {}).get("project_id") if task.task_type == "revise" else None)
+    return {"id": task.id, "task_id": task.id, "project_id": project_id, "task_type": task.task_type,
             "state": task.state, "stage": latest.get("stage"), "progress": task.progress, "error": task.error,
             "result": task.result or {}, "created_at": task.created_at.isoformat() if task.created_at else None,
             "updated_at": task.updated_at.isoformat() if task.updated_at else None,

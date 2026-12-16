@@ -42,6 +42,7 @@ export interface ProjectVersion {
   change_note: string | null
   qc_status: string
   is_current: boolean
+  instruments?: string[]
   created_at: string | null
 }
 
@@ -53,6 +54,7 @@ export interface Project {
   head_version_id: string | null
   revision: number
   version_no?: number | null
+  instruments?: string[]
   has_midi?: boolean
   has_cover?: boolean
   cover_state?: 'QUEUED' | 'RUNNING' | 'SUCCEEDED' | 'FAILED' | null

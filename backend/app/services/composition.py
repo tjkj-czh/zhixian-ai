@@ -25,6 +25,12 @@ from .audio_analysis import midi_to_name
 log = logging.getLogger(__name__)
 
 
+def revision_requests_vocals(instruction: str) -> bool:
+    if re.search(r"(?:纯音乐|纯器乐|不要人声|无人声|不要演唱|去掉人声|去除人声)", instruction):
+        return False
+    return bool(re.search(r"(?:演唱|人声|歌声|歌手|独唱|合唱|咬字|唱腔|男声|女声|多人唱|声音.{0,6}唱)", instruction))
+
+
 def _render_vocals(spec, plan, brief, lyrics, progress):
     """Call both the current and legacy renderer adapters during rollout."""
     renderer = vocal_music.render
@@ -299,6 +305,7 @@ def revise(db: Session, user_id: str, tenant_id: str, project_id: str,
     spec = SongSpec(**manifest["spec"])
     plain = _ir_to_plain(manifest.get("lyrics", {}), spec)
     credit = manifest.get("arrangement") or {}
+    vocal_requested = vocal_requested or (sections is None and revision_requests_vocals(instruction))
     vocal = vocal_requested or (manifest.get("synth") or {}).get("audio_kind") == "vocal_mix"
     if vocal_requested:
         if spec.route == "local":

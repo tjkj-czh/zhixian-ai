@@ -15,6 +15,7 @@ if (!fs.existsSync(manifestPath)) {
   process.exit(1)
 }
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+const approvedPageStyles = manifest.approvedPageStyles || []
 const sha256 = (file) =>
   crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 
@@ -22,7 +23,7 @@ const problems = []
 let modified = 0, deleted = 0, renamed = 0, unauthorized = 0, missingAssets = 0, changedAssets = 0
 
 // 1. 锁定 CSS：缺失 / 字节变化 / SHA 变化
-for (const item of manifest.cssFiles) {
+for (const item of [...manifest.cssFiles, ...approvedPageStyles]) {
   const abs = path.join(projectDir, item.path)
   if (!fs.existsSync(abs)) {
     problems.push(`DELETED  ${item.path}`)
@@ -51,7 +52,7 @@ for (const item of manifest.visualAssets) {
 }
 
 // 3. 未授权新增样式文件：public/ 或 src/ 下出现基线外的 css/scss/less
-const manifestPaths = new Set([...manifest.cssFiles, ...manifest.visualAssets].map((i) => i.path))
+const manifestPaths = new Set([...manifest.cssFiles, ...manifest.visualAssets, ...approvedPageStyles].map((i) => i.path))
 const scanForCss = (dir) => {
   if (!fs.existsSync(dir)) return
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

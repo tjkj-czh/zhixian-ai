@@ -3,7 +3,7 @@ from hashlib import sha256
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from sqlalchemy.dialects.postgresql import insert
-from sqlalchemy import text
+from sqlalchemy import or_, text
 from sqlalchemy.orm import Session
 
 from ...core.auth import AuthContext, get_auth_context
@@ -12,6 +12,7 @@ from ...core.database import get_db
 from ...domain.models import MusicProject, Task, uid, now
 from ...gateways import vocal_music
 from ...services import creation_queue as queue
+from ...services.composition import revision_requests_vocals
 from .projects import ComposeIn, RequestKey, ReviseIn, prepare_compose
 
 router = APIRouter(prefix="/creation-tasks", tags=["创作任务"])
@@ -110,20 +111,25 @@ def submit_revision(project_id: str, data: ReviseIn, ctx: AuthContext = Depends(
     base = data.base_version_id or project.head_version_id
     if base != project.head_version_id:
         raise HTTPException(409, "作品当前版本已变更，请打开最新版本")
-    if data.vocal and not vocal_music.available():
+    vocal = data.vocal or (data.sections is None and revision_requests_vocals(data.instruction))
+    if vocal and not vocal_music.available():
         raise HTTPException(503, vocal_music.UNAVAILABLE)
     return _submit(db, ctx, "revise", key, fingerprint,
                    {"project_id": project.id, "base_version_id": base,
                     "instruction": data.instruction or "手动修改歌词",
-                    "vocal": data.vocal,
+                    "vocal": vocal,
                     "sections": [section.model_dump() for section in data.sections] if data.sections else None})
 
 
 @router.get("")
 def list_tasks(response: Response, limit: int = Query(20, ge=1, le=100),
+               project_id: str | None = Query(None, max_length=32),
                ctx: AuthContext = Depends(get_auth_context), db: Session = Depends(get_db)):
     response.headers["Cache-Control"] = "private, no-store"
-    jobs = _owned(db, ctx).order_by(Task.created_at.desc(), Task.id.desc()).limit(limit).all()
+    query = _owned(db, ctx)
+    if project_id:
+        query = query.filter(or_(Task.project_id == project_id, Task.payload["project_id"].as_string() == project_id))
+    jobs = query.order_by(Task.created_at.desc(), Task.id.desc()).limit(limit).all()
     return {"tasks": [queue.payload(job, include_events=False) for job in jobs]}
 
 

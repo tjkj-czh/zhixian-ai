@@ -2,6 +2,20 @@
   "description": "P0-00 视觉锁定基线：原有 CSS 与视觉资源字节级保护清单",
   "baselineGitSha": "88738ea8017f3e968f12903a85ddf891ad2d5d89",
   "generatedAt": "2026-12-03T03:54:38.538Z",
+  "approvedPageStyles": [
+    {
+      "path": "frontend/src/components/projectDetails.css",
+      "authorization": "2026-12-16 用户要求优化作品详情排版、版本列表、唱片播放卡片及每版本乐器显示",
+      "bytes": 3839,
+      "sha256": "7f798131d072df69f21048664df414618664c13111bd8bfe1dc680ac54bf604d"
+    },
+    {
+      "path": "frontend/src/views/projects.css",
+      "authorization": "2026-12-16 用户要求优化我的作品列表、卡片和创作任务区域排版",
+      "bytes": 5778,
+      "sha256": "e361d5b49056a048ddd9a5dfb8a65696b0e171f5fe2d9977632301e8657f2283"
+    }
+  ],
   "cssFiles": [
     {
       "path": "frontend/public/style.css",
